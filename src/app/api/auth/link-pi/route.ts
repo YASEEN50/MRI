@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fail, fromAppError, serverError } from '@/lib/api-response'
 import { verifyPiAccessToken } from '@/lib/pi/verify-access-token'
 import { linkPiToUser } from '@/lib/auth/account-linking'
 import { z } from 'zod'
@@ -22,10 +22,10 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'رمز Pi غير صالح' })
+    if (!parsed.success) return fail('رمز Pi غير صالح', { code: 'INVALID_TOKEN', status: 400 })
 
     const piUser = await verifyPiAccessToken(parsed.data.accessToken)
-    if (!piUser) return ok({ error: true, message: 'فشل التحقق من حساب Pi Network' })
+    if (!piUser) return fail('فشل التحقق من حساب Pi Network', { code: 'PI_VERIFICATION_FAILED', status: 400 })
 
     const user = await linkPiToUser(auth.context.userId, piUser)
 
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     })
   } catch (err) {
     if (err instanceof Error && ERROR_MESSAGES[err.message]) {
-      return ok({ error: true, message: ERROR_MESSAGES[err.message] })
+      return fail(ERROR_MESSAGES[err.message], { code: 'PI_LINKING_ERROR', status: 400 })
     }
     console.error('[POST /api/auth/link-pi]', err)
     return serverError()
