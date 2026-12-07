@@ -57,7 +57,7 @@ const SEGMENT_LABELS: Record<string, { ar: string; en: string }> = {
   intelligence: { ar: 'الذكاء', en: 'Intelligence' },
   'fraud-events': { ar: 'احتيال', en: 'Fraud events' },
   security: { ar: 'الأمان', en: 'Security' },
-  mfa: { ar: 'المصادقة الثنائية', en: 'MFA' },
+
   reviews: { ar: 'التقييمات', en: 'Reviews' },
   video: { ar: 'مكالمة فيديو', en: 'Video call' },
   rating: { ar: 'التقييم', en: 'Rating' },

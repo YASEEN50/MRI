@@ -4,13 +4,11 @@ import { Role, ApprovalStatus } from '@prisma/client'
 import { UnauthorizedError } from '@/core/errors'
 import { PATIENT_CAPABLE_ROLES } from '@/lib/client/patient-access'
 import { isUserAccountActive } from '@/lib/auth/active-account'
-import { requiresMfaRole } from '@/lib/mfa/session-flags'
+
 
 export interface GuardOptions {
   roles?: Role[]
   requireApproved?: boolean
-  /** Require MFA verification for ADMIN/OWNER API access */
-  requirePrivilegedMfa?: boolean
 }
 
 export interface AuthContext {
@@ -48,13 +46,7 @@ export async function requireAuth(
     return { success: false, error: new UnauthorizedError('حسابك لا يزال قيد المراجعة') }
   }
 
-  if (
-    options.requirePrivilegedMfa &&
-    requiresMfaRole(role) &&
-    (!session.user.mfaEnabled || !session.user.mfaVerified)
-  ) {
-    return { success: false, error: new UnauthorizedError('يلزم إكمال التحقق الثنائي') }
-  }
+
 
   return {
     success: true,
@@ -62,14 +54,14 @@ export async function requireAuth(
   }
 }
 
-/** Owner-only API routes (MFA required when enabled). */
+/** Owner-only API routes */
 export async function requireOwnerAuth(): Promise<AuthSuccess | AuthFailure> {
-  return requireAuth({ roles: [Role.OWNER], requirePrivilegedMfa: true })
+  return requireAuth({ roles: [Role.OWNER] })
 }
 
-/** Admin/owner API routes (MFA required when enabled). */
+/** Admin/owner API routes */
 export async function requirePrivilegedAuth(): Promise<AuthSuccess | AuthFailure> {
-  return requireAuth({ roles: [Role.ADMIN, Role.OWNER], requirePrivilegedMfa: true })
+  return requireAuth({ roles: [Role.ADMIN, Role.OWNER] })
 }
 
 /** Owner/admin may use patient flows without changing their primary role. */

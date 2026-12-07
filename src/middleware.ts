@@ -39,8 +39,7 @@ function piStaticRewrite(req: NextRequest): NextResponse | null {
     return applyPiWebViewHeaders(NextResponse.redirect(new URL('/pi-login.html', req.url)))
   }
 
-  if (searchParams.get('site') === 'full' || searchParams.get('mfa') === 'required') return null
-  if (pathname === '/login/mfa' || pathname.startsWith('/login/mfa')) return null
+  if (searchParams.get('site') === 'full') return null
 
   if (pathname === '/login') {
     return applyPiWebViewHeaders(NextResponse.rewrite(new URL('/pi-login.html', req.url)))
@@ -62,7 +61,7 @@ function isProtectedPath(pathname: string): boolean {
   return prefixes.some(p => pathname === p || pathname.startsWith(`${p}/`))
 }
 
-/** Role / MFA / onboarding checks for protected routes (token from readMiddlewareAuthToken). */
+/** Role / onboarding checks for protected routes (token from readMiddlewareAuthToken). */
 function authorizeProtectedRoute(req: NextRequest, token: JWT | null): NextResponse {
   const { pathname } = req.nextUrl
   if (!token) return NextResponse.redirect(new URL('/login', req.url))
@@ -70,20 +69,7 @@ function authorizeProtectedRoute(req: NextRequest, token: JWT | null): NextRespo
   const role = token.role as string
   const approvalStatus = token.approvalStatus as string | null | undefined
   const isProfileComplete = token.isProfileComplete as boolean
-  const mfaEnabled = token.mfaEnabled === true
-  const mfaVerified = token.mfaVerified === true
   const isPrivileged = role === Role.ADMIN || role === Role.OWNER
-
-  const isMfaSetupPath = pathname.startsWith('/admin/security')
-
-  if (isPrivileged && !isMfaSetupPath && (pathname.startsWith('/admin') || pathname.startsWith('/owner'))) {
-    if (!mfaEnabled) {
-      return NextResponse.redirect(new URL('/admin/security/mfa', req.url))
-    }
-    if (!mfaVerified) {
-      return NextResponse.redirect(new URL('/login/mfa', req.url))
-    }
-  }
 
   if (pathname.startsWith('/owner') && role !== Role.OWNER) {
     return NextResponse.redirect(new URL('/unauthorized', req.url))
