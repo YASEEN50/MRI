@@ -4,7 +4,7 @@ import { enforcePaymentRateLimit } from '@/lib/enforce-api-rate-limit'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
-import { finalizeCompletedPiPayment } from '@/lib/payment/complete-payment'
+import { finalizeCompletedPiPayment, findTransactionByPiPaymentId } from '@/lib/payment/complete-payment'
 import { getPiNetworkApiKey, PI_PAYMENTS_NOT_CONFIGURED_MSG } from '@/lib/pi/pi-api-key'
 import { z } from 'zod'
 
@@ -31,13 +31,10 @@ export async function POST(req: NextRequest) {
 
     const { paymentId, txid } = parsed.data
 
-    const transaction = await prisma.transaction.findFirst({
-      where: {
-        userId: auth.context.userId,
-        notes: { contains: paymentId },
-      },
-      orderBy: { createdAt: 'desc' },
-    })
+    const transaction = await findTransactionByPiPaymentId(
+      auth.context.userId,
+      paymentId,
+    )
 
     if (!transaction) {
       return notFound('لم يُعثر على عملية الدفع. أعد المحاولة.')

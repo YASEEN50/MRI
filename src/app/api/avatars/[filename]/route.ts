@@ -1,9 +1,7 @@
 // src/app/api/avatars/[filename]/route.ts
 // عرض الصور الشخصية — عام (بدون تسجيل دخول)
-
 import { NextRequest, NextResponse } from 'next/server'
-import { readFile } from 'fs/promises'
-import { join } from 'path'
+import { readBufferByKey } from '@/lib/storage/production-storage'
 
 const MIME: Record<string, string> = {
   '.jpg':  'image/jpeg',
@@ -27,13 +25,13 @@ export async function GET(
     }
 
     const ext = decoded.slice(decoded.lastIndexOf('.')).toLowerCase()
-    const filePath = join(process.cwd(), '.local-storage', 'avatars', decoded)
-    const buffer = await readFile(filePath)
+    const buffer = await readBufferByKey(`avatars/${decoded}`)
 
-    return new NextResponse(buffer, {
+    return new NextResponse(new Uint8Array(buffer), {
       headers: {
         'Content-Type': MIME[ext] ?? 'application/octet-stream',
         'Cache-Control': 'public, max-age=86400',
+        'X-Content-Type-Options': 'nosniff',
       },
     })
   } catch {

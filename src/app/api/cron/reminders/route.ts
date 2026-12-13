@@ -9,12 +9,13 @@ import {
   finalizeExpiredInstantSessions,
 } from '@/lib/instant-consult/service'
 import { requireEnv } from '@/lib/env'
+import { safeSecretEquals } from '@/lib/security/timing-safe'
 
 export async function GET(req: NextRequest) {
   const authHeader = req.headers.get('authorization')
   const secret     = requireEnv('CRON_SECRET')
 
-  if (authHeader !== `Bearer ${secret}`) {
+  if (!safeSecretEquals(authHeader, `Bearer ${secret}`)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

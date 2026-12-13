@@ -4,13 +4,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { cleanupOldIntelligence }    from '@/lib/fraud-intelligence'
 import { requireEnv }                from '@/lib/env'
+import { safeSecretEquals }          from '@/lib/security/timing-safe'
 
 export const runtime     = 'nodejs'
 export const maxDuration = 60
 
 export async function GET(req: NextRequest) {
   const auth = req.headers.get('authorization')
-  if (auth !== `Bearer ${requireEnv('CRON_SECRET')}`) {
+  if (!safeSecretEquals(auth, `Bearer ${requireEnv('CRON_SECRET')}`)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

@@ -185,9 +185,12 @@ export async function processWithdrawalByAdmin(
     }
     const reason = opts?.rejectionReason?.trim() || 'مرفوض من الإدارة'
 
-    await prisma.$transaction(async (db) => {
-      await db.withdrawalRequest.update({
-        where: { id: withdrawalId },
+    const rejected = await prisma.$transaction(async (db) => {
+      const claimed = await db.withdrawalRequest.updateMany({
+        where: {
+          id: withdrawalId,
+          status: { in: [WithdrawalStatus.PENDING, WithdrawalStatus.PROCESSING] },
+        },
         data: {
           status: WithdrawalStatus.REJECTED,
           rejectionReason: reason,
@@ -195,6 +198,7 @@ export async function processWithdrawalByAdmin(
           reviewedAt: new Date(),
         },
       })
+      if (claimed.count === 0) return false
       await db.doctorProfile.update({
         where: { id: wr.doctorId },
         data: { piBalance: { increment: Number(wr.amount) } },
@@ -205,7 +209,11 @@ export async function processWithdrawalByAdmin(
           data: { status: TransactionStatus.FAILED },
         })
       }
+      return true
     })
+    if (!rejected) {
+      return { ok: false, message: 'تمت معالجة هذا الطلب مسبقاً' }
+    }
 
     await prisma.notification.create({
       data: {
@@ -221,8 +229,16 @@ export async function processWithdrawalByAdmin(
   }
 
   if (action === 'start') {
-    if (wr.status !== WithdrawalStatus.PENDING) {
-      return { ok: false, message: 'الطلب ليس بانتظار البدء' }
+    const claimed = await prisma.withdrawalRequest.updateMany({
+      where: { id: withdrawalId, status: WithdrawalStatus.PENDING },
+      data: {
+        status: WithdrawalStatus.PROCESSING,
+        reviewedBy: adminUserId,
+        reviewedAt: new Date(),
+      },
+    })
+    if (claimed.count === 0) {
+      return { ok: false, message: 'الطلب ليس بانتظار البدء أو قيد المعالجة بالفعل' }
     }
 
     const amount = Number(wr.amount)
@@ -230,25 +246,27 @@ export async function processWithdrawalByAdmin(
     let toAddress = wr.toAddress
 
     if (!piPaymentId) {
-      const payment = await piPaymentService.createA2UPayment({
-        uid: wr.piUid,
-        amount,
-        memo: `MRI سحب مستحقات — ${wr.piUsername ?? wr.piUid.slice(0, 8)}`,
-        metadata: { withdrawalId, doctorId: wr.doctorId },
-      })
-      piPaymentId = payment.paymentId
-      toAddress = payment.toAddress ?? null
+      try {
+        const payment = await piPaymentService.createA2UPayment({
+          uid: wr.piUid,
+          amount,
+          memo: `MRI سحب مستحقات — ${wr.piUsername ?? wr.piUid.slice(0, 8)}`,
+          metadata: { withdrawalId, doctorId: wr.doctorId },
+        })
+        piPaymentId = payment.paymentId
+        toAddress = payment.toAddress ?? null
+      } catch (err) {
+        await prisma.withdrawalRequest.update({
+          where: { id: withdrawalId },
+          data: { status: WithdrawalStatus.PENDING },
+        }).catch(() => {})
+        throw err
+      }
     }
 
     await prisma.withdrawalRequest.update({
       where: { id: withdrawalId },
-      data: {
-        status: WithdrawalStatus.PROCESSING,
-        piPaymentId,
-        toAddress,
-        reviewedBy: adminUserId,
-        reviewedAt: new Date(),
-      },
+      data: { piPaymentId, toAddress },
     })
 
     return {
@@ -260,32 +278,39 @@ export async function processWithdrawalByAdmin(
   }
 
   // complete
-  if (wr.status !== WithdrawalStatus.PROCESSING) {
-    return { ok: false, message: 'يجب بدء التحويل أولاً (حالة: قيد المعالجة)' }
-  }
   const txHash = opts?.txHash?.trim()
   if (!txHash) return { ok: false, message: 'معرف المعاملة على البلوكشين (txid) مطلوب' }
   if (!wr.piPaymentId) return { ok: false, message: 'معرف دفع Pi غير موجود — أعد «بدء التحويل»' }
 
-  await piPaymentService.completePayment(wr.piPaymentId, txHash)
-
-  await prisma.$transaction(async (db) => {
-    await db.withdrawalRequest.update({
-      where: { id: withdrawalId },
-      data: {
-        status: WithdrawalStatus.COMPLETED,
-        txHash,
-        reviewedBy: adminUserId,
-        reviewedAt: new Date(),
-      },
-    })
-    if (wr.transactionId) {
-      await db.transaction.update({
-        where: { id: wr.transactionId },
-        data: { status: TransactionStatus.COMPLETED, txHash },
-      })
-    }
+  const claimedComplete = await prisma.withdrawalRequest.updateMany({
+    where: { id: withdrawalId, status: WithdrawalStatus.PROCESSING },
+    data: {
+      status: WithdrawalStatus.COMPLETED,
+      txHash,
+      reviewedBy: adminUserId,
+      reviewedAt: new Date(),
+    },
   })
+  if (claimedComplete.count === 0) {
+    return { ok: false, message: 'يجب بدء التحويل أولاً أو تم إتمامه مسبقاً' }
+  }
+
+  try {
+    await piPaymentService.completePayment(wr.piPaymentId, txHash)
+  } catch (err) {
+    await prisma.withdrawalRequest.update({
+      where: { id: withdrawalId },
+      data: { status: WithdrawalStatus.PROCESSING, txHash: null },
+    }).catch(() => {})
+    throw err
+  }
+
+  if (wr.transactionId) {
+    await prisma.transaction.update({
+      where: { id: wr.transactionId },
+      data: { status: TransactionStatus.COMPLETED, txHash },
+    })
+  }
 
   await prisma.notification.create({
     data: {

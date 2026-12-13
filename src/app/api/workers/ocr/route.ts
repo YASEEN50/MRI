@@ -9,6 +9,7 @@ import { validateFileBuffer }        from '@/lib/verification/file-validator'
 import { z }                         from 'zod'
 import { createHash, createHmac, randomUUID } from 'crypto'
 import { requireEnv } from '@/lib/env'
+import { safeSecretEquals } from '@/lib/security/timing-safe'
 import { readBufferByKey } from '@/lib/storage/production-storage'
 import {
   logVerificationPhase,
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
   // ── Auth: only worker secret or QStash ────────────────────────────────────
   const workerSecret = req.headers.get('x-worker-secret')
   const expectedSecret = requireEnv('WORKER_SECRET')
-  if (workerSecret !== expectedSecret) {
+  if (!safeSecretEquals(workerSecret, expectedSecret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

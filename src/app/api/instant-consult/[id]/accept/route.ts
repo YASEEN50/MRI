@@ -54,11 +54,13 @@ export async function POST(
     if (!request) return notFound('الطلب غير موجود أو انتهت مهلة القبول')
 
     if (request.expiresAt && request.expiresAt <= new Date()) {
-      await prisma.instantConsultRequest.update({
-        where: { id },
+      const expired = await prisma.instantConsultRequest.updateMany({
+        where: { id, status: InstantConsultStatus.PENDING },
         data: { status: InstantConsultStatus.EXPIRED },
       })
-      await refundInstantConsultPayment(id)
+      if (expired.count > 0) {
+        await refundInstantConsultPayment(id)
+      }
       return badRequest('انتهت مهلة قبول الطلب — تم استرداد المبلغ للمريض')
     }
 
@@ -66,7 +68,6 @@ export async function POST(
       return conflict('لديك استشارة نشطة أخرى')
     }
 
-    const chatRoomId = await createChatRoomForInstantConsult(request.clientId, doctor.id)
     const now = new Date()
     const sessionEndsAt = new Date(now.getTime() + doctor.instantConsultDurationMinutes * 60 * 1000)
 
@@ -83,7 +84,6 @@ export async function POST(
         status: InstantConsultStatus.ACCEPTED,
         doctorId: doctor.id,
         acceptedAt: now,
-        chatRoomId,
         sessionEndsAt,
       },
     })
@@ -91,6 +91,12 @@ export async function POST(
     if (claimed.count === 0) {
       return conflict('قبل طبيب آخر هذا الطلب')
     }
+
+    const chatRoomId = await createChatRoomForInstantConsult(request.clientId, doctor.id)
+    await prisma.instantConsultRequest.update({
+      where: { id },
+      data: { chatRoomId },
+    })
 
     await notifyClientInstantAccepted(
       request.client.userId,

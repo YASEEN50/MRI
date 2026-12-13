@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireEnv } from '@/lib/env'
+import { safeSecretEquals } from '@/lib/security/timing-safe'
 import { runHealthDataRetention } from '@/lib/retention/health-data-retention'
 import { retentionPolicySummary } from '@/lib/retention/config'
 
@@ -8,7 +9,7 @@ export const maxDuration = 60
 
 export async function GET(req: NextRequest) {
   const auth = req.headers.get('authorization')
-  if (auth !== `Bearer ${requireEnv('CRON_SECRET')}`) {
+  if (!safeSecretEquals(auth, `Bearer ${requireEnv('CRON_SECRET')}`)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

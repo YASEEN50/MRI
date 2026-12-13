@@ -33,7 +33,11 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    const hasProfile = user?.clientProfile || user?.doctorProfile || user?.facilityProfile
+    if (!user) return ok({ error: true, message: 'المستخدم غير موجود' })
+    if (user.role === Role.ADMIN || user.role === Role.OWNER) {
+      return ok({ error: true, message: 'لا يمكن تغيير دور حسابات الإدارة' })
+    }
+    const hasProfile = user.clientProfile || user.doctorProfile || user.facilityProfile
     if (hasProfile) return ok({ error: true, message: 'لا يمكن تغيير الدور بعد إكمال الملف الشخصي' })
 
     await prisma.user.update({

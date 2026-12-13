@@ -61,9 +61,18 @@ export async function GET(
         where: { userId: auth.context.userId },
         select: { licenseDocUrl: true, ownershipDocUrl: true },
       })
-      const allowed = profile && (
-        profile.licenseDocUrl?.includes(storageKey) ||
-        profile.ownershipDocUrl?.includes(storageKey)
+      const matchesStorageKey = (docUrl: string | null | undefined) => {
+        if (!docUrl) return false
+        const clean = docUrl.split('?')[0]
+        return (
+          clean === storageKey ||
+          clean === `/api/files/${storageKey}` ||
+          clean.endsWith(`/${storageKey}`)
+        )
+      }
+      const allowed = !!profile && (
+        matchesStorageKey(profile.licenseDocUrl) ||
+        matchesStorageKey(profile.ownershipDocUrl)
       )
       if (!allowed) {
         return NextResponse.json({ error: true, message: 'غير مصرح' }, { status: 403 })

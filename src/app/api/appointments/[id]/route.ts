@@ -5,6 +5,7 @@ import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { canActAsPatient, isAppointmentOwner } from '@/lib/client/patient-access'
 import { appointmentVideoFields } from '@/lib/appointments/online-video'
+import { canFacilityManageAppointment } from '@/lib/facility/appointment-scope'
 
 async function canViewAppointment(
   appointment: { clientId: string; doctorId: string | null; facilityId: string | null },
@@ -21,12 +22,13 @@ async function canViewAppointment(
     return doctor?.id === appointment.doctorId
   }
 
-  if (role === Role.FACILITY && appointment.facilityId) {
+  if (role === Role.FACILITY) {
     const facility = await prisma.facilityProfile.findUnique({
       where: { userId },
       select: { id: true },
     })
-    return facility?.id === appointment.facilityId
+    if (!facility) return false
+    return canFacilityManageAppointment(facility.id, appointment)
   }
 
   return role === Role.ADMIN || role === Role.OWNER

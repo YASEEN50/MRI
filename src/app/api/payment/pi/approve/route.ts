@@ -4,6 +4,8 @@ import { Role, InstantConsultStatus, AdPlan, PaymentPolicy, AppointmentStatus, P
 import { canActAsPatient } from '@/lib/client/patient-access'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { enforcePaymentRateLimit } from '@/lib/enforce-api-rate-limit'
+import { findTransactionByPiPaymentId } from '@/lib/payment/complete-payment'
 import { prisma } from '@/lib/prisma'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
 import { splitDoctorPayment, splitPremioPayment } from '@/lib/payment/platform-fee'
@@ -31,6 +33,9 @@ function txNotes(payload: Record<string, unknown>) {
 
 export async function POST(req: NextRequest) {
   try {
+    const limited = await enforcePaymentRateLimit(req)
+    if (limited) return limited
+
     if (!getPiNetworkApiKey()) {
       return ok({ error: true, message: PI_PAYMENTS_NOT_CONFIGURED_MSG })
     }
@@ -44,9 +49,11 @@ export async function POST(req: NextRequest) {
 
     const { paymentId, purpose, amount, planType, appointmentId, instantConsultId, adId, adPlan, paymentType } = parsed.data
 
-    const existing = await prisma.transaction.findFirst({
-      where: { notes: { contains: paymentId }, status: { in: ['PENDING', 'COMPLETED'] } },
-    })
+    const existing = await findTransactionByPiPaymentId(
+      auth.context.userId,
+      paymentId,
+      ['PENDING', 'COMPLETED'],
+    )
     if (existing?.status === 'COMPLETED') {
       return ok({ message: 'تمت معالجة هذا الدفع مسبقاً' })
     }

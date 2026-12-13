@@ -19,9 +19,11 @@ build/
 
 # Dev artifacts (never commit)
 .tmp-cookies.txt
+.tmp-headers.txt
 
 # Uploads (local dev)
 uploads/
+.local-storage/
 
 # Prisma
 prisma/migrations/dev/

@@ -2,7 +2,7 @@ import { Role, PremioType, AdPlan, PaidAdStatus, InstantConsultStatus } from '@p
 import { prisma } from '@/lib/prisma'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
 import { splitDoctorPayment, splitPremioPayment } from '@/lib/payment/platform-fee'
-import { finalizeCompletedPiPayment } from '@/lib/payment/complete-payment'
+import { finalizeCompletedPiPayment, findTransactionByPiPaymentId } from '@/lib/payment/complete-payment'
 import { getAdSettings } from '@/lib/ads/settings'
 import { adPlanPrice } from '@/lib/ads/pricing'
 import type { PiPaymentDto } from '@/lib/pi/pi-payment-dto'
@@ -32,10 +32,7 @@ export async function processIncompletePiPayment(
   const paymentId = payment.identifier
   const purpose = payment.metadata.purpose as string | undefined
 
-  let transaction = await prisma.transaction.findFirst({
-    where: { userId, notes: { contains: paymentId } },
-    orderBy: { createdAt: 'desc' },
-  })
+  let transaction = await findTransactionByPiPaymentId(userId, paymentId)
 
   if (!payment.status.developer_approved) {
     if (!transaction) {

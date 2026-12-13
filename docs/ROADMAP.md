@@ -72,8 +72,8 @@
 | # | المهمة | الحالة | ملاحظات |
 |---|--------|--------|---------|
 | 6.1 | **Consult Now MVP** — طبيب متاح + دفع π + قبول 90ث + محادثة | ✅ منجز | `/consult-now`, `/dashboard/doctor/instant-consult` |
-| 6.2 | Broadcast — إشعار كل الأطباء المتاحين في التخصص | ⏳ قادم | أول قبول يفوز |
-| 6.3 | فيديو فوري داخل الجلسة | ⏳ قادم | Jitsi room per instant consult |
+| 6.2 | Broadcast — إشعار كل الأطباء المتاحين في التخصص | ✅ منجز | أول قبول يفوز |
+| 6.3 | فيديو فوري داخل الجلسة | ✅ منجز | Jitsi room per instant consult |
 
 **Migration:** `20260520180000_instant_consult`
 

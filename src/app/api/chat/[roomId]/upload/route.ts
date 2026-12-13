@@ -2,6 +2,8 @@ import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { getChatRoomForUser } from '@/lib/chat/access'
+import { validateFileBuffer } from '@/lib/verification/file-validator'
+import type { AllowedMimeType } from '@/core/interfaces/services/file-storage.interface'
 import {
   productionStorageBlockedMessage,
   saveUploadedFile,
@@ -32,21 +34,24 @@ export async function POST(
     if (!(file instanceof File)) {
       return ok({ error: true, message: 'لم يُرفَع ملف' })
     }
-    if (!ALLOWED.has(file.type)) {
-      return ok({ error: true, message: 'نوع الملف غير مدعوم (jpg, png, pdf)' })
-    }
     if (file.size > MAX_BYTES) {
       return ok({ error: true, message: 'الحد الأقصى 5 ميجابايت' })
     }
 
     const buffer = Buffer.from(await file.arrayBuffer())
+    const validation = validateFileBuffer(buffer)
+    if (!validation.valid || !validation.mimeType || !ALLOWED.has(validation.mimeType)) {
+      return ok({ error: true, message: validation.error ?? 'نوع الملف غير مدعوم (jpg, png, pdf)' })
+    }
+
+    const mimeType = validation.mimeType as AllowedMimeType
     const url = await saveUploadedFile(buffer, {
       folder: 'chat',
-      mimeType: file.type as 'image/jpeg' | 'image/png' | 'application/pdf',
+      mimeType,
       filename: roomId.slice(0, 8),
     })
 
-    return ok({ fileUrl: url, fileType: file.type })
+    return ok({ fileUrl: url, fileType: mimeType })
   } catch (err) {
     console.error('[POST /api/chat/[roomId]/upload]', err)
     return serverError()

@@ -10,6 +10,7 @@ import { collectIntelligence }                    from '@/lib/fraud-intelligence
 import { z }                                      from 'zod'
 import { randomUUID }                             from 'crypto'
 import { requireEnv }                             from '@/lib/env'
+import { safeSecretEquals }                       from '@/lib/security/timing-safe'
 import { readBufferByKey }                        from '@/lib/storage/production-storage'
 import {
   ensureLegacyHumanQueue,
@@ -33,7 +34,7 @@ const JobSchema = z.object({
 export async function POST(req: NextRequest) {
   // ── Auth ──────────────────────────────────────────────────────────────────
   const secret = req.headers.get('x-worker-secret')
-  if (secret !== requireEnv('WORKER_SECRET')) {
+  if (!safeSecretEquals(secret, requireEnv('WORKER_SECRET'))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

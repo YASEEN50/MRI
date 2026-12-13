@@ -95,8 +95,8 @@ export async function PUT(
       return ok({ error: true, message: 'ملاحظات الطبيب للطبيب أو المنشأة فقط' })
     }
 
-    const updated = await prisma.appointment.update({
-      where: { id },
+    const claimed = await prisma.appointment.updateMany({
+      where: { id, status: appointment.status, deletedAt: null },
       data: {
         status,
         ...(cancelReason && { cancelReason }),
@@ -105,6 +105,9 @@ export async function PUT(
         updatedAt: new Date(),
       },
     })
+    if (claimed.count === 0) {
+      return ok({ error: true, message: 'تم تحديث حالة الموعد مسبقاً، يرجى تحديث الصفحة' })
+    }
 
     if (status === AppointmentStatus.CANCELLED) {
       cancelRemindersForAppointment(id).catch(console.error)
@@ -122,7 +125,7 @@ export async function PUT(
       notifyReviewRequested(id).catch(console.error)
     }
 
-    return ok({ id: updated.id, status: updated.status })
+    return ok({ id, status })
   } catch (err) {
     console.error('[PUT /api/appointments/[id]/status]', err)
     return serverError()
