@@ -224,6 +224,7 @@ window.PiAuth = (function () {
       if (u.role === 'FACILITY') return '/onboarding/facility'
       return '/select-role'
     }
+    if (u.role === 'OWNER') return '/owner'
     return '/'
   }
 

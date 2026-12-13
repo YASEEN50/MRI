@@ -11,16 +11,87 @@ export type ResolvePiLoginResult = {
   isNewUser: boolean
 }
 
-/** Find or create user on Pi login (no auto-link by email). */
+function parseEnvCsv(raw: string | undefined): string[] {
+  if (!raw) return []
+  return raw
+    .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean)
+}
+
+/** Match server-configured Owner Pi UID or username (verified via Pi API). */
+function isConfiguredOwnerPi(piUser: VerifiedPiUser): boolean {
+  const uids = parseEnvCsv(process.env.OWNER_PI_UID)
+  if (uids.includes(piUser.uid)) return true
+  const normalized = piUser.username.replace(/^@/, '').toLowerCase()
+  const usernames = parseEnvCsv(process.env.OWNER_PI_USERNAME).map((u) =>
+    u.replace(/^@/, '').toLowerCase(),
+  )
+  return normalized.length > 0 && usernames.includes(normalized)
+}
+
+async function clearUsernameConflict(username: string, excludeUserId?: string) {
+  const conflict = await prisma.user.findFirst({
+    where: {
+      piUsername: username,
+      deletedAt: null,
+      ...(excludeUserId ? { id: { not: excludeUserId } } : {}),
+    },
+    select: { id: true },
+  })
+  if (conflict) {
+    await prisma.user.update({
+      where: { id: conflict.id },
+      data: { piUsername: null },
+    })
+  }
+}
+
+/** Find or create user on Pi login; promotes/links configured OWNER_PI_* account. */
 export async function resolvePiLoginUser(
   piUser: VerifiedPiUser,
   options?: { roleOnCreate?: Role },
 ): Promise<ResolvePiLoginResult> {
+  const ownerMatch = isConfiguredOwnerPi(piUser)
   const existing = await prisma.user.findFirst({
     where: { piUid: piUser.uid, deletedAt: null },
   })
 
   if (existing) {
+    if (ownerMatch && existing.role !== 'OWNER') {
+      const seededOwner = await prisma.user.findFirst({
+        where: { role: 'OWNER', piUid: null, deletedAt: null },
+      })
+      if (seededOwner && !existing.email) {
+        await mergePiOnlyAccountInto(seededOwner.id, existing.id)
+        await clearUsernameConflict(piUser.username, seededOwner.id)
+        const linkedOwner = await prisma.user.update({
+          where: { id: seededOwner.id },
+          data: {
+            piUid: piUser.uid,
+            piUsername: piUser.username,
+            isActive: true,
+            updatedAt: new Date(),
+          },
+        })
+        return { user: linkedOwner, isNewUser: false }
+      }
+      await clearUsernameConflict(piUser.username, existing.id)
+      const promoted = await prisma.user.update({
+        where: { id: existing.id },
+        data: {
+          role: 'OWNER',
+          isActive: true,
+          piUsername: piUser.username,
+          updatedAt: new Date(),
+        },
+      })
+      return { user: promoted, isNewUser: false }
+    }
+
+    if (existing.piUsername !== piUser.username) {
+      await clearUsernameConflict(piUser.username, existing.id)
+    }
     const user =
       existing.piUsername !== piUser.username
         ? await prisma.user.update({
@@ -29,6 +100,36 @@ export async function resolvePiLoginUser(
           })
         : existing
     return { user, isNewUser: false }
+  }
+
+  if (ownerMatch) {
+    const seededOwner = await prisma.user.findFirst({
+      where: { role: 'OWNER', piUid: null, deletedAt: null },
+    })
+    if (seededOwner) {
+      await clearUsernameConflict(piUser.username, seededOwner.id)
+      const linkedOwner = await prisma.user.update({
+        where: { id: seededOwner.id },
+        data: {
+          piUid: piUser.uid,
+          piUsername: piUser.username,
+          isActive: true,
+          updatedAt: new Date(),
+        },
+      })
+      return { user: linkedOwner, isNewUser: false }
+    }
+
+    await clearUsernameConflict(piUser.username)
+    const ownerUser = await prisma.user.create({
+      data: {
+        piUid: piUser.uid,
+        piUsername: piUser.username,
+        role: 'OWNER',
+        isActive: true,
+      },
+    })
+    return { user: ownerUser, isNewUser: true }
   }
 
   const user = await prisma.user.create({

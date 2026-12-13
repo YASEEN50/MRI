@@ -22,10 +22,11 @@ export function resolvePostLoginPath(session: {
   }
 
   switch (user.role) {
+    case 'OWNER':
+      return '/owner'
     case 'CLIENT':
     case 'DOCTOR':
     case 'FACILITY':
-    case 'OWNER':
     case 'ADMIN':
     default:
       return '/'
