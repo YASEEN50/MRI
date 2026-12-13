@@ -39,7 +39,6 @@ export async function POST(req: NextRequest) {
         isProfileComplete: result.user.isProfileComplete,
         piUsername: result.user.piUsername,
         redirectPath: result.redirectPath,
-        mfaRequired: result.mfaRequired,
       }) as NextResponse,
     )
   } catch (err) {

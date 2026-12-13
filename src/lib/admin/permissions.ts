@@ -54,7 +54,7 @@ export async function hasAdminPermission(
 export async function requireAdminPermission(
   permission: AdminPermissionKey
 ): Promise<AuthSuccess | AuthFailure> {
-  const auth = await requireAuth({ roles: [Role.ADMIN, Role.OWNER], requirePrivilegedMfa: true })
+  const auth = await requireAuth({ roles: [Role.ADMIN, Role.OWNER] })
   if (!auth.success) return auth
 
   const allowed = await hasAdminPermission(auth.context.userId, auth.context.role, permission)
@@ -90,7 +90,7 @@ export async function requireVerificationReviewPermission(
 export async function requireAdminPermissionAny(
   permissions: AdminPermissionKey[],
 ): Promise<AuthSuccess | AuthFailure> {
-  const auth = await requireAuth({ roles: [Role.ADMIN, Role.OWNER], requirePrivilegedMfa: true })
+  const auth = await requireAuth({ roles: [Role.ADMIN, Role.OWNER] })
   if (!auth.success) return auth
 
   if (auth.context.role === Role.OWNER) return auth
