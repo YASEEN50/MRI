@@ -1,14 +1,29 @@
 'use client'
 
 import { useSession } from 'next-auth/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { isPiBrowser, requestPiCookieAccess } from '@/lib/pi/pi-auth-client'
 
 async function fetchSessionUser(): Promise<boolean> {
-  await requestPiCookieAccess()
-  const res = await fetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
-  const data = await res.json()
-  return !!data?.user
+  try {
+    await requestPiCookieAccess()
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => controller.abort(), 2000)
+    try {
+      const res = await fetch('/api/auth/session', {
+        credentials: 'include',
+        cache: 'no-store',
+        signal: controller.signal,
+      })
+      if (!res.ok) return false
+      const data = await res.json()
+      return !!data?.user
+    } finally {
+      window.clearTimeout(timer)
+    }
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -17,48 +32,71 @@ async function fetchSessionUser(): Promise<boolean> {
  */
 export function PiSessionGate({ children }: { children: React.ReactNode }) {
   const { status, update } = useSession()
-  const [bootstrapped, setBootstrapped] = useState(() =>
-    typeof window === 'undefined' ? true : !isPiBrowser(),
-  )
+  const [mounted, setMounted] = useState(false)
+  const [inPi, setInPi] = useState(false)
+  const [bootstrapped, setBootstrapped] = useState(true)
+  const startedRef = useRef(false)
+  const statusRef = useRef(status)
+  const updateRef = useRef(update)
+  statusRef.current = status
+  updateRef.current = update
 
   useEffect(() => {
-    if (bootstrapped || !isPiBrowser()) return
+    setMounted(true)
+    const pi = isPiBrowser()
+    setInPi(pi)
+    if (!pi || statusRef.current === 'authenticated') {
+      setBootstrapped(true)
+      return
+    }
+    if (startedRef.current) return
+    startedRef.current = true
+    setBootstrapped(false)
 
     let active = true
+    const finish = () => {
+      if (active) setBootstrapped(true)
+    }
+    const hardTimeout = window.setTimeout(finish, 3500)
 
     ;(async () => {
-      if (status === 'authenticated') {
-        if (active) setBootstrapped(true)
-        return
-      }
-
-      for (let attempt = 0; attempt < 6; attempt++) {
-        await requestPiCookieAccess()
-
-        try {
-          const refreshed = await Promise.race([
-            update(),
-            new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 1200)),
-          ])
-          if (refreshed?.user) break
-        } catch {
-          /* optional */
+      try {
+        for (let attempt = 0; attempt < 5; attempt++) {
+          if (!active || statusRef.current === 'authenticated') break
+          const hasSession = await fetchSessionUser()
+          if (hasSession) {
+            try {
+              await Promise.race([
+                updateRef.current(),
+                new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 1200)),
+              ])
+            } catch {
+              /* optional */
+            }
+            break
+          }
+          await new Promise((r) => window.setTimeout(r, 350))
         }
-
-        if (await fetchSessionUser()) break
-
-        await new Promise((r) => window.setTimeout(r, 400))
+      } finally {
+        window.clearTimeout(hardTimeout)
+        finish()
       }
-
-      if (active) setBootstrapped(true)
     })()
 
     return () => {
       active = false
+      startedRef.current = false
+      window.clearTimeout(hardTimeout)
     }
-  }, [bootstrapped, status, update])
+  }, [])
 
-  const waiting = !bootstrapped || (status === 'loading' && isPiBrowser())
+  useEffect(() => {
+    if (status === 'authenticated') {
+      setBootstrapped(true)
+    }
+  }, [status])
+
+  const waiting = mounted && inPi && !bootstrapped
 
   if (waiting) {
     return (

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import type { Session } from 'next-auth'
@@ -17,10 +17,25 @@ type Options = {
 }
 
 async function readAuthSession(): Promise<Session | null> {
-  await requestPiCookieAccess()
-  const res = await fetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
-  const data = (await res.json()) as Session | null
-  return data?.user ? data : null
+  try {
+    await requestPiCookieAccess()
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => controller.abort(), 2000)
+    try {
+      const res = await fetch('/api/auth/session', {
+        credentials: 'include',
+        cache: 'no-store',
+        signal: controller.signal,
+      })
+      if (!res.ok) return null
+      const data = (await res.json()) as Session | null
+      return data?.user ? data : null
+    } finally {
+      window.clearTimeout(timer)
+    }
+  } catch {
+    return null
+  }
 }
 
 /** Pi iframe: fetch may see the session before useSession — retry before sending user to /login. */
@@ -29,17 +44,21 @@ async function resolvePiSession(
 ): Promise<Session | null> {
   await requestPiCookieAccess()
 
-  for (let i = 0; i < 8; i++) {
-    const refreshed = await update()
-    if (refreshed?.user) return refreshed
-
+  for (let i = 0; i < 5; i++) {
     const fetched = await readAuthSession()
     if (fetched?.user) {
-      await update()
+      try {
+        await Promise.race([
+          update(),
+          new Promise<null>((resolve) => window.setTimeout(() => resolve(null), 1200)),
+        ])
+      } catch {
+        /* fallback session still works */
+      }
       return fetched
     }
 
-    await new Promise((r) => window.setTimeout(r, 350))
+    await new Promise((r) => window.setTimeout(r, 300))
   }
 
   return null
@@ -54,6 +73,13 @@ export function useRequireAuth(options: Options = {}) {
   const router = useRouter()
   const [fallbackSession, setFallbackSession] = useState<Session | null>(null)
   const [checked, setChecked] = useState(false)
+  const updateRef = useRef(update)
+  const rolesRef = useRef(roles)
+  const fallbackRef = useRef(fallbackSession)
+  updateRef.current = update
+  rolesRef.current = roles
+  fallbackRef.current = fallbackSession
+  const rolesKey = roles ? roles.join(',') : ''
 
   const effectiveSession = session ?? fallbackSession
 
@@ -61,10 +87,11 @@ export function useRequireAuth(options: Options = {}) {
     if (status === 'loading') return
 
     let active = true
+    const allowedRoles = rolesRef.current
 
     ;(async () => {
       if (status === 'authenticated' && session?.user) {
-        if (roles && !roles.includes(session.user.role)) {
+        if (allowedRoles && !allowedRoles.includes(session.user.role)) {
           router.replace(onRoleMismatch)
           return
         }
@@ -75,12 +102,22 @@ export function useRequireAuth(options: Options = {}) {
         return
       }
 
+      const existingFallback = fallbackRef.current
+      if (existingFallback?.user) {
+        if (allowedRoles && !allowedRoles.includes(existingFallback.user.role)) {
+          router.replace(onRoleMismatch)
+          return
+        }
+        if (active) setChecked(true)
+        return
+      }
+
       if (isPiBrowser()) {
-        const resolved = await resolvePiSession(update)
+        const resolved = await resolvePiSession(() => updateRef.current())
         if (!active) return
 
         if (resolved?.user) {
-          if (roles && !roles.includes(resolved.user.role)) {
+          if (allowedRoles && !allowedRoles.includes(resolved.user.role)) {
             router.replace(onRoleMismatch)
             return
           }
@@ -90,7 +127,7 @@ export function useRequireAuth(options: Options = {}) {
         }
       }
 
-      if (active && status === 'unauthenticated' && !fallbackSession?.user) {
+      if (active && status === 'unauthenticated' && !fallbackRef.current?.user) {
         router.replace(redirectTo)
         return
       }
@@ -101,7 +138,7 @@ export function useRequireAuth(options: Options = {}) {
     return () => {
       active = false
     }
-  }, [status, session, update, router, redirectTo, onRoleMismatch, roles])
+  }, [status, session, router, redirectTo, onRoleMismatch, rolesKey])
 
   const isAuthenticated =
     (status === 'authenticated' || !!fallbackSession?.user) && checked

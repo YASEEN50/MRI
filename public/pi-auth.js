@@ -166,7 +166,10 @@ window.PiAuth = (function () {
 
   function requestCookieAccess() {
     if (document.requestStorageAccess) {
-      return document.requestStorageAccess().catch(function () {})
+      return Promise.race([
+        document.requestStorageAccess().catch(function () {}),
+        new Promise(function (resolve) { setTimeout(resolve, 800) })
+      ])
     }
     return Promise.resolve()
   }

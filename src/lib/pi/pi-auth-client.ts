@@ -105,7 +105,12 @@ export function shouldSkipPiAutoLogin(): boolean {
 async function requestCookieAccess(): Promise<void> {
   if (typeof document === 'undefined') return
   if (document.requestStorageAccess) {
-    try { await document.requestStorageAccess() } catch { /* ignore */ }
+    try {
+      await Promise.race([
+        document.requestStorageAccess(),
+        new Promise<void>((resolve) => setTimeout(resolve, 800)),
+      ])
+    } catch { /* ignore */ }
   }
 }
 
@@ -190,9 +195,14 @@ export async function authenticateWithPi(): Promise<PiAuthResult> {
 async function readAuthSession(): Promise<{
   user?: { role?: string; isProfileComplete?: boolean }
 } | null> {
-  await requestCookieAccess()
-  const res = await fetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
-  return res.json()
+  try {
+    await requestCookieAccess()
+    const res = await fetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
+    if (!res.ok) return null
+    return await res.json()
+  } catch {
+    return null
+  }
 }
 
 function mapPiSignInError(code: string | undefined): string {
