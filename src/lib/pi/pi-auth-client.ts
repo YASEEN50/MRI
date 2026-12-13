@@ -26,7 +26,7 @@ function setGuestCookie(): void {
   try {
     const secure = location.protocol === 'https:'
     const base = `${PI_GUEST_COOKIE}=1; Path=/; Max-Age=${60 * 60 * 24 * 365}`
-    document.cookie = `${base}${secure ? '; Secure; SameSite=None' : '; SameSite=Lax'}`
+    document.cookie = `${base}${secure ? '; Secure; SameSite=None; Partitioned' : '; SameSite=Lax'}`
   } catch { /* ignore */ }
 }
 
@@ -35,7 +35,7 @@ function clearGuestCookie(): void {
   try {
     const secure = location.protocol === 'https:'
     const base = `${PI_GUEST_COOKIE}=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT`
-    document.cookie = `${base}${secure ? '; Secure; SameSite=None' : '; SameSite=Lax'}`
+    document.cookie = `${base}${secure ? '; Secure; SameSite=None; Partitioned' : '; SameSite=Lax'}`
   } catch { /* ignore */ }
 }
 

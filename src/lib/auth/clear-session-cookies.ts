@@ -3,8 +3,14 @@ import { isCrossSiteAuthCookieMode } from '@/lib/auth/cookie-options'
 
 const SESSION_COOKIE_NAMES = [
   'next-auth.session-token',
+  'next-auth.session-token.0',
+  'next-auth.session-token.1',
   '__Secure-next-auth.session-token',
+  '__Secure-next-auth.session-token.0',
+  '__Secure-next-auth.session-token.1',
   '__Host-next-auth.session-token',
+  '__Host-next-auth.session-token.0',
+  '__Host-next-auth.session-token.1',
 ]
 
 export const PI_GUEST_COOKIE = 'pi_guest'

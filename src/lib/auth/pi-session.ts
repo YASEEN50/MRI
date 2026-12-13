@@ -6,6 +6,7 @@ import { resolvePiLoginUser } from '@/lib/auth/account-linking'
 import { resolvePostLoginPath } from '@/lib/pi/pi-post-login-path'
 import { SESSION_MAX_AGE_SEC } from '@/lib/auth/cookie-options'
 import { getApprovalStatus, getProfileCompleteness } from '@/lib/auth/session-helpers'
+import { createServerSession } from '@/lib/auth/active-account'
 
 export type EstablishPiSessionResult =
   | {
@@ -62,11 +63,13 @@ export async function establishPiSession(
 
   const isProfileComplete = await getProfileCompleteness(user.id, user.role)
   const approvalStatus = await getApprovalStatus(user.id, user.role)
+  const sessionId = await createServerSession(user.id, SESSION_MAX_AGE_SEC)
 
   const encodedToken = await encode({
     token: {
       sub: user.id,
       id: user.id,
+      sessionId,
       name: user.piUsername ?? piUser.username,
       email: user.email,
       role: user.role,

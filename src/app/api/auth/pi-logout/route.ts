@@ -1,32 +1,38 @@
-import { cookies } from 'next/headers'
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
+import { getToken } from 'next-auth/jwt'
 import { appendGuestModeCookie, appendSessionCookieClears } from '@/lib/auth/clear-session-cookies'
-import { sessionCookieName, sessionCookieOptions } from '@/lib/auth/cookie-options'
+import { isCrossSiteAuthCookieMode, sessionCookieName } from '@/lib/auth/cookie-options'
+import { invalidateUserSessions, revokeServerSession } from '@/lib/auth/active-account'
 import { ok, serverError } from '@/lib/api-response'
 
-const LEGACY_COOKIE_NAMES = [
-  'next-auth.session-token',
-  '__Secure-next-auth.session-token',
-  '__Host-next-auth.session-token',
-]
-
-/** Clear NextAuth session cookie — Pi Browser iframe (no CSRF dependency). */
-export async function POST() {
+/** Clear NextAuth session cookie + revoke DB session — Pi Browser iframe safe. */
+export async function POST(req: NextRequest) {
   try {
-    const cookieStore = await cookies()
-    const cleared = new Set<string>()
+    const secret = process.env.NEXTAUTH_SECRET
+    if (secret) {
+      const token =
+        (await getToken({
+          req,
+          secret,
+          cookieName: sessionCookieName(),
+          secureCookie: isCrossSiteAuthCookieMode(),
+        })) ??
+        (await getToken({
+          req,
+          secret,
+          cookieName: 'next-auth.session-token',
+          secureCookie: false,
+        }))
 
-    for (const name of [sessionCookieName(), ...LEGACY_COOKIE_NAMES]) {
-      if (cleared.has(name)) continue
-      cleared.add(name)
-      cookieStore.set(name, '', {
-        ...sessionCookieOptions(0),
-        maxAge: 0,
-        expires: new Date(0),
-      })
+      if (token?.sessionId) {
+        await revokeServerSession(String(token.sessionId))
+      } else if (token?.id) {
+        await invalidateUserSessions(String(token.id))
+      }
     }
 
     const res = ok({ redirect: '/pi.html?logged_out=1' }) as NextResponse
+    res.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate')
     appendSessionCookieClears(res)
     return appendGuestModeCookie(res)
   } catch (err) {

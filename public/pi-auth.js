@@ -16,7 +16,7 @@ window.PiAuth = (function () {
     try {
       var secure = location.protocol === 'https:'
       var base = GUEST_COOKIE + '=1; Path=/; Max-Age=' + (60 * 60 * 24 * 365)
-      document.cookie = base + (secure ? '; Secure; SameSite=None' : '; SameSite=Lax')
+      document.cookie = base + (secure ? '; Secure; SameSite=None; Partitioned' : '; SameSite=Lax')
     } catch (e) {}
   }
 
@@ -24,7 +24,7 @@ window.PiAuth = (function () {
     try {
       var secure = location.protocol === 'https:'
       var base = GUEST_COOKIE + '=; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT'
-      document.cookie = base + (secure ? '; Secure; SameSite=None' : '; SameSite=Lax')
+      document.cookie = base + (secure ? '; Secure; SameSite=None; Partitioned' : '; SameSite=Lax')
     } catch (e) {}
   }
 

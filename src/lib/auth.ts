@@ -8,7 +8,7 @@ import { verifyPiAccessToken } from '@/lib/pi/verify-access-token'
 import { resolvePiLoginUser } from '@/lib/auth/account-linking'
 import { getApprovalStatus, getProfileCompleteness } from '@/lib/auth/session-helpers'
 import { isCrossSiteAuthCookieMode, SESSION_MAX_AGE_SEC } from '@/lib/auth/cookie-options'
-import { isUserAccountActive } from '@/lib/auth/active-account'
+import { createServerSession, isUserSessionValid } from '@/lib/auth/active-account'
 
 declare module 'next-auth' {
   interface Session {
@@ -30,6 +30,7 @@ declare module 'next-auth' {
     piUid?: string | null
     piUsername?: string | null
     isProfileComplete: boolean
+    sessionId?: string
   }
 }
 
@@ -42,6 +43,7 @@ declare module 'next-auth/jwt' {
     piUsername?: string | null
     isProfileComplete: boolean
     isActive?: boolean
+    sessionId?: string
   }
 }
 
@@ -117,6 +119,7 @@ export const authOptions: NextAuthOptions = {
         if (!user.isActive) throw new Error('ACCOUNT_DISABLED')
         const isProfileComplete = await getProfileCompleteness(user.id, user.role)
         const approvalStatus = await getApprovalStatus(user.id, user.role)
+        const sessionId = await createServerSession(user.id, SESSION_MAX_AGE_SEC)
         return {
           id: user.id,
           email: user.email,
@@ -126,6 +129,7 @@ export const authOptions: NextAuthOptions = {
           piUid: user.piUid,
           piUsername: user.piUsername,
           isProfileComplete,
+          sessionId,
         }
       },
     }),
@@ -140,10 +144,11 @@ export const authOptions: NextAuthOptions = {
         token.piUid = user.piUid ?? undefined
         token.piUsername = user.piUsername ?? undefined
         token.isProfileComplete = user.isProfileComplete
+        token.sessionId = user.sessionId
         token.isActive = true
         if (user.email) (token as { email?: string }).email = user.email
       } else if (token.id) {
-        token.isActive = await isUserAccountActive(token.id as string)
+        token.isActive = await isUserSessionValid(token.id as string, token.sessionId)
       }
       if (trigger === 'update' && session) {
         if (session.role) token.role = session.role
@@ -166,7 +171,7 @@ export const authOptions: NextAuthOptions = {
     },
     async session({ session, token }) {
       if (token.isActive === false) {
-        return { ...session, expires: new Date(0).toISOString() }
+        return { expires: new Date(0).toISOString() } as unknown as typeof session
       }
       session.user.id = token.id
       session.user.role = token.role
