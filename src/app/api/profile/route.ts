@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { Role } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fail, fromAppError, serverError, notFound } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { canActAsPatient } from '@/lib/client/patient-access'
@@ -39,7 +39,7 @@ export async function GET(req: NextRequest) {
       const profile = await prisma.clientProfile.findUnique({
         where: { userId },
       })
-      if (!profile) return ok(null)
+      if (!profile) return notFound('الملف الشخصي للعميل')
       return ok({
         firstName:       profile.firstName,
         lastName:        profile.lastName,
@@ -61,7 +61,7 @@ export async function GET(req: NextRequest) {
       const profile = await prisma.doctorProfile.findUnique({
         where: { userId },
       })
-      if (!profile) return ok(null)
+      if (!profile) return notFound('الملف الشخصي للطبيب')
       return ok({
         id:                profile.id,
         firstName:         profile.firstName,
@@ -78,7 +78,7 @@ export async function GET(req: NextRequest) {
       })
     }
 
-    return ok(null)
+    return fail('غير مدعوم لهذا نوع من الحسابات', { code: 'UNSUPPORTED_ROLE', status: 400 })
   } catch (err) {
     console.error('[GET /api/profile]', err)
     return serverError()

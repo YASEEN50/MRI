@@ -241,10 +241,10 @@ async function exchangePiTokenForSession(
   const target = session?.user ? resolvePostLoginPath(session) : redirectPath
 
   if (typeof window !== 'undefined') {
-    window.location.href = inner.mfaRequired ? '/login/mfa' : target
+    window.location.href = target
   }
 
-  return { ok: true, redirectPath: inner.mfaRequired ? '/login/mfa' : target }
+  return { ok: true, redirectPath: target }
 }
 
 /** Paths where we resume an existing session on load */

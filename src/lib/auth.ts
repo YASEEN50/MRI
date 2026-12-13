@@ -1,4 +1,3 @@
-// src/lib/auth.ts
 import { NextAuthOptions } from 'next-auth'
 import { JWT } from 'next-auth/jwt'
 import CredentialsProvider from 'next-auth/providers/credentials'
@@ -7,8 +6,6 @@ import { prisma } from '@/lib/prisma'
 import { Role, ApprovalStatus } from '@prisma/client'
 import { verifyPiAccessToken } from '@/lib/pi/verify-access-token'
 import { resolvePiLoginUser } from '@/lib/auth/account-linking'
-import { consumeMfaSignInToken } from '@/lib/mfa/signin-token'
-import { resolveMfaSessionFlags } from '@/lib/mfa/session-flags'
 import { getApprovalStatus, getProfileCompleteness } from '@/lib/auth/session-helpers'
 import { isCrossSiteAuthCookieMode, SESSION_MAX_AGE_SEC } from '@/lib/auth/cookie-options'
 import { isUserAccountActive } from '@/lib/auth/active-account'
@@ -24,8 +21,6 @@ declare module 'next-auth' {
       piUid?: string | null
       piUsername?: string | null
       isProfileComplete: boolean
-      mfaEnabled?: boolean
-      mfaVerified?: boolean
     }
   }
   interface User {
@@ -35,7 +30,6 @@ declare module 'next-auth' {
     piUid?: string | null
     piUsername?: string | null
     isProfileComplete: boolean
-    viaMfaToken?: boolean
   }
 }
 
@@ -47,25 +41,8 @@ declare module 'next-auth/jwt' {
     piUid?: string | null
     piUsername?: string | null
     isProfileComplete: boolean
-    mfaEnabled?: boolean
-    mfaVerified?: boolean
     isActive?: boolean
   }
-}
-
-async function applyMfaFlagsToToken(token: JWT, userId: string, role: Role, viaMfaToken: boolean) {
-  const mfaEnabled = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { mfaEnabled: true },
-  }).then((u) => u?.mfaEnabled ?? false)
-
-  const flags = resolveMfaSessionFlags({
-    role,
-    mfaEnabled,
-    viaMfaToken,
-  })
-  token.mfaEnabled = flags.mfaEnabled
-  token.mfaVerified = flags.mfaVerified
 }
 
 /** Pi Browser embeds apps in a cross-site iframe — default SameSite=Lax cookies are not stored. */
@@ -149,48 +126,6 @@ export const authOptions: NextAuthOptions = {
           piUid: user.piUid,
           piUsername: user.piUsername,
           isProfileComplete,
-          viaMfaToken: false,
-        }
-      },
-    }),
-
-    CredentialsProvider({
-      id: 'mfa-token',
-      name: 'MFA Token',
-      credentials: {
-        token: { type: 'text' },
-        userId: { type: 'text' },
-      },
-      async authorize(credentials) {
-        if (!credentials?.token || !credentials?.userId) throw new Error('INVALID_MFA_TOKEN')
-        const consumed = await consumeMfaSignInToken(credentials.userId, credentials.token)
-        if (!consumed) throw new Error('INVALID_MFA_TOKEN')
-
-        const user = await prisma.user.findFirst({
-          where: { id: credentials.userId, deletedAt: null, mfaEnabled: true },
-          select: {
-            id: true,
-            email: true,
-            role: true,
-            piUid: true,
-            piUsername: true,
-            isActive: true,
-          },
-        })
-        if (!user?.isActive) throw new Error('INVALID_MFA_TOKEN')
-
-        const isProfileComplete = await getProfileCompleteness(user.id, user.role)
-        const approvalStatus = await getApprovalStatus(user.id, user.role)
-        return {
-          id: user.id,
-          email: user.email,
-          name: null,
-          role: user.role,
-          approvalStatus,
-          piUid: user.piUid,
-          piUsername: user.piUsername,
-          isProfileComplete,
-          viaMfaToken: true,
         }
       },
     }),
@@ -207,12 +142,6 @@ export const authOptions: NextAuthOptions = {
         token.isProfileComplete = user.isProfileComplete
         token.isActive = true
         if (user.email) (token as { email?: string }).email = user.email
-        await applyMfaFlagsToToken(
-          token,
-          user.id,
-          user.role,
-          (user as { viaMfaToken?: boolean }).viaMfaToken === true,
-        )
       } else if (token.id) {
         token.isActive = await isUserAccountActive(token.id as string)
       }
@@ -224,18 +153,12 @@ export const authOptions: NextAuthOptions = {
         if (profileSession.refreshProfile && token.id) {
           const dbUser = await prisma.user.findFirst({
             where: { id: token.id as string, deletedAt: null },
-            select: { email: true, piUid: true, piUsername: true, role: true, mfaEnabled: true },
+            select: { email: true, piUid: true, piUsername: true, role: true },
           })
           if (dbUser) {
             token.piUid = dbUser.piUid ?? undefined
             token.piUsername = dbUser.piUsername ?? undefined
             if (dbUser.email) (token as { email?: string }).email = dbUser.email
-            await applyMfaFlagsToToken(
-              token,
-              token.id as string,
-              dbUser.role,
-              token.mfaVerified === true,
-            )
           }
         }
       }
@@ -251,8 +174,6 @@ export const authOptions: NextAuthOptions = {
       session.user.piUid = token.piUid
       session.user.piUsername = token.piUsername
       session.user.isProfileComplete = token.isProfileComplete
-      session.user.mfaEnabled = token.mfaEnabled
-      session.user.mfaVerified = token.mfaVerified
       if ((token as { email?: string }).email) {
         session.user.email = (token as { email?: string }).email
       }
@@ -260,4 +181,3 @@ export const authOptions: NextAuthOptions = {
     },
   },
 }
-
