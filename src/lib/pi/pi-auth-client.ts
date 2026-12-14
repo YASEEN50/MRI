@@ -251,7 +251,7 @@ async function exchangePiTokenForSession(
   const target = session?.user ? resolvePostLoginPath(session) : redirectPath
 
   if (typeof window !== 'undefined') {
-    window.location.href = target
+    window.location.replace(target)
   }
 
   return { ok: true, redirectPath: target }
@@ -277,22 +277,6 @@ export async function runPiAuthOnLoad(): Promise<'redirecting' | 'idle'> {
     try {
       await fetch('/api/auth/pi-logout', { method: 'POST', credentials: 'include', cache: 'no-store' })
     } catch { /* ignore */ }
-    return 'idle'
-  }
-  if (shouldBlockPiDashboardRedirect()) return 'idle'
-  try {
-    await requestPiCookieAccess()
-    const res = await fetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
-    const session = await res.json()
-    if (session?.user) {
-      clearPiSessionRedirectLoop()
-      if (typeof window !== 'undefined') {
-        window.location.href = resolvePostLoginPath(session)
-      }
-      return 'redirecting'
-    }
-  } catch (err) {
-    console.warn('[Pi Auth] runOnLoad', err)
   }
   return 'idle'
 }

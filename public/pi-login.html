@@ -93,20 +93,7 @@
       })
     })
 
-    window.PiAuth.runOnLoad().then(function (result) {
-      if (result && result.mode === 'redirecting') {
-        setLoading('جلسة نشطة — جاري الدخول...')
-        return
-      }
-      if (window.PiAuth.shouldSkipAuto()) return
-      return fetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
-        .then(function (r) { return r.json() })
-        .then(function (s) {
-          if (s && s.user) {
-            showContinue(window.PiAuth.resolvePostLoginPath(s))
-          }
-        })
-    }).catch(function () {
+    window.PiAuth.runOnLoad().catch(function () {
       hintEl.className = 'pi-auth-hint'
       hintEl.textContent = 'اضغط الزر ووافق على طلب المصادقة في Pi Network'
     })

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import PiLoginButton from '@/components/auth/PiLoginButton'
 import { AuthLayout, AuthFooterLink } from '@/components/auth/AuthLayout'
-import { clearExplicitLogout, isPiBrowser } from '@/lib/pi/pi-auth-client'
+import { isPiBrowser } from '@/lib/pi/pi-auth-client'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -19,10 +19,6 @@ export default function LoginPage() {
     }
     if (isPiBrowser()) setCallbackUrl('/')
   }, [searchParams])
-
-  useEffect(() => {
-    clearExplicitLogout()
-  }, [])
 
   return (
     <AuthLayout

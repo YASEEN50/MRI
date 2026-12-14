@@ -271,7 +271,7 @@ window.PiAuth = (function () {
     clearSessionRedirectLoop()
     markSessionRedirect()
     requestCookieAccess().then(function () {
-      window.location.href = path
+      window.location.replace(path)
     })
   }
 
@@ -375,33 +375,16 @@ window.PiAuth = (function () {
     var loggedOutParam = location.search.indexOf('logged_out=1') !== -1
     if (loggedOutParam) markSkipAuto()
 
-    // After explicit logout: clear server cookies only — never auto-resume session.
     if (shouldSkipAuto()) {
       return clearServerSession().then(function () { return { mode: 'idle' } })
     }
 
-    return requestCookieAccess()
-      .then(function () {
-        return fetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
-      })
-      .then(function (r) { return r.json() })
-      .then(function (s) {
-        if (s && s.user) {
-          clearSkipAuto()
-          clearSessionRedirectLoop()
-          window.location.href = resolvePostLoginPath(s)
-          return { mode: 'redirecting' }
-        }
-        return { mode: 'idle' }
-      })
-      .catch(function (err) {
-        console.warn('[PiAuth] runOnLoad', err)
-        return { mode: 'idle' }
-      })
+    // Manual sign-in only: do not auto-load or auto-redirect on entry pages.
+    return Promise.resolve({ mode: 'idle' })
   }
 
   function tryAutoSignIn() {
-    return runOnLoad().then(function (auth) { return !!auth })
+    return Promise.resolve(false)
   }
 
   function signOut(redirectTo) {
