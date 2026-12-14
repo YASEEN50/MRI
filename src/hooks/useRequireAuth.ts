@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import type { Session } from 'next-auth'
-import type { Role } from '@prisma/client'
+import { Role } from '@prisma/client'
 import {
   isPiBrowser,
   requestPiCookieAccess,
@@ -14,6 +14,18 @@ type Options = {
   redirectTo?: string
   roles?: Role[]
   onRoleMismatch?: string
+}
+
+function getRoleMismatchTarget(
+  user: Session['user'],
+  allowed: Role[] | undefined,
+  fallback: string,
+): string | null {
+  if (!allowed || allowed.includes(user.role)) return null
+  if (user.isOwnerPreview && allowed.includes(Role.OWNER)) {
+    return '/dashboard/doctor'
+  }
+  return fallback
 }
 
 async function readAuthSession(): Promise<Session | null> {
@@ -91,8 +103,9 @@ export function useRequireAuth(options: Options = {}) {
 
     ;(async () => {
       if (status === 'authenticated' && session?.user) {
-        if (allowedRoles && !allowedRoles.includes(session.user.role)) {
-          router.replace(onRoleMismatch)
+        const mismatchTarget = getRoleMismatchTarget(session.user, allowedRoles, onRoleMismatch)
+        if (mismatchTarget) {
+          router.replace(mismatchTarget)
           return
         }
         if (active) {
@@ -104,8 +117,9 @@ export function useRequireAuth(options: Options = {}) {
 
       const existingFallback = fallbackRef.current
       if (existingFallback?.user) {
-        if (allowedRoles && !allowedRoles.includes(existingFallback.user.role)) {
-          router.replace(onRoleMismatch)
+        const mismatchTarget = getRoleMismatchTarget(existingFallback.user, allowedRoles, onRoleMismatch)
+        if (mismatchTarget) {
+          router.replace(mismatchTarget)
           return
         }
         if (active) setChecked(true)
@@ -117,8 +131,9 @@ export function useRequireAuth(options: Options = {}) {
         if (!active) return
 
         if (resolved?.user) {
-          if (allowedRoles && !allowedRoles.includes(resolved.user.role)) {
-            router.replace(onRoleMismatch)
+          const mismatchTarget = getRoleMismatchTarget(resolved.user, allowedRoles, onRoleMismatch)
+          if (mismatchTarget) {
+            router.replace(mismatchTarget)
             return
           }
           setFallbackSession(resolved)

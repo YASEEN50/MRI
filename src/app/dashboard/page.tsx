@@ -21,7 +21,7 @@ export default function DashboardPage() {
         router.replace('/dashboard/admin/verification')
         break
       case Role.DOCTOR:
-        router.replace('/dashboard/doctor/schedule')
+        router.replace('/dashboard/doctor')
         break
       case Role.FACILITY:
         router.replace('/dashboard/facility/overview')

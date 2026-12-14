@@ -21,6 +21,7 @@ declare module 'next-auth' {
       piUid?: string | null
       piUsername?: string | null
       isProfileComplete: boolean
+      isOwnerPreview?: boolean
     }
   }
   interface User {
@@ -31,6 +32,7 @@ declare module 'next-auth' {
     piUsername?: string | null
     isProfileComplete: boolean
     sessionId?: string
+    isOwnerPreview?: boolean
   }
 }
 
@@ -44,6 +46,7 @@ declare module 'next-auth/jwt' {
     isProfileComplete: boolean
     isActive?: boolean
     sessionId?: string
+    isOwnerPreview?: boolean
   }
 }
 
@@ -146,14 +149,40 @@ export const authOptions: NextAuthOptions = {
         token.isProfileComplete = user.isProfileComplete
         token.sessionId = user.sessionId
         token.isActive = true
+        token.isOwnerPreview = false
         if (user.email) (token as { email?: string }).email = user.email
       } else if (token.id) {
         token.isActive = await isUserSessionValid(token.id as string, token.sessionId)
       }
       if (trigger === 'update' && session) {
-        if (session.role) token.role = session.role
-        if (session.approvalStatus !== undefined) token.approvalStatus = session.approvalStatus
-        if (session.isProfileComplete !== undefined) token.isProfileComplete = session.isProfileComplete
+        const previewReq = session as { previewRole?: 'DOCTOR' | 'OWNER' }
+        if (previewReq.previewRole && token.id) {
+          const ownerUser = await prisma.user.findFirst({
+            where: { id: token.id as string, deletedAt: null },
+            select: { role: true, isActive: true },
+          })
+          if (ownerUser?.isActive && ownerUser.role === Role.OWNER) {
+            if (previewReq.previewRole === 'DOCTOR') {
+              const docProfile = await prisma.doctorProfile.findUnique({
+                where: { userId: token.id as string },
+                select: { approvalStatus: true },
+              })
+              token.role = Role.DOCTOR
+              token.approvalStatus = docProfile?.approvalStatus ?? ApprovalStatus.APPROVED
+              token.isProfileComplete = true
+              token.isOwnerPreview = true
+            } else if (previewReq.previewRole === 'OWNER') {
+              token.role = Role.OWNER
+              token.approvalStatus = null
+              token.isProfileComplete = true
+              token.isOwnerPreview = false
+            }
+          }
+        } else {
+          if (session.role) token.role = session.role
+          if (session.approvalStatus !== undefined) token.approvalStatus = session.approvalStatus
+          if (session.isProfileComplete !== undefined) token.isProfileComplete = session.isProfileComplete
+        }
         const profileSession = session as { refreshProfile?: boolean }
         if (profileSession.refreshProfile && token.id) {
           const dbUser = await prisma.user.findFirst({
@@ -179,6 +208,7 @@ export const authOptions: NextAuthOptions = {
       session.user.piUid = token.piUid
       session.user.piUsername = token.piUsername
       session.user.isProfileComplete = token.isProfileComplete
+      session.user.isOwnerPreview = Boolean(token.isOwnerPreview)
       if ((token as { email?: string }).email) {
         session.user.email = (token as { email?: string }).email
       }

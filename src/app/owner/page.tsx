@@ -2,6 +2,8 @@
 // src/app/owner/page.tsx
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useSession } from 'next-auth/react'
 import { Role } from '@prisma/client'
 import Navbar from '@/components/common/Navbar'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
@@ -15,9 +17,37 @@ interface Stats {
 
 export default function OwnerDashboard() {
   const { session, isLoading, isAuthenticated } = useRequireAuth({ roles: [Role.OWNER] })
+  const { update } = useSession()
+  const router = useRouter()
   const [stats,   setStats]   = useState<Stats | null>(null)
   const [loading, setLoading] = useState(true)
   const [time,    setTime]    = useState(new Date())
+  const [enteringPreview, setEnteringPreview] = useState(false)
+  const [previewErr, setPreviewErr] = useState('')
+
+  async function handleEnterDoctorPreview() {
+    if (enteringPreview) return
+    setEnteringPreview(true)
+    setPreviewErr('')
+    try {
+      const res = await fetch('/api/owner/preview-role', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: 'DOCTOR' }),
+      })
+      const json = await res.json().catch(() => null)
+      if (!res.ok || !json?.success) {
+        setPreviewErr(json?.error?.message || 'تعذر تفعيل معاينة الطبيب')
+        setEnteringPreview(false)
+        return
+      }
+      await update({ previewRole: 'DOCTOR' })
+      router.push('/dashboard/doctor')
+    } catch {
+      setPreviewErr('حدث خطأ في الاتصال')
+      setEnteringPreview(false)
+    }
+  }
 
   useEffect(() => {
     if (isLoading || !isAuthenticated) return
@@ -92,11 +122,26 @@ export default function OwnerDashboard() {
               <p className="text-slate-400 text-sm">{session?.user?.email}</p>
             </div>
           </div>
-          <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-mono bg-primary/10 border border-primary/20 text-accent">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse inline-block" />
-            {time.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => void handleEnterDoctorPreview()}
+              disabled={enteringPreview}
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-all disabled:opacity-50"
+            >
+              {enteringPreview ? 'جاري التحويل...' : '🩺 معاينة كطبيب'}
+            </button>
+            <div className="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-mono bg-primary/10 border border-primary/20 text-accent">
+              <span className="w-2 h-2 rounded-full bg-accent animate-pulse inline-block" />
+              {time.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+            </div>
           </div>
         </div>
+        {previewErr && (
+          <div className="mb-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-sm">
+            {previewErr}
+          </div>
+        )}
 
         {/* إحصاء - 6 بطاقات */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">

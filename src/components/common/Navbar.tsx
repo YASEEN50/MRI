@@ -21,7 +21,7 @@ function getDashboardLink(role?: Role) {
   switch (role) {
     case Role.OWNER:    return '/owner'
     case Role.ADMIN:    return '/dashboard/admin/verification'
-    case Role.DOCTOR:   return '/dashboard/doctor/schedule'
+    case Role.DOCTOR:   return '/dashboard/doctor'
     case Role.FACILITY: return '/dashboard/facility/doctors'
     case Role.CLIENT:   return '/dashboard/client/appointments'
     default:            return '/dashboard'
@@ -42,12 +42,14 @@ function getRoleNavLinks(role: Role | undefined, t: (k: string) => string) {
   }
   if (role === Role.DOCTOR) {
     return [
-      { href: '/',                              label: t('nav.home') },
-      { href: '/dashboard/doctor/schedule', label: t('nav.schedule') },
+      { href: '/',                                 label: t('nav.home') },
+      { href: '/dashboard/doctor',                 label: t('nav.dashboard') },
+      { href: '/dashboard/doctor/schedule',        label: t('nav.schedule') },
       { href: '/dashboard/doctor/instant-consult', label: t('nav.instant') },
-      { href: '/dashboard/doctor/chat',     label: t('nav.chat') },
-      { href: '/dashboard/support',         label: t('nav.support') },
-      { href: '/doctors',                   label: t('nav.doctors') },
+      { href: '/dashboard/doctor/chat',            label: t('nav.chat') },
+      { href: '/dashboard/doctor/settings',        label: t('nav.settings') },
+      { href: '/dashboard/support',                label: t('nav.support') },
+      { href: '/doctors',                          label: t('nav.doctors') },
     ]
   }
   if (role === Role.FACILITY) {
@@ -85,7 +87,8 @@ function getRoleNavLinks(role: Role | undefined, t: (k: string) => string) {
 }
 
 export default function Navbar({ locale }: NavbarProps) {
-  const { data: session, status } = useSession()
+  const { data: session, status, update } = useSession()
+  const [exitingPreview, setExitingPreview] = useState(false)
   const t = useTranslations()
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -94,7 +97,26 @@ export default function Navbar({ locale }: NavbarProps) {
   const role = session?.user?.role as Role | undefined
   const [loggingOut, setLoggingOut] = useState(false)
   const isLoggedIn = status === 'authenticated' && !!session
+  const isOwnerPreview = Boolean(session?.user?.isOwnerPreview)
   const navLinks = getRoleNavLinks(role, t)
+
+  async function handleExitPreview() {
+    if (exitingPreview) return
+    setExitingPreview(true)
+    try {
+      const res = await fetch('/api/owner/preview-role', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: 'OWNER' }),
+      })
+      if (res.ok) {
+        await update({ previewRole: 'OWNER' })
+        router.push('/owner')
+      }
+    } finally {
+      setExitingPreview(false)
+    }
+  }
 
   function handleLogout() {
     if (loggingOut) return
@@ -140,6 +162,18 @@ export default function Navbar({ locale }: NavbarProps) {
 
           <div className="flex items-center gap-1.5">
             <div className="hidden md:block"><SearchBar /></div>
+            {isOwnerPreview && (
+              <button
+                type="button"
+                onClick={() => void handleExitPreview()}
+                disabled={exitingPreview}
+                className="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/35 text-xs font-semibold text-purple-200 transition-all disabled:opacity-50"
+              >
+                {exitingPreview
+                  ? (locale === 'ar' ? 'جاري العودة...' : 'Exiting...')
+                  : (locale === 'ar' ? '👑 عودة للمالك' : '👑 Owner')}
+              </button>
+            )}
             {isLoggedIn && <NotificationBell />}
 
             <button onClick={switchLocale}
@@ -173,6 +207,12 @@ export default function Navbar({ locale }: NavbarProps) {
                       className="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300 hover:bg-primary/10 hover:text-white transition-all">
                       🏠 {t('nav.dashboard')}
                     </Link>
+                    {role === Role.DOCTOR && (
+                      <Link href="/dashboard/doctor/settings" onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300 hover:bg-primary/10 hover:text-white transition-all">
+                        ⚙️ {t('nav.settings')}
+                      </Link>
+                    )}
                     <Link href="/profile" onClick={() => setUserMenuOpen(false)}
                       className="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300 hover:bg-primary/10 hover:text-white transition-all">
                       👤 {locale === 'ar' ? 'الملف الشخصي' : 'Profile'}
