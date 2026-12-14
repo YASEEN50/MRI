@@ -170,6 +170,16 @@ export default function JitsiVideoEmbed({
     }
   }, [absoluteReturnUrl, domain, displayName, roomName, serverUrl])
 
+  const exitEmbedded = useCallback(() => {
+    patchCleanupRef.current?.()
+    patchCleanupRef.current = null
+    apiRef.current?.dispose()
+    apiRef.current = null
+    if (containerRef.current) containerRef.current.innerHTML = ''
+    setLoading(false)
+    setMode('choose')
+  }, [])
+
   useEffect(() => () => {
     patchCleanupRef.current?.()
     apiRef.current?.dispose()
@@ -191,12 +201,10 @@ export default function JitsiVideoEmbed({
           {inPi ? (
             <div className="max-w-md rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-right space-y-2">
               <p className="text-amber-300 text-sm font-medium">
-                ⚠️ Pi Browser لا يدعم الكاميرا داخل التطبيق
+                🎥 يمكنك تجربة تشغيل المكالمة داخل التطبيق مباشرة
               </p>
               <p className="text-slate-300 text-xs leading-relaxed">
-                1. اضغط «فتح في Chrome» أو «نسخ الرابط»<br />
-                2. الصق الرابط في <strong>Chrome</strong> أو <strong>Safari</strong><br />
-                3. اضغط «انضم للملتقى» ثم «سماح» للكاميرا والميكروفون
+                بعض أجهزة <strong>Pi Browser</strong> تقيد وصول الكاميرا والميكروفون داخل التطبيق. جرّب التشغيل المباشر أدناه، وإذا لم تفتح الكاميرا اضغط «فتح في Chrome / Safari».
               </p>
             </div>
           ) : onMobile ? (
@@ -213,30 +221,30 @@ export default function JitsiVideoEmbed({
           {copied && <p className="text-emerald-400 text-sm">✓ تم نسخ رابط المكالمة</p>}
 
           <div className="flex flex-col w-full max-w-sm gap-3">
+            <button
+              type="button"
+              onClick={() => void startEmbedded()}
+              disabled={loading}
+              className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold text-sm transition-all"
+            >
+              {loading ? 'جاري التحضير...' : '🎥 تشغيل المكالمة داخل التطبيق'}
+            </button>
+
             {inPi ? (
-              <>
-                <button
-                  type="button"
-                  onClick={openExternal}
-                  className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all"
-                >
-                  🌐 فتح في Chrome / Safari
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void copyMeetingLink()}
-                  className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all"
-                >
-                  📋 نسخ رابط المكالمة
-                </button>
-              </>
+              <button
+                type="button"
+                onClick={openExternal}
+                className="px-6 py-3 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white font-semibold text-sm transition-all"
+              >
+                🌐 فتح في Chrome / Safari
+              </button>
             ) : (
               <button
                 type="button"
                 onClick={joinDirect}
-                className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-all"
+                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm transition-all"
               >
-                ✅ انضم للمكالمة
+                ✅ فتح شاشة Jitsi الكاملة
               </button>
             )}
 
@@ -250,26 +258,13 @@ export default function JitsiVideoEmbed({
               </button>
             )}
 
-            {!inPi && (
-              <button
-                type="button"
-                onClick={() => void copyMeetingLink()}
-                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-sm transition-all"
-              >
-                📋 نسخ رابط المكالمة
-              </button>
-            )}
-
-            {!inPi && !onMobile && (
-              <button
-                type="button"
-                onClick={() => void startEmbedded()}
-                disabled={loading}
-                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 disabled:opacity-50 text-white text-sm transition-all"
-              >
-                {loading ? 'جاري التحضير...' : 'انضم داخل الصفحة'}
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => void copyMeetingLink()}
+              className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all"
+            >
+              📋 نسخ رابط المكالمة
+            </button>
           </div>
         </div>
       )}
@@ -284,6 +279,13 @@ export default function JitsiVideoEmbed({
         <div className="absolute top-3 left-3 right-3 z-20 flex flex-wrap gap-2">
           <button
             type="button"
+            onClick={exitEmbedded}
+            className="px-3 py-1.5 rounded-lg bg-slate-900/85 hover:bg-slate-800 border border-white/15 text-slate-200 text-xs font-medium"
+          >
+            ← رجوع للخيارات
+          </button>
+          <button
+            type="button"
             onClick={openExternal}
             className="px-3 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-500 text-white text-xs font-medium"
           >
@@ -292,7 +294,10 @@ export default function JitsiVideoEmbed({
         </div>
       )}
 
-      <div ref={containerRef} className="w-full h-full min-h-[70vh] md:min-h-[520px]" />
+      <div
+        ref={containerRef}
+        className={mode === 'embedded' ? 'w-full h-full min-h-[70vh] md:min-h-[520px]' : 'hidden'}
+      />
     </div>
   )
 }
