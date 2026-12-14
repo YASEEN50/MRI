@@ -65,6 +65,7 @@ export async function GET(req: NextRequest) {
       return badRequest('يجب تحديد الموعد أو الاستشارة أو المحادثة')
     }
 
+    if (!clientProfileId) return badRequest('غير موجود')
     const patient = await prisma.clientProfile.findUnique({
       where: { id: clientProfileId },
       select: {
