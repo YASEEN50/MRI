@@ -58,6 +58,7 @@ export async function GET(
       roomName: getInstantConsultVideoRoomName(consult.id),
       serverUrl: getJitsiServerUrl(),
       displayName,
+      patientName: `${consult.client.firstName} ${consult.client.lastName}`,
       embedUrl: buildInstantConsultEmbedUrl(consult.id, displayName),
       sessionEndsAt: consult.sessionEndsAt?.toISOString() ?? null,
       chatRoomId: consult.chatRoomId,

@@ -5,8 +5,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { useParams, useSearchParams } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
+import { Role } from '@prisma/client'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import JitsiVideoEmbed from '@/components/video/JitsiVideoEmbed'
+import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
+import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
 import { getChatPath } from '@/lib/chat/paths'
 
 interface VideoSession {
@@ -15,6 +18,7 @@ interface VideoSession {
   roomName?: string | null
   serverUrl?: string | null
   displayName?: string
+  patientName?: string
   chatRoomId?: string | null
   chatHref?: string | null
   error?: boolean
@@ -29,6 +33,10 @@ export default function InstantConsultVideoPage() {
   const t = useTranslations('dashboard.chat')
   const [videoSession, setVideoSession] = useState<VideoSession | null>(null)
   const [loading, setLoading] = useState(true)
+  const [recordsOpen, setRecordsOpen] = useState(false)
+  const [rxOpen, setRxOpen] = useState(false)
+  const [rxToast, setRxToast] = useState('')
+  const isDoctor = session?.user?.role === Role.DOCTOR
 
   useEffect(() => {
     fetch(`/api/instant-consult/${id}/video`)
@@ -84,6 +92,35 @@ export default function InstantConsultVideoPage() {
           </div>
         ) : videoSession?.canJoin && videoSession.roomName && videoSession.serverUrl ? (
           <>
+            {rxToast && (
+              <div className="mb-3 px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm">
+                {rxToast}
+              </div>
+            )}
+            {isDoctor && (
+              <div className="mb-3 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs sm:text-sm text-slate-300">
+                  🩺 المريض:{' '}
+                  <strong className="text-white">{videoSession.patientName ?? 'المريض'}</strong>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setRecordsOpen(true)}
+                    className="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-500/35 hover:bg-sky-500/30 text-sky-200 text-xs font-medium transition-all"
+                  >
+                    📂 ملف وتحاليل المريض
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRxOpen(true)}
+                    className="px-3.5 py-2 rounded-xl bg-purple-500/20 border border-purple-500/35 hover:bg-purple-500/30 text-purple-200 text-xs font-medium transition-all"
+                  >
+                    💊 إصدار وصفة / تقرير
+                  </button>
+                </div>
+              </div>
+            )}
             <JitsiVideoEmbed
               serverUrl={videoSession.serverUrl}
               roomName={videoSession.roomName}
@@ -111,6 +148,26 @@ export default function InstantConsultVideoPage() {
           </div>
         )}
       </div>
+      {isDoctor && (
+        <>
+          <PatientRecordsModal
+            open={recordsOpen}
+            instantConsultId={id}
+            patientLabel={videoSession?.patientName}
+            onClose={() => setRecordsOpen(false)}
+          />
+          <PrescriptionReportModal
+            open={rxOpen}
+            instantConsultId={id}
+            patientLabel={videoSession?.patientName}
+            onClose={() => setRxOpen(false)}
+            onSaved={() => {
+              setRxToast('✅ تم حفظ التقرير والوصفة وإشعار المريض بنجاح')
+              window.setTimeout(() => setRxToast(''), 4000)
+            }}
+          />
+        </>
+      )}
     </DashboardShell>
   )
 }

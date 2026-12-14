@@ -1,6 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import Image from 'next/image'
+import QRCode from 'qrcode'
 import {
   formatPrescriptionClipboardText,
   type ClinicalReportPayload,
@@ -28,6 +30,40 @@ interface Props {
 
 export default function PrescriptionSheetModal({ record, onClose }: Props) {
   const [copied, setCopied] = useState(false)
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!record) {
+      setQrDataUrl(null)
+      return
+    }
+    let active = true
+    const rxPayload = record.clinicalReport
+    const issuedDay = new Date(rxPayload.issuedAt || record.createdAt).toISOString().slice(0, 10)
+    const verifyText = [
+      'MRI-RX',
+      rxPayload.rxNumber,
+      record.doctor ? `Dr: ${record.doctor}` : null,
+      record.doctorLicense ? `Lic: ${record.doctorLicense}` : null,
+      record.patientName ? `Patient: ${record.patientName}` : null,
+      `Meds: ${rxPayload.medications.length}`,
+      `Date: ${issuedDay}`,
+    ]
+      .filter(Boolean)
+      .join(' | ')
+
+    QRCode.toDataURL(verifyText, { width: 140, margin: 1 })
+      .then((url) => {
+        if (active) setQrDataUrl(url)
+      })
+      .catch(() => {
+        if (active) setQrDataUrl(null)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [record])
 
   if (!record) return null
   const rx = record.clinicalReport
@@ -212,12 +248,26 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
             </div>
           )}
 
-          {/* Footer / Digital Verification Stamp */}
-          <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500">
-            <p>
-              تم إصدار هذه الوصفة إلكترونياً عبر منصة MRI — تُعرض للصيدلاني لصرف الأدوية الموصوفة فقط.
-            </p>
-            <p className="font-mono text-slate-700">رقم المرجع: {rx.rxNumber}</p>
+          {/* Footer / Digital Verification Stamp + QR */}
+          <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-slate-500">
+            <div className="space-y-1">
+              <p>
+                تم إصدار هذه الوصفة إلكترونياً عبر منصة MRI — تُعرض للصيدلاني لصرف الأدوية الموصوفة فقط.
+              </p>
+              <p className="font-mono text-slate-700 font-semibold">رقم المرجع: {rx.rxNumber}</p>
+            </div>
+            {qrDataUrl && (
+              <div className="flex items-center gap-2 self-end sm:self-center">
+                <Image
+                  src={qrDataUrl}
+                  alt={rx.rxNumber}
+                  width={84}
+                  height={84}
+                  unoptimized
+                  className="w-[84px] h-[84px] rounded-lg border border-slate-300 p-1 bg-white shrink-0"
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

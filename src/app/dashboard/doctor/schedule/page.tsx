@@ -5,6 +5,7 @@ import { useAppointments } from '@/hooks/useAppointments'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import VideoJoinButton from '@/components/appointments/VideoJoinButton'
 import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
+import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -27,6 +28,7 @@ export default function DoctorSchedulePage() {
   const { appointments, total, isLoading, confirmAppointment, completeAppointment, refetch } = useAppointments()
   const [rxModal, setRxModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
   const [rxToast, setRxToast] = useState('')
+  const [recordsModal, setRecordsModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
 
   const profileApproved = session?.user?.approvalStatus === 'APPROVED'
   const [verifState, setVerifState] = useState<string | null>(null)
@@ -223,6 +225,18 @@ export default function DoctorSchedulePage() {
                           <button
                             type="button"
                             onClick={() =>
+                              setRecordsModal({
+                                appointmentId: apt.id,
+                                patientLabel: apt.clientName ?? undefined,
+                              })
+                            }
+                            className="px-3 py-1.5 bg-sky-500/20 border border-sky-500/30 text-sky-300 rounded-lg text-xs font-medium hover:bg-sky-500/30 transition-all"
+                          >
+                            📂 ملف المريض
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() =>
                               setRxModal({
                                 appointmentId: apt.id,
                                 patientLabel: apt.clientName ?? undefined,
@@ -258,7 +272,19 @@ export default function DoctorSchedulePage() {
                       {new Date(apt.scheduledAt).toLocaleDateString(dateLocale)}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setRecordsModal({
+                          appointmentId: apt.id,
+                          patientLabel: apt.clientName ?? undefined,
+                        })
+                      }
+                      className="px-3 py-1.5 bg-sky-500/20 border border-sky-500/30 text-sky-300 rounded-lg text-xs font-medium hover:bg-sky-500/30 transition-all"
+                    >
+                      📂 ملف المريض
+                    </button>
                     <button
                       type="button"
                       onClick={() =>
@@ -286,6 +312,12 @@ export default function DoctorSchedulePage() {
           </div>
         )}
       </div>
+      <PatientRecordsModal
+        open={!!recordsModal}
+        appointmentId={recordsModal?.appointmentId}
+        patientLabel={recordsModal?.patientLabel}
+        onClose={() => setRecordsModal(null)}
+      />
       <PrescriptionReportModal
         open={!!rxModal}
         appointmentId={rxModal?.appointmentId}

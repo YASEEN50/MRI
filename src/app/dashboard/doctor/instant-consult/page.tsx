@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
 import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
+import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
 import { INSTANT_CONSULT_ACCEPT_TIMEOUT_SEC } from '@/lib/instant-consult/constants'
 
 interface Settings {
@@ -36,6 +37,7 @@ export default function DoctorInstantConsultPage() {
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
   const [rxModal, setRxModal] = useState<{ consultId: string; patientLabel: string } | null>(null)
+  const [recordsModal, setRecordsModal] = useState<{ consultId: string; patientLabel: string } | null>(null)
 
   const load = useCallback(async () => {
     try {
@@ -274,6 +276,15 @@ export default function DoctorInstantConsultPage() {
                   <button
                     type="button"
                     onClick={() =>
+                      setRecordsModal({ consultId: r.id, patientLabel: r.client.name })
+                    }
+                    className="px-3 py-1.5 rounded-xl bg-sky-500/20 border border-sky-500/30 text-sky-300 text-xs font-medium hover:bg-sky-500/30"
+                  >
+                    📂 ملف المريض
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
                       setRxModal({ consultId: r.id, patientLabel: r.client.name })
                     }
                     className="px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-medium hover:bg-purple-500/30"
@@ -286,6 +297,12 @@ export default function DoctorInstantConsultPage() {
           ))}
         </div>
       )}
+      <PatientRecordsModal
+        open={!!recordsModal}
+        instantConsultId={recordsModal?.consultId}
+        patientLabel={recordsModal?.patientLabel}
+        onClose={() => setRecordsModal(null)}
+      />
       <PrescriptionReportModal
         open={!!rxModal}
         instantConsultId={rxModal?.consultId}

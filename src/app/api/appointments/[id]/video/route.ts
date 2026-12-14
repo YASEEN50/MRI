@@ -90,6 +90,7 @@ export async function GET(
       serverUrl: getJitsiServerUrl(),
       embedUrl: access.allowed ? getJitsiEmbedUrl(roomName, displayName) : null,
       displayName,
+      patientName: clientName,
       scheduledAt: appointment.scheduledAt,
       duration: appointment.duration,
     })

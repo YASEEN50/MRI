@@ -7,6 +7,7 @@ import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useChat } from '@/hooks/useChat'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
+import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
 
 interface ChatWorkspaceProps {
   variant?: 'client' | 'doctor'
@@ -40,6 +41,7 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
   const [showEndConfirm, setShowEndConfirm] = useState(false)
   const [rxModalOpen, setRxModalOpen] = useState(false)
   const [rxSavedMsg, setRxSavedMsg] = useState('')
+  const [recordsOpen, setRecordsOpen] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -202,13 +204,22 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
                   )}
                 </div>
                 {variant === 'doctor' && (
-                  <button
-                    type="button"
-                    onClick={() => setRxModalOpen(true)}
-                    className="shrink-0 px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30 hover:bg-emerald-500/30 text-emerald-300 text-xs font-medium"
-                  >
-                    💊 وصفة / تقرير
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setRecordsOpen(true)}
+                      className="shrink-0 px-3 py-2 rounded-xl bg-sky-500/20 border border-sky-500/30 hover:bg-sky-500/30 text-sky-300 text-xs font-medium"
+                    >
+                      📂 ملف المريض
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRxModalOpen(true)}
+                      className="shrink-0 px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30 hover:bg-emerald-500/30 text-emerald-300 text-xs font-medium"
+                    >
+                      💊 وصفة / تقرير
+                    </button>
+                  </>
                 )}
                 {videoPath && !isReadOnly && (
                   <Link
@@ -360,7 +371,14 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
         </div>
       </div>
       {variant === 'doctor' && (
-        <PrescriptionReportModal
+        <>
+          <PatientRecordsModal
+            open={recordsOpen}
+            chatRoomId={active?.id}
+            patientLabel={active?.otherParty?.name ?? otherPartyFallback}
+            onClose={() => setRecordsOpen(false)}
+          />
+          <PrescriptionReportModal
           open={rxModalOpen}
           chatRoomId={active?.id}
           patientLabel={active?.otherParty?.name ?? otherPartyFallback}
@@ -369,7 +387,8 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
             setRxSavedMsg('✅ تم إصدار التقرير والوصفة وإشعار المريض')
             window.setTimeout(() => setRxSavedMsg(''), 4000)
           }}
-        />
+          />
+        </>
       )}
     </DashboardShell>
   )

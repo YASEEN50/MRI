@@ -3,9 +3,13 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
+import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
+import { Role } from '@prisma/client'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import JitsiVideoEmbed from '@/components/video/JitsiVideoEmbed'
+import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
+import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
 
 interface VideoSession {
   canJoin: boolean
@@ -13,6 +17,7 @@ interface VideoSession {
   roomName?: string | null
   serverUrl?: string | null
   displayName?: string
+  patientName?: string
   scheduledAt?: string
   duration?: number
   error?: boolean
@@ -22,9 +27,15 @@ interface VideoSession {
 export default function AppointmentVideoPage() {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
+  const { data: authSession } = useSession()
   const tv = useTranslations('appointment.video')
   const [session, setSession] = useState<VideoSession | null>(null)
   const [loading, setLoading] = useState(true)
+  const [recordsOpen, setRecordsOpen] = useState(false)
+  const [rxOpen, setRxOpen] = useState(false)
+  const [rxToast, setRxToast] = useState('')
+  const isDoctor = authSession?.user?.role === Role.DOCTOR
+  const backPath = isDoctor ? '/dashboard/doctor/schedule' : '/dashboard/client/appointments'
 
   useEffect(() => {
     fetch(`/api/appointments/${id}/video`)
@@ -77,12 +88,42 @@ export default function AppointmentVideoPage() {
             </Link>
           </div>
         ) : session?.canJoin && session.roomName && session.serverUrl ? (
-          <JitsiVideoEmbed
-            serverUrl={session.serverUrl}
-            roomName={session.roomName}
-            displayName={session.displayName ?? 'مستخدم'}
-            returnUrl="/dashboard/client/appointments"
-          />
+          <div className="space-y-4">
+            {rxToast && (
+              <div className="px-4 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm">
+                {rxToast}
+              </div>
+            )}
+            {isDoctor && (
+              <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-xs sm:text-sm text-slate-300">
+                  🩺 المريض: <strong className="text-white">{session.patientName ?? 'المريض'}</strong>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setRecordsOpen(true)}
+                    className="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-500/35 hover:bg-sky-500/30 text-sky-200 text-xs font-medium transition-all"
+                  >
+                    📂 ملف وتحاليل المريض
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRxOpen(true)}
+                    className="px-3.5 py-2 rounded-xl bg-purple-500/20 border border-purple-500/35 hover:bg-purple-500/30 text-purple-200 text-xs font-medium transition-all"
+                  >
+                    💊 إصدار وصفة / تقرير
+                  </button>
+                </div>
+              </div>
+            )}
+            <JitsiVideoEmbed
+              serverUrl={session.serverUrl}
+              roomName={session.roomName}
+              displayName={session.displayName ?? 'مستخدم'}
+              returnUrl={backPath}
+            />
+          </div>
         ) : (
           <div className="text-center py-16 mpi-card">
             <div className="text-4xl mb-4">💻</div>
@@ -98,6 +139,26 @@ export default function AppointmentVideoPage() {
           </div>
         )}
       </div>
+      {isDoctor && (
+        <>
+          <PatientRecordsModal
+            open={recordsOpen}
+            appointmentId={id}
+            patientLabel={session?.patientName}
+            onClose={() => setRecordsOpen(false)}
+          />
+          <PrescriptionReportModal
+            open={rxOpen}
+            appointmentId={id}
+            patientLabel={session?.patientName}
+            onClose={() => setRxOpen(false)}
+            onSaved={() => {
+              setRxToast('✅ تم حفظ التقرير والوصفة وإشعار المريض بنجاح')
+              window.setTimeout(() => setRxToast(''), 4000)
+            }}
+          />
+        </>
+      )}
     </DashboardShell>
   )
 }
