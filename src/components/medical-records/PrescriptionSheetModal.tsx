@@ -1,0 +1,226 @@
+'use client'
+
+import { useState } from 'react'
+import {
+  formatPrescriptionClipboardText,
+  type ClinicalReportPayload,
+} from '@/lib/medical-records/prescription'
+
+export interface PrescriptionSheetRecord {
+  id: string
+  title: string
+  createdAt: string
+  doctor?: string | null
+  doctorSpecialty?: string | null
+  doctorLicense?: string | null
+  doctorCity?: string | null
+  doctorAddress?: string | null
+  patientName?: string | null
+  patientAllergies?: string[]
+  patientBloodType?: string | null
+  clinicalReport: ClinicalReportPayload
+}
+
+interface Props {
+  record: PrescriptionSheetRecord | null
+  onClose: () => void
+}
+
+export default function PrescriptionSheetModal({ record, onClose }: Props) {
+  const [copied, setCopied] = useState(false)
+
+  if (!record) return null
+  const rx = record.clinicalReport
+
+  async function handleCopy() {
+    if (!record) return
+    const text = formatPrescriptionClipboardText({
+      doctorName: record.doctor,
+      doctorSpecialty: record.doctorSpecialty,
+      doctorLicense: record.doctorLicense,
+      patientName: record.patientName,
+      payload: rx,
+    })
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2500)
+    } catch {
+      /* clipboard may be restricted in some webviews */
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-[80] bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+      <div className="w-full max-w-2xl my-auto">
+        <div className="rx-no-print flex items-center justify-between gap-2 mb-3 px-1">
+          <div className="flex items-center gap-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-semibold transition-all"
+            >
+              🖨️ طباعة / حفظ PDF للصيدلاني
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleCopy()}
+              className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm transition-all"
+            >
+              {copied ? '✅ تم النسخ' : '📋 نسخ النص'}
+            </button>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs sm:text-sm"
+          >
+            ✕ إغلاق
+          </button>
+        </div>
+
+        <div
+          id="rx-print-sheet"
+          dir="rtl"
+          className="bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 p-5 sm:p-8 space-y-5"
+        >
+          {/* Header */}
+          <div className="flex items-start justify-between gap-4 border-b-2 border-slate-900 pb-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-sky-700 text-white font-bold text-sm">
+                  MRI
+                </span>
+                <div>
+                  <h2 className="font-bold text-lg text-slate-900">
+                    {rx.medications.length > 0 ? 'وصفة طبية وتقرير معاينة' : 'تقرير معاينة طبية'}
+                  </h2>
+                  <p className="text-xs text-slate-500">منصة MRI الطبية الموثوقة</p>
+                </div>
+              </div>
+            </div>
+            <div className="text-left text-xs space-y-1">
+              <p className="font-mono font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded">
+                {rx.rxNumber}
+              </p>
+              <p className="text-slate-600">
+                التاريخ:{' '}
+                {new Date(rx.issuedAt || record.createdAt).toLocaleDateString('ar-SA', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </p>
+            </div>
+          </div>
+
+          {/* Doctor & Patient Info */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
+              <p className="text-xs font-semibold text-slate-500">الطبيب المعالج</p>
+              <p className="font-bold text-slate-900">{record.doctor ?? 'طبيب معتمد'}</p>
+              {record.doctorSpecialty && (
+                <p className="text-xs text-slate-700">التخصص: {record.doctorSpecialty}</p>
+              )}
+              {record.doctorLicense && (
+                <p className="text-xs text-slate-700 font-mono">
+                  رقم الترخيص: {record.doctorLicense}
+                </p>
+              )}
+              {(record.doctorCity || record.doctorAddress) && (
+                <p className="text-xs text-slate-600">
+                  {[record.doctorCity, record.doctorAddress].filter(Boolean).join(' — ')}
+                </p>
+              )}
+            </div>
+
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
+              <p className="text-xs font-semibold text-slate-500">بيانات المريض</p>
+              <p className="font-bold text-slate-900">{record.patientName ?? 'المريض'}</p>
+              {record.patientBloodType && (
+                <p className="text-xs text-slate-700">فصيلة الدم: {record.patientBloodType}</p>
+              )}
+              {record.patientAllergies && record.patientAllergies.length > 0 && (
+                <p className="text-xs text-red-700 font-medium">
+                  ⚠️ حساسية دوائية/غذائية: {record.patientAllergies.join('، ')}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Diagnosis & Report */}
+          <div className="space-y-3">
+            <div className="rounded-xl border border-slate-200 p-3.5">
+              <p className="text-xs font-semibold text-slate-500 mb-1">التشخيص</p>
+              <p className="font-semibold text-slate-900 text-sm">{rx.diagnosis}</p>
+            </div>
+
+            {rx.report && (
+              <div className="rounded-xl border border-slate-200 p-3.5">
+                <p className="text-xs font-semibold text-slate-500 mb-1">تقرير المعاينة والتوصيات</p>
+                <p className="text-slate-800 text-sm whitespace-pre-line leading-relaxed">
+                  {rx.report}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Medications Table */}
+          {rx.medications.length > 0 && (
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
+                  <span className="font-serif italic text-sky-700 text-lg">Rx</span>
+                  <span>الأدوية الموصوفة للصرف من الصيدلية</span>
+                </h3>
+                <span className="text-xs text-slate-500">{rx.medications.length} أصناف</span>
+              </div>
+              <div className="overflow-x-auto border border-slate-300 rounded-xl">
+                <table className="w-full text-right text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr className="bg-slate-100 text-slate-700 border-b border-slate-300">
+                      <th className="py-2.5 px-3 font-semibold">#</th>
+                      <th className="py-2.5 px-3 font-semibold">الدواء والتركيز</th>
+                      <th className="py-2.5 px-3 font-semibold">الجرعة</th>
+                      <th className="py-2.5 px-3 font-semibold">التكرار</th>
+                      <th className="py-2.5 px-3 font-semibold">المدة</th>
+                      <th className="py-2.5 px-3 font-semibold">ملاحظات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rx.medications.map((med, i) => (
+                      <tr key={i} className="border-b border-slate-200 last:border-b-0">
+                        <td className="py-2.5 px-3 font-mono text-slate-500">{i + 1}</td>
+                        <td className="py-2.5 px-3 font-bold text-slate-900" dir="auto">
+                          {med.name}
+                        </td>
+                        <td className="py-2.5 px-3 text-slate-800">{med.dosage}</td>
+                        <td className="py-2.5 px-3 text-slate-800">{med.frequency}</td>
+                        <td className="py-2.5 px-3 text-slate-800">{med.duration}</td>
+                        <td className="py-2.5 px-3 text-slate-600">{med.instructions || '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {rx.followUpNote && (
+            <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+              <strong>ملاحظة المتابعة:</strong> {rx.followUpNote}
+            </div>
+          )}
+
+          {/* Footer / Digital Verification Stamp */}
+          <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-500">
+            <p>
+              تم إصدار هذه الوصفة إلكترونياً عبر منصة MRI — تُعرض للصيدلاني لصرف الأدوية الموصوفة فقط.
+            </p>
+            <p className="font-mono text-slate-700">رقم المرجع: {rx.rxNumber}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -80,3 +80,28 @@
   .ms-auto  { margin-inline-start: auto; }
   .me-auto  { margin-inline-end: auto; }
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #rx-print-sheet,
+  #rx-print-sheet * {
+    visibility: visible !important;
+  }
+  #rx-print-sheet {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  .rx-no-print {
+    display: none !important;
+  }
+}

@@ -217,6 +217,14 @@ function AppointmentCard({
             canJoinVideo={apt.canJoinVideo}
             compact
           />
+          {apt.medicalRecordId && (
+            <Link
+              href={`/dashboard/client/medical-records?rx=${apt.medicalRecordId}`}
+              className="px-3 py-1.5 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium transition-all text-center"
+            >
+              💊 الوصفة والتقرير
+            </Link>
+          )}
           {!apt.isPaid && apt.fee && (
             (['PENDING', 'CONFIRMED'].includes(apt.status) &&
               (apt.paymentPolicy ?? 'PAY_ON_SERVICE') !== 'PAY_ON_SERVICE') ||

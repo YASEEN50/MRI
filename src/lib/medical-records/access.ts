@@ -1,10 +1,8 @@
 // src/lib/medical-records/access.ts
-
-import { Role, AppointmentStatus } from '@prisma/client'
+import { Role, AppointmentStatus, InstantConsultStatus } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
-import { canActAsPatient } from '@/lib/client/patient-access'
 
-/** Doctor must have a confirmed/completed appointment with the patient. */
+/** Doctor must have a confirmed/completed appointment OR accepted/completed instant consult with the patient. */
 export async function assertDoctorPatientRelationship(
   doctorProfileId: string,
   clientProfileId: string,
@@ -15,16 +13,27 @@ export async function assertDoctorPatientRelationship(
   })
   if (!clientProfile) return false
 
-  const relationship = await prisma.appointment.findFirst({
-    where: {
-      doctorId: doctorProfileId,
-      clientId: clientProfile.userId,
-      deletedAt: null,
-      status: { in: [AppointmentStatus.CONFIRMED, AppointmentStatus.COMPLETED] },
-    },
-    select: { id: true },
-  })
-  return !!relationship
+  const [appointmentRel, consultRel] = await Promise.all([
+    prisma.appointment.findFirst({
+      where: {
+        doctorId: doctorProfileId,
+        clientId: clientProfile.userId,
+        deletedAt: null,
+        status: { in: [AppointmentStatus.CONFIRMED, AppointmentStatus.COMPLETED] },
+      },
+      select: { id: true },
+    }),
+    prisma.instantConsultRequest.findFirst({
+      where: {
+        doctorId: doctorProfileId,
+        clientId: clientProfileId,
+        status: { in: [InstantConsultStatus.ACCEPTED, InstantConsultStatus.COMPLETED] },
+      },
+      select: { id: true },
+    }),
+  ])
+
+  return !!(appointmentRel || consultRel)
 }
 
 export async function validateAppointmentForMedicalRecord(params: {
@@ -66,15 +75,7 @@ export async function canAccessMedicalRecord(
     sharedUntil: Date | null
   }
 ): Promise<boolean> {
-  if (auth.role === Role.ADMIN || auth.role === Role.OWNER) {
-    const profile = await prisma.clientProfile.findUnique({
-      where: { userId: auth.userId },
-      select: { id: true },
-    })
-    return profile?.id === record.clientId
-  }
-
-  if (auth.role === Role.CLIENT) {
+  if (auth.role === Role.ADMIN || auth.role === Role.OWNER || auth.role === Role.CLIENT) {
     const profile = await prisma.clientProfile.findUnique({
       where: { userId: auth.userId },
       select: { id: true },
@@ -83,33 +84,22 @@ export async function canAccessMedicalRecord(
   }
 
   if (auth.role === Role.DOCTOR) {
-    if (!record.isShared) return false
-    if (record.sharedUntil && record.sharedUntil < new Date()) return false
-
     const doctor = await prisma.doctorProfile.findUnique({
       where: { userId: auth.userId },
       select: { id: true },
     })
     if (!doctor) return false
 
+    // The issuing doctor can always view the clinical report/prescription they authored
+    if (record.doctorId === doctor.id) {
+      return true
+    }
+
+    if (!record.isShared) return false
+    if (record.sharedUntil && record.sharedUntil < new Date()) return false
     if (record.doctorId && record.doctorId !== doctor.id) return false
 
-    const clientProfile = await prisma.clientProfile.findUnique({
-      where: { id: record.clientId },
-      select: { userId: true },
-    })
-    if (!clientProfile) return false
-
-    const hasRelationship = await prisma.appointment.findFirst({
-      where: {
-        doctorId: doctor.id,
-        clientId: clientProfile.userId,
-        deletedAt: null,
-        status: { in: [AppointmentStatus.CONFIRMED, AppointmentStatus.COMPLETED] },
-      },
-      select: { id: true },
-    })
-    return !!hasRelationship
+    return assertDoctorPatientRelationship(doctor.id, record.clientId)
   }
 
   return false
@@ -122,27 +112,49 @@ export async function doctorSharedRecordsWhere(userId: string) {
   })
   if (!doctor) return null
 
-  const appointments = await prisma.appointment.findMany({
-    where: {
-      doctorId: doctor.id,
-      deletedAt: null,
-      status: { in: [AppointmentStatus.CONFIRMED, AppointmentStatus.COMPLETED] },
-    },
-    select: { clientId: true },
-  })
+  const [appointments, consults] = await Promise.all([
+    prisma.appointment.findMany({
+      where: {
+        doctorId: doctor.id,
+        deletedAt: null,
+        status: { in: [AppointmentStatus.CONFIRMED, AppointmentStatus.COMPLETED] },
+      },
+      select: { clientId: true },
+    }),
+    prisma.instantConsultRequest.findMany({
+      where: {
+        doctorId: doctor.id,
+        status: { in: [InstantConsultStatus.ACCEPTED, InstantConsultStatus.COMPLETED] },
+      },
+      select: { clientId: true },
+    }),
+  ])
 
   const userIds = [...new Set(appointments.map((a) => a.clientId))]
-  if (userIds.length === 0) return { clientId: { in: [] as string[] } }
+  const profiles = userIds.length
+    ? await prisma.clientProfile.findMany({
+        where: { userId: { in: userIds } },
+        select: { id: true },
+      })
+    : []
 
-  const profiles = await prisma.clientProfile.findMany({
-    where: { userId: { in: userIds } },
-    select: { id: true },
-  })
+  const clientProfileIds = [
+    ...new Set([...profiles.map((p) => p.id), ...consults.map((c) => c.clientId)]),
+  ]
 
   const now = new Date()
+  if (clientProfileIds.length === 0) {
+    return { doctorId: doctor.id }
+  }
+
   return {
-    clientId: { in: profiles.map((p) => p.id) },
-    isShared: true,
-    OR: [{ sharedUntil: null }, { sharedUntil: { gt: now } }],
+    OR: [
+      { doctorId: doctor.id },
+      {
+        clientId: { in: clientProfileIds },
+        isShared: true,
+        OR: [{ sharedUntil: null }, { sharedUntil: { gt: now } }],
+      },
+    ],
   }
 }

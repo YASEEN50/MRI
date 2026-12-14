@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
+import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
 import { INSTANT_CONSULT_ACCEPT_TIMEOUT_SEC } from '@/lib/instant-consult/constants'
 
 interface Settings {
@@ -34,6 +35,7 @@ export default function DoctorInstantConsultPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
+  const [rxModal, setRxModal] = useState<{ consultId: string; patientLabel: string } | null>(null)
 
   const load = useCallback(async () => {
     try {
@@ -259,18 +261,41 @@ export default function DoctorInstantConsultPage() {
                   </button>
                 </div>
               )}
-              {r.status === 'ACCEPTED' && r.expiresAt && (
-                <Link
-                  href="/dashboard/doctor/chat"
-                  className="inline-block mt-3 text-emerald-400 text-sm hover:underline"
-                >
-                  متابعة المحادثة →
-                </Link>
+              {(r.status === 'ACCEPTED' || r.status === 'COMPLETED') && (
+                <div className="flex flex-wrap items-center gap-3 mt-3">
+                  {r.status === 'ACCEPTED' && (
+                    <Link
+                      href="/dashboard/doctor/chat"
+                      className="text-emerald-400 text-sm hover:underline"
+                    >
+                      متابعة المحادثة →
+                    </Link>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRxModal({ consultId: r.id, patientLabel: r.client.name })
+                    }
+                    className="px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-500/30 text-purple-300 text-xs font-medium hover:bg-purple-500/30"
+                  >
+                    💊 إصدار تقرير / وصفة طبية
+                  </button>
+                </div>
               )}
             </div>
           ))}
         </div>
       )}
+      <PrescriptionReportModal
+        open={!!rxModal}
+        instantConsultId={rxModal?.consultId}
+        patientLabel={rxModal?.patientLabel}
+        onClose={() => setRxModal(null)}
+        onSaved={() => {
+          setMessage('✅ تم إصدار التقرير والوصفة وإرسالها للمريض')
+          void load()
+        }}
+      />
     </DoctorSubpageLayout>
   )
 }

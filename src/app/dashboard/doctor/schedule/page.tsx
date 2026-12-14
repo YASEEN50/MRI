@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useAppointments } from '@/hooks/useAppointments'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import VideoJoinButton from '@/components/appointments/VideoJoinButton'
+import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -23,7 +24,9 @@ export default function DoctorSchedulePage() {
   const tn = useTranslations('dashboard.nav')
   const { dateLocale } = useAppLocale()
   const { data: session } = useSession()
-  const { appointments, total, isLoading, confirmAppointment, completeAppointment } = useAppointments()
+  const { appointments, total, isLoading, confirmAppointment, completeAppointment, refetch } = useAppointments()
+  const [rxModal, setRxModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
+  const [rxToast, setRxToast] = useState('')
 
   const profileApproved = session?.user?.approvalStatus === 'APPROVED'
   const [verifState, setVerifState] = useState<string | null>(null)
@@ -84,6 +87,11 @@ export default function DoctorSchedulePage() {
         </div>
       )}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+        {rxToast && (
+          <div className="mb-4 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-sm">
+            {rxToast}
+          </div>
+        )}
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-2xl font-bold text-white">{tdoc('schedule_title')}</h1>
@@ -211,10 +219,24 @@ export default function DoctorSchedulePage() {
                         </button>
                       )}
                       {apt.status === 'CONFIRMED' && (
-                        <button onClick={() => completeAppointment(apt.id)}
-                          className="px-3 py-1.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-medium hover:bg-emerald-500/30 transition-all">
-                          {td('complete_action')}
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setRxModal({
+                                appointmentId: apt.id,
+                                patientLabel: apt.clientName ?? undefined,
+                              })
+                            }
+                            className="px-3 py-1.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium hover:bg-purple-500/30 transition-all"
+                          >
+                            {apt.medicalRecordId ? '💊 تعديل الوصفة / التقرير' : '💊 إصدار تقرير / وصفة'}
+                          </button>
+                          <button onClick={() => completeAppointment(apt.id)}
+                            className="px-3 py-1.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-medium hover:bg-emerald-500/30 transition-all">
+                            {td('complete_action')}
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
@@ -228,15 +250,29 @@ export default function DoctorSchedulePage() {
           <div>
             <h2 className="text-lg font-semibold text-white mb-4">{td('recent_completed')}</h2>
             <div className="space-y-2">
-              {completed.slice(0, 5).map(apt => (
-                <div key={apt.id} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex justify-between items-center">
+              {completed.slice(0, 10).map(apt => (
+                <div key={apt.id} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
                   <div>
                     {apt.clientName && <p className="text-slate-300 text-sm">{apt.clientName}</p>}
                     <p className="text-slate-500 text-xs mt-0.5">
                       {new Date(apt.scheduledAt).toLocaleDateString(dateLocale)}
                     </p>
                   </div>
-                  <span className="text-xs text-emerald-400">✅ {t('appointment.status.COMPLETED')}</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setRxModal({
+                          appointmentId: apt.id,
+                          patientLabel: apt.clientName ?? undefined,
+                        })
+                      }
+                      className="px-3 py-1.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium hover:bg-purple-500/30 transition-all"
+                    >
+                      {apt.medicalRecordId ? '💊 تعديل الوصفة / التقرير' : '💊 إصدار تقرير / وصفة'}
+                    </button>
+                    <span className="text-xs text-emerald-400">✅ {t('appointment.status.COMPLETED')}</span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -250,6 +286,17 @@ export default function DoctorSchedulePage() {
           </div>
         )}
       </div>
+      <PrescriptionReportModal
+        open={!!rxModal}
+        appointmentId={rxModal?.appointmentId}
+        patientLabel={rxModal?.patientLabel}
+        onClose={() => setRxModal(null)}
+        onSaved={() => {
+          setRxToast('✅ تم حفظ التقرير والوصفة وإرسال إشعار للمريض')
+          void refetch()
+          window.setTimeout(() => setRxToast(''), 4000)
+        }}
+      />
     </DashboardShell>
   )
 }

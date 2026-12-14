@@ -27,6 +27,8 @@ export interface Appointment {
   clientName?: string
   hasReview?:  boolean
   reviewRating?: number
+  medicalRecordId?: string | null
+  medicalRecordType?: string | null
   canJoinVideo?: boolean
   videoJoinPath?: string | null
 }

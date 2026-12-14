@@ -112,7 +112,13 @@ export async function GET() {
 
       const requests = await prisma.instantConsultRequest.findMany({
         where: {
-          status: { in: [InstantConsultStatus.PENDING, InstantConsultStatus.ACCEPTED] },
+          status: {
+            in: [
+              InstantConsultStatus.PENDING,
+              InstantConsultStatus.ACCEPTED,
+              InstantConsultStatus.COMPLETED,
+            ],
+          },
           OR: [
             { doctorId: doctor.id },
             {

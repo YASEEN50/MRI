@@ -77,8 +77,16 @@ export async function GET(req: NextRequest) {
         include: {
           doctor:   { select: { id: true, firstName: true, lastName: true, specialization: true, avatarUrl: true, paymentPolicy: true, depositPercentage: true } },
           facility: { select: { id: true, name: true, type: true } },
-          client:   { select: { id: true, email: true } },
+          client:   {
+            select: {
+              id: true,
+              email: true,
+              piUsername: true,
+              clientProfile: { select: { firstName: true, lastName: true } },
+            },
+          },
           review:   { select: { id: true, rating: true } },
+          medicalRecord: { select: { id: true, type: true, deletedAt: true } },
         },
       }),
       prisma.appointment.count({ where }),
@@ -112,8 +120,12 @@ export async function GET(req: NextRequest) {
           avatarUrl:      a.doctor.avatarUrl,
         } : null,
         facility:     a.facility?.name ?? null,
-        clientName:   a.client?.email ?? null,
+        clientName:   a.client?.clientProfile
+          ? `${a.client.clientProfile.firstName} ${a.client.clientProfile.lastName}`
+          : (a.client?.piUsername ? `@${a.client.piUsername}` : (a.client?.email ?? null)),
         hasReview:    !!a.review,
+        medicalRecordId: a.medicalRecord && !a.medicalRecord.deletedAt ? a.medicalRecord.id : null,
+        medicalRecordType: a.medicalRecord && !a.medicalRecord.deletedAt ? a.medicalRecord.type : null,
         reviewRating: a.review?.rating ?? null,
         ...appointmentVideoFields({
           id: a.id,

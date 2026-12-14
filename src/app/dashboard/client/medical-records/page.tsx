@@ -2,6 +2,10 @@
 // src/app/dashboard/client/medical-records/page.tsx
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import PrescriptionSheetModal, {
+  type PrescriptionSheetRecord,
+} from '@/components/medical-records/PrescriptionSheetModal'
+import type { ClinicalReportPayload } from '@/lib/medical-records/prescription'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -24,10 +28,18 @@ interface MedicalRecord {
   type: string
   title: string
   description?: string
+  clinicalReport?: ClinicalReportPayload | null
   fileUrl?: string
   isShared: boolean
   createdAt: string
-  doctor?: string
+  doctor?: string | null
+  doctorSpecialty?: string | null
+  doctorLicense?: string | null
+  doctorCity?: string | null
+  doctorAddress?: string | null
+  patientName?: string | null
+  patientAllergies?: string[]
+  patientBloodType?: string | null
 }
 
 export default function MedicalRecordsPage() {
@@ -52,6 +64,8 @@ export default function MedicalRecordsPage() {
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
+  const [activeRx, setActiveRx] = useState<PrescriptionSheetRecord | null>(null)
+  const handledRxParamRef = useRef(false)
 
   const fetchRecords = useCallback(async () => {
     try {
@@ -59,7 +73,18 @@ export default function MedicalRecordsPage() {
         filter !== 'all' ? `/api/medical-records?type=${filter}` : '/api/medical-records'
       const res = await fetch(url)
       const data = await res.json()
-      setRecords(data.data ?? [])
+      const list: MedicalRecord[] = data.data ?? []
+      setRecords(list)
+      if (typeof window !== 'undefined' && !handledRxParamRef.current) {
+        const rxId = new URLSearchParams(window.location.search).get('rx')
+        if (rxId) {
+          handledRxParamRef.current = true
+          const matched = list.find((item) => item.id === rxId)
+          if (matched?.clinicalReport) {
+            setActiveRx({ ...matched, clinicalReport: matched.clinicalReport })
+          }
+        }
+      }
     } catch {
       setErr(tm('load_error'))
     } finally {
@@ -216,11 +241,40 @@ export default function MedicalRecordsPage() {
                     {rec.isShared ? tm('shared') : tm('private')}
                   </span>
                 </div>
-                {rec.description && (
-                  <p className="text-slate-400 text-xs mb-3 line-clamp-2">{rec.description}</p>
+                {rec.clinicalReport ? (
+                  <div className="mb-3 space-y-1.5">
+                    <p className="text-slate-200 text-xs font-medium">
+                      التشخيص: {rec.clinicalReport.diagnosis}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                      <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/25 text-sky-300 font-mono">
+                        {rec.clinicalReport.rxNumber}
+                      </span>
+                      {rec.clinicalReport.medications.length > 0 && (
+                        <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/25 text-emerald-300">
+                          💊 {rec.clinicalReport.medications.length} أدوية
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  rec.description && (
+                    <p className="text-slate-400 text-xs mb-3 line-clamp-2">{rec.description}</p>
+                  )
                 )}
                 {rec.doctor && (
                   <p className="text-slate-500 text-xs mb-3">{td('doctor_label')}: {rec.doctor}</p>
+                )}
+                {rec.clinicalReport && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setActiveRx({ ...rec, clinicalReport: rec.clinicalReport! })
+                    }
+                    className="w-full mb-3 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-all"
+                  >
+                    📄 عرض الوصفة / طباعة للصيدلاني
+                  </button>
                 )}
                 {rec.fileUrl && (
                   <a
@@ -349,6 +403,7 @@ export default function MedicalRecordsPage() {
           </div>
         )}
       </div>
+      <PrescriptionSheetModal record={activeRx} onClose={() => setActiveRx(null)} />
     </DashboardShell>
   )
 }

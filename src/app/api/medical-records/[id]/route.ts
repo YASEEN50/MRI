@@ -9,6 +9,7 @@ import { canAccessMedicalRecord } from '@/lib/medical-records/access'
 import { deleteMedicalRecordFile } from '@/lib/medical-records/storage'
 import { canActAsPatient } from '@/lib/client/patient-access'
 import { writeMedicalRecordAudit } from '@/lib/medical-records/audit'
+import { parseClinicalReport } from '@/lib/medical-records/prescription'
 
 const UpdateSchema = z.object({
   title: z.string().min(2).max(200).optional(),
@@ -20,6 +21,94 @@ const UpdateSchema = z.object({
 
 function clientIp(req: NextRequest) {
   return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null
+}
+
+export async function GET(
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const auth = await requireAuth()
+    if (!auth.success) return fromAppError(auth.error)
+
+    const { id } = await params
+    const record = await db.medicalRecord.findFirst({
+      where: { id, deletedAt: null },
+      include: {
+        doctor: {
+          select: {
+            firstName: true,
+            lastName: true,
+            specialization: true,
+            licenseNumber: true,
+            address: true,
+            city: true,
+          },
+        },
+        client: {
+          select: {
+            firstName: true,
+            lastName: true,
+            dateOfBirth: true,
+            gender: true,
+            bloodType: true,
+            allergies: true,
+          },
+        },
+        appointment: {
+          select: { scheduledAt: true, type: true },
+        },
+      },
+    })
+    if (!record) return ok({ error: true, message: 'السجل غير موجود' })
+
+    const allowed = await canAccessMedicalRecord(auth.context, record)
+    if (!allowed) return ok({ error: true, message: 'غير مصرح' })
+
+    await writeMedicalRecordAudit({
+      actorId: auth.context.userId,
+      actorRole: auth.context.role,
+      action: 'MEDICAL_RECORD_VIEW',
+      recordId: id,
+      ip: clientIp(req),
+      userAgent: req.headers.get('user-agent'),
+    })
+
+    return ok({
+      id: record.id,
+      type: record.type,
+      title: record.title,
+      description: record.description,
+      clinicalReport: parseClinicalReport(record.description),
+      fileUrl: record.fileUrl,
+      fileType: record.fileType,
+      isShared: record.isShared,
+      createdAt: record.createdAt,
+      doctor: record.doctor ? `د. ${record.doctor.firstName} ${record.doctor.lastName}` : null,
+      doctorDetails: record.doctor
+        ? {
+            fullName: `د. ${record.doctor.firstName} ${record.doctor.lastName}`,
+            specialization: record.doctor.specialization,
+            licenseNumber: record.doctor.licenseNumber,
+            address: record.doctor.address,
+            city: record.doctor.city,
+          }
+        : null,
+      patientDetails: record.client
+        ? {
+            fullName: `${record.client.firstName} ${record.client.lastName}`,
+            dateOfBirth: record.client.dateOfBirth,
+            gender: record.client.gender,
+            bloodType: record.client.bloodType,
+            allergies: record.client.allergies,
+          }
+        : null,
+      appointmentDate: record.appointment?.scheduledAt ?? null,
+    })
+  } catch (err) {
+    console.error('[GET /api/medical-records/[id]]', err)
+    return serverError()
+  }
 }
 
 export async function PATCH(

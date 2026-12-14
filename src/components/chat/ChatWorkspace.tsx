@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useChat } from '@/hooks/useChat'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
 
 interface ChatWorkspaceProps {
   variant?: 'client' | 'doctor'
@@ -37,6 +38,8 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
   const [mobileChatOpen, setMobileChatOpen] = useState(false)
   const [videoPath, setVideoPath] = useState<string | null>(null)
   const [showEndConfirm, setShowEndConfirm] = useState(false)
+  const [rxModalOpen, setRxModalOpen] = useState(false)
+  const [rxSavedMsg, setRxSavedMsg] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -198,6 +201,15 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
                     <p className="text-slate-400 text-xs truncate">{active.otherParty.specialization}</p>
                   )}
                 </div>
+                {variant === 'doctor' && (
+                  <button
+                    type="button"
+                    onClick={() => setRxModalOpen(true)}
+                    className="shrink-0 px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30 hover:bg-emerald-500/30 text-emerald-300 text-xs font-medium"
+                  >
+                    💊 وصفة / تقرير
+                  </button>
+                )}
                 {videoPath && !isReadOnly && (
                   <Link
                     href={videoPath}
@@ -242,6 +254,11 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
                 </div>
               )}
 
+              {rxSavedMsg && (
+                <div className="px-3 sm:px-5 py-2 bg-emerald-500/15 border-b border-emerald-500/25 shrink-0">
+                  <p className="text-emerald-300 text-xs text-center">{rxSavedMsg}</p>
+                </div>
+              )}
               {isReadOnly && (
                 <div className="px-3 sm:px-5 py-2 bg-slate-500/10 border-b border-slate-500/20 shrink-0">
                   <p className="text-slate-300 text-xs text-center">{t('read_only_banner')}</p>
@@ -342,6 +359,18 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
           )}
         </div>
       </div>
+      {variant === 'doctor' && (
+        <PrescriptionReportModal
+          open={rxModalOpen}
+          chatRoomId={active?.id}
+          patientLabel={active?.otherParty?.name ?? otherPartyFallback}
+          onClose={() => setRxModalOpen(false)}
+          onSaved={() => {
+            setRxSavedMsg('✅ تم إصدار التقرير والوصفة وإشعار المريض')
+            window.setTimeout(() => setRxSavedMsg(''), 4000)
+          }}
+        />
+      )}
     </DashboardShell>
   )
 }

@@ -166,6 +166,10 @@ export function notificationActionPath(
   if (type === 'WITHDRAWAL_REQUESTED' || type === 'WITHDRAWAL_COMPLETED' || type === 'WITHDRAWAL_REJECTED') {
     return '/dashboard/doctor/withdrawals'
   }
+  if (type === 'MEDICAL_RECORD_ISSUED') {
+    if (typeof d.recordId === 'string') return `/dashboard/client/medical-records?rx=${d.recordId}`
+    return '/dashboard/client/medical-records'
+  }
 
   return null
 }

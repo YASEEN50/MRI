@@ -13,6 +13,7 @@ import { doctorSharedRecordsWhere, assertDoctorPatientRelationship, validateAppo
 import { saveMedicalRecordFile, medicalRecordFileUrl, deleteMedicalRecordFile } from '@/lib/medical-records/storage'
 import { parsePagination } from '@/lib/api-pagination'
 import { writeMedicalRecordAudit } from '@/lib/medical-records/audit'
+import { parseClinicalReport } from '@/lib/medical-records/prescription'
 
 export const runtime = 'nodejs'
 export const maxDuration = 30
@@ -70,7 +71,24 @@ export async function GET(req: NextRequest) {
       orderBy: { createdAt: 'desc' },
       take: limit,
       include: {
-        doctor: { select: { firstName: true, lastName: true, specialization: true } },
+        doctor: {
+          select: {
+            firstName: true,
+            lastName: true,
+            specialization: true,
+            licenseNumber: true,
+            city: true,
+            address: true,
+          },
+        },
+        client: {
+          select: {
+            firstName: true,
+            lastName: true,
+            allergies: true,
+            bloodType: true,
+          },
+        },
         appointment: { select: { scheduledAt: true, type: true } },
       },
     })
@@ -98,20 +116,42 @@ export async function GET(req: NextRequest) {
         isShared: boolean
         sharedUntil: Date | null
         createdAt: Date
-        doctor: { firstName: string; lastName: string; specialization: string } | null
+        appointmentId: string | null
+        doctor: {
+          firstName: string
+          lastName: string
+          specialization: string
+          licenseNumber: string
+          city: string | null
+          address: string | null
+        } | null
+        client: {
+          firstName: string
+          lastName: string
+          allergies: string[]
+          bloodType: string | null
+        } | null
         appointment: { scheduledAt: Date; type: string } | null
       }) => ({
         id: r.id,
         type: r.type,
         title: r.title,
         description: r.description,
+        clinicalReport: parseClinicalReport(r.description),
         fileUrl: r.fileUrl,
         fileType: r.fileType,
         isShared: r.isShared,
         sharedUntil: r.sharedUntil,
         createdAt: r.createdAt,
+        appointmentId: r.appointmentId,
         doctor: r.doctor ? `د. ${r.doctor.firstName} ${r.doctor.lastName}` : null,
         doctorSpecialty: r.doctor?.specialization ?? null,
+        doctorLicense: r.doctor?.licenseNumber ?? null,
+        doctorCity: r.doctor?.city ?? null,
+        doctorAddress: r.doctor?.address ?? null,
+        patientName: r.client ? `${r.client.firstName} ${r.client.lastName}` : null,
+        patientAllergies: r.client?.allergies ?? [],
+        patientBloodType: r.client?.bloodType ?? null,
         appointmentDate: r.appointment?.scheduledAt ?? null,
       }))
     )
