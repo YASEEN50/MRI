@@ -25,7 +25,9 @@ export async function GET(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const filter = parseFilter(req.nextUrl.searchParams.get('filter'))
-    const result = await listChatRoomsForUser(auth.context.userId, auth.context.role, filter)
+    const asParam = req.nextUrl.searchParams.get('as')
+    const asPatient = asParam === 'patient' ? true : asParam === 'provider' ? false : undefined
+    const result = await listChatRoomsForUser(auth.context.userId, auth.context.role, filter, asPatient)
     return ok(result)
   } catch (err) {
     console.error('[GET /api/chat]', err)
@@ -52,9 +54,12 @@ export async function POST(req: NextRequest) {
         approvalStatus: ApprovalStatus.APPROVED,
         user: { isActive: true },
       },
-      select: { id: true },
+      select: { id: true, userId: true },
     })
     if (!doctor) return notFound('الطبيب غير متاح')
+    if (doctor.userId === auth.context.userId) {
+      return badRequest('لا يمكنك فتح محادثة مع نفسك')
+    }
 
     const profile = await ensureClientProfile(auth.context.userId)
 

@@ -75,12 +75,15 @@ export async function canAccessMedicalRecord(
     sharedUntil: Date | null
   }
 ): Promise<boolean> {
+  const myClientProfile = await prisma.clientProfile.findUnique({
+    where: { userId: auth.userId },
+    select: { id: true },
+  })
+  if (myClientProfile?.id === record.clientId) {
+    return true
+  }
   if (auth.role === Role.ADMIN || auth.role === Role.OWNER || auth.role === Role.CLIENT) {
-    const profile = await prisma.clientProfile.findUnique({
-      where: { userId: auth.userId },
-      select: { id: true },
-    })
-    return profile?.id === record.clientId
+    return false
   }
 
   if (auth.role === Role.DOCTOR) {

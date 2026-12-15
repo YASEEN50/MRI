@@ -12,9 +12,11 @@ export async function listChatRoomsForUser(
   userId: string,
   role: Role,
   filter: ChatRoomFilter = 'active',
+  asPatient?: boolean,
 ) {
   let where: { clientId?: string; doctorId?: string } = {}
-  if (canActAsPatient(role)) {
+  const usePatientView = asPatient ?? role !== Role.DOCTOR
+  if (usePatientView && canActAsPatient(role)) {
     const profileId = await getClientProfileId(userId)
     if (!profileId) return []
     where.clientId = profileId
@@ -50,7 +52,7 @@ export async function listChatRoomsForUser(
         avatarUrl?: string | null
       } | null = null
 
-      if (canActAsPatient(role)) {
+      if (usePatientView) {
         const doc = await prisma.doctorProfile.findUnique({
           where: { id: room.doctorId },
           select: { firstName: true, lastName: true, specialization: true, avatarUrl: true },

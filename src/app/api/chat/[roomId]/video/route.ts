@@ -25,7 +25,7 @@ export async function GET(
       where: { chatRoomId: roomId },
       include: {
         client: { select: { firstName: true, lastName: true } },
-        doctor: { select: { firstName: true, lastName: true } },
+        doctor: { select: { userId: true, firstName: true, lastName: true } },
       },
     })
 
@@ -46,7 +46,7 @@ export async function GET(
       return ok({ canJoin: false, reason: 'no_doctor', consultId: consult.id })
     }
 
-    const isDoctor = auth.context.role === 'DOCTOR'
+    const isDoctor = consult.doctor.userId === auth.context.userId
     const displayName = isDoctor
       ? `د. ${consult.doctor.firstName} ${consult.doctor.lastName}`
       : `${consult.client.firstName} ${consult.client.lastName}`
@@ -57,7 +57,7 @@ export async function GET(
       embedUrl: buildInstantConsultEmbedUrl(consult.id, displayName),
       sessionEndsAt: consult.sessionEndsAt?.toISOString() ?? null,
       chatRoomId: roomId,
-      chatHref: getChatPath(auth.context.role, roomId),
+      chatHref: getChatPath(isDoctor ? 'DOCTOR' : 'CLIENT', roomId),
       videoPath: getInstantConsultVideoPath(consult.id, roomId),
     })
   } catch (err) {

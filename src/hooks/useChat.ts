@@ -33,7 +33,7 @@ function mergeMessages(prev: ChatMessage[], incoming: ChatMessage[]): ChatMessag
   )
 }
 
-export function useChat() {
+export function useChat(options: { as?: 'patient' | 'provider' } = {}) {
   const { data: session, status } = useSession()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -58,7 +58,8 @@ export function useChat() {
   const fetchRooms = useCallback(async (silent = false, filter?: ChatRoomFilter) => {
     const f = filter ?? roomFilterRef.current
     try {
-      const res = await fetch(`/api/chat?filter=${f}`, { cache: 'no-store' })
+      const asQuery = options.as ? `&as=${options.as}` : ''
+      const res = await fetch(`/api/chat?filter=${f}${asQuery}`, { cache: 'no-store' })
       const data = await res.json()
       const list: ChatRoom[] = data.data ?? []
       setRooms(list)
@@ -77,7 +78,7 @@ export function useChat() {
     finally {
       if (!silent) setLoading(false)
     }
-  }, [roomFromUrl])
+  }, [roomFromUrl, options.as])
 
   useEffect(() => {
     if (!roomFromUrl || rooms.length === 0) return

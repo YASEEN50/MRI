@@ -70,7 +70,7 @@ export default function MedicalRecordsPage() {
   const fetchRecords = useCallback(async () => {
     try {
       const url =
-        filter !== 'all' ? `/api/medical-records?type=${filter}` : '/api/medical-records'
+        filter !== 'all' ? `/api/medical-records?as=patient&type=${filter}` : '/api/medical-records?as=patient'
       const res = await fetch(url)
       const data = await res.json()
       const list: MedicalRecord[] = data.data ?? []
@@ -119,7 +119,7 @@ export default function MedicalRecordsPage() {
       fd.append('shareConsent', String(form.shareConsent))
       if (file) fd.append('file', file)
 
-      const res = await fetch('/api/medical-records', { method: 'POST', body: fd })
+      const res = await fetch('/api/medical-records?as=patient', { method: 'POST', body: fd })
       const data = await res.json()
       if (data.data?.id) {
         setShowAdd(false)

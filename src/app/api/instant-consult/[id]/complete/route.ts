@@ -23,14 +23,14 @@ export async function POST(
         where: { userId: auth.context.userId },
         select: { id: true },
       })
-      if (!doctor) return ok({ error: true, message: 'غير مصرح' })
-
-      const request = await prisma.instantConsultRequest.findFirst({
-        where: { id, doctorId: doctor.id, status: InstantConsultStatus.ACCEPTED },
-      })
-      if (!request) return ok({ error: true, message: 'الجلسة غير نشطة' })
-
-      await prisma.instantConsultRequest.update({
+      const activeDoctorReq = doctor
+        ? await prisma.instantConsultRequest.findFirst({
+            where: { id, doctorId: doctor.id, status: InstantConsultStatus.ACCEPTED },
+          })
+        : null
+      if (activeDoctorReq) {
+        const request = activeDoctorReq
+        await prisma.instantConsultRequest.update({
         where: { id },
         data: { status: InstantConsultStatus.COMPLETED, completedAt: new Date() },
       })
@@ -40,8 +40,9 @@ export async function POST(
           data: { status: 'CLOSED' },
         })
       }
-      notifyInstantConsultReviewRequested(id).catch(console.error)
-      return ok({ completed: true })
+        notifyInstantConsultReviewRequested(id).catch(console.error)
+        return ok({ completed: true })
+      }
     }
 
     if (canActAsPatient(auth.context.role)) {

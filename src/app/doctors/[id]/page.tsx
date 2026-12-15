@@ -337,6 +337,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
               <div className="p-5">
                 <AppointmentForm
                   doctorId={doctor.id}
+                  doctorUserId={doctor.userId}
                   consultationFee={fee}
                   paymentPolicy={doctor.paymentPolicy as 'PAY_BEFORE_BOOKING' | 'DEPOSIT_AND_PAY_LATER' | 'PAY_ON_SERVICE'}
                   depositPercentage={Number(doctor.depositPercentage)}

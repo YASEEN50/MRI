@@ -102,8 +102,9 @@ export async function POST(req: NextRequest) {
 
     const { userId, role } = auth.context
     const data = parsed.data
+    const asPatient = req.nextUrl.searchParams.get('as') === 'patient'
 
-    if (role === Role.CLIENT) {
+    if (role === Role.CLIENT || (canActAsPatient(role) && asPatient)) {
       await prisma.clientProfile.upsert({
         where: { userId },
         update: {

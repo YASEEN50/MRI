@@ -5,7 +5,7 @@ import type { JWT } from 'next-auth/jwt'
 import { readMiddlewareAuthToken } from '@/lib/auth/middleware-token'
 import { PI_GUEST_COOKIE } from '@/lib/auth/clear-session-cookies'
 
-const PATIENT_CAPABLE_ROLES = new Set(['CLIENT', 'OWNER', 'ADMIN'])
+const PATIENT_CAPABLE_ROLES = new Set(['CLIENT', 'OWNER', 'ADMIN', 'DOCTOR', 'FACILITY'])
 
 const Role = {
   OWNER: 'OWNER',

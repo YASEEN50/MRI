@@ -382,7 +382,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                 <p className="text-slate-400 text-sm mt-0.5">{facility.name}</p>
               </div>
               <div className="p-5">
-                <AppointmentForm facilityId={facility.id} />
+                <AppointmentForm facilityId={facility.id} facilityUserId={facility.userId} />
               </div>
             </div>
 

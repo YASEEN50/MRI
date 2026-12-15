@@ -70,7 +70,10 @@ export async function doctorHasActiveInstantSession(
   return !!active
 }
 
-export async function listAvailableInstantDoctors(specialization?: string | null) {
+export async function listAvailableInstantDoctors(
+  specialization?: string | null,
+  excludeUserId?: string,
+) {
   await expireStaleInstantConsults()
 
   const doctors = await prisma.doctorProfile.findMany({
@@ -78,6 +81,7 @@ export async function listAvailableInstantDoctors(specialization?: string | null
       acceptsInstantConsult: true,
       isOnlineForInstant: true,
       instantConsultFee: { not: null, gt: 0 },
+      ...(excludeUserId ? { userId: { not: excludeUserId } } : {}),
       ...(specialization ? { specialization: { contains: specialization, mode: 'insensitive' } } : {}),
     }),
     select: {

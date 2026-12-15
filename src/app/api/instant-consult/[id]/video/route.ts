@@ -36,9 +36,7 @@ export async function GET(
     const isClient =
       canActAsPatient(auth.context.role) &&
       consult.client.userId === auth.context.userId
-    const isDoctor =
-      auth.context.role === Role.DOCTOR &&
-      consult.doctor.userId === auth.context.userId
+    const isDoctor = consult.doctor.userId === auth.context.userId
     if (!isClient && !isDoctor) return ok({ error: true, message: 'غير مصرح' })
 
     const access = canAccessInstantConsultVideo({

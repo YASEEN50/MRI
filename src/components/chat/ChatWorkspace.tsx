@@ -34,7 +34,7 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
     setRoomFilter,
     isReadOnly,
     myId,
-  } = useChat()
+  } = useChat({ as: variant === 'client' ? 'patient' : 'provider' })
 
   const [mobileChatOpen, setMobileChatOpen] = useState(false)
   const [videoPath, setVideoPath] = useState<string | null>(null)

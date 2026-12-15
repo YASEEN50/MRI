@@ -42,10 +42,9 @@ export async function GET(req: NextRequest) {
     const shared = req.nextUrl.searchParams.get('shared') === 'true'
 
     let where: Record<string, unknown> = { deletedAt: null }
-
     const scopeAll = req.nextUrl.searchParams.get('scope') === 'all'
-
-    if (canActAsPatient(role) && (role === Role.CLIENT || !scopeAll)) {
+    const asPatient = req.nextUrl.searchParams.get('as') === 'patient'
+    if (asPatient && canActAsPatient(role)) {
       const profileId = await getClientProfileId(userId)
       if (!profileId) return ok([])
       where.clientId = profileId
@@ -53,10 +52,12 @@ export async function GET(req: NextRequest) {
       const doctorWhere = await doctorSharedRecordsWhere(userId)
       if (!doctorWhere) return ok([])
       where = { ...where, ...doctorWhere }
+    } else if (canActAsPatient(role) && (role === Role.CLIENT || !scopeAll)) {
+      const profileId = await getClientProfileId(userId)
+      if (!profileId) return ok([])
+      where.clientId = profileId
     } else if ((role === Role.ADMIN || role === Role.OWNER) && scopeAll) {
       // Admin/owner platform view — full list with audit per record below
-    } else if (role === Role.ADMIN || role === Role.OWNER) {
-      return ok([])
     } else {
       return ok([])
     }
@@ -163,7 +164,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const auth = await requireAuth({ roles: [Role.CLIENT, Role.OWNER, Role.ADMIN, Role.DOCTOR] })
+    const auth = await requireAuth({ roles: [Role.CLIENT, Role.OWNER, Role.ADMIN, Role.DOCTOR, Role.FACILITY] })
     if (!auth.success) return fromAppError(auth.error)
 
     const contentType = req.headers.get('content-type') ?? ''
@@ -210,10 +211,30 @@ export async function POST(req: NextRequest) {
     }
 
     const { userId, role } = auth.context
+    const asPatient = req.nextUrl.searchParams.get('as') === 'patient'
     let clientId: string | null = null
     let doctorId: string | null = null
 
-    if (canActAsPatient(role)) {
+    if (role === Role.DOCTOR && !asPatient && parsed.clientId) {
+      const doctor = await prisma.doctorProfile.findUnique({ where: { userId }, select: { id: true } })
+      if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+      doctorId = doctor.id
+      clientId = parsed.clientId
+      const hasRelationship = await assertDoctorPatientRelationship(doctor.id, clientId)
+      if (!hasRelationship) {
+        return ok({ error: true, message: 'لا يوجد موعد مؤكد مع هذا المريض' })
+      }
+      if (parsed.appointmentId) {
+        const validAppt = await validateAppointmentForMedicalRecord({
+          appointmentId: parsed.appointmentId,
+          doctorProfileId: doctor.id,
+          clientProfileId: clientId,
+        })
+        if (!validAppt) {
+          return ok({ error: true, message: 'الموعد المحدد غير صالح لهذا المريض' })
+        }
+      }
+    } else if (canActAsPatient(role) && (asPatient || !parsed.clientId)) {
       const profile = await ensureClientProfile(userId)
       clientId = profile.id
     } else if (role === Role.DOCTOR) {

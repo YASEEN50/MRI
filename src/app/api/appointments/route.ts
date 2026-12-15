@@ -40,24 +40,30 @@ export async function GET(req: NextRequest) {
 
     let where: any = { deletedAt: null }
     const scopeAll = req.nextUrl.searchParams.get('scope') === 'all'
-    if (canActAsPatient(role) && (role === Role.CLIENT || !scopeAll)) {
+    const asPatient = req.nextUrl.searchParams.get('as') === 'patient'
+    let skipSharedDateFilter = false
+
+    if (asPatient && canActAsPatient(role)) {
+      where.clientId = userId
+    } else if (role === Role.DOCTOR) {
+      const doctor = await prisma.doctorProfile.findUnique({ where: { userId }, select: { id: true } })
+      if (!doctor) return ok([], { total: 0, page, limit })
+      where.doctorId = doctor.id
+    } else if (role === Role.FACILITY) {
+      const facility = await prisma.facilityProfile.findUnique({ where: { userId }, select: { id: true } })
+      if (!facility) return ok([], { total: 0, page, limit })
+      where = await buildFacilityAppointmentWhere(facility.id, {
+        doctorId,
+        status,
+        fromDate,
+        toDate,
+      })
+      skipSharedDateFilter = true
+    } else if (canActAsPatient(role) && (role === Role.CLIENT || !scopeAll)) {
       where.clientId = userId
     }
-    if (role === Role.DOCTOR) {
-      const doctor = await prisma.doctorProfile.findUnique({ where: { userId }, select: { id: true } })
-      if (doctor) where.doctorId = doctor.id
-    }
-    if (role === Role.FACILITY) {
-      const facility = await prisma.facilityProfile.findUnique({ where: { userId }, select: { id: true } })
-      if (facility) {
-        where = await buildFacilityAppointmentWhere(facility.id, {
-          doctorId,
-          status,
-          fromDate,
-          toDate,
-        })
-      }
-    } else {
+
+    if (!skipSharedDateFilter) {
       if (status) where.status = status
       if (fromDate || toDate) {
         where.scheduledAt = {}
@@ -177,9 +183,12 @@ export async function POST(req: NextRequest) {
           approvalStatus: 'APPROVED',
           user: { isActive: true },
         },
-        select: { id: true, consultationFee: true, paymentPolicy: true, depositPercentage: true },
+        select: { id: true, userId: true, consultationFee: true, paymentPolicy: true, depositPercentage: true },
       })
       if (!doctor) return ok({ error: true, message: 'الطبيب غير متاح للحجز' })
+      if (doctor.userId === auth.context.userId) {
+        return ok({ error: true, message: 'لا يمكنك حجز موعد مع نفسك — يمكنك الحجز لدى طبيب آخر' })
+      }
 
       doctorPayment = { paymentPolicy: doctor.paymentPolicy, depositPercentage: doctor.depositPercentage }
 
@@ -194,9 +203,12 @@ export async function POST(req: NextRequest) {
     if (facilityId) {
       const facility = await prisma.facilityProfile.findFirst({
         where: { id: facilityId, deletedAt: null, approvalStatus: 'APPROVED' },
-        select: { id: true },
+        select: { id: true, userId: true },
       })
       if (!facility) return ok({ error: true, message: 'المنشأة غير متاحة للحجز' })
+      if (facility.userId === auth.context.userId) {
+        return ok({ error: true, message: 'لا يمكنك حجز موعد في منشأتك الخاصة' })
+      }
     }
 
     const slotCheck = await assertBookableSlot({

@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
     }
 
     const specialization = req.nextUrl.searchParams.get('specialization')
-    const doctors = await listAvailableInstantDoctors(specialization)
+    const doctors = await listAvailableInstantDoctors(specialization, auth.context.userId)
     return ok(doctors)
   } catch (err) {
     console.error('[GET /api/instant-consult/doctors]', err)

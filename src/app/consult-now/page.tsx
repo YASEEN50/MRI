@@ -54,7 +54,7 @@ export default function ConsultNowPage() {
   const loadPendingReviews = useCallback(async () => {
     if (status !== 'authenticated') return
     try {
-      const res = await fetch('/api/instant-consult')
+      const res = await fetch('/api/instant-consult?as=patient')
       const data = await res.json()
       const list = (data.data ?? []) as ClientConsultRequest[]
       setPendingReviews(list.filter(isInstantConsultReviewPending))
@@ -98,7 +98,7 @@ export default function ConsultNowPage() {
     if ((phase !== 'waiting' && phase !== 'accepted') || !requestId) return
 
     const poll = async () => {
-      const res = await fetch('/api/instant-consult')
+      const res = await fetch('/api/instant-consult?as=patient')
       const data = await res.json()
       const req = (data.data ?? []).find((r: ClientConsultRequest) => r.id === requestId)
       if (req?.status === 'ACCEPTED' && req.chatRoomId) {

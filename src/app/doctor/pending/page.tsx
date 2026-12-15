@@ -160,6 +160,34 @@ export default function DoctorPendingPage() {
               </div>
             )}
 
+            <div className="rounded-2xl p-5 bg-emerald-500/10 border border-emerald-500/20 space-y-3 mt-4">
+              <div className="flex items-start gap-2.5">
+                <span className="text-xl">🩺</span>
+                <div>
+                  <p className="text-emerald-300 text-sm font-semibold">
+                    استخدم حسابك كمريض الآن حتى اعتماد التصريح
+                  </p>
+                  <p className="text-slate-400 text-xs mt-1 leading-relaxed">
+                    يمكنك تصفح الأطباء وحجز المواعيد أو الاستشارة الفورية ومتابعة سجلاتك الطبية أثناء مراجعة شهاداتك.
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <Link
+                  href="/doctors"
+                  className="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold text-center transition-all"
+                >
+                  👨‍⚕️ حجز عند طبيب
+                </Link>
+                <Link
+                  href="/dashboard/client/appointments"
+                  className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-slate-100 text-xs font-semibold text-center transition-all"
+                >
+                  📅 مواعيدي وسجلي
+                </Link>
+              </div>
+            </div>
+
             <Link href="/" className="block text-center text-sm text-slate-500 hover:text-white transition-colors mt-4">
               العودة للصفحة الرئيسية
             </Link>

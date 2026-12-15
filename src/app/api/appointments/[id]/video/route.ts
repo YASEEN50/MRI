@@ -71,7 +71,14 @@ export async function GET(
       duration: appointment.duration,
     })
 
-    const isDoctor = auth.context.role === Role.DOCTOR
+    const myDoctor =
+      auth.context.role === Role.DOCTOR
+        ? await prisma.doctorProfile.findUnique({
+            where: { userId: auth.context.userId },
+            select: { id: true },
+          })
+        : null
+    const isDoctor = !!myDoctor && appointment.doctorId === myDoctor.id
     const clientName = appointment.client.clientProfile
       ? `${appointment.client.clientProfile.firstName} ${appointment.client.clientProfile.lastName}`
       : appointment.client.piUsername ?? appointment.client.email ?? 'مريض'

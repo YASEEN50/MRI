@@ -24,31 +24,31 @@ const UpdateStatusSchema = z.object({
   doctorNotes: z.string().optional(),
 })
 
-async function canManageAppointment(
+async function resolveAppointmentActorRole(
   appointment: { clientId: string; doctorId: string | null; facilityId: string | null },
   role: Role,
   userId: string,
-): Promise<boolean> {
-  if (canActAsPatient(role) && isAppointmentOwner(userId, appointment.clientId)) return true
-
+): Promise<Role | null> {
   if (role === Role.DOCTOR && appointment.doctorId) {
     const doctor = await prisma.doctorProfile.findUnique({
       where: { userId },
       select: { id: true },
     })
-    return doctor?.id === appointment.doctorId
+    if (doctor?.id === appointment.doctorId) return Role.DOCTOR
   }
-
   if (role === Role.FACILITY) {
     const facility = await prisma.facilityProfile.findUnique({
       where: { userId },
       select: { id: true },
     })
-    if (!facility) return false
-    return canFacilityManageAppointment(facility.id, appointment)
+    if (facility && (await canFacilityManageAppointment(facility.id, appointment))) {
+      return Role.FACILITY
+    }
   }
-
-  return false
+  if (canActAsPatient(role) && isAppointmentOwner(userId, appointment.clientId)) {
+    return Role.CLIENT
+  }
+  return null
 }
 
 export async function PUT(
@@ -72,26 +72,26 @@ export async function PUT(
       return ok({ error: true, message: 'الموعد غير موجود' })
     }
 
-    const allowed = await canManageAppointment(appointment, role, userId)
-    if (!allowed) return ok({ error: true, message: 'غير مصرح بتعديل هذا الموعد' })
+    const actingRole = await resolveAppointmentActorRole(appointment, role, userId)
+    if (!actingRole) return ok({ error: true, message: 'غير مصرح بتعديل هذا الموعد' })
 
-    if (status === AppointmentStatus.CONFIRMED && canActAsPatient(role)) {
+    if (status === AppointmentStatus.CONFIRMED && actingRole === Role.CLIENT) {
       return ok({ error: true, message: 'فقط الطبيب أو المنشأة يمكنهم تأكيد الموعد' })
     }
 
     if (
       status === AppointmentStatus.CANCELLED &&
-      canActAsPatient(role) &&
+      actingRole === Role.CLIENT &&
       !isAppointmentOwner(userId, appointment.clientId)
     ) {
       return ok({ error: true, message: 'لا يمكنك إلغاء موعد لا يخصك' })
     }
 
-    if (!canTransitionAppointmentStatus(appointment.status, status, role)) {
+    if (!canTransitionAppointmentStatus(appointment.status, status, actingRole)) {
       return ok({ error: true, message: 'لا يمكن تغيير حالة الموعد بهذا الشكل' })
     }
 
-    if (doctorNotes && !canSetDoctorNotes(role)) {
+    if (doctorNotes && !canSetDoctorNotes(actingRole)) {
       return ok({ error: true, message: 'ملاحظات الطبيب للطبيب أو المنشأة فقط' })
     }
 

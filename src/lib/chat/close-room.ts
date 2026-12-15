@@ -40,10 +40,14 @@ export async function closeChatRoom(
 
   const recipientUserId = await getChatRecipientUserId(room, userId)
   if (recipientUserId) {
-    const body =
+    const doctorProfile =
       role === Role.DOCTOR
-        ? 'أنهى الطبيب جلسة المحادثة'
-        : 'أنهى المريض جلسة المحادثة'
+        ? await prisma.doctorProfile.findUnique({ where: { userId }, select: { id: true } })
+        : null
+    const closedByDoctor = !!doctorProfile && room.doctorId === doctorProfile.id
+    const body = closedByDoctor
+      ? 'أنهى الطبيب جلسة المحادثة'
+      : 'أنهى المريض جلسة المحادثة'
 
     await prisma.notification.create({
       data: {

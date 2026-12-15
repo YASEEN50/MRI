@@ -7,7 +7,8 @@ describe('patient-access', () => {
     expect(canActAsPatient(Role.CLIENT)).toBe(true)
     expect(canActAsPatient(Role.OWNER)).toBe(true)
     expect(canActAsPatient(Role.ADMIN)).toBe(true)
-    expect(canActAsPatient(Role.DOCTOR)).toBe(false)
+    expect(canActAsPatient(Role.DOCTOR)).toBe(true)
+    expect(canActAsPatient(Role.FACILITY)).toBe(true)
   })
 
   it('matches appointment ownership by user id', () => {

@@ -23,7 +23,7 @@ export default function ClientAppointmentsPage() {
   const tc = useTranslations('dashboard.client')
   const tn = useTranslations('dashboard.nav')
   const { dateLocale } = useAppLocale()
-  const { appointments, total, isLoading, cancelAppointment, refetch } = useAppointments()
+  const { appointments, total, isLoading, cancelAppointment, refetch } = useAppointments({ as: 'patient' })
 
   if (isLoading) return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center">

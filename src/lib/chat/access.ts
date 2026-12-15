@@ -69,21 +69,17 @@ export async function getChatRoomForUser(
   const room = await db.chatRoom.findUnique({ where: { id: roomId } })
   if (!room) return null
 
-  if (canActAsPatient(role)) {
-    const profileId = await getClientProfileId(userId)
-    if (!profileId || room.clientId !== profileId) return null
-    return room
-  }
-
   if (role === Role.DOCTOR) {
     const doctor = await prisma.doctorProfile.findUnique({
       where: { userId },
       select: { id: true },
     })
-    if (!doctor || room.doctorId !== doctor.id) return null
-    return room
+    if (doctor && room.doctorId === doctor.id) return room
   }
-
+  if (canActAsPatient(role)) {
+    const profileId = await getClientProfileId(userId)
+    if (profileId && room.clientId === profileId) return room
+  }
   return null
 }
 

@@ -27,7 +27,7 @@ export default function AppointmentsPage() {
   const [activeFilter, setActiveFilter] = useState('all')
 
   const { appointments, total, isLoading, cancelAppointment } =
-    useAppointments(activeFilter !== 'all' ? { status: activeFilter } : {})
+    useAppointments(activeFilter !== 'all' ? { status: activeFilter, as: 'patient' } : { as: 'patient' })
 
   useEffect(() => {
     if (status === 'unauthenticated') router.push('/login')

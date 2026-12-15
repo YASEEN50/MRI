@@ -58,6 +58,7 @@ const HUB_SECTIONS = [
   { href: '/dashboard/doctor/publications', icon: '📝', titleAr: 'المنشورات الطبية', titleEn: 'Publications', descAr: 'نشر مقالات وتوعية طبية للمرضى', descEn: 'Publish verified medical articles', color: '#fb923c' },
   { href: '/dashboard/doctor/referrals', icon: '🤝', titleAr: 'التحويلات الطبية', titleEn: 'Referrals', descAr: 'إحالة المرضى بين الأطباء المتخصصين', descEn: 'Refer patients across specialists', color: '#f472b6' },
   { href: '/dashboard/doctor/premio', icon: '💎', titleAr: 'اشتراك بريميو', titleEn: 'Premio Plan', descAr: 'تفعيل ظهور ملفك في البحث والخريطة', descEn: 'Boost profile visibility on map & search', color: '#c084fc' },
+  { href: '/dashboard/client/appointments', icon: '🩺', titleAr: 'رعايتي الشخصية (كمريض)', titleEn: 'My Personal Care', descAr: 'حجز مواعيدك لدى زملائك الأطباء وسجلك الطبي', descEn: 'Book visits with colleague doctors & view personal Rx', color: '#22d3ee' },
 ]
 
 export default function UnifiedDoctorDashboard() {

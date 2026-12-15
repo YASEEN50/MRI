@@ -74,7 +74,7 @@ function mapClientRequest(r: {
   }
 }
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
     const auth = await requireAuth()
     if (!auth.success) return fromAppError(auth.error)
@@ -83,8 +83,8 @@ export async function GET() {
     await finalizeExpiredInstantSessions()
 
     const { userId, role } = auth.context
-
-    if (canActAsPatient(role)) {
+    const asPatient = req.nextUrl.searchParams.get('as') === 'patient'
+    if (asPatient ? canActAsPatient(role) : role !== Role.DOCTOR && canActAsPatient(role)) {
       const profileId = await getClientProfileId(userId)
       if (!profileId) return ok([])
 
@@ -192,7 +192,7 @@ export async function POST(req: NextRequest) {
     }
 
     if ('broadcast' in parsed.data && parsed.data.broadcast) {
-      const available = await listAvailableInstantDoctors(parsed.data.specialization)
+      const available = await listAvailableInstantDoctors(parsed.data.specialization, auth.context.userId)
       if (available.length === 0) {
         return notFound('لا يوجد أطباء متاحون في هذا التخصص الآن')
       }
@@ -229,9 +229,12 @@ export async function POST(req: NextRequest) {
         isOnlineForInstant: true,
         instantConsultFee: { not: null, gt: 0 },
       },
-      select: { id: true, instantConsultFee: true, firstName: true, lastName: true },
+      select: { id: true, userId: true, instantConsultFee: true, firstName: true, lastName: true },
     })
     if (!doctor) return notFound('الطبيب غير متاح للاستشارة الفورية')
+    if (doctor.userId === auth.context.userId) {
+      return badRequest('لا يمكنك طلب استشارة فورية من نفسك')
+    }
 
     if (await doctorHasActiveInstantSession(doctor.id)) {
       return conflict('الطبيب مشغول في استشارة أخرى — جرّب طبيباً آخر')

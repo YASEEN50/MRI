@@ -2,7 +2,13 @@ import { Role } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 
 /** Roles that may book appointments / use patient services without changing primary role. */
-export const PATIENT_CAPABLE_ROLES: Role[] = [Role.CLIENT, Role.OWNER, Role.ADMIN]
+export const PATIENT_CAPABLE_ROLES: Role[] = [
+  Role.CLIENT,
+  Role.OWNER,
+  Role.ADMIN,
+  Role.DOCTOR,
+  Role.FACILITY,
+]
 
 export function canActAsPatient(role: Role | string | undefined): boolean {
   return !!role && PATIENT_CAPABLE_ROLES.includes(role as Role)

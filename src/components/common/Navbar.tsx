@@ -31,7 +31,11 @@ function getDashboardLink(role?: Role) {
   }
 }
 
-function getRoleNavLinks(role: Role | undefined, t: (k: string) => string) {
+function getRoleNavLinks(
+  role: Role | undefined,
+  t: (k: string) => string,
+  approvalStatus?: string | null,
+) {
   if (!role || role === Role.CLIENT) {
     return [
       { href: '/',             label: t('nav.home') },
@@ -44,14 +48,26 @@ function getRoleNavLinks(role: Role | undefined, t: (k: string) => string) {
     ]
   }
   if (role === Role.DOCTOR) {
+    if (approvalStatus && approvalStatus !== 'APPROVED') {
+      return [
+        { href: '/',                              label: t('nav.home') },
+        { href: '/doctor/pending',                label: t('dashboard.nav.verification') },
+        { href: '/dashboard/client/appointments', label: t('nav.my_care') },
+        { href: '/consult-now',                   label: t('nav.instant_consult') },
+        { href: '/doctors',                       label: t('nav.doctors') },
+        { href: '/facilities',                    label: t('nav.facilities') },
+        { href: '/dashboard/support',             label: t('nav.support') },
+      ]
+    }
     return [
       { href: '/',                                 label: t('nav.home') },
       { href: '/dashboard/doctor',                 label: t('nav.dashboard') },
       { href: '/dashboard/doctor/schedule',        label: t('nav.schedule') },
       { href: '/dashboard/doctor/instant-consult', label: t('nav.instant') },
       { href: '/dashboard/doctor/chat',            label: t('nav.chat') },
+      { href: '/dashboard/client/appointments',    label: t('nav.my_care') },
+      { href: '/consult-now',                      label: t('nav.instant_consult') },
       { href: '/dashboard/doctor/settings',        label: t('nav.settings') },
-      { href: '/dashboard/support',                label: t('nav.support') },
       { href: '/doctors',                          label: t('nav.doctors') },
     ]
   }
@@ -63,6 +79,7 @@ function getRoleNavLinks(role: Role | undefined, t: (k: string) => string) {
       { href: '/dashboard/facility/department-doctors', label: t('nav.dept_doctors') },
       { href: '/dashboard/facility/on-call',      label: t('nav.on_call') },
       { href: '/dashboard/facility/appointments', label: t('nav.my_appointments') },
+      { href: '/dashboard/client/appointments', label: t('nav.my_care') },
       { href: '/dashboard/facility/settings',   label: t('nav.settings') },
       { href: '/dashboard/facility/doctors',  label: t('nav.doctors') },
       { href: '/dashboard/support',           label: t('nav.support') },
@@ -104,7 +121,7 @@ export default function Navbar(_props: NavbarProps) {
   const [loggingOut, setLoggingOut] = useState(false)
   const isLoggedIn = status === 'authenticated' && !!session
   const isOwnerPreview = Boolean(session?.user?.isOwnerPreview)
-  const navLinks = getRoleNavLinks(role, t)
+  const navLinks = getRoleNavLinks(role, t, session?.user?.approvalStatus)
 
   async function handleExitPreview() {
     if (exitingPreview) return
@@ -251,6 +268,12 @@ export default function Navbar(_props: NavbarProps) {
                       className="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300 hover:bg-primary/10 hover:text-white transition-all">
                       🏠 {t('nav.dashboard')}
                     </Link>
+                    {(role === Role.DOCTOR || role === Role.FACILITY) && (
+                      <Link href="/dashboard/client/appointments" onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2.5 text-sm text-emerald-300 hover:bg-primary/10 hover:text-white transition-all">
+                        🩺 {t('nav.my_care')}
+                      </Link>
+                    )}
                     {role === Role.DOCTOR && (
                       <Link href="/dashboard/doctor/settings" onClick={() => setUserMenuOpen(false)}
                         className="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300 hover:bg-primary/10 hover:text-white transition-all">

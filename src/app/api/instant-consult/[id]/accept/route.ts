@@ -52,6 +52,9 @@ export async function POST(
       include: { client: { select: { id: true, userId: true } } },
     })
     if (!request) return notFound('الطلب غير موجود أو انتهت مهلة القبول')
+    if (request.client.userId === auth.context.userId) {
+      return badRequest('لا يمكنك قبول استشارة طلبتها بنفسك')
+    }
 
     if (request.expiresAt && request.expiresAt <= new Date()) {
       const expired = await prisma.instantConsultRequest.updateMany({

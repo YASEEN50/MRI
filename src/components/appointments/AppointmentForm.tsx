@@ -23,6 +23,8 @@ interface BookableSlot {
 interface AppointmentFormProps {
   doctorId?: string
   facilityId?: string
+  doctorUserId?: string
+  facilityUserId?: string
   consultationFee?: number | null
   paymentPolicy?: AppointmentPaymentPolicy
   depositPercentage?: number
@@ -32,6 +34,8 @@ interface AppointmentFormProps {
 export default function AppointmentForm({
   doctorId,
   facilityId,
+  doctorUserId,
+  facilityUserId,
   consultationFee = null,
   paymentPolicy = 'PAY_ON_SERVICE',
   depositPercentage = 30,
@@ -69,6 +73,10 @@ export default function AppointmentForm({
     [fee, paymentPolicy, depositPercentage],
   )
 
+  const isSelfTarget =
+    !!session?.user?.id &&
+    ((!!doctorUserId && session.user.id === doctorUserId) ||
+      (!!facilityUserId && session.user.id === facilityUserId))
   const requiresUpfrontPayment = paymentQuote.requiresPayment && fee > 0 && !!doctorId
 
   const tomorrow = new Date()
@@ -114,6 +122,10 @@ export default function AppointmentForm({
   async function handleBook() {
     if (!session) {
       router.push('/login')
+      return
+    }
+    if (isSelfTarget) {
+      setError('لا يمكنك حجز موعد مع نفسك — اختر طبيباً آخر')
       return
     }
     if (!selectedSlot) {
@@ -329,10 +341,16 @@ export default function AppointmentForm({
         />
       )}
 
+      {isSelfTarget && (
+        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs text-center">
+          هذا ملفك الشخصي — لا يمكنك حجز موعد مع نفسك، يمكنك حجز موعد لدى أي طبيب آخر.
+        </div>
+      )}
       <button
         type="button"
         onClick={() => void handleBook()}
         disabled={
+          isSelfTarget ||
           isLoading ||
           paymentPending ||
           !selectedSlot ||

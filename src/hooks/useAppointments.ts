@@ -40,6 +40,7 @@ export function useAppointments(options: {
   toDate?:   string
   page?:     number
   limit?:    number
+  as?:       'patient' | 'provider'
 } = {}) {
   const [appointments, setAppointments] = useState<Appointment[]>([])
   const [total,        setTotal]        = useState(0)
@@ -57,6 +58,7 @@ export function useAppointments(options: {
       if (options.toDate)   params.set('toDate',    options.toDate)
       if (options.page)     params.set('page',      String(options.page))
       if (options.limit)    params.set('limit',     String(options.limit))
+      if (options.as)       params.set('as',        options.as)
 
       const res  = await fetch(`/api/appointments?${params}`)
       const data = await res.json()
@@ -68,7 +70,7 @@ export function useAppointments(options: {
     } finally {
       setIsLoading(false)
     }
-  }, [options.status, options.doctorId, options.fromDate, options.toDate, options.page, options.limit])
+  }, [options.status, options.doctorId, options.fromDate, options.toDate, options.page, options.limit, options.as])
 
   useEffect(() => { fetchAppointments() }, [fetchAppointments])
 
