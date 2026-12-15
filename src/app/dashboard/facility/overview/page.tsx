@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface Stats {
   totalDoctors:      number
@@ -18,11 +19,15 @@ interface Stats {
 }
 
 export default function FacilityOverviewPage() {
-  const { data: session, status } = useSession()
+  const { data: session, status, update } = useSession()
   const router  = useRouter()
   const tf = useTranslations('dashboard.facility')
   const ta = useTranslations('dashboard.admin')
   const td = useTranslations('dashboard')
+  const { locale } = useAppLocale()
+  const isAr = locale === 'ar'
+  const isOwnerPreview = Boolean(session?.user?.isOwnerPreview)
+  const [exitingPreview, setExitingPreview] = useState(false)
   const [stats, setStats]     = useState<Stats | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -53,6 +58,13 @@ export default function FacilityOverviewPage() {
     void fetchData()
   }, [session, status, router, fetchData])
 
+  async function handleExitPreview() {
+    setExitingPreview(true)
+    try {
+      const res = await fetch('/api/owner/preview-role', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: 'OWNER' }) })
+      if (res.ok) { await update({ previewRole: 'OWNER' }); router.push('/owner') }
+    } finally { setExitingPreview(false) }
+  }
   const statCards = stats ? [
     { label: tf('stat_doctors'),          value: stats.totalDoctors,          icon: '👨‍⚕️', color: 'text-blue-400' },
     { label: tf('stat_total_appointments'), value: stats.totalAppointments, icon: '📅', color: 'text-emerald-400' },
@@ -63,6 +75,17 @@ export default function FacilityOverviewPage() {
   return (
     <DashboardShell>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+        {isOwnerPreview && (
+          <div className="mb-6 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-500/15 via-purple-500/10 to-teal-500/10 border border-indigo-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="text-indigo-200 font-semibold text-sm">👑 {isAr ? 'أنت تتصفح المنصة الآن بوضع معاينة المنشأة (خاص بالمالك)' : 'Owner Facility-Preview Mode Active'}</p>
+              <p className="text-slate-300 text-xs mt-1">{isAr ? 'يمكنك تجربة الأقسام، الأطباء، المناوبات، وإعدادات المنشأة والعودة للوحة المالك في أي وقت.' : 'Test departments, staff, on-call shifts, and settings safely, then return to Owner Panel anytime.'}</p>
+            </div>
+            <button type="button" onClick={() => void handleExitPreview()} disabled={exitingPreview} className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold disabled:opacity-50 transition-all self-start sm:self-auto">
+              {exitingPreview ? (isAr ? 'جاري العودة...' : 'Returning...') : (isAr ? '👑 العودة للوحة المالك' : '👑 Return to Owner Panel')}
+            </button>
+          </div>
+        )}
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white">{tf('overview_title')}</h1>
           <p className="text-slate-400 text-sm mt-1">{tf('overview_subtitle')}</p>

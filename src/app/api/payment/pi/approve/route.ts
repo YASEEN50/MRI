@@ -8,7 +8,7 @@ import { enforcePaymentRateLimit } from '@/lib/enforce-api-rate-limit'
 import { findTransactionByPiPaymentId } from '@/lib/payment/complete-payment'
 import { prisma } from '@/lib/prisma'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
-import { splitDoctorPayment, splitPremioPayment } from '@/lib/payment/platform-fee'
+import { splitDoctorPaymentWithConfig, splitPremioPayment } from '@/lib/payment/platform-fee'
 import { getPiNetworkApiKey, PI_PAYMENTS_NOT_CONFIGURED_MSG } from '@/lib/pi/pi-api-key'
 import { getAdSettings } from '@/lib/ads/settings'
 import { adPlanPrice } from '@/lib/ads/pricing'
@@ -201,7 +201,7 @@ export async function POST(req: NextRequest) {
 
     const { platformFee, receiverAmount } =
       purpose === 'APPOINTMENT' || purpose === 'INSTANT_CONSULT'
-        ? splitDoctorPayment(amount)
+        ? await splitDoctorPaymentWithConfig(amount)
         : splitPremioPayment(amount)
 
     await piPaymentService.approvePayment(paymentId)

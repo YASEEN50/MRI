@@ -12,6 +12,8 @@ describe('resolveBackHref', () => {
 
   it('returns parent dashboard page for nested routes', () => {
     expect(resolveBackHref('/owner/ads', 'OWNER')).toBe('/owner')
+    expect(resolveBackHref('/owner/finance', 'OWNER')).toBe('/owner')
+    expect(resolveBackHref('/owner/audit-logs', 'OWNER')).toBe('/owner')
     expect(resolveBackHref('/dashboard/doctor/instant-consult', 'DOCTOR')).toBe(
       '/dashboard/doctor/schedule',
     )

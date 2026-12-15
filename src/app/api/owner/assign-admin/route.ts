@@ -5,11 +5,24 @@ import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
-import { ALL_ADMIN_PERMISSIONS } from '@/lib/admin/permissions'
+import { ALL_ADMIN_PERMISSIONS, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
+
+const SAFE_OPERATIONAL_PERMISSIONS = [
+  ADMIN_PERMISSION_KEYS.canViewVerification,
+  ADMIN_PERMISSION_KEYS.canApproveDoctor,
+  ADMIN_PERMISSION_KEYS.canRejectDoctor,
+  ADMIN_PERMISSION_KEYS.canApproveFacility,
+  ADMIN_PERMISSION_KEYS.canModerateContent,
+  ADMIN_PERMISSION_KEYS.canManageSupport,
+  ADMIN_PERMISSION_KEYS.canViewAnalytics,
+  ADMIN_PERMISSION_KEYS.canViewUsers,
+]
 
 const AssignSchema = z.object({
   userId: z.string().uuid(),
   reason: z.string().max(500).optional(),
+  preset: z.enum(['OPERATIONAL', 'FULL']).optional(),
+  permissions: z.array(z.string()).optional(),
 })
 
 export async function POST(req: NextRequest) {
@@ -21,7 +34,7 @@ export async function POST(req: NextRequest) {
     const parsed = AssignSchema.safeParse(body)
     if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
 
-    const { userId, reason } = parsed.data
+    const { userId, reason, preset = 'OPERATIONAL', permissions } = parsed.data
     const user = await prisma.user.findFirst({
       where: { id: userId, deletedAt: null },
       select: { id: true, email: true, role: true, piUsername: true },
@@ -30,17 +43,24 @@ export async function POST(req: NextRequest) {
     if (user.role === Role.OWNER) return ok({ error: true, message: 'لا يمكن تعديل صلاحيات المالك' })
     if (user.role === Role.ADMIN) return ok({ error: true, message: 'المستخدم أدمن بالفعل' })
 
+    const validKeys = new Set<string>(ALL_ADMIN_PERMISSIONS.map((p) => p.key))
+    const chosenPermissions = Array.isArray(permissions) && permissions.length > 0
+      ? permissions.filter((p) => validKeys.has(p))
+      : preset === 'FULL'
+        ? ALL_ADMIN_PERMISSIONS.map((p) => p.key)
+        : SAFE_OPERATIONAL_PERMISSIONS
     await prisma.user.update({ where: { id: userId }, data: { role: Role.ADMIN } })
-
-    await prisma.adminPermission.createMany({
-      data: ALL_ADMIN_PERMISSIONS.map(p => ({
-        adminId: userId,
-        permission: p.key,
-        granted: true,
-        grantedBy: auth.context.userId,
-      })),
-      skipDuplicates: true,
-    })
+    if (chosenPermissions.length > 0) {
+      await prisma.adminPermission.createMany({
+        data: chosenPermissions.map((perm) => ({
+          adminId: userId,
+          permission: perm,
+          granted: true,
+          grantedBy: auth.context.userId,
+        })),
+        skipDuplicates: true,
+      })
+    }
 
     await prisma.activityLog.create({
       data: {
@@ -82,13 +102,22 @@ export async function DELETE(req: NextRequest) {
     const { userId, reason } = parsed.data
     const user = await prisma.user.findFirst({
       where: { id: userId, deletedAt: null },
-      select: { id: true, email: true, role: true, piUsername: true },
+      select: {
+        id: true, email: true, role: true, piUsername: true,
+        doctorProfile: { select: { id: true, deletedAt: true } },
+        facilityProfile: { select: { id: true, deletedAt: true } },
+      },
     })
     if (!user) return ok({ error: true, message: 'المستخدم غير موجود' })
     if (user.role === Role.OWNER) return ok({ error: true, message: 'لا يمكن تعديل صلاحيات المالك' })
     if (user.role !== Role.ADMIN) return ok({ error: true, message: 'المستخدم ليس أدمن' })
-
-    await prisma.user.update({ where: { id: userId }, data: { role: Role.CLIENT } })
+    const restoredRole =
+      user.doctorProfile && !user.doctorProfile.deletedAt
+        ? Role.DOCTOR
+        : user.facilityProfile && !user.facilityProfile.deletedAt
+          ? Role.FACILITY
+          : Role.CLIENT
+    await prisma.user.update({ where: { id: userId }, data: { role: restoredRole } })
 
     await prisma.adminPermission.deleteMany({ where: { adminId: userId } })
 

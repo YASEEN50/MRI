@@ -16,6 +16,7 @@ interface Stats {
   totalAppointments: number
   completedAppointments: number
   totalReviews: number
+  platformRevenue?: number
 }
 
 export default function AdminStatsPage() {

@@ -1,7 +1,7 @@
 import { Role, PremioType, AdPlan, PaidAdStatus, InstantConsultStatus } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
-import { splitDoctorPayment, splitPremioPayment } from '@/lib/payment/platform-fee'
+import { splitDoctorPaymentWithConfig, splitPremioPayment } from '@/lib/payment/platform-fee'
 import { finalizeCompletedPiPayment, findTransactionByPiPaymentId } from '@/lib/payment/complete-payment'
 import { getAdSettings } from '@/lib/ads/settings'
 import { adPlanPrice } from '@/lib/ads/pricing'
@@ -141,7 +141,7 @@ async function createPendingTransaction(userId: string, role: Role, payment: PiP
       throw new Error('مبلغ الدفع لا يطابق رسوم الموعد')
     }
 
-    const { platformFee, receiverAmount } = splitDoctorPayment(amount)
+    const { platformFee, receiverAmount } = await splitDoctorPaymentWithConfig(amount)
     return prisma.transaction.create({
       data: {
         userId,
@@ -218,7 +218,7 @@ async function createPendingTransaction(userId: string, role: Role, payment: PiP
       throw new Error('مبلغ الدفع لا يطابق رسوم الاستشارة')
     }
 
-    const { platformFee, receiverAmount } = splitDoctorPayment(amount)
+    const { platformFee, receiverAmount } = await splitDoctorPaymentWithConfig(amount)
     return prisma.transaction.create({
       data: {
         userId,

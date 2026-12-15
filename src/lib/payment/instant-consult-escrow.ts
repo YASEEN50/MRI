@@ -1,6 +1,6 @@
 import { TransactionStatus, TransactionType } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
-import { settleDoctorPayment, splitDoctorPayment } from '@/lib/payment/platform-fee'
+import { settleDoctorPayment, splitDoctorPaymentWithConfig } from '@/lib/payment/platform-fee'
 import {
   buildInstantConsultRefundMessage,
   splitInstantConsultRefund,
@@ -65,7 +65,7 @@ export async function settleInstantConsultOnAccept(instantConsultId: string): Pr
   if (meta.doctorSettled === true) return
 
   const totalFee = Number(request?.fee ?? tx.amountTotal)
-  const { platformFee, receiverAmount } = splitDoctorPayment(totalFee)
+  const { platformFee, receiverAmount } = await splitDoctorPaymentWithConfig(totalFee)
 
   await settleDoctorPayment({
     id: tx.id,

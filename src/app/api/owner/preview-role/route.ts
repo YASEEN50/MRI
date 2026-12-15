@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { ApprovalStatus, Role } from '@prisma/client'
+import { ApprovalStatus, FacilityType, Role } from '@prisma/client'
 import { z } from 'zod'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
@@ -8,7 +8,7 @@ import { badRequest, forbidden, ok, serverError, fromAppError } from '@/lib/api-
 export const runtime = 'nodejs'
 
 const PreviewRoleSchema = z.object({
-  role: z.enum(['DOCTOR', 'OWNER']),
+  role: z.enum(['DOCTOR', 'FACILITY', 'OWNER']),
 })
 
 async function getVerifiedOwner(userId: string) {
@@ -66,6 +66,41 @@ export async function POST(req: NextRequest) {
         previewRole: 'OWNER',
         isOwnerPreview: false,
       })
+    }
+
+    if (parsed.data.role === 'FACILITY') {
+      const facLicense = `OWNER-FAC-PREVIEW-${dbUser.id.slice(0, 8).toUpperCase()}`
+      const existingFac = await prisma.facilityProfile.findUnique({
+        where: { userId: dbUser.id },
+        select: { id: true, approvalStatus: true, deletedAt: true },
+      })
+      let facilityProfileId = existingFac?.id
+      if (!existingFac) {
+        const createdFac = await prisma.facilityProfile.create({
+          data: {
+            userId: dbUser.id,
+            name: dbUser.piUsername ? `مركز ${dbUser.piUsername} الطبي (معاينة)` : 'مركز المنصة الطبي (معاينة المالك)',
+            type: FacilityType.MEDICAL_CENTER,
+            description: 'ملف منشأة تجريبي خاص بمالك المنصة لمعاينة الأقسام والمناوبات والأطباء.',
+            licenseNumber: facLicense,
+            licenseDocUrl: '/api/avatars/owner-preview',
+            approvalStatus: ApprovalStatus.APPROVED,
+            approvedAt: new Date(),
+            approvedBy: dbUser.id,
+            country: 'SA',
+            city: 'Riyadh',
+            address: 'مركز المعاينة التجريبي — حي العليا',
+          },
+          select: { id: true },
+        })
+        facilityProfileId = createdFac.id
+      } else if (existingFac.approvalStatus !== ApprovalStatus.APPROVED || existingFac.deletedAt) {
+        await prisma.facilityProfile.update({
+          where: { id: existingFac.id },
+          data: { approvalStatus: ApprovalStatus.APPROVED, approvedAt: new Date(), approvedBy: dbUser.id, deletedAt: null },
+        })
+      }
+      return ok({ previewRole: 'FACILITY', isOwnerPreview: true, facilityProfileId })
     }
 
     const licenseNumber = `OWNER-PREVIEW-${dbUser.id.slice(0, 8).toUpperCase()}`

@@ -4,6 +4,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface Stats {
   totalUsers: number
@@ -20,6 +21,7 @@ interface Stats {
 export default function AdminDashboard() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const { locale, dir } = useAppLocale()
   const [stats, setStats] = useState<Stats | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
@@ -53,8 +55,8 @@ export default function AdminDashboard() {
   ]
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-white">لوحة تحكم الإدارة</h1>
@@ -87,6 +89,9 @@ export default function AdminDashboard() {
               { label: 'مستندات مشبوهة',     icon: '🔬', href: '/admin/suspicious-documents' },
               { label: 'Intelligence',           icon: '🔭', href: '/admin/intelligence' },
               { label: 'مراجعة المنشآت', icon: '🏥', href: '/dashboard/admin/verification' },
+              { label: 'سحوبات الأطباء', icon: '💸', href: '/admin/withdrawals' },
+              { label: 'استردادات المرضى', icon: '↩️', href: '/admin/patient-refunds' },
+              { label: 'مراقبة المحتوى', icon: '🔎', href: '/admin/moderation' },
               { label: 'الصفحة الرئيسية', icon: '🏠', href: '/' },
             ].map((action) => (
               <Link key={action.label} href={action.href}

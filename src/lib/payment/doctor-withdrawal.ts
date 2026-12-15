@@ -6,6 +6,7 @@ import {
 import { prisma } from '@/lib/prisma'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
 import { requirePiKycForWithdrawal } from '@/lib/pi/kyc-withdrawal'
+import { getPlatformConfig } from '@/lib/payment/platform-config'
 
 export const MIN_DOCTOR_WITHDRAWAL_PI = 1
 
@@ -326,6 +327,7 @@ export async function processWithdrawalByAdmin(
 }
 
 export async function listDoctorWithdrawals(userId: string) {
+  const { minDoctorWithdrawalPi } = await getPlatformConfig()
   const doctor = await prisma.doctorProfile.findUnique({
     where: { userId },
     select: { id: true, piBalance: true },
@@ -345,7 +347,7 @@ export async function listDoctorWithdrawals(userId: string) {
 
   return {
     balance: Number(doctor.piBalance),
-    minWithdrawal: MIN_DOCTOR_WITHDRAWAL_PI,
+    minWithdrawal: minDoctorWithdrawalPi,
     requests: rows.map(mapWithdrawalRow),
   }
 }

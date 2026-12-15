@@ -19,6 +19,7 @@ export default function AssignAdminPage() {
   const [selectedUser, setSelectedUser] = useState<User | null>(null)
   const [admins, setAdmins] = useState<User[]>([])
   const [reason, setReason] = useState('')
+  const [preset, setPreset] = useState<'OPERATIONAL' | 'FULL'>('OPERATIONAL')
   const [isSearching, setIsSearching] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
@@ -219,6 +220,19 @@ export default function AssignAdminPage() {
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-500/50 resize-none" />
             </div>
 
+            <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 mb-4">
+              <h3 className="text-white font-semibold mb-3">نطاق الصلاحيات الأولي</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onClick={() => setPreset('OPERATIONAL')} className={`p-3 rounded-xl border text-right transition-all ${preset === 'OPERATIONAL' ? 'bg-emerald-500/15 border-emerald-500/40 text-white' : 'bg-white/5 border-white/10 text-slate-400'}`}>
+                  <p className="text-sm font-semibold">🛡️ صلاحيات تشغيلية آمنة (موصى به)</p>
+                  <p className="text-xs text-slate-400 mt-1">التحقق والمحتوى والدعم دون السحوبات أو الحظر</p>
+                </button>
+                <button type="button" onClick={() => setPreset('FULL')} className={`p-3 rounded-xl border text-right transition-all ${preset === 'FULL' ? 'bg-amber-500/15 border-amber-500/40 text-white' : 'bg-white/5 border-white/10 text-slate-400'}`}>
+                  <p className="text-sm font-semibold">🔑 كافة صلاحيات المشرف (13 صلاحية)</p>
+                  <p className="text-xs text-slate-400 mt-1">تشمل السحوبات وحظر المستخدمين وإسناد المهام</p>
+                </button>
+              </div>
+            </div>
             <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 mb-4">
               <p className="text-amber-400 text-sm">
                 سيتم تعيين <strong>{selectedUser.email ?? selectedUser.piUsername ?? selectedUser.id.slice(0, 8)}</strong> مديراً للمنصة

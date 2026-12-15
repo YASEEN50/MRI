@@ -1,13 +1,15 @@
 'use client'
-// src/components/owner/OwnerSubpageLayout.tsx
-
+import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface OwnerSubpageLayoutProps {
   title: string
   subtitle?: string
   children: React.ReactNode
   maxWidth?: '2xl' | '4xl' | '7xl'
+  backHref?: string
+  backLabel?: string
 }
 
 const WIDTH: Record<NonNullable<OwnerSubpageLayoutProps['maxWidth']>, string> = {
@@ -17,15 +19,19 @@ const WIDTH: Record<NonNullable<OwnerSubpageLayoutProps['maxWidth']>, string> = 
 }
 
 export default function OwnerSubpageLayout({
-  title,
-  subtitle,
-  children,
-  maxWidth = '2xl',
+  title, subtitle, children, maxWidth = '2xl', backHref = '/owner', backLabel,
 }: OwnerSubpageLayoutProps) {
+  const { locale, dir } = useAppLocale()
+  const resolvedBack = backLabel ?? (locale === 'ar' ? '← لوحة المالك' : '← Owner Panel')
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-background" dir={dir}>
+      <Navbar locale={locale} />
       <div className={`${WIDTH[maxWidth]} mx-auto px-4 sm:px-6 py-8`}>
+        <div className="mb-3">
+          <Link href={backHref} className="text-slate-400 hover:text-white text-xs sm:text-sm transition-colors inline-flex items-center gap-1">
+            {resolvedBack}
+          </Link>
+        </div>
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white">{title}</h1>
           {subtitle && <p className="text-slate-400 text-sm mt-1">{subtitle}</p>}

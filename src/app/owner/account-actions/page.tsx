@@ -116,10 +116,9 @@ export default function OwnerAccountActionsPage() {
     u.doctorProfile
       ? `د. ${u.doctorProfile.firstName} ${u.doctorProfile.lastName}`
       : u.facilityProfile?.name
-        ?? u.piUsername
+        ?? (u.piUsername
           ? `@${u.piUsername}`
-          : u.email
-            ?? u.id.slice(0, 8)
+          : u.email ?? u.id.slice(0, 8))
 
   const verificationStatus = (u: UserRow) =>
     u.doctorProfile?.approvalStatus ?? u.facilityProfile?.approvalStatus ?? null

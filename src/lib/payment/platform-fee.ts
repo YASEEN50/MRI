@@ -2,9 +2,10 @@
 // عمولة المنصة 5% تُخصم تلقائياً من مستحقات الطبيب
 
 import { prisma } from '@/lib/prisma'
+import { DEFAULT_PLATFORM_FEE_RATE, getPlatformConfig } from '@/lib/payment/platform-config'
 
 /** نسبة عمولة المنصة من مدفوعات الطبيب */
-export const PLATFORM_FEE_RATE = 0.05
+export const PLATFORM_FEE_RATE = DEFAULT_PLATFORM_FEE_RATE
 
 function roundPi(n: number): number {
   return Math.round(n * 10000) / 10000
@@ -23,10 +24,16 @@ function txNotes(payload: Record<string, unknown>) {
 }
 
 /** تقسيم مبلغ موعد/استشارة: 5% للمنصة، 95% للطبيب */
-export function splitDoctorPayment(amount: number) {
-  const platformFee = roundPi(amount * PLATFORM_FEE_RATE)
+export function splitDoctorPayment(amount: number, feeRate = PLATFORM_FEE_RATE) {
+  const rate = Number.isFinite(feeRate) ? Math.min(0.3, Math.max(0, feeRate)) : PLATFORM_FEE_RATE
+  const platformFee = roundPi(amount * rate)
   const receiverAmount = roundPi(amount - platformFee)
   return { platformFee, receiverAmount }
+}
+
+export async function splitDoctorPaymentWithConfig(amount: number) {
+  const cfg = await getPlatformConfig()
+  return splitDoctorPayment(amount, cfg.platformFeeRate)
 }
 
 /** اشتراك البريميو — كامل المبلغ للمنصة */
@@ -75,7 +82,7 @@ export async function settleDoctorPayment(transaction: {
     data: {
       userId: doctor.userId,
       title: '💰 مستحقات جديدة',
-      body:  `أُضيف ${receiver.toFixed(4)} π لرصيدك. خُصمت عمولة المنصة (${(PLATFORM_FEE_RATE * 100).toFixed(0)}%): ${fee.toFixed(4)} π من ${total.toFixed(4)} π.`,
+      body:  `أُضيف ${receiver.toFixed(4)} π لرصيدك. خُصمت عمولة المنصة (${total > 0 ? Math.round((fee / total) * 1000) / 10 : Math.round(PLATFORM_FEE_RATE * 100)}%): ${fee.toFixed(4)} π من ${total.toFixed(4)} π.`,
       type:  'DOCTOR_PAYMENT_SETTLED',
       data:  {
         transactionId:  transaction.id,

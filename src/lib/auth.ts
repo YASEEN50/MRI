@@ -155,7 +155,7 @@ export const authOptions: NextAuthOptions = {
         token.isActive = await isUserSessionValid(token.id as string, token.sessionId)
       }
       if (trigger === 'update' && session) {
-        const previewReq = session as { previewRole?: 'DOCTOR' | 'OWNER' }
+        const previewReq = session as { previewRole?: 'DOCTOR' | 'FACILITY' | 'OWNER' }
         if (previewReq.previewRole && token.id) {
           const ownerUser = await prisma.user.findFirst({
             where: { id: token.id as string, deletedAt: null },
@@ -169,6 +169,15 @@ export const authOptions: NextAuthOptions = {
               })
               token.role = Role.DOCTOR
               token.approvalStatus = docProfile?.approvalStatus ?? ApprovalStatus.APPROVED
+              token.isProfileComplete = true
+              token.isOwnerPreview = true
+            } else if (previewReq.previewRole === 'FACILITY') {
+              const facProfile = await prisma.facilityProfile.findUnique({
+                where: { userId: token.id as string },
+                select: { approvalStatus: true },
+              })
+              token.role = Role.FACILITY
+              token.approvalStatus = facProfile?.approvalStatus ?? ApprovalStatus.APPROVED
               token.isProfileComplete = true
               token.isOwnerPreview = true
             } else if (previewReq.previewRole === 'OWNER') {

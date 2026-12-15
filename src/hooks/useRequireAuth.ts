@@ -23,7 +23,7 @@ function getRoleMismatchTarget(
 ): string | null {
   if (!allowed || allowed.includes(user.role)) return null
   if (user.isOwnerPreview && allowed.includes(Role.OWNER)) {
-    return '/dashboard/doctor'
+    return user.role === Role.FACILITY ? '/dashboard/facility/overview' : '/dashboard/doctor'
   }
   return fallback
 }

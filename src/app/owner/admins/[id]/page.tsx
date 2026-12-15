@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter, useParams } from 'next/navigation'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 const CATEGORY_COLORS: Record<string,string> = {
   'التحقق':      '#6366f1',
@@ -31,6 +32,7 @@ export default function AdminDetailPage() {
   const router = useRouter()
   const params = useParams()
   const adminId = params.id as string
+  const { locale, dir, dateLocale } = useAppLocale()
 
   const [admin,       setAdmin]       = useState<any>(null)
   const [permissions, setPermissions] = useState<string[]>([])
@@ -132,8 +134,8 @@ export default function AdminDetailPage() {
   )
 
   return (
-    <div className="min-h-screen" style={{background:'#0a0d14'}} dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen" style={{background:'#0a0d14'}} dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
 
         {/* Breadcrumb */}
@@ -315,7 +317,7 @@ export default function AdminDetailPage() {
                     {task.description && <p className="text-slate-400 text-xs mt-1 line-clamp-2">{task.description}</p>}
                     {task.dueDate && (
                       <p className="text-slate-500 text-xs mt-1">
-                        📅 {new Date(task.dueDate).toLocaleDateString('ar-SA')}
+                        📅 {new Date(task.dueDate).toLocaleDateString(dateLocale)}
                       </p>
                     )}
                   </div>
