@@ -4,7 +4,7 @@ import { publicationExcerpt } from '@/lib/publications/excerpt'
 export function estimateReadTimeMinutes(
   summary: string | null | undefined,
   content: string | null | undefined,
-  locale: 'ar' | 'en' = 'ar',
+  locale: string = 'ar',
 ): number {
   const source = publicationExcerpt(summary, content, 50_000)
   const words = source.split(/\s+/).filter(Boolean).length
@@ -12,7 +12,7 @@ export function estimateReadTimeMinutes(
   return Math.max(1, Math.ceil(words / wordsPerMinute))
 }
 
-export function formatReadTime(minutes: number, locale: 'ar' | 'en'): string {
+export function formatReadTime(minutes: number, locale: string): string {
   if (locale === 'ar') return `${minutes} د قراءة`
   return `${minutes} min read`
 }

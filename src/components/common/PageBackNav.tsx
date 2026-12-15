@@ -7,7 +7,7 @@ import { buildNavigationTrail } from '@/lib/navigation/breadcrumbs'
 import { markScrollRestoreOnNextNav } from '@/lib/navigation/scroll-restoration'
 
 interface PageBackNavProps {
-  locale: 'ar' | 'en'
+  locale: string
 }
 
 export default function PageBackNav({ locale }: PageBackNavProps) {

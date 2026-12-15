@@ -1,8 +1,9 @@
 // src/app/layout.tsx
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
+import { ClientLocaleProvider } from '@/components/i18n/ClientLocaleProvider'
+import { isRtlLocale } from '@/i18n/locales'
 import { SessionProvider } from '@/components/common/SessionProvider'
 import ScrollRestoration from '@/components/common/ScrollRestoration'
 import { PiAuthProvider } from '@/components/auth/PiAuthProvider'
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale()
   const messages = await getMessages()
-  const isRTL = locale === 'ar'
+  const isRTL = isRtlLocale(locale)
 
   return (
     <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'} suppressHydrationWarning>
@@ -49,7 +50,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         suppressHydrationWarning
         className={`${cairo.variable} ${inter.variable} font-sans bg-background text-slate-100 antialiased`}
       >
-        <NextIntlClientProvider messages={messages}>
+        <ClientLocaleProvider
+          initialLocale={locale}
+          initialMessages={messages as Record<string, unknown>}
+        >
           <SessionProvider>
             <PiAuthProvider>
               <Suspense fallback={null}>
@@ -59,7 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <PiPushProvider />
             </PiAuthProvider>
           </SessionProvider>
-        </NextIntlClientProvider>
+        </ClientLocaleProvider>
         <PiSdkScript />
       </body>
     </html>

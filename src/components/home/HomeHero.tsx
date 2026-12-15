@@ -4,7 +4,7 @@ import HomeHeroActions from '@/components/home/HomeHeroActions'
 import { Role } from '@prisma/client'
 
 interface HomeHeroProps {
-  locale: 'ar' | 'en'
+  locale: string
   role: Role
 }
 

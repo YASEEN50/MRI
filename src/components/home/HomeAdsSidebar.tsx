@@ -4,7 +4,7 @@ import type { HomeSidebarAd } from '@/lib/home/get-home-ads'
 
 interface HomeAdsSidebarProps {
   ads: HomeSidebarAd[]
-  locale: 'ar' | 'en'
+  locale: string
   variant?: 'sidebar' | 'section'
 }
 

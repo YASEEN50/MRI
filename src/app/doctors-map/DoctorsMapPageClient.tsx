@@ -16,7 +16,7 @@ const DoctorsMapView = dynamic(
 )
 
 interface Props {
-  locale: 'ar' | 'en'
+  locale: string
 }
 
 export default function DoctorsMapPageClient({ locale }: Props) {

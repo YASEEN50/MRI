@@ -1,12 +1,19 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface GeoCountry {
   code: string
   name: string
   nameAr: string
+  nameLocalized?: string
   flag: string
+}
+
+interface GeoCity {
+  name: string
+  stateCode?: string
 }
 
 interface Props {
@@ -33,15 +40,18 @@ export default function CountrySelect({
   required,
   disabled,
 }: Omit<Props, 'city' | 'onCityChange'>) {
+  const { locale } = useAppLocale()
+  const isAr = locale === 'ar'
   const [countries, setCountries] = useState<GeoCountry[]>([])
   const [filter, setFilter] = useState('')
   const [loading, setLoading] = useState(true)
+  const appliedDefaultRef = useRef(false)
 
   useEffect(() => {
     let cancelled = false
     ;(async () => {
       try {
-        const res = await fetch('/api/geo/countries')
+        const res = await fetch(`/api/geo/countries?locale=${encodeURIComponent(locale)}`)
         const json = await res.json()
         if (!cancelled) setCountries(json.data ?? [])
       } catch {
@@ -51,10 +61,12 @@ export default function CountrySelect({
       }
     })()
     return () => { cancelled = true }
-  }, [])
+  }, [locale])
 
   useEffect(() => {
+    if (appliedDefaultRef.current) return
     if (!country && defaultCountry && countries.length > 0) {
+      appliedDefaultRef.current = true
       onCountryChange(defaultCountry)
     }
   }, [country, defaultCountry, countries.length, onCountryChange])
@@ -64,6 +76,7 @@ export default function CountrySelect({
     if (!q) return countries
     return countries.filter(
       c =>
+        (c.nameLocalized ?? '').toLowerCase().includes(q) ||
         c.nameAr.includes(filter.trim()) ||
         c.name.toLowerCase().includes(q) ||
         c.code.toLowerCase().includes(q),
@@ -73,28 +86,28 @@ export default function CountrySelect({
   return (
     <div>
       <label className={labelClassName}>
-        الدولة {required && <span className="text-red-400">*</span>}
+        {isAr ? 'الدولة' : 'Country'} {required && <span className="text-red-400">*</span>}
       </label>
       <input
         type="text"
         value={filter}
         onChange={e => setFilter(e.target.value)}
-        placeholder="ابحث عن دولة..."
+        placeholder={isAr ? 'ابحث عن دولة...' : 'Search country...'}
         disabled={disabled || loading}
         className={inputClassName + ' mb-2'}
       />
       <select
-        value={country}
+        value={country.toUpperCase()}
         onChange={e => onCountryChange(e.target.value)}
         disabled={disabled || loading}
         className={inputClassName}
       >
         <option value="" className="bg-slate-900">
-          {loading ? 'جاري التحميل...' : 'اختر الدولة'}
+          {loading ? (isAr ? 'جاري التحميل...' : 'Loading...') : (isAr ? 'اختر الدولة' : 'Select country')}
         </option>
         {filtered.map(c => (
           <option key={c.code} value={c.code} className="bg-slate-900">
-            {c.flag} {c.nameAr} ({c.code})
+            {c.flag} {c.nameLocalized || c.nameAr || c.name} ({c.code})
           </option>
         ))}
       </select>
@@ -113,19 +126,26 @@ export function CountryCitySelect({
   required,
   disabled,
 }: Props) {
+  const { locale } = useAppLocale()
+  const isAr = locale === 'ar'
   const [countries, setCountries] = useState<GeoCountry[]>([])
-  const [cities, setCities] = useState<{ name: string }[]>([])
+  const [cities, setCities] = useState<GeoCity[]>([])
   const [countryFilter, setCountryFilter] = useState('')
   const [cityFilter, setCityFilter] = useState('')
   const [customCity, setCustomCity] = useState(false)
   const [loadingCountries, setLoadingCountries] = useState(true)
   const [loadingCities, setLoadingCities] = useState(false)
+  const appliedDefaultRef = useRef(false)
+  const prevCountryRef = useRef<string>('')
+  const cityAbortRef = useRef<AbortController | null>(null)
+
+  const normalizedCountry = country.trim().toUpperCase()
 
   useEffect(() => {
     let cancelled = false
     ;(async () => {
       try {
-        const res = await fetch('/api/geo/countries')
+        const res = await fetch(`/api/geo/countries?locale=${encodeURIComponent(locale)}`)
         const json = await res.json()
         if (!cancelled) setCountries(json.data ?? [])
       } catch {
@@ -135,41 +155,74 @@ export function CountryCitySelect({
       }
     })()
     return () => { cancelled = true }
-  }, [])
+  }, [locale])
 
   useEffect(() => {
-    if (!country && defaultCountry && countries.length > 0) {
+    if (appliedDefaultRef.current) return
+    if (!normalizedCountry && defaultCountry && countries.length > 0) {
+      appliedDefaultRef.current = true
       onCountryChange(defaultCountry)
     }
-  }, [country, defaultCountry, countries.length, onCountryChange])
+  }, [normalizedCountry, defaultCountry, countries.length, onCountryChange])
 
   const loadCities = useCallback(async (code: string, q?: string) => {
-    if (!code) { setCities([]); return }
+    cityAbortRef.current?.abort()
+    if (!code || code.length !== 2) {
+      setCities([])
+      setLoadingCities(false)
+      return
+    }
+    const controller = new AbortController()
+    cityAbortRef.current = controller
     setLoadingCities(true)
     try {
       const params = new URLSearchParams({ country: code, limit: '500' })
       if (q?.trim()) params.set('q', q.trim())
-      const res = await fetch(`/api/geo/cities?${params}`)
+      const res = await fetch(`/api/geo/cities?${params}`, { signal: controller.signal })
       const json = await res.json()
-      setCities(json.data ?? [])
-    } catch {
-      setCities([])
+      if (!controller.signal.aborted) {
+        setCities(Array.isArray(json.data) ? json.data : [])
+      }
+    } catch (err) {
+      if ((err as { name?: string })?.name !== 'AbortError') {
+        setCities([])
+      }
     } finally {
-      setLoadingCities(false)
+      if (!controller.signal.aborted) {
+        setLoadingCities(false)
+      }
     }
   }, [])
 
   useEffect(() => {
-    if (!country || customCity) return
-    const t = setTimeout(() => void loadCities(country, cityFilter), 300)
-    return () => clearTimeout(t)
-  }, [country, cityFilter, customCity, loadCities])
+    if (customCity) return
+    const countryChanged = prevCountryRef.current !== normalizedCountry
+    prevCountryRef.current = normalizedCountry
+    if (countryChanged) {
+      setCities([])
+      if (!normalizedCountry) {
+        cityAbortRef.current?.abort()
+        setLoadingCities(false)
+        return
+      }
+      void loadCities(normalizedCountry, cityFilter)
+      return
+    }
+    if (!normalizedCountry) return
+    const timer = window.setTimeout(() => void loadCities(normalizedCountry, cityFilter), 250)
+    return () => window.clearTimeout(timer)
+  }, [normalizedCountry, cityFilter, customCity, loadCities])
+
+  useEffect(() => () => {
+    cityAbortRef.current?.abort()
+  }, [])
 
   const filteredCountries = useMemo(() => {
     const q = countryFilter.trim().toLowerCase()
     if (!q) return countries
     return countries.filter(
       c =>
+        (c.nameLocalized ?? '').toLowerCase().includes(q) ||
         c.nameAr.includes(countryFilter.trim()) ||
         c.name.toLowerCase().includes(q) ||
         c.code.toLowerCase().includes(q),
@@ -177,38 +230,41 @@ export function CountryCitySelect({
   }, [countries, countryFilter])
 
   function handleCountryChange(code: string) {
-    onCountryChange(code)
-    onCityChange('')
+    appliedDefaultRef.current = true
+    cityAbortRef.current?.abort()
+    setCities([])
     setCityFilter('')
     setCustomCity(false)
+    onCountryChange(code)
+    onCityChange('')
   }
 
   return (
     <div className="space-y-4">
       <div>
         <label className={labelClassName}>
-          الدولة {required && <span className="text-red-400">*</span>}
+          {isAr ? 'الدولة' : 'Country'} {required && <span className="text-red-400">*</span>}
         </label>
         <input
           type="text"
           value={countryFilter}
           onChange={e => setCountryFilter(e.target.value)}
-          placeholder="ابحث عن دولة..."
+          placeholder={isAr ? 'ابحث عن دولة...' : 'Search country...'}
           disabled={disabled || loadingCountries}
           className={inputClassName + ' mb-2'}
         />
         <select
-          value={country}
+          value={normalizedCountry}
           onChange={e => handleCountryChange(e.target.value)}
           disabled={disabled || loadingCountries}
           className={inputClassName}
         >
           <option value="" className="bg-slate-900">
-            {loadingCountries ? 'جاري التحميل...' : 'اختر الدولة'}
+            {loadingCountries ? (isAr ? 'جاري التحميل...' : 'Loading...') : (isAr ? 'اختر الدولة' : 'Select country')}
           </option>
           {filteredCountries.map(c => (
             <option key={c.code} value={c.code} className="bg-slate-900">
-              {c.flag} {c.nameAr}
+              {c.flag} {c.nameLocalized || c.nameAr || c.name}
             </option>
           ))}
         </select>
@@ -217,7 +273,7 @@ export function CountryCitySelect({
       <div>
         <div className="flex items-center justify-between mb-2">
           <label className={labelClassName + ' mb-0'}>
-            المدينة {required && <span className="text-red-400">*</span>}
+            {isAr ? 'المدينة' : 'City'} {required && <span className="text-red-400">*</span>}
           </label>
           <button
             type="button"
@@ -227,7 +283,9 @@ export function CountryCitySelect({
             }}
             className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
           >
-            {customCity ? '← اختر من القائمة' : 'مدينة غير موجودة؟'}
+            {customCity
+              ? (isAr ? '← اختر من القائمة' : '← Choose from list')
+              : (isAr ? 'مدينة غير موجودة؟' : 'City not listed?')}
           </button>
         </div>
 
@@ -236,7 +294,7 @@ export function CountryCitySelect({
             type="text"
             value={city}
             onChange={e => onCityChange(e.target.value)}
-            placeholder="اكتب اسم المدينة"
+            placeholder={isAr ? 'اكتب اسم المدينة' : 'Enter city name'}
             disabled={disabled}
             className={inputClassName}
           />
@@ -246,35 +304,38 @@ export function CountryCitySelect({
               type="text"
               value={cityFilter}
               onChange={e => setCityFilter(e.target.value)}
-              placeholder={country ? 'ابحث عن مدينة...' : 'اختر الدولة أولاً'}
-              disabled={disabled || !country}
+              placeholder={
+                normalizedCountry
+                  ? (isAr ? 'ابحث عن مدينة (عربي أو إنجليزي)...' : 'Search city...')
+                  : (isAr ? 'اختر الدولة أولاً' : 'Select country first')
+              }
+              disabled={disabled || !normalizedCountry}
               className={inputClassName + ' mb-2'}
             />
             <select
               value={city}
               onChange={e => onCityChange(e.target.value)}
-              disabled={disabled || !country || loadingCities}
+              disabled={disabled || !normalizedCountry || loadingCities}
               className={inputClassName}
-              size={Math.min(cities.length, 8) || undefined}
             >
               <option value="" className="bg-slate-900">
-                {!country
-                  ? 'اختر الدولة أولاً'
+                {!normalizedCountry
+                  ? (isAr ? 'اختر الدولة أولاً' : 'Select country first')
                   : loadingCities
-                    ? 'جاري تحميل المدن...'
+                    ? (isAr ? 'جاري تحميل المدن...' : 'Loading cities...')
                     : cities.length === 0
-                      ? 'لا توجد نتائج — استخدم «مدينة غير موجودة»'
-                      : 'اختر المدينة'}
+                      ? (isAr ? 'لا توجد نتائج — استخدم «مدينة غير موجودة»' : 'No results — use manual entry')
+                      : (isAr ? 'اختر المدينة' : 'Select city')}
               </option>
-              {cities.map(c => (
-                <option key={c.name} value={c.name} className="bg-slate-900">
+              {cities.map((c, idx) => (
+                <option key={`${c.name}-${idx}`} value={c.name} className="bg-slate-900">
                   {c.name}
                 </option>
               ))}
             </select>
-            {!loadingCities && country && cities.length >= 500 && (
+            {!loadingCities && normalizedCountry && cities.length >= 500 && (
               <p className="text-slate-500 text-xs mt-1">
-                عرض أول 500 نتيجة — استخدم البحث لتضييق النتائج
+                {isAr ? 'عرض أول 500 نتيجة — استخدم البحث لتضييق النتائج' : 'Showing top 500 cities — use search to filter'}
               </p>
             )}
           </>

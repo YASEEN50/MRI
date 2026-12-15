@@ -3,12 +3,12 @@ import { getTranslations } from 'next-intl/server'
 import { Role } from '@prisma/client'
 
 interface HomeHeroActionsProps {
-  locale: 'ar' | 'en'
+  locale: string
   role?: Role
   isLoggedIn: boolean
 }
 
-function dashboardCta(role: Role | undefined, locale: 'ar' | 'en'): { href: string; label: string; icon: string } | null {
+function dashboardCta(role: Role | undefined, locale: string): { href: string; label: string; icon: string } | null {
   switch (role) {
     case Role.DOCTOR:
       return {

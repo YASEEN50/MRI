@@ -7,7 +7,7 @@ import type { HomePublication } from '@/lib/home/get-home-publications'
 
 interface PublicationFeedCardProps {
   pub: HomePublication
-  locale: 'ar' | 'en'
+  locale: string
   compact?: boolean
 }
 

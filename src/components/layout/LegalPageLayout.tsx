@@ -5,7 +5,7 @@ import Footer from '@/components/common/Footer'
 import Link from 'next/link'
 
 interface LegalPageLayoutProps {
-  locale?: 'ar' | 'en'
+  locale?: string
   title: string
   subtitle?: string
   children: React.ReactNode

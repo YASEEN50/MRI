@@ -77,11 +77,12 @@ function isDynamicSegment(segment: string): boolean {
   return /^[0-9a-f-]{8,}$/i.test(segment) || /^\d+$/.test(segment)
 }
 
-function segmentLabel(segment: string, locale: 'ar' | 'en'): string {
+function segmentLabel(segment: string, locale: string): string {
+  const key = locale === 'ar' ? 'ar' : 'en'
   if (isDynamicSegment(segment)) {
-    return locale === 'ar' ? 'تفاصيل' : 'Details'
+    return key === 'ar' ? 'تفاصيل' : 'Details'
   }
-  return SEGMENT_LABELS[segment]?.[locale] ?? segment.replace(/-/g, ' ')
+  return SEGMENT_LABELS[segment]?.[key] ?? segment.replace(/-/g, ' ')
 }
 
 export function getDashboardHref(role?: string): string {
@@ -120,7 +121,7 @@ export function normalizeNavHref(path: string, role?: string): string {
   return path
 }
 
-export function getDashboardLabel(locale: 'ar' | 'en', role?: string): string {
+export function getDashboardLabel(locale: string, role?: string): string {
   if (role === Role.OWNER) return locale === 'ar' ? 'لوحة المالك' : 'Owner dashboard'
   if (role && role !== Role.CLIENT) {
     return locale === 'ar' ? 'لوحة التحكم' : 'Dashboard'
@@ -214,7 +215,7 @@ export function resolveBackHref(
 function prependRootCrumb(
   pathname: string,
   crumbs: NavCrumb[],
-  locale: 'ar' | 'en',
+  locale: string,
   _role?: string,
 ): NavCrumb[] {
   const rootHref = '/'
@@ -226,7 +227,7 @@ function prependRootCrumb(
 
 export function buildNavigationTrail(
   pathname: string,
-  locale: 'ar' | 'en',
+  locale: string,
   role?: string,
   options?: NavOptions,
 ): { backHref: string | null; backLabel: string | null; crumbs: NavCrumb[] } | null {

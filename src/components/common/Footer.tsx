@@ -4,7 +4,7 @@
 import Link from 'next/link'
 
 interface FooterProps {
-  locale?: 'ar' | 'en'
+  locale?: string
 }
 
 export default function Footer({ locale = 'ar' }: FooterProps) {

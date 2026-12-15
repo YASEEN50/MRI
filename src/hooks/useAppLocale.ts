@@ -1,16 +1,17 @@
 'use client'
 
 import { useLocale } from 'next-intl'
+import { type AppLocale, getLocaleMeta } from '@/i18n/locales'
 
-export type AppLocale = 'ar' | 'en'
+export type { AppLocale }
 
 export function useAppLocale() {
-  const locale = useLocale() as AppLocale
-  const isRTL = locale === 'ar'
+  const raw = useLocale()
+  const meta = getLocaleMeta(raw)
   return {
-    locale,
-    isRTL,
-    dir: isRTL ? ('rtl' as const) : ('ltr' as const),
-    dateLocale: isRTL ? 'ar-SA' : 'en-US',
+    locale: meta.code as AppLocale,
+    isRTL: meta.dir === 'rtl',
+    dir: meta.dir,
+    dateLocale: meta.dateLocale,
   }
 }

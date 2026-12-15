@@ -5,7 +5,7 @@ import type { HomePublication } from '@/lib/home/get-home-publications'
 
 interface HomePublicationsFeedProps {
   publications: HomePublication[]
-  locale: 'ar' | 'en'
+  locale: string
 }
 
 export default async function HomePublicationsFeed({ publications, locale }: HomePublicationsFeedProps) {
