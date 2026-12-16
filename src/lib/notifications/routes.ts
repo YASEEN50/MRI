@@ -108,11 +108,18 @@ export function notificationActionPath(
     return '/dashboard/support'
   }
 
+  if (type === 'PAID_AD_PENDING_REVIEW') {
+    return role === 'OWNER' ? '/owner/ads' : '/admin/ads'
+  }
+
+  if (type === 'PUBLICATION_PENDING_REVIEW') {
+    return '/admin/publications'
+  }
+
   if (
     type === 'DOCTOR_PENDING_REVIEW' ||
-    type === 'VERIFICATION_RISK_ALERT' ||
-    type === 'PUBLICATION_PENDING_REVIEW' ||
-    type === 'PAID_AD_PENDING_REVIEW'
+    type === 'FACILITY_PENDING_REVIEW' ||
+    type === 'VERIFICATION_RISK_ALERT'
   ) {
     return adminVerificationPath(role)
   }
@@ -156,11 +163,11 @@ export function notificationActionPath(
   }
 
   if (type === 'ADMIN_ASSIGNED' || type === 'PERMISSIONS_UPDATED') {
-    return role === 'OWNER' ? '/owner' : '/dashboard/admin/verification'
+    return role === 'OWNER' ? '/owner' : '/admin'
   }
 
   if (type === 'TASK_ASSIGNED') {
-    return '/dashboard/admin/pending'
+    return '/admin/tasks'
   }
 
   if (type === 'PREMIO_ACTIVATED' || type === 'PREMIO_GRANTED') {

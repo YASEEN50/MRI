@@ -7,12 +7,14 @@ import { useRouter, useParams } from 'next/navigation'
 import Image from 'next/image'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 export default function VerificationDetailPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const params = useParams()
   const id     = params.id as string
+  const { locale, dir } = useAppLocale()
 
   const [data,      setData]      = useState<any>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -66,8 +68,8 @@ export default function VerificationDetailPage() {
   )
 
   if (done) return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-md mx-auto px-4 py-20 text-center">
         <div className="text-6xl mb-4">✅</div>
         <h1 className="text-2xl font-bold text-white mb-2">تم اتخاذ القرار بنجاح</h1>
@@ -82,8 +84,8 @@ export default function VerificationDetailPage() {
   const cert = data?.certificates?.[0]
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         {/* Header */}

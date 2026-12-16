@@ -73,6 +73,7 @@ const SEGMENT_LABELS: Record<string, { ar: string; en: string }> = {
   signup: { ar: 'تسجيل', en: 'Signup' },
   'doctors-map': { ar: 'خريطة الأطباء', en: 'Doctors map' },
   ads: { ar: 'الإعلانات', en: 'Ads' },
+  tasks: { ar: 'مهامي', en: 'My tasks' },
   advertise: { ar: 'إعلان مدفوع', en: 'Advertise' },
   support: { ar: 'الدعم', en: 'Support' },
   unauthorized: { ar: 'غير مصرح', en: 'Unauthorized' },

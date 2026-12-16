@@ -1,19 +1,41 @@
+// src/app/api/admin/stats/route.ts
 import { NextRequest } from 'next/server'
-import { Role } from '@prisma/client'
-import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
+import { requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
+import { hasAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
-import { prisma } from '@/lib/prisma'
+import { prisma, db } from '@/lib/prisma'
 
 export async function GET(_req: NextRequest) {
   try {
-    const auth = await requireAdminPermission(ADMIN_PERMISSION_KEYS.canViewAnalytics)
+    const auth = await requirePrivilegedAuth()
     if (!auth.success) return fromAppError(auth.error)
 
+    const canViewRevenue = await hasAdminPermission(
+      auth.context.userId,
+      auth.context.role,
+      ADMIN_PERMISSION_KEYS.canViewAnalytics,
+    )
+
     const [
-      totalUsers, totalDoctors, totalClients, totalFacilities,
-      pendingDoctors, pendingFacilities,       pendingPublications, totalAppointments,
-      completedAppointments, totalReviews, platformRevenue,
-    ] = await prisma.$transaction([
+      totalUsers,
+      totalDoctors,
+      totalClients,
+      totalFacilities,
+      pendingDoctors,
+      pendingFacilities,
+      pendingPublications,
+      pendingAds,
+      pendingReports,
+      openTickets,
+      pendingWithdrawals,
+      pendingRefunds,
+      suspiciousDocs,
+      myOpenTasks,
+      totalAppointments,
+      completedAppointments,
+      totalReviews,
+      platformRevenue,
+    ] = await Promise.all([
       prisma.user.count({ where: { deletedAt: null } }),
       prisma.doctorProfile.count({ where: { deletedAt: null } }),
       prisma.clientProfile.count({ where: { deletedAt: null } }),
@@ -33,20 +55,61 @@ export async function GET(_req: NextRequest) {
       prisma.publication.count({
         where: { status: 'PENDING_REVIEW', deletedAt: null },
       }),
+      prisma.paidAdvertisement.count({
+        where: { status: 'PENDING_REVIEW' },
+      }),
+      prisma.contentReport.count({
+        where: { status: 'PENDING' },
+      }),
+      prisma.supportTicket.count({
+        where: { status: { in: ['OPEN', 'WAITING_SUPPORT'] } },
+      }),
+      prisma.withdrawalRequest.count({
+        where: { status: { in: ['PENDING', 'PROCESSING'] } },
+      }),
+      prisma.transaction.count({
+        where: { type: 'REFUND', status: 'PENDING' },
+      }),
+      prisma.verificationDocument.count({
+        where: { forensicsScore: { gte: 40 } },
+      }),
+      db.adminTask.count({
+        where: {
+          assignedTo: auth.context.userId,
+          status: { in: ['OPEN', 'IN_PROGRESS'] },
+        },
+      }),
       prisma.appointment.count({ where: { deletedAt: null } }),
       prisma.appointment.count({ where: { status: 'COMPLETED', deletedAt: null } }),
       prisma.review.count({ where: { deletedAt: null } }),
-      prisma.transaction.aggregate({
-        where: { status: 'COMPLETED' },
-        _sum:  { platformFee: true },
-      }),
+      canViewRevenue
+        ? prisma.transaction.aggregate({
+            where: { status: 'COMPLETED' },
+            _sum: { platformFee: true },
+          })
+        : Promise.resolve(null),
     ])
 
     return ok({
-      totalUsers, totalDoctors, totalClients, totalFacilities,
-      pendingDoctors, pendingFacilities, pendingPublications, totalAppointments,
-      completedAppointments, totalReviews,
-      platformRevenue: Number(platformRevenue._sum.platformFee ?? 0),
+      totalUsers,
+      totalDoctors,
+      totalClients,
+      totalFacilities,
+      pendingDoctors,
+      pendingFacilities,
+      pendingPublications,
+      pendingAds,
+      pendingReports,
+      openTickets,
+      pendingWithdrawals,
+      pendingRefunds,
+      suspiciousDocs,
+      myOpenTasks,
+      totalAppointments,
+      completedAppointments,
+      totalReviews,
+      platformRevenue:
+        platformRevenue != null ? Number(platformRevenue._sum.platformFee ?? 0) : null,
     })
   } catch (err) {
     console.error('[GET /api/admin/stats]', err)

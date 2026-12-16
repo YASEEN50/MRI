@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 const CONFIG_LABELS: Record<string, { label: string; desc: string; type: 'number' | 'bool' }> = {
   ai_confidence_threshold: { label: 'حد ثقة AI (%)',         desc: 'الحد الأدنى لقبول الشهادة تلقائياً',       type: 'number' },
@@ -18,6 +19,7 @@ const CONFIG_LABELS: Record<string, { label: string; desc: string; type: 'number
 export default function AdminSettingsPage() {
   const { data: session, status } = useSession()
   const router    = useRouter()
+  const { locale, dir } = useAppLocale()
   const [config,  setConfig]  = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
   const [saving,  setSaving]  = useState(false)
@@ -57,8 +59,8 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex items-center gap-4 mb-8">

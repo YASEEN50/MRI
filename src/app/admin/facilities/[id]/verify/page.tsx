@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 const TYPE_LABELS: Record<string, string> = {
   CLINIC: 'عيادة', HOSPITAL: 'مستشفى', MEDICAL_CENTER: 'مركز طبي',
@@ -52,6 +53,7 @@ export default function FacilityVerifyPage() {
   const router = useRouter()
   const params = useParams()
   const facilityId = params.id as string
+  const { locale, dir } = useAppLocale()
 
   const [facility, setFacility] = useState<FacilityDetail | null>(null)
   const [documents, setDocuments] = useState<FacilityDocuments | null>(null)
@@ -117,7 +119,7 @@ export default function FacilityVerifyPage() {
   )
 
   if (done) return (
-    <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
+    <div className="min-h-screen bg-background flex items-center justify-center" dir={dir}>
       <div className="text-center">
         <div className="text-6xl mb-4">{done === 'approved' ? '✅' : '❌'}</div>
         <h2 className="text-2xl font-bold text-white mb-2">
@@ -138,8 +140,8 @@ export default function FacilityVerifyPage() {
   )
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-background" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
         <div className="mb-6">
           <div className="flex items-center justify-between">

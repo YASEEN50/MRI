@@ -23,7 +23,7 @@ interface NavbarProps {
 function getDashboardLink(role?: Role) {
   switch (role) {
     case Role.OWNER:    return '/owner'
-    case Role.ADMIN:    return '/dashboard/admin/verification'
+    case Role.ADMIN:    return '/admin'
     case Role.DOCTOR:   return '/dashboard/doctor'
     case Role.FACILITY: return '/dashboard/facility/overview'
     case Role.CLIENT:   return '/dashboard/client/appointments'
@@ -90,15 +90,15 @@ function getRoleNavLinks(
   }
   if (role === Role.ADMIN || role === Role.OWNER) {
     return [
-      { href: '/',                         label: t('nav.home') },
-      { href: getDashboardLink(role),     label: role === Role.OWNER ? t('nav.owner_panel') : t('nav.dashboard') },
+      { href: '/',                              label: t('nav.home') },
+      { href: getDashboardLink(role),          label: role === Role.OWNER ? t('nav.owner_panel') : t('nav.dashboard') },
+      ...(role === Role.ADMIN ? [{ href: '/admin/tasks', label: t('nav.admin_tasks') }] : []),
+      { href: role === Role.OWNER ? '/owner/ads' : '/admin/ads', label: t('nav.admin_ads') },
+      { href: '/dashboard/admin/pending',      label: t('nav.pending') },
+      { href: '/admin/verification-v2',        label: t('nav.verification_v2') },
+      { href: '/admin/moderation',             label: t('nav.moderation') },
+      { href: '/dashboard/support',            label: t('nav.support') },
       { href: '/dashboard/client/appointments', label: t('nav.my_care') },
-      { href: '/consult-now',             label: t('nav.instant_consult') },
-      { href: '/doctors',                 label: t('nav.doctors') },
-      { href: '/dashboard/admin/pending', label: t('nav.pending') },
-      { href: '/admin/verification-v2',   label: t('nav.verification_v2') },
-      { href: '/publications',            label: t('nav.publications') },
-      { href: '/dashboard/support',       label: t('nav.support') },
     ]
   }
   return [

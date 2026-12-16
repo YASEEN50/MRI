@@ -18,7 +18,7 @@ export default function DashboardPage() {
         router.replace('/owner')
         break
       case Role.ADMIN:
-        router.replace('/dashboard/admin/verification')
+        router.replace('/admin')
         break
       case Role.DOCTOR:
         router.replace('/dashboard/doctor')

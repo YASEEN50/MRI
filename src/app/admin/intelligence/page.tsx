@@ -7,6 +7,7 @@ import { useSession }  from 'next-auth/react'
 import { useRouter }   from 'next/navigation'
 import Navbar          from '@/components/common/Navbar'
 import Link            from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 type View = 'overview' | 'ips' | 'devices'
 
@@ -19,6 +20,7 @@ const RISK_BADGE: Record<string, string> = {
 export default function IntelligencePage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const { locale, dir } = useAppLocale()
 
   const [view,    setView]    = useState<View>('overview')
   const [data,    setData]    = useState<any>(null)
@@ -69,8 +71,8 @@ export default function IntelligencePage() {
   ]
 
   return (
-    <div className="min-h-screen" style={{ background: '#080c14' }} dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen" style={{ background: '#080c14' }} dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-5xl mx-auto px-4 py-8">
 
         {/* Header */}

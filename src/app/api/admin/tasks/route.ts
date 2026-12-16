@@ -1,10 +1,11 @@
 // src/app/api/admin/tasks/route.ts
 import { NextRequest } from 'next/server'
-import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
+import { requireOwnerAuth, requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
+import { hasAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma, db } from '@/lib/prisma'
 import { ok, created, fromAppError, serverError } from '@/lib/api-response'
 import { Role } from '@prisma/client'
+import { UnauthorizedError } from '@/core/errors'
 import { z } from 'zod'
 
 const CreateSchema = z.object({
@@ -16,19 +17,28 @@ const CreateSchema = z.object({
   dueDate:     z.string().datetime().optional(),
 })
 
-// GET — جلب المهام
+// GET — جلب المهام (كل أدمن يمكنه قراءة مهامه، والمالك أو من يملك canAssignTasks يمكنه عرض الكل)
 export async function GET(req: NextRequest) {
   try {
-    const auth = await requireAdminPermission(ADMIN_PERMISSION_KEYS.canAssignTasks)
+    const auth = await requirePrivilegedAuth()
     if (!auth.success) return fromAppError(auth.error)
 
     const { userId, role } = auth.context
     const status = req.nextUrl.searchParams.get('status')
-    const mine   = req.nextUrl.searchParams.get('mine') === 'true'
+    const mineParam = req.nextUrl.searchParams.get('mine')
+    const canViewAll =
+      role === Role.OWNER ||
+      (await hasAdminPermission(userId, role, ADMIN_PERMISSION_KEYS.canAssignTasks))
 
-    const where: any = {}
-    if (status)             where.status     = status
-    if (mine || role === Role.ADMIN) where.assignedTo = userId
+    if (mineParam === 'false' && !canViewAll) {
+      return fromAppError(new UnauthorizedError('ليس لديك الصلاحية لعرض مهام الآخرين'))
+    }
+
+    const mine = mineParam === 'true' || !canViewAll
+
+    const where: Record<string, unknown> = {}
+    if (status && status !== 'ALL') where.status = status
+    if (mine) where.assignedTo = userId
 
     const tasks = await db.adminTask.findMany({
       where,
@@ -36,10 +46,10 @@ export async function GET(req: NextRequest) {
         { priority: 'desc' },
         { createdAt: 'desc' },
       ],
-      take: 50,
+      take: 100,
       include: {
         admin:    { select: { email: true, piUsername: true } },
-        assigner: { select: { email: true } },
+        assigner: { select: { email: true, piUsername: true } },
       },
     })
 

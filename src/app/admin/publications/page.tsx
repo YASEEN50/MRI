@@ -4,7 +4,9 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface PendingPub {
   id: string
@@ -24,6 +26,7 @@ const TYPE_LABELS: Record<string, string> = {
 export default function AdminPublicationsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const { locale, dir } = useAppLocale()
   const [pubs, setPubs] = useState<PendingPub[]>([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
@@ -71,10 +74,13 @@ export default function AdminPublicationsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
         <div className="mb-8">
+          <Link href="/admin" className="text-slate-400 hover:text-white text-sm mb-2 inline-block">
+            ← لوحة الإدارة
+          </Link>
           <h1 className="text-2xl font-bold text-white">مراجعة المنشورات 📝</h1>
           <p className="text-slate-400 text-sm mt-1">{pubs.length} منشور بانتظار الموافقة</p>
         </div>
