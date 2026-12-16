@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import Navbar from '@/components/common/Navbar'
 
 interface Stats {
@@ -20,6 +21,7 @@ interface Stats {
 export default function VerificationStatsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const { locale, dir, dateLocale } = useAppLocale()
   const [stats, setStats] = useState<Stats | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -48,8 +50,8 @@ export default function VerificationStatsPage() {
   ] : []
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-background" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-5xl mx-auto px-4 py-8">
         <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
           <div>

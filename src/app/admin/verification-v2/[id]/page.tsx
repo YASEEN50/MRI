@@ -8,6 +8,7 @@ import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
 import AdminDocumentModal from '@/components/admin/AdminDocumentModal'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 const RISK_COLORS: Record<string, string> = {
   HIGH: '#ef4444', MEDIUM: '#f59e0b', LOW: '#10b981',
@@ -35,6 +36,9 @@ export default function VerificationDetailPage() {
   const router = useRouter()
   const params = useParams()
   const sessionId = params.id as string
+  const { locale, dir, dateLocale } = useAppLocale()
+  const [rechecking, setRechecking] = useState(false)
+  const [showRawOcr, setShowRawOcr] = useState(false)
 
   const [data,    setData]    = useState<any>(null)
   const [loading, setLoading] = useState(true)
@@ -153,6 +157,27 @@ export default function VerificationDetailPage() {
     finally { setAssigning(false) }
   }
 
+  async function handleRecheck() {
+    setRechecking(true); setResult(null)
+    try {
+      const res = await fetch('/api/admin/verification-v2/recheck', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sessionId }),
+      })
+      const d = await res.json()
+      if (d.data?.error) { setResult({ type: 'error', msg: d.data.message }); return }
+      const warns = (d.data?.warnings ?? []) as string[]
+      setResult({
+        type: 'success',
+        msg: warns.length > 0 ? `${d.data?.message} (${warns.join(' · ')})` : (d.data?.message ?? 'تم التحديث'),
+      })
+      await loadData()
+    } catch {
+      setResult({ type: 'error', msg: 'تعذر إعادة تشغيل الفحص الآلي' })
+    } finally { setRechecking(false) }
+  }
+
   async function checkLicense() {
     if (!data?.doctor?.licenseNumber) return
     setLicenseChecking(true)
@@ -172,8 +197,8 @@ export default function VerificationDetailPage() {
   const canDecide = data?.currentState === 'PENDING_HUMAN' || data?.currentState === 'ADMIN_REVIEW'
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-background" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
 
         {/* Header — رجوع دائماً متاح */}
@@ -187,13 +212,22 @@ export default function VerificationDetailPage() {
             <h1 className="text-xl font-bold text-white truncate">مراجعة طلب التحقق</h1>
             <span className="text-slate-500 text-sm font-mono shrink-0">{sessionId.slice(0, 8)}...</span>
           </div>
-          <a
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <button
+              type="button"
+              onClick={() => void handleRecheck()}
+              disabled={rechecking || loading}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-cyan-300 bg-cyan-500/10 border border-cyan-500/25 hover:bg-cyan-500/20 disabled:opacity-50 transition-all">
+              {rechecking ? 'جاري الفحص...' : '🔄 إعادة الفحص الآلي'}
+            </button>
+            <a
             href={`/api/admin/review-v2/report?sessionId=${sessionId}`}
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm text-amber-300 bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/20 transition-all">
             🖨️ تقرير PDF
           </a>
+          </div>
         </div>
 
         {(status === 'loading' || loading) && (
@@ -261,7 +295,7 @@ export default function VerificationDetailPage() {
                 <div key={n.id} className="rounded-xl p-3 bg-white/[0.03] border border-white/[0.06]">
                   <div className="flex justify-between text-xs text-slate-500 mb-1">
                     <span>{n.authorName}</span>
-                    <span>{new Date(n.createdAt).toLocaleString('ar-SA')}</span>
+                    <span>{new Date(n.createdAt).toLocaleString(dateLocale)}</span>
                   </div>
                   <p className="text-slate-300 text-sm whitespace-pre-wrap">{n.body}</p>
                 </div>
@@ -296,7 +330,7 @@ export default function VerificationDetailPage() {
               ['رقم الرخصة',   data.doctor?.licenseNumber],
               ['المدينة',      data.doctor?.city],
               ['البريد',       data.doctor?.email],
-              ['تاريخ التسجيل', data.doctor?.memberSince ? new Date(data.doctor.memberSince).toLocaleDateString('ar-SA') : '-'],
+              ['تاريخ التسجيل', data.doctor?.memberSince ? new Date(data.doctor.memberSince).toLocaleDateString(dateLocale) : '-'],
             ].map(([label, value]) => (
               <div key={label as string}>
                 <span className="text-slate-500">{label}: </span>
@@ -326,6 +360,95 @@ export default function VerificationDetailPage() {
                 </p>
               )}
             </div>
+          )}
+        </div>
+
+        {/* Provider Status + OCR Extraction Comparison */}
+        {data.providerStatus && (
+          <div className="flex flex-wrap gap-2 text-xs">
+            <span className={`px-2.5 py-1 rounded-lg border ${data.providerStatus.visionConfigured ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300' : 'bg-amber-500/10 border-amber-500/25 text-amber-300'}`}>
+              {data.providerStatus.visionConfigured ? '✅ Google Vision OCR مفعل' : '⚠️ Google Vision غير مضبوط'}
+            </span>
+            <span className={`px-2.5 py-1 rounded-lg border ${data.providerStatus.deepFaceConfigured ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300' : 'bg-amber-500/10 border-amber-500/25 text-amber-300'}`}>
+              {data.providerStatus.deepFaceConfigured ? '✅ DeepFace مفعل' : '⚠️ الوجه يعمل بمقارنة Sharp الأولية'}
+            </span>
+            <span className={`px-2.5 py-1 rounded-lg border ${data.providerStatus.saudiLicenseApiConfigured ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300' : 'bg-slate-500/10 border-slate-500/25 text-slate-400'}`}>
+              {data.providerStatus.saudiLicenseApiConfigured ? '✅ السجل السعودي متصل' : 'ℹ️ السجل السعودي يتطلب API رسمي'}
+            </span>
+          </div>
+        )}
+
+        <div className="rounded-2xl p-5" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.08)'}}>
+          <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
+            <h2 className="text-white font-semibold">🔍 قراءة الرخصة الآلية (OCR) ومطابقة البيانات</h2>
+            {data.ocrExtraction?.confidenceScore != null && (
+              <span className="text-xs px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/25 text-blue-300">
+                ثقة OCR: {data.ocrExtraction.confidenceScore}%
+              </span>
+            )}
+          </div>
+          {data.ocrExtraction ? (
+            <div className="space-y-3 text-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-xl p-3 bg-white/[0.02] border border-white/[0.06]">
+                  <p className="text-slate-500 text-xs mb-1">الاسم المستخرج مقابل المسجل</p>
+                  <p className="text-slate-200 font-medium">{data.ocrExtraction.extractedName ?? 'لم يُستخرج'}</p>
+                  <div className="flex items-center gap-2 mt-1 text-xs">
+                    <span className="text-slate-400">المسجل: {data.doctor?.name}</span>
+                    {data.ocrExtraction.nameMatchStatus && (
+                      <span className={`px-2 py-0.5 rounded ${
+                        data.ocrExtraction.nameMatchStatus === 'MATCHED' ? 'bg-emerald-500/15 text-emerald-300'
+                          : data.ocrExtraction.nameMatchStatus === 'PARTIAL' ? 'bg-amber-500/15 text-amber-300'
+                            : 'bg-red-500/15 text-red-300'
+                      }`}>
+                        {data.ocrExtraction.nameMatchStatus} ({data.ocrExtraction.nameMatchScore ?? 0}%)
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div className="rounded-xl p-3 bg-white/[0.02] border border-white/[0.06]">
+                  <p className="text-slate-500 text-xs mb-1">رقم الرخصة المستخرج مقابل المسجل</p>
+                  <p className="text-slate-200 font-mono font-medium">{data.ocrExtraction.licenseNumber ?? 'لم يُستخرج'}</p>
+                  <div className="flex items-center gap-2 mt-1 text-xs">
+                    <span className="text-slate-400 font-mono">المسجل: {data.doctor?.licenseNumber ?? '-'}</span>
+                    <span className={`px-2 py-0.5 rounded ${
+                      data.ocrExtraction.licenseMatch === 'MATCH' ? 'bg-emerald-500/15 text-emerald-300'
+                        : data.ocrExtraction.licenseMatch === 'MISMATCH' ? 'bg-red-500/15 text-red-300'
+                          : 'bg-slate-500/15 text-slate-400'
+                    }`}>
+                      {data.ocrExtraction.licenseMatch === 'MATCH' ? 'متطابق' : data.ocrExtraction.licenseMatch === 'MISMATCH' ? 'تعارض' : 'غير مؤكد'}
+                    </span>
+                  </div>
+                </div>
+                <div className="rounded-xl p-3 bg-white/[0.02] border border-white/[0.06]">
+                  <p className="text-slate-500 text-xs mb-1">التخصص المستخرج</p>
+                  <p className="text-slate-200">{data.ocrExtraction.specialty ?? 'غير محدد'}</p>
+                </div>
+                <div className="rounded-xl p-3 bg-white/[0.02] border border-white/[0.06]">
+                  <p className="text-slate-500 text-xs mb-1">تاريخ انتهاء الرخصة</p>
+                  <p className="text-slate-200">
+                    {data.ocrExtraction.expiryDate ? new Date(data.ocrExtraction.expiryDate).toLocaleDateString(dateLocale) : 'غير محدد'}
+                  </p>
+                </div>
+              </div>
+              {data.ocrExtraction.rawText && (
+                <div>
+                  <button type="button" onClick={() => setShowRawOcr((v) => !v)}
+                    className="text-xs text-blue-400 hover:underline">
+                    {showRawOcr ? 'إخفاء النص الكامل المستخرج' : 'عرض النص الكامل المستخرج (OCR Raw Text)'}
+                  </button>
+                  {showRawOcr && (
+                    <pre className="mt-2 p-3 rounded-xl bg-black/30 border border-white/10 text-xs text-slate-300 whitespace-pre-wrap max-h-48 overflow-y-auto">
+                      {data.ocrExtraction.rawText}
+                    </pre>
+                  )}
+                </div>
+              )}
+            </div>
+          ) : (
+            <p className="text-slate-400 text-xs">
+              لا توجد نتائج OCR محفوظة لهذه الجلسة بعد (قد يكون المستند بصيغة PDF أو مفتاح Vision غير مضبوط). استخدم زر «إعادة الفحص الآلي» أو راجع الصورة يدوياً أدناه.
+            </p>
           )}
         </div>
 
@@ -384,7 +507,32 @@ export default function VerificationDetailPage() {
                 <div className="text-slate-400 text-xs mt-1">اكتشاف الوجه</div>
               </div>
             </div>
-            <p className="text-slate-500 text-xs mt-2">الخدمة: {data.faceVerification.serviceUsed}</p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-slate-500 text-xs">الخدمة: {data.faceVerification.serviceUsed}</p>
+              <div className="flex gap-2">
+                {data.documents?.find((d: any) => d.docType === 'SELFIE')?.url && (
+                  <button type="button" onClick={() => {
+                    const doc = data.documents.find((d: any) => d.docType === 'SELFIE')
+                    if (doc) setPreview({ url: doc.url, mimeType: doc.mimeType, label: '🤳 صورة السيلفي' })
+                  }} className="px-2.5 py-1 rounded-lg text-xs bg-blue-500/10 border border-blue-500/25 text-blue-300 hover:bg-blue-500/20">
+                    عرض السيلفي
+                  </button>
+                )}
+                {data.documents?.find((d: any) => d.docType === 'ID_DOCUMENT')?.url && (
+                  <button type="button" onClick={() => {
+                    const doc = data.documents.find((d: any) => d.docType === 'ID_DOCUMENT')
+                    if (doc) setPreview({ url: doc.url, mimeType: doc.mimeType, label: '🪪 الهوية' })
+                  }} className="px-2.5 py-1 rounded-lg text-xs bg-blue-500/10 border border-blue-500/25 text-blue-300 hover:bg-blue-500/20">
+                    عرض الهوية
+                  </button>
+                )}
+              </div>
+            </div>
+            {data.faceVerification.serviceUsed !== 'deepface-railway' && (
+              <p className="text-amber-300 text-xs mt-2 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2">
+                ⚠️ تنبيه: النتيجة أعلاه ناتجة عن تشابه بصري أولي (Sharp fallback) وليست مطابقة بيومترية للوجه. قارن السيلفي بالهوية يدوياً قبل القبول.
+              </p>
+            )}
           </div>
         )}
 

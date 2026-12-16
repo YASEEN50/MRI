@@ -36,6 +36,21 @@ export async function GET(req: NextRequest) {
           phone: true,
           createdAt: true,
           user: { select: { email: true } },
+          credentials: { select: { id: true } },
+          verificationSessions: {
+            orderBy: { updatedAt: 'desc' },
+            take: 1,
+            select: {
+              id: true,
+              currentState: true,
+              score: {
+                select: { finalScore: true, riskLevel: true, ocrConfidence: true, faceMatchScore: true },
+              },
+              _count: {
+                select: { fraudChecks: { where: { isFlagged: true, isResolved: false } } },
+              },
+            },
+          },
         },
       }),
       prisma.doctorProfile.count({ where: pendingDoctorWhere }),
@@ -51,6 +66,20 @@ export async function GET(req: NextRequest) {
         city: d.city,
         phone: d.phone,
         email: d.user.email,
+        credentialsCount: d.credentials?.length ?? 0,
+        sessionId: d.verificationSessions?.[0]?.id ?? null,
+        sessionState: d.verificationSessions?.[0]?.currentState ?? null,
+        finalScore: d.verificationSessions?.[0]?.score?.finalScore != null
+          ? Number(d.verificationSessions[0].score.finalScore)
+          : null,
+        riskLevel: d.verificationSessions?.[0]?.score?.riskLevel ?? null,
+        ocrConfidence: d.verificationSessions?.[0]?.score?.ocrConfidence != null
+          ? Number(d.verificationSessions[0].score.ocrConfidence)
+          : null,
+        faceMatchScore: d.verificationSessions?.[0]?.score?.faceMatchScore != null
+          ? Number(d.verificationSessions[0].score.faceMatchScore)
+          : null,
+        fraudFlagsCount: d.verificationSessions?.[0]?._count?.fraudChecks ?? 0,
         createdAt: d.createdAt,
       })),
       { total, page, limit }

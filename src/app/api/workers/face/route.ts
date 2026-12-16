@@ -9,6 +9,7 @@ import { createHmac, randomUUID }    from 'crypto'
 import { requireEnv }                from '@/lib/env'
 import { safeSecretEquals }          from '@/lib/security/timing-safe'
 import { readBufferByKey }           from '@/lib/storage/production-storage'
+import { runFraudScoringForSession } from '@/lib/verification/fraud-pipeline'
 import {
   ensureLegacyHumanQueue,
   logVerificationPhase,
@@ -123,13 +124,18 @@ export async function POST(req: NextRequest) {
         },
       })
 
-      // تقدم session → PENDING_HUMAN (مراجعة بشرية)
+      // تعليم السيلفي والهوية كوثائق معالجة ليتم فحصهما في Fraud & Forensics
+      await (tx as any).verificationDocument.updateMany({
+        where: { id: { in: [job.selfieDocId, job.idDocId] } },
+        data: { isProcessed: true },
+      })
+      // الانتقال لمرحلة فحص الاحتيال قبل تسليمها للمراجعة البشرية
       await (tx as any).verificationSession.updateMany({
         where: {
           id: job.sessionId,
-          currentState: { in: ['FACE_SUBMITTED', 'SCORING', 'FRAUD_CHECK'] },
+          currentState: { in: ['FACE_SUBMITTED', 'SCORING'] },
         },
-        data: { currentState: 'PENDING_HUMAN' },
+        data: { currentState: 'FRAUD_CHECK' },
       })
 
       // Mark job complete

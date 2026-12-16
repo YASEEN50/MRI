@@ -8,6 +8,7 @@ import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role, ApprovalStatus, ActivityType } from '@prisma/client'
 import { z } from 'zod'
 import { requireEnv } from '@/lib/env'
+import { getVerificationProviderStatus, compareLicenseValues } from '@/lib/verification/pipeline-helpers'
 import {
   ensureLegacyHumanQueue,
   isHumanReviewSessionState,
@@ -193,6 +194,13 @@ export async function GET(req: NextRequest) {
             storageKey: true, isProcessed: true, isFlagged: true, flagReason: true,
             mimeType: true, fileSizeBytes: true, createdAt: true,
             forensicsScore: true, forensicsSignals: true,
+            ocrResult: {
+              select: {
+                extractedName: true, licenseNumber: true, specialty: true,
+                expiryDate: true, confidenceScore: true,
+                nameMatchScore: true, nameMatchStatus: true, rawText: true,
+              },
+            },
           },
           orderBy: { createdAt: 'asc' },
         },
@@ -323,6 +331,26 @@ export async function GET(req: NextRequest) {
 
       faceVerification: session.faceVerifications?.[0] ?? null,
 
+      providerStatus: getVerificationProviderStatus(),
+      ocrExtraction: (() => {
+        const ocrDoc = session.documents.find((d: any) => d.docType === 'LICENSE' && d.ocrResult)
+          ?? session.documents.find((d: any) => d.ocrResult)
+        if (!ocrDoc?.ocrResult) return null
+        const o = ocrDoc.ocrResult
+        return {
+          documentId: ocrDoc.id,
+          docType: ocrDoc.docType,
+          extractedName: o.extractedName ?? null,
+          licenseNumber: o.licenseNumber ?? null,
+          licenseMatch: compareLicenseValues(session.doctor?.licenseNumber, o.licenseNumber),
+          specialty: o.specialty ?? null,
+          expiryDate: o.expiryDate ?? null,
+          confidenceScore: o.confidenceScore != null ? Number(o.confidenceScore) : null,
+          nameMatchScore: o.nameMatchScore != null ? Number(o.nameMatchScore) : null,
+          nameMatchStatus: o.nameMatchStatus ?? null,
+          rawText: o.rawText ? String(o.rawText).slice(0, 2000) : null,
+        }
+      })(),
       documents: session.documents.map((d: any) => ({
         id:          d.id,
         docType:     d.docType,

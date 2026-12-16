@@ -6,6 +6,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useSession }  from 'next-auth/react'
 import { useRouter }   from 'next/navigation'
 import Navbar          from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import Link            from 'next/link'
 
 const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
@@ -36,6 +37,7 @@ interface FraudEvent {
 export default function FraudEventsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const { locale, dir, dateLocale } = useAppLocale()
 
   const [events,   setEvents]   = useState<FraudEvent[]>([])
   const [stats,    setStats]    = useState<{ type: string; count: number }[]>([])
@@ -92,8 +94,8 @@ export default function FraudEventsPage() {
   }, {})
 
   return (
-    <div className="min-h-screen" style={{ background: '#080c14' }} dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen" style={{ background: '#080c14' }} dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-6xl mx-auto px-4 py-8">
 
         {/* Header */}
@@ -196,7 +198,7 @@ export default function FraudEventsPage() {
                               🔍 فتح الجلسة
                             </Link>
                           )}
-                          <span>{new Date(ev.createdAt).toLocaleString('ar-SA')}</span>
+                          <span>{new Date(ev.createdAt).toLocaleString(dateLocale)}</span>
                         </div>
 
                         {/* Metadata */}

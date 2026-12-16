@@ -7,6 +7,7 @@ import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface DoctorDetail {
   id: string
@@ -25,6 +26,7 @@ interface DoctorDetail {
 }
 
 interface DoctorDocuments {
+  sessionId?: string | null
   license: { url: string | null; mimeType: string | null } | null
   credentials: Array<{
     id: string
@@ -62,6 +64,7 @@ export default function DoctorVerifyPage() {
   const router = useRouter()
   const params = useParams()
   const doctorId = params.id as string
+  const { locale, dir } = useAppLocale()
 
   const [doctor, setDoctor] = useState<DoctorDetail | null>(null)
   const [documents, setDocuments] = useState<DoctorDocuments | null>(null)
@@ -134,7 +137,7 @@ export default function DoctorVerifyPage() {
   )
 
   if (done) return (
-    <div className="min-h-screen bg-background flex items-center justify-center" dir="rtl">
+    <div className="min-h-screen bg-background flex items-center justify-center" dir={dir}>
       <div className="text-center">
         <div className="text-6xl mb-4">{done === 'approved' ? '✅' : '❌'}</div>
         <h2 className="text-2xl font-bold text-white mb-2">
@@ -155,8 +158,8 @@ export default function DoctorVerifyPage() {
   )
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-background" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
 
         {/* Header */}
@@ -169,6 +172,15 @@ export default function DoctorVerifyPage() {
           </div>
         </div>
 
+        {documents?.sessionId && (
+          <div className="mb-5 rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-emerald-200 text-sm">🛡️ تتوفر نتائج OCR ومقارنة الوجه ودرجة المخاطرة لهذا الطبيب في نظام التحقق v2.</p>
+            <Link href={`/admin/verification-v2/${documents.sessionId}`}
+              className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all">
+              فتح ملف التحقق الكامل (v2) →
+            </Link>
+          </div>
+        )}
         <div className="space-y-5">
           {/* Basic Info */}
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">

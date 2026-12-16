@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import Navbar from '@/components/common/Navbar'
 import AdminDocumentModal from '@/components/admin/AdminDocumentModal'
 
@@ -45,6 +46,7 @@ interface SuspiciousDoc {
 export default function SuspiciousDocumentsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const { locale, dir, dateLocale } = useAppLocale()
 
   const [docs,    setDocs]    = useState<SuspiciousDoc[]>([])
   const [total,   setTotal]   = useState(0)
@@ -80,8 +82,8 @@ export default function SuspiciousDocumentsPage() {
   useEffect(() => { load() }, [load])
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-background" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-5xl mx-auto px-4 py-8 space-y-6">
 
         <div className="flex items-center justify-between mt-2 flex-wrap gap-3">
@@ -153,7 +155,7 @@ export default function SuspiciousDocumentsPage() {
                           {doc.specialization && ` · ${doc.specialization}`}
                         </p>
                         <p className="text-slate-600 text-xs mt-1">
-                          {new Date(doc.createdAt).toLocaleString('ar-SA')} · {doc.sizeKb} KB · {doc.mimeType}
+                          {new Date(doc.createdAt).toLocaleString(dateLocale)} · {doc.sizeKb} KB · {doc.mimeType}
                         </p>
                       </div>
                     </div>

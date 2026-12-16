@@ -15,7 +15,14 @@ interface PendingDoctor {
   licenseNumber: string
   credentialsCount: number
   city?: string
-  country: string
+  country?: string
+  sessionId?: string | null
+  sessionState?: string | null
+  finalScore?: number | null
+  riskLevel?: 'HIGH' | 'MEDIUM' | 'LOW' | null
+  ocrConfidence?: number | null
+  faceMatchScore?: number | null
+  fraudFlagsCount?: number
 }
 
 interface PendingFacility {
@@ -75,7 +82,20 @@ export default function AdminVerificationPage() {
   return (
     <DashboardShell className="min-h-screen bg-background">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-        <h1 className="text-2xl font-bold text-white mb-8">{td('verification')}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <h1 className="text-2xl font-bold text-white">{td('verification')}</h1>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/admin/verification-v2" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition-all">
+              🛡️ {ta('advanced_verification')}
+            </Link>
+            <Link href="/admin/suspicious-documents" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-500/10 border border-red-500/25 text-red-300 hover:bg-red-500/20 transition-all">
+              🔬 المستندات المشبوهة
+            </Link>
+            <Link href="/admin/verification-stats" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white transition-all">
+              📊 إحصائيات التحقق
+            </Link>
+          </div>
+        </div>
 
         {/* Tabs */}
         <div className="flex gap-2 mb-8 p-1 bg-white/5 rounded-xl w-fit">
@@ -106,6 +126,12 @@ export default function AdminVerificationPage() {
                     {d.city && <p className="text-slate-500 text-xs">📍 {d.city}, {d.country}</p>}
                   </div>
                   <div className="flex gap-2 flex-shrink-0 flex-wrap justify-end">
+                    {d.sessionId && (
+                      <Link href={`/admin/verification-v2/${d.sessionId}`}
+                        className="px-4 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 rounded-xl text-sm font-medium transition-all">
+                        🔍 فحص AI الكامل
+                      </Link>
+                    )}
                     <Link href={`/admin/doctors/${d.id}/verify`}
                       className="px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 text-blue-400 rounded-xl text-sm font-medium transition-all">
                       {ta('documents')}

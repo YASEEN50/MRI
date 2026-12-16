@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface QueueItem {
   queueId:             string
@@ -48,6 +49,7 @@ function PriorityBadge({ priority }: { priority: number }) {
 export default function AdminVerificationPage() {
   const { data: session, status } = useSession()
   const router  = useRouter()
+  const { locale, dir, dateLocale } = useAppLocale()
   const [items,     setItems]     = useState<QueueItem[]>([])
   const [total,     setTotal]     = useState(0)
   const [page,      setPage]      = useState(1)
@@ -82,8 +84,8 @@ export default function AdminVerificationPage() {
   }, [session, status, router, fetchData, fetchStats])
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         {/* Header */}
@@ -158,7 +160,7 @@ export default function AdminVerificationPage() {
                     <td className="px-4 py-3"><ConfidenceBadge value={item.certificate?.aiConfidence ?? null} /></td>
                     <td className="px-4 py-3"><ConfidenceBadge value={item.faceMatchConfidence} /></td>
                     <td className="px-4 py-3 text-slate-400 text-xs">
-                      {new Date(item.createdAt).toLocaleDateString('ar-SA')}
+                      {new Date(item.createdAt).toLocaleDateString(dateLocale)}
                     </td>
                     <td className="px-4 py-3">
                       <Link href={`/admin/verification-v2/${item.sessionId ?? item.verificationId}`}

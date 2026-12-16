@@ -7,7 +7,7 @@ import { prisma, db } from '@/lib/prisma'
 import { fromAppError, serverError } from '@/lib/api-response'
 import { validateFileBuffer } from '@/lib/verification/file-validator'
 import { collectIntelligence } from '@/lib/fraud-intelligence'
-import { requireEnv } from '@/lib/env'
+import { ensureLegacyHumanQueue } from '@/lib/verification/lifecycle'
 import {
   DOC_TYPES,
   DEGREE_TYPES,
@@ -196,23 +196,37 @@ const UPLOAD_DOC_TYPES = [DOC_TYPES.CREDENTIAL, DOC_TYPES.DATAFLOW, DOC_TYPES.ID
           },
         })
 
-        const appUrl = process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
-        fetch(`${appUrl}/api/workers/face`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-worker-secret': requireEnv('WORKER_SECRET'),
-          },
-          body: JSON.stringify({
-            jobId,
-            sessionId: session.id,
-            doctorId: doctor.id,
-            selfieDocId: document.id,
-            idDocId: idDoc.id,
-            selfieKey: storageKey,
-            idKey: idDoc.storageKey,
-          }),
-        }).catch(err => console.error('[upload-document] face worker failed:', err))
+        const workerSecret = process.env.WORKER_SECRET
+        if (workerSecret) {
+          const appUrl = process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
+          fetch(`${appUrl}/api/workers/face`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-worker-secret': workerSecret,
+            },
+            body: JSON.stringify({
+              jobId,
+              sessionId: session.id,
+              doctorId: doctor.id,
+              selfieDocId: document.id,
+              idDocId: idDoc.id,
+              selfieKey: storageKey,
+              idKey: idDoc.storageKey,
+            }),
+          }).catch(err => console.error('[upload-document] face worker failed:', err))
+        } else {
+          console.warn('[upload-document] WORKER_SECRET missing — advancing to PENDING_HUMAN')
+          await db.verificationDocument.updateMany({
+            where: { id: { in: [document.id, idDoc.id] } },
+            data: { isProcessed: true },
+          }).catch(() => {})
+          await db.verificationSession.update({
+            where: { id: session.id },
+            data: { currentState: 'PENDING_HUMAN', updatedAt: new Date() },
+          })
+          await ensureLegacyHumanQueue(doctor.id, { notify: true }).catch(() => {})
+        }
       }
     }
 

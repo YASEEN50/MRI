@@ -10,7 +10,7 @@ import { fromAppError, serverError } from '@/lib/api-response'
 import { validateFileBuffer }        from '@/lib/verification/file-validator'
 import { Role }                      from '@prisma/client'
 import { randomUUID, createHash }    from 'crypto'
-import { requireEnv }                from '@/lib/env'
+import { ensureLegacyHumanQueue }    from '@/lib/verification/lifecycle'
 import {
   productionStorageBlockedMessage,
   saveBufferByKey,
@@ -128,24 +128,37 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    // Trigger face worker (fire and forget)
-    const appUrl = process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
-    fetch(`${appUrl}/api/workers/face`, {
-      method:  'POST',
-      headers: {
-        'Content-Type':    'application/json',
-        'x-worker-secret': requireEnv('WORKER_SECRET'),
-      },
-      body: JSON.stringify({
-        jobId,
-        sessionId:   session.id,
-        doctorId:    doctor.id,
-        selfieDocId: selfieDoc.id,
-        idDocId:     idDoc.id,
-        selfieKey,
-        idKey,
-      }),
-    }).catch(err => console.error('[upload-face-v2] Worker trigger failed:', err))
+    const workerSecret = process.env.WORKER_SECRET
+    if (workerSecret) {
+      const appUrl = process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
+      fetch(`${appUrl}/api/workers/face`, {
+        method:  'POST',
+        headers: {
+          'Content-Type':    'application/json',
+          'x-worker-secret': workerSecret,
+        },
+        body: JSON.stringify({
+          jobId,
+          sessionId:   session.id,
+          doctorId:    doctor.id,
+          selfieDocId: selfieDoc.id,
+          idDocId:     idDoc.id,
+          selfieKey,
+          idKey,
+        }),
+      }).catch(err => console.error('[upload-face-v2] Worker trigger failed:', err))
+    } else {
+      console.warn('[upload-face-v2] WORKER_SECRET missing — advancing to PENDING_HUMAN')
+      await db.verificationDocument.updateMany({
+        where: { id: { in: [selfieDoc.id, idDoc.id] } },
+        data: { isProcessed: true },
+      }).catch(() => {})
+      await db.verificationSession.update({
+        where: { id: session.id },
+        data: { currentState: 'PENDING_HUMAN', updatedAt: new Date() },
+      })
+      await ensureLegacyHumanQueue(doctor.id, { notify: true }).catch(() => {})
+    }
 
     // Intelligence (background)
     collectIntelligence(
