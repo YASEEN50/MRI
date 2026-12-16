@@ -36,6 +36,7 @@ export async function GET(
         name: facility.name,
         type: facility.type,
         licenseNumber: facility.licenseNumber,
+        licenseExpiryDate: facility.licenseExpiryDate,
         city: facility.city,
         address: facility.address,
         phone: facility.phone,

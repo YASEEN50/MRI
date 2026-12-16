@@ -32,6 +32,7 @@ export default function FacilityOnboardingPage() {
     city: '',
     address: '',
     licenseNumber: '',
+    licenseExpiryDate: '',
     description: '',
   })
 
@@ -107,11 +108,19 @@ export default function FacilityOnboardingPage() {
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/50" />
           </div>
 
-          <div>
-            <label className="block text-sm text-slate-300 mb-2">رقم الترخيص <span className="text-red-400">*</span></label>
-            <input name="licenseNumber" value={form.licenseNumber} onChange={handleChange}
-              placeholder="رقم ترخيص المنشأة" dir="ltr"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/50" />
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-sm text-slate-300 mb-2">رقم الترخيص <span className="text-red-400">*</span></label>
+              <input name="licenseNumber" value={form.licenseNumber} onChange={handleChange}
+                placeholder="رقم ترخيص المنشأة" dir="ltr"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/50" />
+            </div>
+            <div>
+              <label className="block text-sm text-slate-300 mb-2">تاريخ انتهاء الترخيص</label>
+              <input type="date" name="licenseExpiryDate" value={form.licenseExpiryDate} onChange={handleChange}
+                dir="ltr"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/50" />
+            </div>
           </div>
 
           <CountryCitySelect

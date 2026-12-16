@@ -6,7 +6,8 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 
 interface ReviewFormProps {
-  doctorId: string
+  doctorId?: string
+  facilityId?: string
   appointmentId?: string
   instantConsultId?: string
   onSuccess?: () => void
@@ -14,6 +15,7 @@ interface ReviewFormProps {
 
 export default function ReviewForm({
   doctorId,
+  facilityId,
   appointmentId,
   instantConsultId,
   onSuccess,
@@ -46,7 +48,7 @@ export default function ReviewForm({
     try {
       const payload = instantConsultId
         ? { doctorId, instantConsultId, rating, comment }
-        : { doctorId, appointmentId, rating, comment }
+        : { ...(doctorId ? { doctorId } : {}), ...(facilityId ? { facilityId } : {}), appointmentId, rating, comment }
 
       const res = await fetch('/api/reviews', {
         method: 'POST',

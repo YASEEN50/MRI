@@ -1,6 +1,7 @@
 // src/app/facilities/[id]/page.tsx
 import { notFound } from 'next/navigation'
-import { getLocale } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { getLocaleMeta } from '@/i18n/locales'
 import Navbar from '@/components/common/Navbar'
 import AppointmentForm from '@/components/appointments/AppointmentForm'
 import Link from 'next/link'
@@ -27,7 +28,11 @@ const STAR = (filled: boolean) => (
 
 export default async function FacilityPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const locale  = await getLocale() as 'ar' | 'en'
+  const rawLocale = await getLocale()
+  const meta = getLocaleMeta(rawLocale)
+  const locale = meta.code
+  const tFac = await getTranslations('facilities')
+  const tDays = await getTranslations('dashboard.days')
 
   const facility = await prisma.facilityProfile.findFirst({
     where: { id, deletedAt: null, approvalStatus: 'APPROVED' },
@@ -93,7 +98,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
   }
 
   return (
-    <div className="min-h-screen" style={{background:'#080c14'}} dir="rtl">
+    <div className="min-h-screen" style={{background:'#080c14'}} dir={meta.dir}>
       <Navbar locale={locale} />
 
       {/* Hero */}
@@ -132,7 +137,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="text-xs px-3 py-1 rounded-full font-medium"
                   style={{background:`${typeInfo.color}20`,color:typeInfo.color,border:`1px solid ${typeInfo.color}35`}}>
-                  {typeInfo.icon} {typeInfo.label}
+                  {typeInfo.icon} {tFac(`types.${facility.type}` as 'types.CLINIC')}
                 </span>
                 <span className="text-xs px-2.5 py-1 rounded-full"
                   style={{background:'rgba(16,185,129,0.15)',color:'#34d399',border:'1px solid rgba(16,185,129,0.3)'}}>
@@ -213,7 +218,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   {facility.availability.map((a: any) => (
                     <div key={a.id} className="rounded-xl p-3 text-center"
                       style={{background:'rgba(59,130,246,0.08)',border:'1px solid rgba(59,130,246,0.15)'}}>
-                      <p className="text-white text-sm font-medium mb-1">{DAY_LABELS[a.dayOfWeek]}</p>
+                      <p className="text-white text-sm font-medium mb-1">{tDays(a.dayOfWeek)}</p>
                       <p className="text-xs" style={{color:'#60a5fa'}}>{a.startTime} - {a.endTime}</p>
                     </div>
                   ))}
@@ -242,7 +247,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                             د. {s.doctor.firstName} {s.doctor.lastName} · {s.doctor.specialization}
                           </p>
                           <p className="text-slate-500 text-xs">
-                            {ON_CALL_SHIFT_LABELS[s.shiftType]?.ar ?? s.shiftType}
+                            {(locale === 'ar' ? ON_CALL_SHIFT_LABELS[s.shiftType]?.ar : ON_CALL_SHIFT_LABELS[s.shiftType]?.en) ?? s.shiftType}
                           </p>
                         </div>
                         <Link href={`/doctors/${s.doctorId}`}
@@ -360,7 +365,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                           </div>
                           {r.comment && <p className="text-slate-300 text-sm mt-1">{r.comment}</p>}
                           <p className="text-slate-600 text-xs mt-1.5">
-                            {new Date(r.createdAt).toLocaleDateString('ar-SA')}
+                            {new Date(r.createdAt).toLocaleDateString(meta.dateLocale)}
                           </p>
                         </div>
                       </div>

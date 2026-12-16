@@ -18,6 +18,7 @@ interface FacilityDetail {
   name: string
   type: string
   licenseNumber: string
+  licenseExpiryDate?: string | null
   city: string
   address: string
   phone?: string
@@ -168,6 +169,7 @@ export default function FacilityVerifyPage() {
                 { label: 'الاسم', value: facility.name },
                 { label: 'النوع', value: TYPE_LABELS[facility.type] ?? facility.type },
                 { label: 'رقم الترخيص', value: facility.licenseNumber },
+                { label: 'انتهاء الترخيص', value: facility.licenseExpiryDate ? new Date(facility.licenseExpiryDate).toLocaleDateString('ar-SA') : '—' },
                 { label: 'المدينة', value: facility.city },
                 { label: 'العنوان', value: facility.address },
                 { label: 'الهاتف', value: facility.phone ?? '—' },

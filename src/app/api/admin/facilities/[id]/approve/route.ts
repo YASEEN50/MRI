@@ -25,7 +25,7 @@ export async function POST(
 
     const { action, notes } = parsed.data
 
-    await prisma.facilityProfile.update({
+    const facility = await prisma.facilityProfile.update({
       where: { id },
       data: {
         approvalStatus: action === 'approve' ? ApprovalStatus.APPROVED : ApprovalStatus.REJECTED,
@@ -34,7 +34,26 @@ export async function POST(
         approvalNotes: notes ?? null,
         updatedAt: new Date(),
       },
+      select: { userId: true, name: true },
     })
+
+    await prisma.notification
+      .create({
+        data: {
+          userId: facility.userId,
+          title:
+            action === 'approve'
+              ? '🎉 تمت الموافقة على منشأتك'
+              : '❌ تم رفض طلب المنشأة',
+          body:
+            action === 'approve'
+              ? `تهانينا! تم اعتماد منشأة "${facility.name}". يمكنك الآن ضبط أوقات العمل والأقسام وإدارة الأطباء.`
+              : `تم رفض طلب اعتماد منشأة "${facility.name}".${notes ? ' السبب: ' + notes : ''}`,
+          type: action === 'approve' ? 'FACILITY_APPROVED' : 'FACILITY_REJECTED',
+          data: { facilityId: id, notes: notes ?? null },
+        },
+      })
+      .catch(() => {})
 
     return ok({ message: action === 'approve' ? 'تمت الموافقة بنجاح' : 'تم رفض الطلب' })
   } catch (err) {

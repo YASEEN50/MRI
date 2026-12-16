@@ -45,19 +45,36 @@ export async function notifyReviewReceived(reviewId: string) {
     where: { id: reviewId },
     include: {
       doctor: { select: { userId: true, firstName: true, lastName: true } },
+      facility: { select: { userId: true, name: true } },
       client: { select: { email: true } },
     },
   })
-  if (!review?.doctor?.userId) return
+  if (!review) return
 
   const clientLabel = review.client?.email ?? 'مريض'
-  await createNotification(
-    review.doctor.userId,
-    '⭐ تقييم جديد',
-    `${clientLabel} قيّمك ${review.rating}/5.`,
-    'REVIEW_RECEIVED',
-    { reviewId, rating: review.rating, appointmentId: review.appointmentId, instantConsultId: review.instantConsultId },
-  )
+  const payload = {
+    reviewId,
+    rating: review.rating,
+    appointmentId: review.appointmentId,
+    instantConsultId: review.instantConsultId,
+  }
+  if (review.doctor?.userId) {
+    await createNotification(
+      review.doctor.userId,
+      '⭐ تقييم جديد',
+      `${clientLabel} قيّمك ${review.rating}/5.`,
+      'REVIEW_RECEIVED',
+      payload,
+    )
+  } else if (review.facility?.userId) {
+    await createNotification(
+      review.facility.userId,
+      '⭐ تقييم جديد للمنشأة',
+      `${clientLabel} قيّم منشأة ${review.facility.name} بـ ${review.rating}/5.`,
+      'REVIEW_RECEIVED',
+      payload,
+    )
+  }
 }
 
 /** Prompt client to rate after instant consult completes */

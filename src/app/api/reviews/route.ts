@@ -6,15 +6,19 @@ import { Role } from '@prisma/client'
 import { requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ok, created, fromAppError, serverError } from '@/lib/api-response'
 import { createDoctorReview } from '@/lib/reviews/create-review'
+import { createFacilityReview } from '@/lib/reviews/create-facility-review'
 import { createInstantConsultReview } from '@/lib/reviews/create-instant-consult-review'
 import { rateLimitReviews, rateLimitResponse } from '@/lib/upstash-rate-limit'
 import { z } from 'zod'
 
 const AppointmentReviewSchema = z.object({
-  doctorId:      z.string().uuid(),
+  doctorId:      z.string().uuid().optional(),
+  facilityId:    z.string().uuid().optional(),
   appointmentId: z.string().uuid(),
   rating:        z.number().int().min(1).max(5),
   comment:       z.string().max(1000).optional(),
+}).refine((v) => Boolean(v.doctorId || v.facilityId), {
+  message: 'يجب تحديد الطبيب أو المنشأة',
 })
 
 const InstantConsultReviewSchema = z.object({
@@ -45,13 +49,21 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
 
     const result = 'appointmentId' in parsed.data
-      ? await createDoctorReview({
-          clientUserId:  auth.context.userId,
-          doctorId:      parsed.data.doctorId,
-          appointmentId: parsed.data.appointmentId,
-          rating:        parsed.data.rating,
-          comment:       parsed.data.comment,
-        })
+      ? parsed.data.doctorId
+        ? await createDoctorReview({
+            clientUserId:  auth.context.userId,
+            doctorId:      parsed.data.doctorId,
+            appointmentId: parsed.data.appointmentId,
+            rating:        parsed.data.rating,
+            comment:       parsed.data.comment,
+          })
+        : await createFacilityReview({
+            clientUserId:  auth.context.userId,
+            facilityId:    parsed.data.facilityId!,
+            appointmentId: parsed.data.appointmentId,
+            rating:        parsed.data.rating,
+            comment:       parsed.data.comment,
+          })
       : await createInstantConsultReview({
           clientUserId:     auth.context.userId,
           doctorId:         parsed.data.doctorId,

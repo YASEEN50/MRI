@@ -15,6 +15,7 @@ const Schema = z.object({
   country:       z.string().length(2).optional().default('SA'),
   address:       z.string().optional(),
   description:   z.string().optional(),
+  licenseExpiryDate: z.string().optional(),
 })
 
 export async function POST(req: NextRequest) {
@@ -55,6 +56,7 @@ export async function POST(req: NextRequest) {
         country:       data.country,
         address:       data.address ?? '',
         description:   data.description,
+        licenseExpiryDate: data.licenseExpiryDate ? new Date(data.licenseExpiryDate) : null,
       },
       create: {
         userId,
@@ -68,6 +70,7 @@ export async function POST(req: NextRequest) {
         description:    data.description,
         approvalStatus: ApprovalStatus.PENDING,
         country:        data.country,
+        licenseExpiryDate: data.licenseExpiryDate ? new Date(data.licenseExpiryDate) : null,
       },
     })
 

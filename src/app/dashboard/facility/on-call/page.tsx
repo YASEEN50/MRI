@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import { ON_CALL_SHIFT_LABELS } from '@/lib/facility/department-catalog'
 
 interface Department {
@@ -28,6 +29,7 @@ interface Shift {
   startsAt: string
   endsAt: string
   shiftType: string
+  isPublished: boolean
   isActiveNow: boolean
   notes: string | null
 }
@@ -43,6 +45,8 @@ export default function FacilityOnCallPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const tf = useTranslations('dashboard.facility')
+  const { locale, dateLocale } = useAppLocale()
+  const isAr = locale === 'ar'
   const [departments, setDepartments] = useState<Department[]>([])
   const [departmentDoctors, setDepartmentDoctors] = useState<DeptDoctor[]>([])
   const [shifts, setShifts] = useState<Shift[]>([])
@@ -143,6 +147,15 @@ export default function FacilityOnCallPage() {
     } finally {
       setSaving(false)
     }
+  }
+
+  async function togglePublish(id: string, isPublished: boolean) {
+    await fetch(`/api/facility/on-call/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ isPublished: !isPublished }),
+    })
+    await load()
   }
 
   async function removeShift(id: string) {
@@ -263,7 +276,7 @@ export default function FacilityOnCallPage() {
                             : 'border-white/10 text-slate-400'
                         }`}
                       >
-                        {ON_CALL_SHIFT_LABELS[t]?.ar ?? t}
+                        {(isAr ? ON_CALL_SHIFT_LABELS[t]?.ar : ON_CALL_SHIFT_LABELS[t]?.en) ?? t}
                       </button>
                     ))}
                   </div>
@@ -313,16 +326,29 @@ export default function FacilityOnCallPage() {
                         <p className="text-slate-500 text-xs mt-1">{s.doctor.specialization}</p>
                         <p className="text-slate-400 text-xs mt-1" dir="ltr">{formatRange(s.startsAt, s.endsAt)}</p>
                         <p className="text-slate-500 text-xs">
-                          {ON_CALL_SHIFT_LABELS[s.shiftType]?.ar ?? s.shiftType}
+                          {(isAr ? ON_CALL_SHIFT_LABELS[s.shiftType]?.ar : ON_CALL_SHIFT_LABELS[s.shiftType]?.en) ?? s.shiftType}
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => void removeShift(s.id)}
-                        className="text-red-400 text-xs hover:underline flex-shrink-0"
-                      >
-                        {tf('on_call_delete')}
-                      </button>
+                      <div className="flex items-center gap-2 flex-shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => void togglePublish(s.id, s.isPublished)}
+                          className={`px-2.5 py-1 rounded-lg text-xs border ${
+                            s.isPublished
+                              ? 'border-teal-500/30 text-teal-300 bg-teal-500/10'
+                              : 'border-white/10 text-slate-400 bg-white/5'
+                          }`}
+                        >
+                          {s.isPublished ? tf('on_call_published') : tf('on_call_draft')}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void removeShift(s.id)}
+                          className="text-red-400 text-xs hover:underline"
+                        >
+                          {tf('on_call_delete')}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}

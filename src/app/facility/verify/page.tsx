@@ -14,6 +14,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import Navbar from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 
 
@@ -78,6 +79,7 @@ function FileDrop({
 export default function FacilityVerifyPage() {
   const { session, isLoading } = useRequireAuth({ roles: [Role.FACILITY], onRoleMismatch: '/' })
   const router = useRouter()
+  const { locale, dir } = useAppLocale()
 
   const [step, setStep] = useState<Step>('ownership')
 
@@ -97,7 +99,7 @@ export default function FacilityVerifyPage() {
   useEffect(() => {
     if (isLoading || !session?.user) return
     if (session.user.approvalStatus === 'APPROVED') {
-      router.push('/dashboard/facility/doctors')
+      router.push('/dashboard/facility/overview')
     }
   }, [isLoading, session, router])
 

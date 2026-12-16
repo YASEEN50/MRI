@@ -87,7 +87,7 @@ export function notificationActionPath(
   }
 
   if (type === 'REVIEW_RECEIVED') {
-    return '/dashboard/doctor/schedule'
+    return role === 'FACILITY' ? '/dashboard/facility/reviews' : '/dashboard/doctor/schedule'
   }
 
   if (
@@ -135,12 +135,16 @@ export function notificationActionPath(
   }
 
   if (type === 'DOCTOR_REJECTED' || type === 'AI_REJECTED' || type === 'REJECTED') {
-    if (role === 'FACILITY') return '/dashboard/facility/pending'
+    if (role === 'FACILITY') return '/facility/pending'
     return '/doctor/pending'
   }
 
+  if (type === 'FACILITY_APPROVED') {
+    return '/dashboard/facility/overview'
+  }
+
   if (type === 'FACILITY_REJECTED') {
-    return '/dashboard/facility/pending'
+    return '/facility/pending'
   }
 
   if (type === 'ACCOUNT_SUSPENDED') {

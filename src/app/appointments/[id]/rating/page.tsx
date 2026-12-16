@@ -11,7 +11,9 @@ interface AppointmentDetail {
   id: string
   status: string
   doctorId: string | null
+  facilityId: string | null
   doctor: string | null
+  facility: string | null
   canReview: boolean
   hasReview: boolean
 }
@@ -44,7 +46,7 @@ export default function AppointmentRatingPage() {
         return
       }
       if (!apt.canReview) {
-        setError('يمكن التقييم فقط للمواعيد المكتملة مع طبيب')
+        setError('يمكن التقييم فقط للمواعيد المكتملة')
       }
     } catch {
       setError('حدث خطأ في تحميل الموعد')
@@ -77,8 +79,8 @@ export default function AppointmentRatingPage() {
         <div className="text-center mb-8">
           <div className="text-4xl mb-3">⭐</div>
           <h1 className="text-2xl font-bold text-white">تقييم الموعد</h1>
-          {appointment?.doctor && (
-            <p className="text-slate-300 text-sm mt-2">{appointment.doctor}</p>
+          {(appointment?.doctor || appointment?.facility) && (
+            <p className="text-slate-300 text-sm mt-2">{appointment.doctor ?? appointment.facility}</p>
           )}
           <p className="text-slate-400 text-sm mt-1">شاركنا تجربتك لمساعدة الآخرين</p>
         </div>
@@ -94,9 +96,10 @@ export default function AppointmentRatingPage() {
                 ← العودة للمواعيد
               </Link>
             </div>
-          ) : appointment?.canReview && appointment.doctorId ? (
+          ) : appointment?.canReview && (appointment.doctorId || appointment.facilityId) ? (
             <ReviewForm
-              doctorId={appointment.doctorId}
+              doctorId={appointment.doctorId ?? undefined}
+              facilityId={appointment.facilityId ?? undefined}
               appointmentId={appointmentId}
               onSuccess={() => router.push('/dashboard/client/appointments')}
             />

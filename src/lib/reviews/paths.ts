@@ -11,9 +11,10 @@ export function instantConsultRatingPath(instantConsultId: string): string {
 export function isReviewPending(apt: {
   status: string
   doctorId?: string | null
+  facilityId?: string | null
   hasReview?: boolean
 }): boolean {
-  return apt.status === 'COMPLETED' && !!apt.doctorId && !apt.hasReview
+  return apt.status === 'COMPLETED' && !!(apt.doctorId || apt.facilityId) && !apt.hasReview
 }
 
 export function isInstantConsultReviewPending(consult: {

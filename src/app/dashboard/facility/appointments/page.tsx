@@ -5,21 +5,21 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
-import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppointments, type Appointment } from '@/hooks/useAppointments'
+import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface FacilityDoctor {
   doctorId: string
-  doctor: { firstName: string; lastName: string; specialization: string }
+  doctor: { firstName: string; lastName: string }
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  PENDING:   'bg-amber-500/10 text-amber-400 border-amber-500/20',
+  PENDING: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
   CONFIRMED: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
   COMPLETED: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
   CANCELLED: 'bg-red-500/10 text-red-400 border-red-500/20',
-  NO_SHOW:   'bg-slate-500/10 text-slate-400 border-slate-500/20',
+  NO_SHOW: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
 }
 
 const FILTERS = ['all', 'PENDING', 'CONFIRMED', 'COMPLETED', 'CANCELLED', 'NO_SHOW'] as const
@@ -34,7 +34,15 @@ export default function FacilityAppointmentsPage() {
 
   const [activeFilter, setActiveFilter] = useState<string>('all')
   const [doctorFilter, setDoctorFilter] = useState('')
+  const [fromDate, setFromDate] = useState('')
+  const [toDate, setToDate] = useState('')
   const [doctors, setDoctors] = useState<FacilityDoctor[]>([])
+  const [modalAction, setModalAction] = useState<{
+    type: 'complete' | 'cancel'
+    appointmentId: string
+  } | null>(null)
+  const [modalText, setModalText] = useState('')
+  const [submittingModal, setSubmittingModal] = useState(false)
 
   const {
     appointments,
@@ -49,11 +57,19 @@ export default function FacilityAppointmentsPage() {
     limit: 50,
     ...(activeFilter !== 'all' ? { status: activeFilter } : {}),
     ...(doctorFilter ? { doctorId: doctorFilter } : {}),
+    ...(fromDate ? { fromDate } : {}),
+    ...(toDate ? { toDate } : {}),
   })
 
   useEffect(() => {
-    if (status === 'unauthenticated') { router.push('/login'); return }
-    if (session && session.user.role !== 'FACILITY') { router.push('/unauthorized'); return }
+    if (status === 'unauthenticated') {
+      router.push('/login')
+      return
+    }
+    if (session && session.user.role !== 'FACILITY') {
+      router.push('/unauthorized')
+      return
+    }
     fetch('/api/facility/doctors')
       .then((r) => r.json())
       .then((d) => setDoctors(d.data ?? []))
@@ -65,6 +81,25 @@ export default function FacilityAppointmentsPage() {
 
   const filterLabel = (key: string) =>
     key === 'all' ? tf('appointments_filter_all') : ta(`status.${key}` as 'status.PENDING')
+
+  async function submitModal() {
+    if (!modalAction) return
+    setSubmittingModal(true)
+    try {
+      if (modalAction.type === 'complete') {
+        await completeAppointment(modalAction.appointmentId, modalText.trim() || undefined)
+      } else {
+        await cancelAppointment(
+          modalAction.appointmentId,
+          modalText.trim() || tf('appointments_cancel_default'),
+        )
+      }
+      setModalAction(null)
+      setModalText('')
+    } finally {
+      setSubmittingModal(false)
+    }
+  }
 
   return (
     <DashboardShell>
@@ -102,31 +137,101 @@ export default function FacilityAppointmentsPage() {
             onChange={(e) => setDoctorFilter(e.target.value)}
             className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm"
           >
-            <option value="" className="bg-slate-900">{tf('appointments_all_doctors')}</option>
+            <option value="" className="bg-slate-900">
+              {tf('appointments_all_doctors')}
+            </option>
             {doctors.map((d) => (
               <option key={d.doctorId} value={d.doctorId} className="bg-slate-900">
                 د. {d.doctor.firstName} {d.doctor.lastName}
               </option>
             ))}
           </select>
+
+          <input
+            type="date"
+            value={fromDate}
+            onChange={(e) => setFromDate(e.target.value)}
+            aria-label={tf('appointments_from_date')}
+            className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm"
+            dir="ltr"
+          />
+          <input
+            type="date"
+            value={toDate}
+            onChange={(e) => setToDate(e.target.value)}
+            aria-label={tf('appointments_to_date')}
+            className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm"
+            dir="ltr"
+          />
+
+          {(doctorFilter || fromDate || toDate || activeFilter !== 'all') && (
+            <button
+              type="button"
+              onClick={() => {
+                setDoctorFilter('')
+                setFromDate('')
+                setToDate('')
+                setActiveFilter('all')
+              }}
+              className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-xs"
+            >
+              {tf('appointments_reset_filters')}
+            </button>
+          )}
         </div>
 
-        <div className="flex gap-2 mb-6 overflow-x-auto pb-1">
-          {FILTERS.map((f) => (
+        <div className="flex flex-wrap gap-2 mb-6">
+          {FILTERS.map((key) => (
             <button
-              key={f}
+              key={key}
               type="button"
-              onClick={() => setActiveFilter(f)}
-              className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
-                activeFilter === f
-                  ? 'bg-teal-600 text-white'
-                  : 'bg-white/5 text-slate-400 hover:text-white border border-white/10'
+              onClick={() => setActiveFilter(key)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+                activeFilter === key
+                  ? 'border-teal-500/40 bg-teal-500/15 text-teal-300'
+                  : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'
               }`}
             >
-              {filterLabel(f)}
+              {filterLabel(key)}
             </button>
           ))}
         </div>
+
+        {modalAction && (
+          <div className="mb-6 rounded-2xl p-5 bg-white/[0.04] border border-teal-500/30 space-y-3">
+            <p className="text-white font-semibold text-sm">
+              {modalAction.type === 'complete'
+                ? tf('appointments_notes_prompt')
+                : tf('appointments_cancel_reason')}
+            </p>
+            <textarea
+              value={modalText}
+              onChange={(e) => setModalText(e.target.value)}
+              rows={2}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm resize-none"
+            />
+            <div className="flex gap-2">
+              <button
+                type="button"
+                disabled={submittingModal}
+                onClick={() => void submitModal()}
+                className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium disabled:opacity-50"
+              >
+                {submittingModal ? '...' : tf('save_btn')}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setModalAction(null)
+                  setModalText('')
+                }}
+                className="px-4 py-2 rounded-xl bg-white/5 text-slate-300 text-xs"
+              >
+                {tf('close_panel')}
+              </button>
+            </div>
+          </div>
+        )}
 
         {isLoading ? (
           <div className="flex justify-center py-16">
@@ -134,7 +239,7 @@ export default function FacilityAppointmentsPage() {
           </div>
         ) : appointments.length === 0 ? (
           <div className="text-center py-16 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <p className="text-4xl mb-3">📅</p>
+            <div className="text-4xl mb-3">📅</div>
             <p className="text-slate-400">{tf('appointments_empty')}</p>
           </div>
         ) : (
@@ -148,15 +253,23 @@ export default function FacilityAppointmentsPage() {
                 ta={ta}
                 td={td}
                 onConfirm={apt.status === 'PENDING' ? () => void confirmAppointment(apt.id) : undefined}
-                onComplete={apt.status === 'CONFIRMED' ? () => {
-                  const notes = prompt(tf('appointments_notes_prompt'))
-                  void completeAppointment(apt.id, notes ?? undefined)
-                } : undefined}
+                onComplete={
+                  apt.status === 'CONFIRMED'
+                    ? () => {
+                        setModalText('')
+                        setModalAction({ type: 'complete', appointmentId: apt.id })
+                      }
+                    : undefined
+                }
                 onNoShow={apt.status === 'CONFIRMED' ? () => void noShowAppointment(apt.id) : undefined}
-                onCancel={['PENDING', 'CONFIRMED'].includes(apt.status) ? () => {
-                  const reason = prompt(tf('appointments_cancel_reason')) ?? tf('appointments_cancel_default')
-                  void cancelAppointment(apt.id, reason)
-                } : undefined}
+                onCancel={
+                  ['PENDING', 'CONFIRMED'].includes(apt.status)
+                    ? () => {
+                        setModalText('')
+                        setModalAction({ type: 'cancel', appointmentId: apt.id })
+                      }
+                    : undefined
+                }
               />
             ))}
           </div>
@@ -198,7 +311,6 @@ function FacilityAppointmentCard({
   onCancel?: () => void
 }) {
   const date = new Date(apt.scheduledAt)
-
   return (
     <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
       <div className="flex items-start justify-between gap-4">
@@ -221,19 +333,36 @@ function FacilityAppointmentCard({
           )}
 
           {apt.clientName && (
-            <p className="text-slate-400 text-xs mt-1">{tf('appointments_client')}: {apt.clientName}</p>
+            <p className="text-slate-400 text-xs mt-1">
+              {tf('appointments_client')}: {apt.clientName}
+            </p>
           )}
 
           <p className="text-slate-300 text-sm mt-2">
-            {date.toLocaleDateString(dateLocale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+            {date.toLocaleDateString(dateLocale, {
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}
           </p>
           <p className="text-slate-400 text-xs mt-0.5">
-            {date.toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })} · {apt.duration} {td('minutes')}
+            {date.toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })} · {apt.duration}{' '}
+            {td('minutes')}
           </p>
 
-          {apt.reason && <p className="text-slate-500 text-xs mt-1">{td('reason_label')}: {apt.reason}</p>}
+          {apt.reason && (
+            <p className="text-slate-500 text-xs mt-1">
+              {td('reason_label')}: {apt.reason}
+            </p>
+          )}
+          {apt.doctorNotes && (
+            <p className="text-teal-300/80 text-xs mt-1">📝 {apt.doctorNotes}</p>
+          )}
           {apt.cancelReason && (
-            <p className="text-red-400/70 text-xs mt-1">{td('cancel_reason_label')}: {apt.cancelReason}</p>
+            <p className="text-red-400/70 text-xs mt-1">
+              {td('cancel_reason_label')}: {apt.cancelReason}
+            </p>
           )}
           {apt.fee != null && (
             <p className="text-teal-400 text-xs mt-1">

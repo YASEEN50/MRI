@@ -18,6 +18,13 @@ export default async function FacilitiesPage({ searchParams }: PageProps) {
     prisma.facilityProfile.findMany({ where, orderBy: [{ averageRating: 'desc' }], skip: (page-1)*limit, take: limit }),
     prisma.facilityProfile.count({ where }),
   ])
+  const buildPageHref = (p: number) => {
+    const qs = new URLSearchParams()
+    qs.set('page', String(p))
+    if (params.city) qs.set('city', params.city)
+    if (params.type) qs.set('type', params.type)
+    return `?${qs.toString()}`
+  }
   return (
     <div className="min-h-screen bg-slate-950">
       <Navbar locale={locale} />
@@ -52,9 +59,9 @@ export default async function FacilitiesPage({ searchParams }: PageProps) {
         )}
         {total > limit && (
           <div className="flex justify-center gap-2 mt-10">
-            {page > 1 && <a href={`?page=${page-1}`} className="px-4 py-2 bg-white/5 border border-white/10 text-slate-300 rounded-lg text-sm">{t('common.previous')}</a>}
+            {page > 1 && <a href={buildPageHref(page - 1)} className="px-4 py-2 bg-white/5 border border-white/10 text-slate-300 rounded-lg text-sm">{t('common.previous')}</a>}
             <span className="px-4 py-2 text-slate-400 text-sm">{page} {t('common.of')} {Math.ceil(total/limit)}</span>
-            {page < Math.ceil(total/limit) && <a href={`?page=${page+1}`} className="px-4 py-2 bg-white/5 border border-white/10 text-slate-300 rounded-lg text-sm">{t('common.next')}</a>}
+            {page < Math.ceil(total/limit) && <a href={buildPageHref(page + 1)} className="px-4 py-2 bg-white/5 border border-white/10 text-slate-300 rounded-lg text-sm">{t('common.next')}</a>}
           </div>
         )}
       </div>

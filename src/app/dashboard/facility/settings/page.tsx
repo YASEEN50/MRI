@@ -22,6 +22,8 @@ interface FacilityProfile {
   address: string
   city: string
   country: string
+  licenseNumber?: string
+  licenseExpiryDate?: string | null
   approvalStatus: string
   averageRating: number
   totalReviews: number
@@ -42,6 +44,7 @@ export default function FacilitySettingsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const tf = useTranslations('dashboard.facility')
+  const tFac = useTranslations('facilities')
 
   const [profile, setProfile] = useState<FacilityProfile | null>(null)
   const [form, setForm] = useState({
@@ -53,6 +56,7 @@ export default function FacilitySettingsPage() {
     address: '',
     country: 'SA',
     city: '',
+    licenseExpiryDate: '',
   })
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -86,6 +90,7 @@ export default function FacilitySettingsPage() {
         address: p.address ?? '',
         country: p.country ?? 'SA',
         city: p.city ?? '',
+        licenseExpiryDate: p.licenseExpiryDate ? p.licenseExpiryDate.slice(0, 10) : '',
       })
     } catch {
       setError(tf('settings_load_error'))
@@ -254,7 +259,7 @@ export default function FacilitySettingsPage() {
                   </div>
                 </div>
                 <p className="text-white font-semibold mt-3">{profile.name}</p>
-                <p className="text-slate-500 text-xs">{TYPE_LABELS[profile.type] ?? profile.type}</p>
+                <p className="text-slate-500 text-xs">{tFac(`types.${profile.type}` as 'types.CLINIC')} · {profile.licenseNumber ? `${tf('settings_license')}: ${profile.licenseNumber}` : ''}</p>
               </div>
             </div>
 
@@ -333,14 +338,26 @@ export default function FacilitySettingsPage() {
                 required
               />
 
-              <div>
-                <label className="block text-slate-400 text-xs mb-1">{tf('settings_address')}</label>
-                <input
-                  value={form.address}
-                  onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm"
-                  required
-                />
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-slate-400 text-xs mb-1">{tf('settings_address')}</label>
+                  <input
+                    value={form.address}
+                    onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm"
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-slate-400 text-xs mb-1">{tf('settings_license_expiry')}</label>
+                  <input
+                    type="date"
+                    value={form.licenseExpiryDate}
+                    onChange={(e) => setForm((f) => ({ ...f, licenseExpiryDate: e.target.value }))}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm"
+                    dir="ltr"
+                  />
+                </div>
               </div>
 
               <button

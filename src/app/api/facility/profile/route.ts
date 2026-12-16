@@ -14,6 +14,7 @@ const UpdateSchema = z.object({
   address: z.string().min(5).max(300).optional(),
   city: z.string().min(2).max(100).optional(),
   country: z.string().length(2).optional(),
+  licenseExpiryDate: z.string().optional().nullable(),
 })
 
 export async function GET() {
@@ -36,7 +37,10 @@ export async function GET() {
         address: true,
         city: true,
         country: true,
+        licenseNumber: true,
+        licenseExpiryDate: true,
         approvalStatus: true,
+        approvalNotes: true,
         averageRating: true,
         totalReviews: true,
       },
@@ -76,6 +80,9 @@ export async function PATCH(req: NextRequest) {
         ...(data.address !== undefined && { address: data.address }),
         ...(data.city !== undefined && { city: data.city }),
         ...(data.country !== undefined && { country: data.country }),
+        ...(data.licenseExpiryDate !== undefined && {
+          licenseExpiryDate: data.licenseExpiryDate ? new Date(data.licenseExpiryDate) : null,
+        }),
       },
       select: {
         id: true,
@@ -89,6 +96,7 @@ export async function PATCH(req: NextRequest) {
         address: true,
         city: true,
         country: true,
+        licenseExpiryDate: true,
       },
     })
 

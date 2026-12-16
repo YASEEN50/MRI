@@ -25,7 +25,7 @@ function getDashboardLink(role?: Role) {
     case Role.OWNER:    return '/owner'
     case Role.ADMIN:    return '/dashboard/admin/verification'
     case Role.DOCTOR:   return '/dashboard/doctor'
-    case Role.FACILITY: return '/dashboard/facility/doctors'
+    case Role.FACILITY: return '/dashboard/facility/overview'
     case Role.CLIENT:   return '/dashboard/client/appointments'
     default:            return '/dashboard'
   }
@@ -75,10 +75,12 @@ function getRoleNavLinks(
     return [
       { href: '/',                              label: t('nav.home') },
       { href: '/dashboard/facility/overview', label: t('nav.facility_overview') },
+      { href: '/dashboard/facility/availability', label: t('nav.availability') },
       { href: '/dashboard/facility/departments', label: t('nav.departments') },
       { href: '/dashboard/facility/department-doctors', label: t('nav.dept_doctors') },
       { href: '/dashboard/facility/on-call',      label: t('nav.on_call') },
       { href: '/dashboard/facility/appointments', label: t('nav.my_appointments') },
+      { href: '/dashboard/facility/reviews', label: t('nav.reviews') },
       { href: '/dashboard/client/appointments', label: t('nav.my_care') },
       { href: '/dashboard/facility/settings',   label: t('nav.settings') },
       { href: '/dashboard/facility/doctors',  label: t('nav.doctors') },
@@ -274,9 +276,12 @@ export default function Navbar(_props: NavbarProps) {
                         🩺 {t('nav.my_care')}
                       </Link>
                     )}
-                    {role === Role.DOCTOR && (
-                      <Link href="/dashboard/doctor/settings" onClick={() => setUserMenuOpen(false)}
-                        className="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300 hover:bg-primary/10 hover:text-white transition-all">
+                    {(role === Role.DOCTOR || role === Role.FACILITY) && (
+                      <Link
+                        href={role === Role.FACILITY ? '/dashboard/facility/settings' : '/dashboard/doctor/settings'}
+                        onClick={() => setUserMenuOpen(false)}
+                        className="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300 hover:bg-primary/10 hover:text-white transition-all"
+                      >
                         ⚙️ {t('nav.settings')}
                       </Link>
                     )}

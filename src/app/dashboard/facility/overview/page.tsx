@@ -1,5 +1,4 @@
 'use client'
-// src/app/dashboard/facility/overview/page.tsx
 
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
@@ -9,18 +8,26 @@ import DashboardShell from '@/components/dashboard/DashboardShell'
 import Link from 'next/link'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
-interface Stats {
-  totalDoctors:      number
+interface OverviewStats {
+  facilityId: string
+  name: string
+  totalDoctors: number
+  activeDoctors: number
+  departmentsCount: number
+  activeShiftsNow: number
+  hasAvailability: boolean
+  availabilityDaysCount: number
   totalAppointments: number
   pendingAppointments: number
+  confirmedAppointments: number
   completedAppointments: number
-  averageRating:     number
-  totalReviews:      number
+  averageRating: number
+  totalReviews: number
 }
 
 export default function FacilityOverviewPage() {
   const { data: session, status, update } = useSession()
-  const router  = useRouter()
+  const router = useRouter()
   const tf = useTranslations('dashboard.facility')
   const ta = useTranslations('dashboard.admin')
   const td = useTranslations('dashboard')
@@ -28,49 +35,63 @@ export default function FacilityOverviewPage() {
   const isAr = locale === 'ar'
   const isOwnerPreview = Boolean(session?.user?.isOwnerPreview)
   const [exitingPreview, setExitingPreview] = useState(false)
-  const [stats, setStats]     = useState<Stats | null>(null)
+  const [stats, setStats] = useState<OverviewStats | null>(null)
   const [loading, setLoading] = useState(true)
 
   const fetchData = useCallback(async () => {
     try {
-      const [aptRes, docRes] = await Promise.all([
-        fetch('/api/appointments?limit=100'),
-        fetch('/api/facility/doctors'),
-      ])
-      const [aptData, docData] = await Promise.all([aptRes.json(), docRes.json()])
-
-      const apts = aptData.data ?? []
-      setStats({
-        totalDoctors:          (docData.data ?? []).length,
-        totalAppointments:     apts.length,
-        pendingAppointments:   apts.filter((a: { status: string }) => a.status === 'PENDING').length,
-        completedAppointments: apts.filter((a: { status: string }) => a.status === 'COMPLETED').length,
-        averageRating:         0,
-        totalReviews:          0,
-      })
-    } catch {}
-    finally { setLoading(false) }
+      const res = await fetch('/api/facility/overview', { cache: 'no-store' })
+      const data = await res.json()
+      if (res.ok && data.data) {
+        setStats(data.data as OverviewStats)
+      }
+    } catch {
+      /* ignore */
+    } finally {
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => {
-    if (status === 'unauthenticated') { router.push('/login'); return }
-    if (session && session.user.role !== 'FACILITY') { router.push('/unauthorized'); return }
-    void fetchData()
+    if (status === 'unauthenticated') {
+      router.push('/login')
+      return
+    }
+    if (session && session.user.role !== 'FACILITY') {
+      router.push('/unauthorized')
+      return
+    }
+    if (session) void fetchData()
   }, [session, status, router, fetchData])
 
   async function handleExitPreview() {
     setExitingPreview(true)
     try {
-      const res = await fetch('/api/owner/preview-role', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role: 'OWNER' }) })
-      if (res.ok) { await update({ previewRole: 'OWNER' }); router.push('/owner') }
-    } finally { setExitingPreview(false) }
+      const res = await fetch('/api/owner/preview-role', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: 'OWNER' }),
+      })
+      if (res.ok) {
+        await update({ previewRole: 'OWNER' })
+        router.push('/owner')
+      }
+    } finally {
+      setExitingPreview(false)
+    }
   }
-  const statCards = stats ? [
-    { label: tf('stat_doctors'),          value: stats.totalDoctors,          icon: '👨‍⚕️', color: 'text-blue-400' },
-    { label: tf('stat_total_appointments'), value: stats.totalAppointments, icon: '📅', color: 'text-emerald-400' },
-    { label: tf('stat_pending'),          value: stats.pendingAppointments,   icon: '⏳', color: 'text-amber-400' },
-    { label: tf('stat_completed'),        value: stats.completedAppointments, icon: '✅', color: 'text-teal-400' },
-  ] : []
+
+  const statCards = stats
+    ? [
+        { label: tf('stat_doctors'), value: stats.totalDoctors, icon: '👨‍⚕️', color: 'text-blue-400' },
+        { label: tf('stat_departments'), value: stats.departmentsCount, icon: '🏢', color: 'text-indigo-400' },
+        { label: tf('stat_on_call_now'), value: stats.activeShiftsNow, icon: '🩺', color: 'text-rose-400' },
+        { label: tf('stat_total_appointments'), value: stats.totalAppointments, icon: '📅', color: 'text-emerald-400' },
+        { label: tf('stat_pending'), value: stats.pendingAppointments, icon: '⏳', color: 'text-amber-400' },
+        { label: tf('stat_completed'), value: stats.completedAppointments, icon: '✅', color: 'text-teal-400' },
+        { label: tf('stat_rating'), value: `${stats.averageRating.toFixed(1)} (${stats.totalReviews})`, icon: '⭐', color: 'text-yellow-400' },
+      ]
+    : []
 
   return (
     <DashboardShell>
@@ -78,17 +99,48 @@ export default function FacilityOverviewPage() {
         {isOwnerPreview && (
           <div className="mb-6 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-500/15 via-purple-500/10 to-teal-500/10 border border-indigo-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p className="text-indigo-200 font-semibold text-sm">👑 {isAr ? 'أنت تتصفح المنصة الآن بوضع معاينة المنشأة (خاص بالمالك)' : 'Owner Facility-Preview Mode Active'}</p>
-              <p className="text-slate-300 text-xs mt-1">{isAr ? 'يمكنك تجربة الأقسام، الأطباء، المناوبات، وإعدادات المنشأة والعودة للوحة المالك في أي وقت.' : 'Test departments, staff, on-call shifts, and settings safely, then return to Owner Panel anytime.'}</p>
+              <p className="text-indigo-200 font-semibold text-sm">
+                👑 {isAr ? 'أنت تتصفح المنصة الآن بوضع معاينة المنشأة (خاص بالمالك)' : 'Owner Facility-Preview Mode Active'}
+              </p>
+              <p className="text-slate-300 text-xs mt-1">
+                {isAr
+                  ? 'يمكنك تجربة الأقسام، الأطباء، المناوبات، وإعدادات المنشأة والعودة للوحة المالك في أي وقت.'
+                  : 'Test departments, staff, on-call shifts, and settings safely, then return to Owner Panel anytime.'}
+              </p>
             </div>
-            <button type="button" onClick={() => void handleExitPreview()} disabled={exitingPreview} className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold disabled:opacity-50 transition-all self-start sm:self-auto">
-              {exitingPreview ? (isAr ? 'جاري العودة...' : 'Returning...') : (isAr ? '👑 العودة للوحة المالك' : '👑 Return to Owner Panel')}
+            <button
+              type="button"
+              onClick={() => void handleExitPreview()}
+              disabled={exitingPreview}
+              className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold disabled:opacity-50 transition-all self-start sm:self-auto"
+            >
+              {exitingPreview
+                ? isAr
+                  ? 'جاري العودة...'
+                  : 'Returning...'
+                : isAr
+                  ? '👑 العودة للوحة المالك'
+                  : '👑 Return to Owner Panel'}
             </button>
           </div>
         )}
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white">{tf('overview_title')}</h1>
-          <p className="text-slate-400 text-sm mt-1">{tf('overview_subtitle')}</p>
+
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl font-bold text-white">{tf('overview_title')}</h1>
+            <p className="text-slate-400 text-sm mt-1">
+              {stats?.name ? `${stats.name} — ` : ''}
+              {tf('overview_subtitle')}
+            </p>
+          </div>
+          {stats?.facilityId && (
+            <Link
+              href={`/facilities/${stats.facilityId}`}
+              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-teal-400 text-xs font-medium"
+            >
+              {tf('settings_view_public')} →
+            </Link>
+          )}
         </div>
 
         {loading ? (
@@ -97,8 +149,20 @@ export default function FacilityOverviewPage() {
           </div>
         ) : (
           <>
+            {stats && !stats.hasAvailability && (
+              <div className="mb-6 rounded-2xl p-4 bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-amber-300 text-sm">⏰ {tf('overview_setup_availability_hint')}</p>
+                <Link
+                  href="/dashboard/facility/availability"
+                  className="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold"
+                >
+                  {tf('availability_title')} →
+                </Link>
+              </div>
+            )}
+
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-              {statCards.map(s => (
+              {statCards.map((s) => (
                 <div key={s.label} className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
                   <div className="text-2xl mb-2">{s.icon}</div>
                   <p className={`text-2xl font-bold ${s.color}`}>{s.value}</p>
@@ -108,8 +172,23 @@ export default function FacilityOverviewPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <Link href="/dashboard/facility/departments"
-                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group">
+              <Link
+                href="/dashboard/facility/availability"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-teal-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  ⏰
+                </div>
+                <div>
+                  <p className="text-white font-medium">{tf('availability_title')}</p>
+                  <p className="text-slate-400 text-sm">{tf('availability_subtitle')}</p>
+                </div>
+              </Link>
+
+              <Link
+                href="/dashboard/facility/departments"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
                 <div className="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                   🏢
                 </div>
@@ -119,8 +198,10 @@ export default function FacilityOverviewPage() {
                 </div>
               </Link>
 
-              <Link href="/dashboard/facility/on-call"
-                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group">
+              <Link
+                href="/dashboard/facility/on-call"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
                 <div className="w-12 h-12 rounded-xl bg-rose-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                   📅
                 </div>
@@ -130,8 +211,10 @@ export default function FacilityOverviewPage() {
                 </div>
               </Link>
 
-              <Link href="/dashboard/facility/department-doctors"
-                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group">
+              <Link
+                href="/dashboard/facility/department-doctors"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
                 <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                   👨‍⚕️
                 </div>
@@ -141,10 +224,12 @@ export default function FacilityOverviewPage() {
                 </div>
               </Link>
 
-              <Link href="/dashboard/facility/doctors"
-                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group">
+              <Link
+                href="/dashboard/facility/doctors"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
                 <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                  👨‍⚕️
+                  🩺
                 </div>
                 <div>
                   <p className="text-white font-medium">{td('manage_doctors')}</p>
@@ -152,10 +237,12 @@ export default function FacilityOverviewPage() {
                 </div>
               </Link>
 
-              <Link href="/dashboard/facility/appointments"
-                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group">
+              <Link
+                href="/dashboard/facility/appointments"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
                 <div className="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
-                  📅
+                  📋
                 </div>
                 <div>
                   <p className="text-white font-medium">{tf('appointments_title')}</p>
@@ -163,8 +250,23 @@ export default function FacilityOverviewPage() {
                 </div>
               </Link>
 
-              <Link href="/dashboard/facility/settings"
-                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group">
+              <Link
+                href="/dashboard/facility/reviews"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-yellow-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                  ⭐
+                </div>
+                <div>
+                  <p className="text-white font-medium">{tf('reviews_title')}</p>
+                  <p className="text-slate-400 text-sm">{tf('reviews_subtitle')}</p>
+                </div>
+              </Link>
+
+              <Link
+                href="/dashboard/facility/settings"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
                 <div className="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                   ⚙️
                 </div>

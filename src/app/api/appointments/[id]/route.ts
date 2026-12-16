@@ -89,7 +89,7 @@ export async function GET(
         canActAsPatient(auth.context.role) &&
         isAppointmentOwner(auth.context.userId, appointment.clientId) &&
         appointment.status === 'COMPLETED' &&
-        !!appointment.doctorId &&
+        !!(appointment.doctorId || appointment.facilityId) &&
         !appointment.review,
       ...appointmentVideoFields({
         id: appointment.id,

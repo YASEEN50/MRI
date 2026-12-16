@@ -1,11 +1,13 @@
+import { NextRequest } from 'next/server'
 import { ApprovalStatus, AppointmentStatus, AppointmentType, RecordType, Role } from '@prisma/client'
+import { DEFAULT_HOSPITAL_DEPARTMENTS } from '@/lib/facility/department-catalog'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
 import { forbidden, fromAppError, ok, serverError } from '@/lib/api-response'
 
 export const runtime = 'nodejs'
 
-export async function POST() {
+export async function POST(req: NextRequest) {
   try {
     const auth = await requireAuth()
     if (!auth.success) return fromAppError(auth.error)
@@ -16,6 +18,31 @@ export async function POST() {
     })
     if (!dbUser || !dbUser.isActive || dbUser.role !== Role.OWNER) {
       return forbidden('إنشاء بيانات المعاينة متاح للمالك فقط')
+    }
+
+    const body = await req.json().catch(() => ({}))
+    if (body?.mode === 'facility') {
+      const fac = await prisma.facilityProfile.findUnique({
+        where: { userId: dbUser.id },
+        select: { id: true },
+      })
+      if (fac) {
+        const existingDepts = await prisma.facilityDepartment.count({ where: { facilityId: fac.id } })
+        if (existingDepts === 0) {
+          await prisma.facilityDepartment.createMany({
+            data: DEFAULT_HOSPITAL_DEPARTMENTS.slice(0, 6).map((t) => ({
+              facilityId: fac.id,
+              code: t.code,
+              name: t.name,
+              nameEn: t.nameEn,
+              icon: t.icon,
+              sortOrder: t.sortOrder,
+              isActive: true,
+            })),
+          })
+        }
+        return ok({ facilityId: fac.id, departmentsReady: true })
+      }
     }
 
     let doctor = await prisma.doctorProfile.findUnique({

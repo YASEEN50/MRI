@@ -35,6 +35,8 @@ export async function GET(req: NextRequest) {
             averageRating: true,
             totalReviews: true,
             avatarUrl: true,
+            city: true,
+            yearsOfExperience: true,
             approvalStatus: true,
           },
         },
@@ -52,6 +54,8 @@ export async function GET(req: NextRequest) {
         averageRating: Number(d.doctor.averageRating),
         totalReviews: d.doctor.totalReviews,
         avatarUrl: d.doctor.avatarUrl,
+        city: d.doctor.city,
+        yearsOfExperience: d.doctor.yearsOfExperience,
         approvalStatus: d.doctor.approvalStatus,
       },
     })))

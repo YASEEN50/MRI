@@ -46,4 +46,10 @@ describe('notificationActionPath', () => {
       notificationActionPath('VERIFICATION_SUBMITTED', {}, 'DOCTOR'),
     ).toBe('/profile')
   })
+
+  it('routes facility approval, rejection, and reviews accurately', () => {
+    expect(notificationActionPath('FACILITY_APPROVED', {}, 'FACILITY')).toBe('/dashboard/facility/overview')
+    expect(notificationActionPath('FACILITY_REJECTED', {}, 'FACILITY')).toBe('/facility/pending')
+    expect(notificationActionPath('REVIEW_RECEIVED', {}, 'FACILITY')).toBe('/dashboard/facility/reviews')
+  })
 })
