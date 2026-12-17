@@ -142,7 +142,10 @@
     "comment": "تعليقك",
     "comment_placeholder": "شارك تجربتك مع هذا الطبيب...",
     "submit": "إرسال التقييم",
-    "login_required": "يجب تسجيل الدخول لإضافة تقييم"
+    "login_required": "يجب تسجيل الدخول لإضافة تقييم",
+    "thank_you": "شكراً على تقييمك!",
+    "select_rating_error": "يرجى اختيار تقييم",
+    "submit_error": "حدث خطأ"
   },
   "dashboard": {
     "welcome": "مرحباً",
@@ -927,5 +930,313 @@
       "HIGH": "عالية",
       "URGENT": "عاجلة"
     }
+  },
+  "auth": {
+    "brandSubtitle": "منصة طبية موثوقة",
+    "trustSecure": "🔒 اتصال آمن",
+    "trustPi": "🟣 Pi Network",
+    "trustTrusted": "✓ موثوق",
+    "back": "رجوع",
+    "loginSubtitle": "منصة طبية موثوقة · Pi Network",
+    "loginCardTitle": "مرحباً بك",
+    "loginHint": "سجّل الدخول أو أنشئ حساباً جديداً عبر Pi Network فقط",
+    "noAccount": "ليس لديك حساب؟",
+    "createAccountPi": "إنشاء حساب بـ Pi",
+    "piExclusivePrefix": "🔒 الدخول والتسجيل متاحان حصرياً عبر",
+    "piExclusiveBrand": "Pi Browser",
+    "loginDisclaimer": "بالمتابعة، توافق على استخدام حساب Pi Network للمصادقة في MRI",
+    "loginFailed": "فشل تسجيل الدخول",
+    "piVerifyingCompact": "جاري التحقق...",
+    "piVerifying": "جاري التحقق من Pi...",
+    "piSignInBtn": "🟣 تسجيل الدخول بـ Pi Network",
+    "registerMetaTitle": "إنشاء حساب",
+    "registerMetaDescription": "إنشاء حساب جديد عبر Pi Network",
+    "registerSubtitle": "انضم إلى MRI · Pi Network",
+    "registerCardTitle": "إنشاء حساب",
+    "registerHint": "اختر نوع حسابك ثم وافق على المصادقة في Pi Browser",
+    "hasAccount": "لديك حساب؟",
+    "signInWithPi": "تسجيل الدخول بـ Pi",
+    "registerCreating": "جاري إنشاء الحساب...",
+    "registerSubmitBtn": "🟣 إنشاء حساب بـ Pi Network",
+    "registerExistingPiNotice": "إذا كان حساب Pi مرتبطاً مسبقاً، سيتم تسجيل دخولك مباشرة",
+    "registerFailed": "فشل إنشاء الحساب",
+    "roles": {
+      "CLIENT": {
+        "label": "مريض / عميل",
+        "description": "حجز مواعيد واستشارات"
+      },
+      "DOCTOR": {
+        "label": "طبيب",
+        "description": "تقديم الخدمات الطبية"
+      },
+      "FACILITY": {
+        "label": "منشأة",
+        "description": "مركز طبي أو مختبر"
+      }
+    },
+    "legacy": {
+      "subtitle": "إنشاء حساب جديد",
+      "cardTitle": "انضم إلى المنصة",
+      "chooseRoleHint": "اختر نوع الحساب",
+      "enterCredsHint": "أدخل بيانات الدخول",
+      "hasAccount": "لديك حساب بالفعل؟",
+      "signIn": "تسجيل الدخول",
+      "nextBtn": "التالي",
+      "backBtn": "رجوع",
+      "emailLabel": "البريد الإلكتروني",
+      "passwordLabel": "كلمة المرور",
+      "passwordPlaceholder": "8+ أحرف، حرف كبير ورقم",
+      "togglePasswordAria": "إظهار كلمة المرور",
+      "strengthPrefix": "قوة كلمة المرور:",
+      "strength1": "ضعيفة",
+      "strength2": "مقبولة",
+      "strength3": "جيدة",
+      "strength4": "قوية",
+      "confirmPasswordLabel": "تأكيد كلمة المرور",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين",
+      "passwordWeak": "كلمة المرور ضعيفة جداً",
+      "emailExists": "هذا البريد الإلكتروني مسجل مسبقاً",
+      "validationError": "خطأ في البيانات المدخلة",
+      "genericError": "حدث خطأ، يرجى المحاولة مرة أخرى",
+      "createdSignIn": "تم إنشاء الحساب، يرجى تسجيل الدخول",
+      "creating": "جاري الإنشاء...",
+      "createAccount": "إنشاء الحساب",
+      "orDivider": "أو",
+      "doctorNotice": "ستحتاج إلى رفع الشهادات العلمية ورخصة مزاولة المهنة. سيتم مراجعة طلبك من قِبَل فريقنا.",
+      "facilityNotice": "ستحتاج إلى رفع وثيقة ترخيص المنشأة. سيتم مراجعة طلبك من قِبَل فريقنا.",
+      "roles": {
+        "CLIENT": {
+          "label": "عميل",
+          "description": "أبحث عن رعاية طبية وأريد حجز مواعيد"
+        },
+        "DOCTOR": {
+          "label": "طبيب",
+          "description": "أنا طبيب وأريد تقديم خدماتي الطبية"
+        },
+        "FACILITY": {
+          "label": "منشأة",
+          "description": "أمثل مركزاً طبياً أو مختبراً أو مؤسسة علمية"
+        }
+      }
+    }
+  },
+  "selectRole": {
+    "welcomeTitle": "مرحباً! 👋",
+    "welcomeSubtitle": "كيف تريد استخدام المنصة؟",
+    "continueBtn": "متابعة",
+    "continuing": "جاري المتابعة...",
+    "genericError": "حدث خطأ",
+    "connectionError": "حدث خطأ في الاتصال",
+    "roles": {
+      "CLIENT": {
+        "label": "عميل",
+        "subtitle": "ابحث عن رعاية طبية",
+        "description": "احجز مواعيد، تابع سجلك الطبي، وتواصل مع الأطباء."
+      },
+      "DOCTOR": {
+        "label": "طبيب",
+        "subtitle": "قدّم خدمات طبية",
+        "description": "أدر مواعيدك، تواصل مع مرضاك، وطوّر ممارستك المهنية."
+      },
+      "FACILITY": {
+        "label": "منشأة",
+        "subtitle": "مركز طبي أو مؤسسة",
+        "description": "أدر كادرك الطبي، استقبل المرضى، وطوّر خدمات منشأتك."
+      }
+    }
+  },
+  "onboarding": {
+    "common": {
+      "errorGeneric": "حدث خطأ",
+      "errorConnection": "حدث خطأ في الاتصال",
+      "requiredFields": "يرجى تعبئة الحقول المطلوبة",
+      "allRequiredFields": "يرجى تعبئة جميع الحقول المطلوبة",
+      "genderLabel": "الجنس",
+      "genderSelect": "اختر",
+      "genderMale": "ذكر",
+      "genderFemale": "أنثى",
+      "phoneLabel": "رقم الهاتف",
+      "phonePlaceholder": "+966 5XX XXX XXX",
+      "submitting": "جاري الإرسال...",
+      "submitRequest": "إرسال الطلب"
+    },
+    "client": {
+      "title": "أكمل ملفك الشخصي",
+      "subtitle": "بيانات أساسية لتجربة أفضل",
+      "fullNameLabel": "الاسم الكامل",
+      "fullNamePlaceholder": "محمد أحمد",
+      "dobLabel": "تاريخ الميلاد",
+      "saving": "جاري الحفظ...",
+      "completeBtn": "إكمال التسجيل"
+    },
+    "facility": {
+      "title": "تسجيل منشأة طبية",
+      "subtitle": "أدخل بيانات المنشأة للمراجعة",
+      "nameLabel": "اسم المنشأة",
+      "namePlaceholder": "مستشفى الرعاية الطبية",
+      "typeLabel": "نوع المنشأة",
+      "typePlaceholder": "اختر نوع المنشأة",
+      "phonePlaceholder": "+966 1XX XXX XXXX",
+      "licenseNumberLabel": "رقم الترخيص",
+      "licenseNumberPlaceholder": "رقم ترخيص المنشأة",
+      "licenseExpiryLabel": "تاريخ انتهاء الترخيص",
+      "addressLabel": "العنوان",
+      "addressPlaceholder": "حي النزهة",
+      "descriptionLabel": "وصف المنشأة",
+      "descriptionPlaceholder": "اكتب وصفاً مختصراً عن المنشأة وخدماتها...",
+      "reviewNotice": "⚠️ سيتم مراجعة بيانات المنشأة وترخيصها خلال 1-3 أيام عمل",
+      "types": {
+        "CLINIC": "عيادة",
+        "HOSPITAL": "مستشفى",
+        "MEDICAL_CENTER": "مركز طبي",
+        "LABORATORY": "مختبر",
+        "PHARMACY": "صيدلية",
+        "SCIENTIFIC_INSTITUTE": "معهد علمي",
+        "UNIVERSITY": "جامعة",
+        "MEDICAL_COLLEGE": "كلية طب"
+      }
+    },
+    "doctor": {
+      "title": "تسجيل طبيب",
+      "subtitle": "أدخل بياناتك المهنية للمراجعة والاعتماد",
+      "steps": {
+        "personal": "البيانات الشخصية",
+        "professional": "المعلومات المهنية",
+        "credentials": "الشهادات والمؤهلات",
+        "review": "المراجعة"
+      },
+      "personalSection": "البيانات الشخصية",
+      "firstNameLabel": "الاسم الأول",
+      "firstNamePlaceholder": "محمد",
+      "lastNameLabel": "الاسم الأخير",
+      "lastNamePlaceholder": "العلي",
+      "bioLabel": "نبذة مختصرة عنك",
+      "bioPlaceholder": "اكتب نبذة عن خبرتك وتخصصك واهتماماتك الطبية...",
+      "professionalSection": "المعلومات المهنية",
+      "specializationLabel": "التخصص الرئيسي",
+      "specializationPlaceholder": "اختر تخصصك",
+      "subSpecializationLabel": "التخصص الفرعي (اختياري)",
+      "subSpecializationPlaceholder": "مثال: طب قلب الأطفال",
+      "licenseNumberLabel": "رقم ترخيص مزاولة المهنة",
+      "licenseNumberPlaceholder": "رقم الترخيص الصادر من الجهة المختصة",
+      "yearsOfExperienceLabel": "سنوات الخبرة",
+      "consultationFeeLabel": "رسوم الاستشارة (π Pi)",
+      "credentialsSection": "الشهادات والمؤهلات العلمية",
+      "addCredential": "+ إضافة شهادة",
+      "credentialsHintBefore": "أدخل بيانات الشهادة هنا (اسم، جهة الإصدار).",
+      "credentialsHintHighlight": "رفع صور المستندات",
+      "credentialsHintAfter": "يكون في الخطوة التالية: شهادة، رخصة، Dataflow، هوية، وسيلفي.",
+      "credentialItem": "شهادة {index}",
+      "removeCredential": "🗑 حذف",
+      "credTitleLabel": "المسمى / الدرجة",
+      "credTitlePlaceholder": "مثال: بكالوريوس طب وجراحة",
+      "credLevelLabel": "الدرجة العلمية",
+      "levels": {
+        "BACHELOR": "بكالوريوس",
+        "MASTER": "ماجستير",
+        "PHD": "دكتوراه",
+        "DIPLOMA": "دبلوم",
+        "BOARD": "بورد",
+        "FELLOWSHIP": "زمالة"
+      },
+      "credInstitutionLabel": "الجامعة / المؤسسة",
+      "credInstitutionPlaceholder": "مثال: جامعة الملك سعود",
+      "credYearLabel": "سنة التخرج",
+      "reviewSection": "مراجعة البيانات",
+      "summaryPersonal": "البيانات الشخصية",
+      "summaryName": "الاسم",
+      "summaryGender": "الجنس",
+      "summaryPhone": "الهاتف",
+      "summaryCity": "المدينة",
+      "summaryCountry": "الدولة",
+      "summaryProfessional": "المعلومات المهنية",
+      "summarySpecialization": "التخصص",
+      "summarySubSpecialization": "التخصص الفرعي",
+      "summaryLicense": "رقم الترخيص",
+      "summaryExperience": "سنوات الخبرة",
+      "summaryFee": "رسوم الاستشارة",
+      "summaryCredentialsCount": "الشهادات ({count})",
+      "postSubmitNotice": "⚠️ بعد الإرسال ستُوجَّه إلى الملف الشخصي لرفع الشهادات والوثائق من الشريط الجانبي.",
+      "prevBtn": "السابق",
+      "nextBtn": "التالي",
+      "submitBtn": "✅ إرسال الطلب",
+      "errors": {
+        "firstNameRequired": "الاسم الأول مطلوب",
+        "phoneRequired": "رقم الهاتف مطلوب",
+        "genderRequired": "الجنس مطلوب",
+        "specializationRequired": "التخصص مطلوب",
+        "licenseRequired": "رقم الترخيص مطلوب",
+        "credentialsIncomplete": "يرجى إكمال بيانات كل الشهادات أو حذف الفارغة"
+      },
+      "specializations": {
+        "cardiology": "طب القلب والأوعية الدموية",
+        "pediatrics": "طب الأطفال",
+        "ophthalmology": "طب العيون",
+        "dentistry": "طب الأسنان",
+        "generalSurgery": "الجراحة العامة",
+        "obgyn": "طب النساء والتوليد",
+        "neurology": "طب الأعصاب",
+        "internalMedicine": "الطب الباطني",
+        "orthopedics": "طب العظام والمفاصل",
+        "dermatology": "طب الجلدية",
+        "ent": "طب الأنف والأذن والحنجرة",
+        "urology": "طب المسالك البولية",
+        "oncology": "طب الأورام",
+        "emergency": "طب الطوارئ",
+        "psychiatry": "الطب النفسي",
+        "endocrinology": "طب الغدد الصماء",
+        "nephrology": "طب الكلى",
+        "gastroenterology": "طب الجهاز الهضمي",
+        "pulmonology": "طب الرئة والصدر",
+        "generalMedicine": "الطب العام",
+        "familyMedicine": "طب الأسرة",
+        "anesthesiology": "التخدير والإنعاش",
+        "radiology": "طب الأشعة"
+      }
+    }
+  },
+  "appointmentsPage": {
+    "title": "مواعيدي",
+    "totalCount": "{count} موعد إجمالاً",
+    "bookNew": "+ حجز موعد جديد",
+    "filters": {
+      "all": "الكل",
+      "PENDING": "معلق",
+      "CONFIRMED": "مؤكد",
+      "COMPLETED": "مكتمل",
+      "CANCELLED": "ملغي"
+    },
+    "status": {
+      "PENDING": "قيد الانتظار",
+      "CONFIRMED": "مؤكد",
+      "COMPLETED": "مكتمل",
+      "CANCELLED": "ملغي",
+      "NO_SHOW": "لم يحضر"
+    },
+    "emptyTitle": "لا توجد مواعيد",
+    "emptyAction": "احجز موعدك الأول",
+    "typeOnline": "💻 عن بعد",
+    "typeInPerson": "🏥 حضوري",
+    "minutes": "{minutes} دقيقة",
+    "reasonPrefix": "السبب: {reason}",
+    "rateBtn": "⭐ تقييم",
+    "cancelBtn": "إلغاء",
+    "cancelConfirm": "هل تريد إلغاء هذا الموعد؟",
+    "cancelReason": "إلغاء من العميل"
+  },
+  "ratingPage": {
+    "subtitle": "شاركنا تجربتك لمساعدة الآخرين",
+    "appointmentTitle": "تقييم الموعد",
+    "backToAppointments": "العودة للمواعيد",
+    "appointmentNotFound": "الموعد غير موجود",
+    "appointmentAlreadyRated": "لقد قمت بتقييم هذا الموعد مسبقاً",
+    "appointmentOnlyCompleted": "يمكن التقييم فقط للمواعيد المكتملة",
+    "appointmentLoadError": "حدث خطأ في تحميل الموعد",
+    "consultTitle": "تقييم الاستشارة الفورية",
+    "backToConsult": "العودة للاستشارة الفورية",
+    "consultNotFound": "الاستشارة غير موجودة",
+    "consultAlreadyRated": "لقد قمت بتقييم هذه الاستشارة مسبقاً",
+    "consultOnlyCompleted": "يمكن التقييم فقط للاستشارات الفورية المكتملة مع طبيب",
+    "consultLoadError": "حدث خطأ في تحميل الاستشارة"
   }
 }

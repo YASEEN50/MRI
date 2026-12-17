@@ -142,7 +142,10 @@
     "comment": "Your Comment",
     "comment_placeholder": "Share your experience with this doctor...",
     "submit": "Submit Review",
-    "login_required": "You must be logged in to add a review"
+    "login_required": "You must be logged in to add a review",
+    "thank_you": "Thank you for your review!",
+    "select_rating_error": "Please select a rating",
+    "submit_error": "An error occurred"
   },
   "dashboard": {
     "welcome": "Welcome",
@@ -927,5 +930,313 @@
       "HIGH": "High",
       "URGENT": "Urgent"
     }
+  },
+  "auth": {
+    "brandSubtitle": "Trusted Medical Platform",
+    "trustSecure": "🔒 Secure connection",
+    "trustPi": "🟣 Pi Network",
+    "trustTrusted": "✓ Verified",
+    "back": "Back",
+    "loginSubtitle": "Trusted Medical Platform · Pi Network",
+    "loginCardTitle": "Welcome Back",
+    "loginHint": "Sign in or create a new account exclusively via Pi Network",
+    "noAccount": "Don't have an account?",
+    "createAccountPi": "Create account with Pi",
+    "piExclusivePrefix": "🔒 Sign in and registration are available exclusively via",
+    "piExclusiveBrand": "Pi Browser",
+    "loginDisclaimer": "By continuing, you agree to use your Pi Network account to authenticate on MRI",
+    "loginFailed": "Sign in failed",
+    "piVerifyingCompact": "Verifying...",
+    "piVerifying": "Verifying with Pi...",
+    "piSignInBtn": "🟣 Sign in with Pi Network",
+    "registerMetaTitle": "Create Account",
+    "registerMetaDescription": "Create a new account via Pi Network",
+    "registerSubtitle": "Join MRI · Pi Network",
+    "registerCardTitle": "Create Account",
+    "registerHint": "Choose your account type, then approve authentication in Pi Browser",
+    "hasAccount": "Already have an account?",
+    "signInWithPi": "Sign in with Pi",
+    "registerCreating": "Creating account...",
+    "registerSubmitBtn": "🟣 Create account with Pi Network",
+    "registerExistingPiNotice": "If your Pi account is already linked, you will be signed in directly",
+    "registerFailed": "Account creation failed",
+    "roles": {
+      "CLIENT": {
+        "label": "Patient / Client",
+        "description": "Book appointments & consultations"
+      },
+      "DOCTOR": {
+        "label": "Doctor",
+        "description": "Provide medical services"
+      },
+      "FACILITY": {
+        "label": "Facility",
+        "description": "Medical center or laboratory"
+      }
+    },
+    "legacy": {
+      "subtitle": "Create a new account",
+      "cardTitle": "Join the Platform",
+      "chooseRoleHint": "Choose account type",
+      "enterCredsHint": "Enter login credentials",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "nextBtn": "Next",
+      "backBtn": "Back",
+      "emailLabel": "Email address",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "8+ chars, uppercase & number",
+      "togglePasswordAria": "Toggle password visibility",
+      "strengthPrefix": "Password strength:",
+      "strength1": "Weak",
+      "strength2": "Fair",
+      "strength3": "Good",
+      "strength4": "Strong",
+      "confirmPasswordLabel": "Confirm password",
+      "passwordMismatch": "Passwords do not match",
+      "passwordWeak": "Password is too weak",
+      "emailExists": "This email is already registered",
+      "validationError": "Invalid input data",
+      "genericError": "An error occurred, please try again",
+      "createdSignIn": "Account created, please sign in",
+      "creating": "Creating...",
+      "createAccount": "Create Account",
+      "orDivider": "or",
+      "doctorNotice": "You will need to upload academic certificates and a medical license. Our team will review your request.",
+      "facilityNotice": "You will need to upload your facility license document. Our team will review your request.",
+      "roles": {
+        "CLIENT": {
+          "label": "Client",
+          "description": "Looking for medical care and want to book appointments"
+        },
+        "DOCTOR": {
+          "label": "Doctor",
+          "description": "I am a physician offering medical services"
+        },
+        "FACILITY": {
+          "label": "Facility",
+          "description": "I represent a clinic, lab, or medical institution"
+        }
+      }
+    }
+  },
+  "selectRole": {
+    "welcomeTitle": "Welcome! 👋",
+    "welcomeSubtitle": "How would you like to use the platform?",
+    "continueBtn": "Continue",
+    "continuing": "Continuing...",
+    "genericError": "An error occurred",
+    "connectionError": "Connection error",
+    "roles": {
+      "CLIENT": {
+        "label": "Patient / Client",
+        "subtitle": "Find medical care",
+        "description": "Book appointments, track your medical record, and connect with doctors."
+      },
+      "DOCTOR": {
+        "label": "Doctor",
+        "subtitle": "Provide medical services",
+        "description": "Manage your schedule, connect with patients, and grow your practice."
+      },
+      "FACILITY": {
+        "label": "Facility",
+        "subtitle": "Medical center or institution",
+        "description": "Manage your medical staff, welcome patients, and expand facility services."
+      }
+    }
+  },
+  "onboarding": {
+    "common": {
+      "errorGeneric": "An error occurred",
+      "errorConnection": "Connection error",
+      "requiredFields": "Please fill in all required fields",
+      "allRequiredFields": "Please fill in all required fields",
+      "genderLabel": "Gender",
+      "genderSelect": "Select",
+      "genderMale": "Male",
+      "genderFemale": "Female",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "+966 5XX XXX XXX",
+      "submitting": "Submitting...",
+      "submitRequest": "Submit Application"
+    },
+    "client": {
+      "title": "Complete Your Profile",
+      "subtitle": "Basic details for a better experience",
+      "fullNameLabel": "Full name",
+      "fullNamePlaceholder": "e.g. Alex Morgan",
+      "dobLabel": "Date of birth",
+      "saving": "Saving...",
+      "completeBtn": "Complete Registration"
+    },
+    "facility": {
+      "title": "Register Medical Facility",
+      "subtitle": "Enter facility details for review",
+      "nameLabel": "Facility name",
+      "namePlaceholder": "Care Medical Hospital",
+      "typeLabel": "Facility type",
+      "typePlaceholder": "Select facility type",
+      "phonePlaceholder": "+966 1XX XXX XXXX",
+      "licenseNumberLabel": "License number",
+      "licenseNumberPlaceholder": "Facility license number",
+      "licenseExpiryLabel": "License expiry date",
+      "addressLabel": "Address",
+      "addressPlaceholder": "District / Street",
+      "descriptionLabel": "Facility description",
+      "descriptionPlaceholder": "Write a brief description about the facility and its services...",
+      "reviewNotice": "⚠️ Facility details and license will be reviewed within 1–3 business days",
+      "types": {
+        "CLINIC": "Clinic",
+        "HOSPITAL": "Hospital",
+        "MEDICAL_CENTER": "Medical Center",
+        "LABORATORY": "Laboratory",
+        "PHARMACY": "Pharmacy",
+        "SCIENTIFIC_INSTITUTE": "Scientific Institute",
+        "UNIVERSITY": "University",
+        "MEDICAL_COLLEGE": "Medical College"
+      }
+    },
+    "doctor": {
+      "title": "Doctor Registration",
+      "subtitle": "Enter your professional details for review and accreditation",
+      "steps": {
+        "personal": "Personal Info",
+        "professional": "Professional",
+        "credentials": "Credentials",
+        "review": "Review"
+      },
+      "personalSection": "Personal Information",
+      "firstNameLabel": "First name",
+      "firstNamePlaceholder": "John",
+      "lastNameLabel": "Last name",
+      "lastNamePlaceholder": "Doe",
+      "bioLabel": "Short biography",
+      "bioPlaceholder": "Write a brief overview of your experience, specialty, and medical interests...",
+      "professionalSection": "Professional Information",
+      "specializationLabel": "Primary specialization",
+      "specializationPlaceholder": "Choose your specialization",
+      "subSpecializationLabel": "Sub-specialization (optional)",
+      "subSpecializationPlaceholder": "e.g. Pediatric Cardiology",
+      "licenseNumberLabel": "Medical practice license number",
+      "licenseNumberPlaceholder": "Official license number",
+      "yearsOfExperienceLabel": "Years of experience",
+      "consultationFeeLabel": "Consultation fee (π Pi)",
+      "credentialsSection": "Degrees & Academic Credentials",
+      "addCredential": "+ Add Credential",
+      "credentialsHintBefore": "Enter credential details here (title, issuing institution).",
+      "credentialsHintHighlight": "Document image uploads",
+      "credentialsHintAfter": "take place in the next step: certificate, license, Dataflow, ID, and selfie.",
+      "credentialItem": "Credential #{index}",
+      "removeCredential": "🗑 Remove",
+      "credTitleLabel": "Title / Degree",
+      "credTitlePlaceholder": "e.g. Bachelor of Medicine & Surgery",
+      "credLevelLabel": "Degree level",
+      "levels": {
+        "BACHELOR": "Bachelor",
+        "MASTER": "Master",
+        "PHD": "PhD / Doctorate",
+        "DIPLOMA": "Diploma",
+        "BOARD": "Board Certification",
+        "FELLOWSHIP": "Fellowship"
+      },
+      "credInstitutionLabel": "University / Institution",
+      "credInstitutionPlaceholder": "e.g. King Saud University",
+      "credYearLabel": "Graduation year",
+      "reviewSection": "Review Information",
+      "summaryPersonal": "Personal Details",
+      "summaryName": "Name",
+      "summaryGender": "Gender",
+      "summaryPhone": "Phone",
+      "summaryCity": "City",
+      "summaryCountry": "Country",
+      "summaryProfessional": "Professional Details",
+      "summarySpecialization": "Specialization",
+      "summarySubSpecialization": "Sub-specialization",
+      "summaryLicense": "License number",
+      "summaryExperience": "Years of experience",
+      "summaryFee": "Consultation fee",
+      "summaryCredentialsCount": "Credentials ({count})",
+      "postSubmitNotice": "⚠️ After submitting, you will be directed to your profile to upload certificates and verification documents from the sidebar.",
+      "prevBtn": "Previous",
+      "nextBtn": "Next",
+      "submitBtn": "✅ Submit Application",
+      "errors": {
+        "firstNameRequired": "First name is required",
+        "phoneRequired": "Phone number is required",
+        "genderRequired": "Gender is required",
+        "specializationRequired": "Specialization is required",
+        "licenseRequired": "License number is required",
+        "credentialsIncomplete": "Please complete all credential fields or remove empty entries"
+      },
+      "specializations": {
+        "cardiology": "Cardiology & Vascular Medicine",
+        "pediatrics": "Pediatrics",
+        "ophthalmology": "Ophthalmology",
+        "dentistry": "Dentistry",
+        "generalSurgery": "General Surgery",
+        "obgyn": "Obstetrics & Gynecology",
+        "neurology": "Neurology",
+        "internalMedicine": "Internal Medicine",
+        "orthopedics": "Orthopedics & Joints",
+        "dermatology": "Dermatology",
+        "ent": "Ear, Nose & Throat (ENT)",
+        "urology": "Urology",
+        "oncology": "Oncology",
+        "emergency": "Emergency Medicine",
+        "psychiatry": "Psychiatry",
+        "endocrinology": "Endocrinology",
+        "nephrology": "Nephrology",
+        "gastroenterology": "Gastroenterology",
+        "pulmonology": "Pulmonology & Chest",
+        "generalMedicine": "General Medicine",
+        "familyMedicine": "Family Medicine",
+        "anesthesiology": "Anesthesiology & Critical Care",
+        "radiology": "Radiology"
+      }
+    }
+  },
+  "appointmentsPage": {
+    "title": "My Appointments",
+    "totalCount": "{count} appointments total",
+    "bookNew": "+ Book New Appointment",
+    "filters": {
+      "all": "All",
+      "PENDING": "Pending",
+      "CONFIRMED": "Confirmed",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "CONFIRMED": "Confirmed",
+      "COMPLETED": "Completed",
+      "CANCELLED": "Cancelled",
+      "NO_SHOW": "No Show"
+    },
+    "emptyTitle": "No appointments yet",
+    "emptyAction": "Book your first appointment",
+    "typeOnline": "💻 Online",
+    "typeInPerson": "🏥 In Person",
+    "minutes": "{minutes} min",
+    "reasonPrefix": "Reason: {reason}",
+    "rateBtn": "⭐ Rate",
+    "cancelBtn": "Cancel",
+    "cancelConfirm": "Do you want to cancel this appointment?",
+    "cancelReason": "Cancelled by patient"
+  },
+  "ratingPage": {
+    "subtitle": "Share your experience to help others",
+    "appointmentTitle": "Rate Appointment",
+    "backToAppointments": "Back to appointments",
+    "appointmentNotFound": "Appointment not found",
+    "appointmentAlreadyRated": "You have already rated this appointment",
+    "appointmentOnlyCompleted": "Only completed appointments can be rated",
+    "appointmentLoadError": "Failed to load appointment",
+    "consultTitle": "Rate Instant Consultation",
+    "backToConsult": "Back to instant consultation",
+    "consultNotFound": "Consultation not found",
+    "consultAlreadyRated": "You have already rated this consultation",
+    "consultOnlyCompleted": "Only completed instant consultations with a doctor can be rated",
+    "consultLoadError": "Failed to load consultation"
   }
 }

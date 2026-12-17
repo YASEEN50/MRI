@@ -142,7 +142,10 @@
     "comment": "Your Comment",
     "comment_placeholder": "Share your experience with this doctor...",
     "submit": "Submit Review",
-    "login_required": "You must be logged in to add a review"
+    "login_required": "You must be logged in to add a review",
+    "thank_you": "Спасибо за ваш отзыв!",
+    "select_rating_error": "Пожалуйста, выберите оценку",
+    "submit_error": "Произошла ошибка"
   },
   "dashboard": {
     "welcome": "Добро пожаловать",
@@ -927,5 +930,313 @@
       "HIGH": "Высокий",
       "URGENT": "Срочный"
     }
+  },
+  "auth": {
+    "brandSubtitle": "Надёжная медицинская платформа",
+    "trustSecure": "🔒 Защищённое соединение",
+    "trustPi": "🟣 Pi Network",
+    "trustTrusted": "✓ Проверено",
+    "back": "Назад",
+    "loginSubtitle": "Надёжная медицинская платформа · Pi Network",
+    "loginCardTitle": "Добро пожаловать",
+    "loginHint": "Войдите или создайте новый аккаунт только через Pi Network",
+    "noAccount": "Нет аккаунта?",
+    "createAccountPi": "Создать аккаунт через Pi",
+    "piExclusivePrefix": "🔒 Вход и регистрация доступны только через",
+    "piExclusiveBrand": "Pi Browser",
+    "loginDisclaimer": "Продолжая, вы соглашаетесь использовать аккаунт Pi Network для входа в MRI",
+    "loginFailed": "Не удалось войти",
+    "piVerifyingCompact": "Проверка...",
+    "piVerifying": "Проверка Pi...",
+    "piSignInBtn": "🟣 Войти через Pi Network",
+    "registerMetaTitle": "Создать аккаунт",
+    "registerMetaDescription": "Создание нового аккаунта через Pi Network",
+    "registerSubtitle": "Присоединяйтесь к MRI · Pi Network",
+    "registerCardTitle": "Создать аккаунт",
+    "registerHint": "Выберите тип аккаунта и подтвердите вход в Pi Browser",
+    "hasAccount": "Уже есть аккаунт?",
+    "signInWithPi": "Войти через Pi",
+    "registerCreating": "Создание аккаунта...",
+    "registerSubmitBtn": "🟣 Создать аккаунт через Pi Network",
+    "registerExistingPiNotice": "Если ваш аккаунт Pi уже привязан, вход выполнится автоматически",
+    "registerFailed": "Не удалось создать аккаунт",
+    "roles": {
+      "CLIENT": {
+        "label": "Пациент / Клиент",
+        "description": "Запись на приём и консультации"
+      },
+      "DOCTOR": {
+        "label": "Врач",
+        "description": "Предоставление медуслуг"
+      },
+      "FACILITY": {
+        "label": "Учреждение",
+        "description": "Клиника или лаборатория"
+      }
+    },
+    "legacy": {
+      "subtitle": "Создать новый аккаунт",
+      "cardTitle": "Присоединиться к платформе",
+      "chooseRoleHint": "Выберите тип аккаунта",
+      "enterCredsHint": "Введите данные для входа",
+      "hasAccount": "Уже есть аккаунт?",
+      "signIn": "Войти",
+      "nextBtn": "Далее",
+      "backBtn": "Назад",
+      "emailLabel": "Электронная почта",
+      "passwordLabel": "Пароль",
+      "passwordPlaceholder": "8+ симв., заглавная буква и цифра",
+      "togglePasswordAria": "Показать или скрыть пароль",
+      "strengthPrefix": "Надёжность пароля:",
+      "strength1": "Слабый",
+      "strength2": "Средний",
+      "strength3": "Хороший",
+      "strength4": "Надёжный",
+      "confirmPasswordLabel": "Подтвердите пароль",
+      "passwordMismatch": "Пароли не совпадают",
+      "passwordWeak": "Пароль слишком слабый",
+      "emailExists": "Этот email уже зарегистрирован",
+      "validationError": "Ошибка введённых данных",
+      "genericError": "Произошла ошибка, попробуйте снова",
+      "createdSignIn": "Аккаунт создан, пожалуйста, войдите",
+      "creating": "Создание...",
+      "createAccount": "Создать аккаунт",
+      "orDivider": "или",
+      "doctorNotice": "Потребуется загрузить дипломы и лицензию врача. Наша команда рассмотрит заявку.",
+      "facilityNotice": "Потребуется загрузить лицензию учреждения. Наша команда рассмотрит заявку.",
+      "roles": {
+        "CLIENT": {
+          "label": "Клиент",
+          "description": "Ищу медицинскую помощь и хочу записаться на приём"
+        },
+        "DOCTOR": {
+          "label": "Врач",
+          "description": "Я врач и хочу оказывать медицинские услуги"
+        },
+        "FACILITY": {
+          "label": "Учреждение",
+          "description": "Представляю медцентр, лабораторию или институт"
+        }
+      }
+    }
+  },
+  "selectRole": {
+    "welcomeTitle": "Добро пожаловать! 👋",
+    "welcomeSubtitle": "Как вы хотите использовать платформу?",
+    "continueBtn": "Продолжить",
+    "continuing": "Переход...",
+    "genericError": "Произошла ошибка",
+    "connectionError": "Ошибка подключения",
+    "roles": {
+      "CLIENT": {
+        "label": "Пациент",
+        "subtitle": "Поиск медицинской помощи",
+        "description": "Записывайтесь на приём, ведите медкартy и общайтесь с врачами."
+      },
+      "DOCTOR": {
+        "label": "Врач",
+        "subtitle": "Оказание медуслуг",
+        "description": "Управляйте расписанием, консультируйте пациентов и развивайте практику."
+      },
+      "FACILITY": {
+        "label": "Учреждение",
+        "subtitle": "Медцентр или организация",
+        "description": "Управляйте персоналом, принимайте пациентов и развивайте услуги."
+      }
+    }
+  },
+  "onboarding": {
+    "common": {
+      "errorGeneric": "Произошла ошибка",
+      "errorConnection": "Ошибка подключения",
+      "requiredFields": "Пожалуйста, заполните обязательные поля",
+      "allRequiredFields": "Пожалуйста, заполните все обязательные поля",
+      "genderLabel": "Пол",
+      "genderSelect": "Выбрать",
+      "genderMale": "Мужской",
+      "genderFemale": "Женский",
+      "phoneLabel": "Номер телефона",
+      "phonePlaceholder": "+966 5XX XXX XXX",
+      "submitting": "Отправка...",
+      "submitRequest": "Отправить заявку"
+    },
+    "client": {
+      "title": "Заполните профиль",
+      "subtitle": "Базовые данные для комфортной работы",
+      "fullNameLabel": "Полное имя",
+      "fullNamePlaceholder": "Иван Петров",
+      "dobLabel": "Дата рождения",
+      "saving": "Сохранение...",
+      "completeBtn": "Завершить регистрацию"
+    },
+    "facility": {
+      "title": "Регистрация медучреждения",
+      "subtitle": "Введите данные учреждения для проверки",
+      "nameLabel": "Название учреждения",
+      "namePlaceholder": "Медцентр Care Medical",
+      "typeLabel": "Тип учреждения",
+      "typePlaceholder": "Выберите тип учреждения",
+      "phonePlaceholder": "+966 1XX XXX XXXX",
+      "licenseNumberLabel": "Номер лицензии",
+      "licenseNumberPlaceholder": "Номер лицензии учреждения",
+      "licenseExpiryLabel": "Срок действия лицензии",
+      "addressLabel": "Адрес",
+      "addressPlaceholder": "Район / Улица",
+      "descriptionLabel": "Описание учреждения",
+      "descriptionPlaceholder": "Кратко опишите учреждение и предоставляемые услуги...",
+      "reviewNotice": "⚠️ Данные и лицензия будут проверены в течение 1–3 рабочих дней",
+      "types": {
+        "CLINIC": "Клиника",
+        "HOSPITAL": "Больница",
+        "MEDICAL_CENTER": "Медцентр",
+        "LABORATORY": "Лаборатория",
+        "PHARMACY": "Аптека",
+        "SCIENTIFIC_INSTITUTE": "Научный институт",
+        "UNIVERSITY": "Университет",
+        "MEDICAL_COLLEGE": "Медицинский колледж"
+      }
+    },
+    "doctor": {
+      "title": "Регистрация врача",
+      "subtitle": "Введите профессиональные данные для проверки и аккредитации",
+      "steps": {
+        "personal": "Личные данные",
+        "professional": "Профессия",
+        "credentials": "Дипломы",
+        "review": "Проверка"
+      },
+      "personalSection": "Личные данные",
+      "firstNameLabel": "Имя",
+      "firstNamePlaceholder": "Иван",
+      "lastNameLabel": "Фамилия",
+      "lastNamePlaceholder": "Смирнов",
+      "bioLabel": "Кратко о себе",
+      "bioPlaceholder": "Расскажите об опыте, специализации и профессиональных интересах...",
+      "professionalSection": "Профессиональная информация",
+      "specializationLabel": "Основная специализация",
+      "specializationPlaceholder": "Выберите специализацию",
+      "subSpecializationLabel": "Узкая специализация (необязательно)",
+      "subSpecializationPlaceholder": "Напр.: Детская кардиология",
+      "licenseNumberLabel": "Номер врачебной лицензии",
+      "licenseNumberPlaceholder": "Номер выданной лицензии",
+      "yearsOfExperienceLabel": "Стаж (лет)",
+      "consultationFeeLabel": "Стоимость консультации (π Pi)",
+      "credentialsSection": "Дипломы и квалификации",
+      "addCredential": "+ Добавить диплом",
+      "credentialsHintBefore": "Укажите сведения о документе (название, вуз).",
+      "credentialsHintHighlight": "Загрузка сканов документов",
+      "credentialsHintAfter": "выполняется на следующем шаге: диплом, лицензия, Dataflow, удостоверение и селфи.",
+      "credentialItem": "Документ {index}",
+      "removeCredential": "🗑 Удалить",
+      "credTitleLabel": "Название / Степень",
+      "credTitlePlaceholder": "Напр.: Высшее медицинское образование",
+      "credLevelLabel": "Уровень",
+      "levels": {
+        "BACHELOR": "Бакалавр",
+        "MASTER": "Магистр",
+        "PHD": "Доктор наук / PhD",
+        "DIPLOMA": "Диплом",
+        "BOARD": "Ординатура / Сертификат",
+        "FELLOWSHIP": "Стажировка (Fellowship)"
+      },
+      "credInstitutionLabel": "Университет / Организация",
+      "credInstitutionPlaceholder": "Напр.: Первый МГМУ",
+      "credYearLabel": "Год окончания",
+      "reviewSection": "Проверка данных",
+      "summaryPersonal": "Личные данные",
+      "summaryName": "Имя",
+      "summaryGender": "Пол",
+      "summaryPhone": "Телефон",
+      "summaryCity": "Город",
+      "summaryCountry": "Страна",
+      "summaryProfessional": "Профессиональные данные",
+      "summarySpecialization": "Специализация",
+      "summarySubSpecialization": "Узкая специализация",
+      "summaryLicense": "Номер лицензии",
+      "summaryExperience": "Стаж",
+      "summaryFee": "Стоимость консультации",
+      "summaryCredentialsCount": "Документы ({count})",
+      "postSubmitNotice": "⚠️ После отправки вы перейдёте в профиль для загрузки сканов документов из бокового меню.",
+      "prevBtn": "Назад",
+      "nextBtn": "Далее",
+      "submitBtn": "✅ Отправить заявку",
+      "errors": {
+        "firstNameRequired": "Укажите имя",
+        "phoneRequired": "Укажите номер телефона",
+        "genderRequired": "Выберите пол",
+        "specializationRequired": "Выберите специализацию",
+        "licenseRequired": "Укажите номер лицензии",
+        "credentialsIncomplete": "Заполните все поля дипломов или удалите пустые записи"
+      },
+      "specializations": {
+        "cardiology": "Кардиология и сосудистая медицина",
+        "pediatrics": "Педиатрия",
+        "ophthalmology": "Офтальмология",
+        "dentistry": "Стоматология",
+        "generalSurgery": "Общая хирургия",
+        "obgyn": "Акушерство и гинекология",
+        "neurology": "Неврология",
+        "internalMedicine": "Терапия / Внутренние болезни",
+        "orthopedics": "Ортопедия и травматология",
+        "dermatology": "Дерматология",
+        "ent": "Оториноларингология (ЛОР)",
+        "urology": "Урология",
+        "oncology": "Онкология",
+        "emergency": "Экстренная медицина",
+        "psychiatry": "Психиатрия",
+        "endocrinology": "Эндокринология",
+        "nephrology": "Нефрология",
+        "gastroenterology": "Гастроэнтерология",
+        "pulmonology": "Пульмонология",
+        "generalMedicine": "Общая медицина",
+        "familyMedicine": "Семейная медицина",
+        "anesthesiology": "Анестезиология и реаниматология",
+        "radiology": "Радиология"
+      }
+    }
+  },
+  "appointmentsPage": {
+    "title": "Мои записи",
+    "totalCount": "Всего записей: {count}",
+    "bookNew": "+ Новая запись",
+    "filters": {
+      "all": "Все",
+      "PENDING": "Ожидает",
+      "CONFIRMED": "Подтверждена",
+      "COMPLETED": "Завершена",
+      "CANCELLED": "Отменена"
+    },
+    "status": {
+      "PENDING": "Ожидает",
+      "CONFIRMED": "Подтверждена",
+      "COMPLETED": "Завершена",
+      "CANCELLED": "Отменена",
+      "NO_SHOW": "Неявка"
+    },
+    "emptyTitle": "Записей пока нет",
+    "emptyAction": "Записаться впервые",
+    "typeOnline": "💻 Онлайн",
+    "typeInPerson": "🏥 Очно",
+    "minutes": "{minutes} мин",
+    "reasonPrefix": "Причина: {reason}",
+    "rateBtn": "⭐ Оценить",
+    "cancelBtn": "Отменить",
+    "cancelConfirm": "Вы действительно хотите отменить эту запись?",
+    "cancelReason": "Отменено пациентом"
+  },
+  "ratingPage": {
+    "subtitle": "Поделитесь отзывом, чтобы помочь другим",
+    "appointmentTitle": "Оценить приём",
+    "backToAppointments": "Назад к записям",
+    "appointmentNotFound": "Запись не найдена",
+    "appointmentAlreadyRated": "Вы уже оценили этот приём",
+    "appointmentOnlyCompleted": "Оценить можно только завершённый приём",
+    "appointmentLoadError": "Ошибка загрузки записи",
+    "consultTitle": "Оценить срочную консультацию",
+    "backToConsult": "Назад к срочной консультации",
+    "consultNotFound": "Консультация не найдена",
+    "consultAlreadyRated": "Вы уже оценили эту консультацию",
+    "consultOnlyCompleted": "Оценить можно только завершённую консультацию с врачом",
+    "consultLoadError": "Ошибка загрузки консультации"
   }
 }

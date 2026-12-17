@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { signInWithPiNetwork, clearExplicitLogout } from '@/lib/pi/pi-auth-client'
 
 interface PiLoginButtonProps {
@@ -20,6 +21,7 @@ export default function PiLoginButton({
   disabled = false,
 }: PiLoginButtonProps) {
   const router = useRouter()
+  const t = useTranslations('auth')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -32,8 +34,9 @@ export default function PiLoginButton({
     setIsLoading(false)
 
     if (!result.ok) {
-      setError(result.error ?? 'فشل تسجيل الدخول')
-      onError?.(result.error ?? 'فشل تسجيل الدخول')
+      const errMsg = result.error ?? t('loginFailed')
+      setError(errMsg)
+      onError?.(errMsg)
       return
     }
 
@@ -54,7 +57,7 @@ export default function PiLoginButton({
           disabled={isLoading || disabled}
           className="w-full flex items-center justify-center gap-2 bg-[#6B21A8]/30 hover:bg-[#6B21A8]/40 border border-[#a855f7]/30 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-2.5 px-4 rounded-xl transition-all text-sm"
         >
-          {isLoading ? 'جاري التحقق...' : 'π Pi Network'}
+          {isLoading ? t('piVerifyingCompact') : 'π Pi Network'}
         </button>
         {error && <p className="pi-auth-error">{error}</p>}
       </div>
@@ -71,10 +74,10 @@ export default function PiLoginButton({
       >
         {isLoading ? (
           <>
-            <span className="pi-auth-spinner" /> جاري التحقق من Pi...
+            <span className="pi-auth-spinner" /> {t('piVerifying')}
           </>
         ) : (
-          <>🟣 تسجيل الدخول بـ Pi Network</>
+          <>{t('piSignInBtn')}</>
         )}
       </button>
       {error && <p className="pi-auth-error">{error}</p>}

@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 const LOGO_SVG = (
   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -12,28 +14,26 @@ const LOGO_SVG = (
   </svg>
 )
 
-export function AuthBrand({
-  subtitle = 'منصة طبية موثوقة',
-}: {
-  subtitle?: string
-}) {
+export function AuthBrand({ subtitle }: { subtitle?: string }) {
+  const t = useTranslations('auth')
   return (
     <div className="pi-auth-brand">
       <div className="pi-auth-logo" aria-hidden="true">
         {LOGO_SVG}
       </div>
       <h1 className="pi-auth-title">MRI</h1>
-      <p className="pi-auth-subtitle">{subtitle}</p>
+      <p className="pi-auth-subtitle">{subtitle ?? t('brandSubtitle')}</p>
     </div>
   )
 }
 
 export function AuthTrustBadges() {
+  const t = useTranslations('auth')
   return (
     <div className="pi-auth-trust">
-      <span>🔒 اتصال آمن</span>
-      <span>🟣 Pi Network</span>
-      <span>✓ موثوق</span>
+      <span>{t('trustSecure')}</span>
+      <span>{t('trustPi')}</span>
+      <span>{t('trustTrusted')}</span>
     </div>
   )
 }
@@ -69,8 +69,9 @@ export function AuthLayout({
   showTrust?: boolean
   error?: string
 }) {
+  const { dir } = useAppLocale()
   return (
-    <div className="pi-auth-shell">
+    <div className="pi-auth-shell" dir={dir}>
       <div className="pi-auth-medical" aria-hidden="true" />
       <div className="pi-auth-scrim" aria-hidden="true" />
       <div className="pi-auth-bg" />

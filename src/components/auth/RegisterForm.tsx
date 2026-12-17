@@ -3,23 +3,21 @@
 import { useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import PiLoginButton from '@/components/auth/PiLoginButton'
 import { AuthLayout, AuthFooterLink } from '@/components/auth/AuthLayout'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 type Role = 'CLIENT' | 'DOCTOR' | 'FACILITY'
 
-interface RoleOption {
+interface RoleMeta {
   value: Role
-  label: string
-  description: string
   icon: React.ReactNode
 }
 
-const roles: RoleOption[] = [
+const ROLE_ITEMS: RoleMeta[] = [
   {
     value: 'CLIENT',
-    label: 'عميل',
-    description: 'أبحث عن رعاية طبية وأريد حجز مواعيد',
     icon: (
       <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -28,8 +26,6 @@ const roles: RoleOption[] = [
   },
   {
     value: 'DOCTOR',
-    label: 'طبيب',
-    description: 'أنا طبيب وأريد تقديم خدماتي الطبية',
     icon: (
       <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
@@ -38,8 +34,6 @@ const roles: RoleOption[] = [
   },
   {
     value: 'FACILITY',
-    label: 'منشأة',
-    description: 'أمثل مركزاً طبياً أو مختبراً أو مؤسسة علمية',
     icon: (
       <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -61,6 +55,8 @@ function passwordStrength(password: string) {
 
 export default function RegisterForm() {
   const router = useRouter()
+  const { dir } = useAppLocale()
+  const t = useTranslations('auth')
   const [step, setStep] = useState<1 | 2>(1)
   const [selectedRole, setSelectedRole] = useState<Role>('CLIENT')
   const [email, setEmail] = useState('')
@@ -71,7 +67,13 @@ export default function RegisterForm() {
   const [error, setError] = useState('')
 
   const strength = passwordStrength(password)
-  const strengthLabels = ['', 'ضعيفة', 'مقبولة', 'جيدة', 'قوية']
+  const strengthLabels = [
+    '',
+    t('legacy.strength1'),
+    t('legacy.strength2'),
+    t('legacy.strength3'),
+    t('legacy.strength4'),
+  ]
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -81,11 +83,11 @@ export default function RegisterForm() {
     }
 
     if (password !== confirmPassword) {
-      setError('كلمتا المرور غير متطابقتين')
+      setError(t('legacy.passwordMismatch'))
       return
     }
     if (strength < 2) {
-      setError('كلمة المرور ضعيفة جداً')
+      setError(t('legacy.passwordWeak'))
       return
     }
 
@@ -103,12 +105,12 @@ export default function RegisterForm() {
 
       if (!res.ok) {
         if (data.error === 'EMAIL_ALREADY_EXISTS') {
-          setError('هذا البريد الإلكتروني مسجل مسبقاً')
+          setError(t('legacy.emailExists'))
         } else if (data.error === 'VALIDATION_ERROR') {
           const firstError = Object.values(data.details ?? {})[0] as string[]
-          setError(firstError?.[0] ?? 'خطأ في البيانات المدخلة')
+          setError(firstError?.[0] ?? t('legacy.validationError'))
         } else {
-          setError('حدث خطأ، يرجى المحاولة مرة أخرى')
+          setError(t('legacy.genericError'))
         }
         return
       }
@@ -120,7 +122,7 @@ export default function RegisterForm() {
       })
 
       if (signInResult?.error) {
-        setError('تم إنشاء الحساب، يرجى تسجيل الدخول')
+        setError(t('legacy.createdSignIn'))
         router.push('/login')
         return
       }
@@ -134,13 +136,13 @@ export default function RegisterForm() {
 
   return (
     <AuthLayout
-      subtitle="إنشاء حساب جديد"
-      cardTitle="انضم إلى المنصة"
-      hint={step === 1 ? 'اختر نوع الحساب' : 'أدخل بيانات الدخول'}
+      subtitle={t('legacy.subtitle')}
+      cardTitle={t('legacy.cardTitle')}
+      hint={step === 1 ? t('legacy.chooseRoleHint') : t('legacy.enterCredsHint')}
       error={error}
       footer={
         <AuthFooterLink href="/login">
-          لديك حساب بالفعل؟ <strong style={{ color: 'var(--pi-accent)' }}>تسجيل الدخول</strong>
+          {t('legacy.hasAccount')} <strong style={{ color: 'var(--pi-accent)' }}>{t('legacy.signIn')}</strong>
         </AuthFooterLink>
       }
     >
@@ -153,7 +155,7 @@ export default function RegisterForm() {
       <form onSubmit={handleSubmit}>
         {step === 1 ? (
           <>
-            {roles.map((role) => (
+            {ROLE_ITEMS.map((role) => (
               <button
                 key={role.value}
                 type="button"
@@ -162,27 +164,25 @@ export default function RegisterForm() {
               >
                 <div className="pi-auth-role-icon">{role.icon}</div>
                 <div className="pi-auth-role-text" style={{ flex: 1 }}>
-                  <strong>{role.label}</strong>
-                  <span>{role.description}</span>
+                  <strong>{t(`legacy.roles.${role.value}.label`)}</strong>
+                  <span>{t(`legacy.roles.${role.value}.description`)}</span>
                 </div>
               </button>
             ))}
 
             {(selectedRole === 'DOCTOR' || selectedRole === 'FACILITY') && (
               <div className="pi-auth-notice">
-                {selectedRole === 'DOCTOR'
-                  ? 'ستحتاج إلى رفع الشهادات العلمية ورخصة مزاولة المهنة. سيتم مراجعة طلبك من قِبَل فريقنا.'
-                  : 'ستحتاج إلى رفع وثيقة ترخيص المنشأة. سيتم مراجعة طلبك من قِبَل فريقنا.'}
+                {selectedRole === 'DOCTOR' ? t('legacy.doctorNotice') : t('legacy.facilityNotice')}
               </div>
             )}
 
             <button type="submit" className="pi-auth-btn pi-auth-btn-email">
-              التالي ←
+              {dir === 'rtl' ? `${t('legacy.nextBtn')} ←` : `${t('legacy.nextBtn')} →`}
             </button>
           </>
         ) : (
           <>
-            <label className="pi-auth-label" htmlFor="reg-email">البريد الإلكتروني</label>
+            <label className="pi-auth-label" htmlFor="reg-email">{t('legacy.emailLabel')}</label>
             <div className="pi-auth-input-wrap">
               <input
                 id="reg-email"
@@ -197,7 +197,7 @@ export default function RegisterForm() {
               />
             </div>
 
-            <label className="pi-auth-label" htmlFor="reg-password">كلمة المرور</label>
+            <label className="pi-auth-label" htmlFor="reg-password">{t('legacy.passwordLabel')}</label>
             <div className="pi-auth-input-wrap">
               <input
                 id="reg-password"
@@ -205,7 +205,7 @@ export default function RegisterForm() {
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="8+ أحرف، حرف كبير ورقم"
+                placeholder={t('legacy.passwordPlaceholder')}
                 required
                 dir="ltr"
                 autoComplete="new-password"
@@ -214,7 +214,7 @@ export default function RegisterForm() {
                 type="button"
                 className="pi-auth-input-toggle"
                 onClick={() => setShowPassword(!showPassword)}
-                aria-label="إظهار كلمة المرور"
+                aria-label={t('legacy.togglePasswordAria')}
               >
                 {showPassword ? '🙈' : '👁'}
               </button>
@@ -233,12 +233,12 @@ export default function RegisterForm() {
                   ))}
                 </div>
                 <p className="pi-auth-strength-label">
-                  قوة كلمة المرور: {strengthLabels[strength]}
+                  {t('legacy.strengthPrefix')} {strengthLabels[strength]}
                 </p>
               </>
             )}
 
-            <label className="pi-auth-label" htmlFor="reg-confirm">تأكيد كلمة المرور</label>
+            <label className="pi-auth-label" htmlFor="reg-confirm">{t('legacy.confirmPasswordLabel')}</label>
             <div className="pi-auth-input-wrap">
               <input
                 id="reg-confirm"
@@ -254,7 +254,7 @@ export default function RegisterForm() {
             </div>
             {confirmPassword && confirmPassword !== password && (
               <p className="pi-auth-error" style={{ marginTop: 0, marginBottom: 12 }}>
-                كلمتا المرور غير متطابقتين
+                {t('legacy.passwordMismatch')}
               </p>
             )}
 
@@ -267,7 +267,7 @@ export default function RegisterForm() {
                   setError('')
                 }}
               >
-                → رجوع
+                {dir === 'rtl' ? `→ ${t('legacy.backBtn')}` : `← ${t('legacy.backBtn')}`}
               </button>
               <button
                 type="submit"
@@ -276,10 +276,10 @@ export default function RegisterForm() {
               >
                 {isLoading ? (
                   <>
-                    <span className="pi-auth-spinner" /> جاري الإنشاء...
+                    <span className="pi-auth-spinner" /> {t('legacy.creating')}
                   </>
                 ) : (
-                  'إنشاء الحساب'
+                  t('legacy.createAccount')
                 )}
               </button>
             </div>
@@ -289,7 +289,7 @@ export default function RegisterForm() {
 
       {step === 2 && (
         <>
-          <div className="pi-auth-divider">أو</div>
+          <div className="pi-auth-divider">{t('legacy.orDivider')}</div>
           <PiLoginButton callbackUrl="/select-role" />
         </>
       )}

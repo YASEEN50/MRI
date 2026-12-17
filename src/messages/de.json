@@ -142,7 +142,10 @@
     "comment": "Your Comment",
     "comment_placeholder": "Share your experience with this doctor...",
     "submit": "Submit Review",
-    "login_required": "You must be logged in to add a review"
+    "login_required": "You must be logged in to add a review",
+    "thank_you": "Vielen Dank für Ihre Bewertung!",
+    "select_rating_error": "Bitte wählen Sie eine Bewertung aus",
+    "submit_error": "Ein Fehler ist aufgetreten"
   },
   "dashboard": {
     "welcome": "Willkommen",
@@ -927,5 +930,313 @@
       "HIGH": "Hoch",
       "URGENT": "Dringend"
     }
+  },
+  "auth": {
+    "brandSubtitle": "Vertrauenswürdige Medizinplattform",
+    "trustSecure": "🔒 Sichere Verbindung",
+    "trustPi": "🟣 Pi Network",
+    "trustTrusted": "✓ Verifiziert",
+    "back": "Zurück",
+    "loginSubtitle": "Vertrauenswürdige Medizinplattform · Pi Network",
+    "loginCardTitle": "Willkommen zurück",
+    "loginHint": "Melden Sie sich ausschließlich über Pi Network an oder erstellen Sie ein Konto",
+    "noAccount": "Noch kein Konto?",
+    "createAccountPi": "Konto mit Pi erstellen",
+    "piExclusivePrefix": "🔒 Anmeldung und Registrierung sind ausschließlich über",
+    "piExclusiveBrand": "Pi Browser",
+    "loginDisclaimer": "Mit dem Fortfahren stimmen Sie der Authentifizierung über Ihr Pi Network-Konto bei MRI zu",
+    "loginFailed": "Anmeldung fehlgeschlagen",
+    "piVerifyingCompact": "Wird geprüft...",
+    "piVerifying": "Überprüfung mit Pi...",
+    "piSignInBtn": "🟣 Mit Pi Network anmelden",
+    "registerMetaTitle": "Konto erstellen",
+    "registerMetaDescription": "Neues Konto über Pi Network erstellen",
+    "registerSubtitle": "MRI beitreten · Pi Network",
+    "registerCardTitle": "Konto erstellen",
+    "registerHint": "Wählen Sie Ihren Kontotyp und bestätigen Sie die Authentifizierung im Pi Browser",
+    "hasAccount": "Bereits ein Konto?",
+    "signInWithPi": "Mit Pi anmelden",
+    "registerCreating": "Konto wird erstellt...",
+    "registerSubmitBtn": "🟣 Konto mit Pi Network erstellen",
+    "registerExistingPiNotice": "Wenn Ihr Pi-Konto bereits verknüpft ist, werden Sie direkt angemeldet",
+    "registerFailed": "Kontoerstellung fehlgeschlagen",
+    "roles": {
+      "CLIENT": {
+        "label": "Patient / Kunde",
+        "description": "Termine und Beratungen buchen"
+      },
+      "DOCTOR": {
+        "label": "Arzt",
+        "description": "Medizinische Leistungen anbieten"
+      },
+      "FACILITY": {
+        "label": "Einrichtung",
+        "description": "Medizinisches Zentrum oder Labor"
+      }
+    },
+    "legacy": {
+      "subtitle": "Neues Konto erstellen",
+      "cardTitle": "Plattform beitreten",
+      "chooseRoleHint": "Kontotyp wählen",
+      "enterCredsHint": "Zugangsdaten eingeben",
+      "hasAccount": "Bereits ein Konto?",
+      "signIn": "Anmelden",
+      "nextBtn": "Weiter",
+      "backBtn": "Zurück",
+      "emailLabel": "E-Mail-Adresse",
+      "passwordLabel": "Passwort",
+      "passwordPlaceholder": "8+ Zeichen, Großbuchstabe & Zahl",
+      "togglePasswordAria": "Passwort anzeigen oder verbergen",
+      "strengthPrefix": "Passwortstärke:",
+      "strength1": "Schwach",
+      "strength2": "Ausreichend",
+      "strength3": "Gut",
+      "strength4": "Stark",
+      "confirmPasswordLabel": "Passwort bestätigen",
+      "passwordMismatch": "Passwörter stimmen nicht überein",
+      "passwordWeak": "Das Passwort ist zu schwach",
+      "emailExists": "Diese E-Mail ist bereits registriert",
+      "validationError": "Ungültige Eingabedaten",
+      "genericError": "Ein Fehler ist aufgetreten, bitte erneut versuchen",
+      "createdSignIn": "Konto erstellt, bitte anmelden",
+      "creating": "Wird erstellt...",
+      "createAccount": "Konto erstellen",
+      "orDivider": "oder",
+      "doctorNotice": "Sie müssen Zeugnisse und Ihre Approbation hochladen. Unser Team prüft Ihren Antrag.",
+      "facilityNotice": "Sie müssen die Genehmigung Ihrer Einrichtung hochladen. Unser Team prüft Ihren Antrag.",
+      "roles": {
+        "CLIENT": {
+          "label": "Patient",
+          "description": "Ich suche medizinische Versorgung und Termine"
+        },
+        "DOCTOR": {
+          "label": "Arzt",
+          "description": "Ich bin Arzt und möchte Leistungen anbieten"
+        },
+        "FACILITY": {
+          "label": "Einrichtung",
+          "description": "Ich vertrete eine Klinik, ein Labor oder Institut"
+        }
+      }
+    }
+  },
+  "selectRole": {
+    "welcomeTitle": "Willkommen! 👋",
+    "welcomeSubtitle": "Wie möchten Sie die Plattform nutzen?",
+    "continueBtn": "Weiter",
+    "continuing": "Wird fortgesetzt...",
+    "genericError": "Ein Fehler ist aufgetreten",
+    "connectionError": "Verbindungsfehler",
+    "roles": {
+      "CLIENT": {
+        "label": "Patient",
+        "subtitle": "Medizinische Versorgung finden",
+        "description": "Termine buchen, Gesundheitsakte verfolgen und mit Ärzten kommunizieren."
+      },
+      "DOCTOR": {
+        "label": "Arzt",
+        "subtitle": "Medizinische Leistungen anbieten",
+        "description": "Termine verwalten, Patienten betreuen und die eigene Praxis ausbauen."
+      },
+      "FACILITY": {
+        "label": "Einrichtung",
+        "subtitle": "Medizinisches Zentrum oder Institut",
+        "description": "Ärzteteam verwalten, Patienten empfangen und Angebote ausbauen."
+      }
+    }
+  },
+  "onboarding": {
+    "common": {
+      "errorGeneric": "Ein Fehler ist aufgetreten",
+      "errorConnection": "Verbindungsfehler",
+      "requiredFields": "Bitte füllen Sie die Pflichtfelder aus",
+      "allRequiredFields": "Bitte füllen Sie alle Pflichtfelder aus",
+      "genderLabel": "Geschlecht",
+      "genderSelect": "Auswählen",
+      "genderMale": "Männlich",
+      "genderFemale": "Weiblich",
+      "phoneLabel": "Telefonnummer",
+      "phonePlaceholder": "+966 5XX XXX XXX",
+      "submitting": "Wird gesendet...",
+      "submitRequest": "Antrag absenden"
+    },
+    "client": {
+      "title": "Profil vervollständigen",
+      "subtitle": "Grunddaten für ein besseres Nutzungserlebnis",
+      "fullNameLabel": "Vollständiger Name",
+      "fullNamePlaceholder": "z. B. Lukas Weber",
+      "dobLabel": "Geburtsdatum",
+      "saving": "Wird gespeichert...",
+      "completeBtn": "Registrierung abschließen"
+    },
+    "facility": {
+      "title": "Medizinische Einrichtung registrieren",
+      "subtitle": "Geben Sie die Einrichtungsdaten zur Prüfung ein",
+      "nameLabel": "Name der Einrichtung",
+      "namePlaceholder": "Care Medical Klinik",
+      "typeLabel": "Einrichtungstyp",
+      "typePlaceholder": "Einrichtungstyp wählen",
+      "phonePlaceholder": "+966 1XX XXX XXXX",
+      "licenseNumberLabel": "Lizenznummer",
+      "licenseNumberPlaceholder": "Genehmigungsnummer",
+      "licenseExpiryLabel": "Ablaufdatum der Lizenz",
+      "addressLabel": "Adresse",
+      "addressPlaceholder": "Stadtteil / Straße",
+      "descriptionLabel": "Beschreibung der Einrichtung",
+      "descriptionPlaceholder": "Beschreiben Sie kurz Ihre Einrichtung und Leistungen...",
+      "reviewNotice": "⚠️ Einrichtungsdaten und Lizenz werden innerhalb von 1–3 Werktagen geprüft",
+      "types": {
+        "CLINIC": "Klinik",
+        "HOSPITAL": "Krankenhaus",
+        "MEDICAL_CENTER": "Medizinisches Zentrum",
+        "LABORATORY": "Labor",
+        "PHARMACY": "Apotheke",
+        "SCIENTIFIC_INSTITUTE": "Wissenschaftliches Institut",
+        "UNIVERSITY": "Universität",
+        "MEDICAL_COLLEGE": "Medizinische Hochschule"
+      }
+    },
+    "doctor": {
+      "title": "Arzt-Registrierung",
+      "subtitle": "Geben Sie Ihre Berufsdaten zur Prüfung und Freigabe ein",
+      "steps": {
+        "personal": "Persönliches",
+        "professional": "Berufliches",
+        "credentials": "Nachweise",
+        "review": "Prüfung"
+      },
+      "personalSection": "Persönliche Angaben",
+      "firstNameLabel": "Vorname",
+      "firstNamePlaceholder": "Lukas",
+      "lastNameLabel": "Nachname",
+      "lastNamePlaceholder": "Meyer",
+      "bioLabel": "Kurze Biografie",
+      "bioPlaceholder": "Beschreiben Sie kurz Ihre Erfahrung, Fachrichtung und Schwerpunkte...",
+      "professionalSection": "Berufliche Informationen",
+      "specializationLabel": "Hauptfachgebiet",
+      "specializationPlaceholder": "Fachgebiet wählen",
+      "subSpecializationLabel": "Teilgebiet (optional)",
+      "subSpecializationPlaceholder": "z. B. Kinderkardiologie",
+      "licenseNumberLabel": "Approbations- / Lizenznummer",
+      "licenseNumberPlaceholder": "Offizielle Lizenznummer",
+      "yearsOfExperienceLabel": "Berufserfahrung (Jahre)",
+      "consultationFeeLabel": "Beratungshonorar (π Pi)",
+      "credentialsSection": "Abschlüsse & Qualifikationen",
+      "addCredential": "+ Nachweis hinzufügen",
+      "credentialsHintBefore": "Geben Sie hier Abschlussdaten ein (Titel, Institution).",
+      "credentialsHintHighlight": "Das Hochladen von Dokumenten",
+      "credentialsHintAfter": "erfolgt im nächsten Schritt: Urkunde, Lizenz, Dataflow, Ausweis und Selfie.",
+      "credentialItem": "Nachweis {index}",
+      "removeCredential": "🗑 Entfernen",
+      "credTitleLabel": "Titel / Abschluss",
+      "credTitlePlaceholder": "z. B. Staatsexamen Medizin",
+      "credLevelLabel": "Abschlussgrad",
+      "levels": {
+        "BACHELOR": "Bachelor",
+        "MASTER": "Master",
+        "PHD": "Promotion / Dr.",
+        "DIPLOMA": "Diplom",
+        "BOARD": "Facharzt-Anerkennung",
+        "FELLOWSHIP": "Fellowship"
+      },
+      "credInstitutionLabel": "Universität / Einrichtung",
+      "credInstitutionPlaceholder": "z. B. Charité Berlin",
+      "credYearLabel": "Abschlussjahr",
+      "reviewSection": "Daten überprüfen",
+      "summaryPersonal": "Persönliche Angaben",
+      "summaryName": "Name",
+      "summaryGender": "Geschlecht",
+      "summaryPhone": "Telefon",
+      "summaryCity": "Stadt",
+      "summaryCountry": "Land",
+      "summaryProfessional": "Berufliche Angaben",
+      "summarySpecialization": "Fachgebiet",
+      "summarySubSpecialization": "Teilgebiet",
+      "summaryLicense": "Lizenznummer",
+      "summaryExperience": "Berufserfahrung",
+      "summaryFee": "Beratungshonorar",
+      "summaryCredentialsCount": "Nachweise ({count})",
+      "postSubmitNotice": "⚠️ Nach dem Absenden gelangen Sie in Ihr Profil, um Urkunden und Dokumente hochzuladen.",
+      "prevBtn": "Zurück",
+      "nextBtn": "Weiter",
+      "submitBtn": "✅ Antrag absenden",
+      "errors": {
+        "firstNameRequired": "Vorname ist erforderlich",
+        "phoneRequired": "Telefonnummer ist erforderlich",
+        "genderRequired": "Geschlecht ist erforderlich",
+        "specializationRequired": "Fachgebiet ist erforderlich",
+        "licenseRequired": "Lizenznummer ist erforderlich",
+        "credentialsIncomplete": "Bitte alle Nachweise ausfüllen oder leere Einträge entfernen"
+      },
+      "specializations": {
+        "cardiology": "Kardiologie & Gefäßmedizin",
+        "pediatrics": "Kinderheilkunde",
+        "ophthalmology": "Augenheilkunde",
+        "dentistry": "Zahnmedizin",
+        "generalSurgery": "Allgemeinchirurgie",
+        "obgyn": "Gynäkologie & Geburtshilfe",
+        "neurology": "Neurologie",
+        "internalMedicine": "Innere Medizin",
+        "orthopedics": "Orthopädie",
+        "dermatology": "Dermatologie",
+        "ent": "Hals-Nasen-Ohren-Heilkunde (HNO)",
+        "urology": "Urologie",
+        "oncology": "Onkologie",
+        "emergency": "Notfallmedizin",
+        "psychiatry": "Psychiatrie",
+        "endocrinology": "Endokrinologie",
+        "nephrology": "Nephrologie",
+        "gastroenterology": "Gastroenterologie",
+        "pulmonology": "Pneumologie",
+        "generalMedicine": "Allgemeinmedizin",
+        "familyMedicine": "Hausarztmedizin",
+        "anesthesiology": "Anästhesiologie",
+        "radiology": "Radiologie"
+      }
+    }
+  },
+  "appointmentsPage": {
+    "title": "Meine Termine",
+    "totalCount": "{count} Termine insgesamt",
+    "bookNew": "+ Neuen Termin buchen",
+    "filters": {
+      "all": "Alle",
+      "PENDING": "Ausstehend",
+      "CONFIRMED": "Bestätigt",
+      "COMPLETED": "Abgeschlossen",
+      "CANCELLED": "Storniert"
+    },
+    "status": {
+      "PENDING": "Ausstehend",
+      "CONFIRMED": "Bestätigt",
+      "COMPLETED": "Abgeschlossen",
+      "CANCELLED": "Storniert",
+      "NO_SHOW": "Nicht erschienen"
+    },
+    "emptyTitle": "Keine Termine vorhanden",
+    "emptyAction": "Ersten Termin buchen",
+    "typeOnline": "💻 Online",
+    "typeInPerson": "🏥 Vor Ort",
+    "minutes": "{minutes} Min.",
+    "reasonPrefix": "Grund: {reason}",
+    "rateBtn": "⭐ Bewerten",
+    "cancelBtn": "Stornieren",
+    "cancelConfirm": "Möchten Sie diesen Termin stornieren?",
+    "cancelReason": "Vom Patienten storniert"
+  },
+  "ratingPage": {
+    "subtitle": "Teilen Sie Ihre Erfahrung, um anderen zu helfen",
+    "appointmentTitle": "Termin bewerten",
+    "backToAppointments": "Zurück zu den Terminen",
+    "appointmentNotFound": "Termin nicht gefunden",
+    "appointmentAlreadyRated": "Sie haben diesen Termin bereits bewertet",
+    "appointmentOnlyCompleted": "Nur abgeschlossene Termine können bewertet werden",
+    "appointmentLoadError": "Fehler beim Laden des Termins",
+    "consultTitle": "Sofortberatung bewerten",
+    "backToConsult": "Zurück zur Sofortberatung",
+    "consultNotFound": "Beratung nicht gefunden",
+    "consultAlreadyRated": "Sie haben diese Beratung bereits bewertet",
+    "consultOnlyCompleted": "Nur abgeschlossene Sofortberatungen mit einem Arzt können bewertet werden",
+    "consultLoadError": "Fehler beim Laden der Beratung"
   }
 }

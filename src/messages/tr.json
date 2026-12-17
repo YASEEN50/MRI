@@ -142,7 +142,10 @@
     "comment": "Your Comment",
     "comment_placeholder": "Share your experience with this doctor...",
     "submit": "Submit Review",
-    "login_required": "You must be logged in to add a review"
+    "login_required": "You must be logged in to add a review",
+    "thank_you": "Değerlendirmeniz için teşekkür ederiz!",
+    "select_rating_error": "Lütfen bir puan seçin",
+    "submit_error": "Bir hata oluştu"
   },
   "dashboard": {
     "welcome": "Hoş Geldiniz",
@@ -927,5 +930,313 @@
       "HIGH": "Yüksek",
       "URGENT": "Acil"
     }
+  },
+  "auth": {
+    "brandSubtitle": "Güvenilir Tıbbi Platform",
+    "trustSecure": "🔒 Güvenli bağlantı",
+    "trustPi": "🟣 Pi Network",
+    "trustTrusted": "✓ Doğrulanmış",
+    "back": "Geri",
+    "loginSubtitle": "Güvenilir Tıbbi Platform · Pi Network",
+    "loginCardTitle": "Hoş Geldiniz",
+    "loginHint": "Yalnızca Pi Network üzerinden giriş yapın veya yeni hesap oluşturun",
+    "noAccount": "Hesabınız yok mu?",
+    "createAccountPi": "Pi ile hesap oluştur",
+    "piExclusivePrefix": "🔒 Giriş ve kayıt yalnızca şu tarayıcı üzerinden mümkündür:",
+    "piExclusiveBrand": "Pi Browser",
+    "loginDisclaimer": "Devam ederek MRI'da kimlik doğrulama için Pi Network hesabınızı kullanmayı kabul etmiş olursunuz",
+    "loginFailed": "Giriş başarısız oldu",
+    "piVerifyingCompact": "Doğrulanıyor...",
+    "piVerifying": "Pi ile doğrulanıyor...",
+    "piSignInBtn": "🟣 Pi Network ile Giriş Yap",
+    "registerMetaTitle": "Hesap Oluştur",
+    "registerMetaDescription": "Pi Network üzerinden yeni hesap oluşturun",
+    "registerSubtitle": "MRI'a Katıl · Pi Network",
+    "registerCardTitle": "Hesap Oluştur",
+    "registerHint": "Hesap türünüzü seçin ve Pi Browser üzerinden doğrulamayı onaylayın",
+    "hasAccount": "Zaten hesabınız var mı?",
+    "signInWithPi": "Pi ile giriş yap",
+    "registerCreating": "Hesap oluşturuluyor...",
+    "registerSubmitBtn": "🟣 Pi Network ile Hesap Oluştur",
+    "registerExistingPiNotice": "Pi hesabınız zaten bağlıysa doğrudan giriş yapılacaktır",
+    "registerFailed": "Hesap oluşturulamadı",
+    "roles": {
+      "CLIENT": {
+        "label": "Hasta / Danışan",
+        "description": "Randevu ve danışmanlık al"
+      },
+      "DOCTOR": {
+        "label": "Doktor",
+        "description": "Tıbbi hizmet sun"
+      },
+      "FACILITY": {
+        "label": "Kurum",
+        "description": "Tıp merkezi veya laboratuvar"
+      }
+    },
+    "legacy": {
+      "subtitle": "Yeni hesap oluştur",
+      "cardTitle": "Platforma Katıl",
+      "chooseRoleHint": "Hesap türünü seçin",
+      "enterCredsHint": "Giriş bilgilerinizi girin",
+      "hasAccount": "Zaten hesabınız var mı?",
+      "signIn": "Giriş yap",
+      "nextBtn": "İleri",
+      "backBtn": "Geri",
+      "emailLabel": "E-posta adresi",
+      "passwordLabel": "Şifre",
+      "passwordPlaceholder": "8+ karakter, büyük harf ve rakam",
+      "togglePasswordAria": "Şifreyi göster/gizle",
+      "strengthPrefix": "Şifre gücü:",
+      "strength1": "Zayıf",
+      "strength2": "Orta",
+      "strength3": "İyi",
+      "strength4": "Güçlü",
+      "confirmPasswordLabel": "Şifreyi onayla",
+      "passwordMismatch": "Şifreler eşleşmiyor",
+      "passwordWeak": "Şifre çok zayıf",
+      "emailExists": "Bu e-posta zaten kayıtlı",
+      "validationError": "Girilen veriler hatalı",
+      "genericError": "Bir hata oluştu, lütfen tekrar deneyin",
+      "createdSignIn": "Hesap oluşturuldu, lütfen giriş yapın",
+      "creating": "Oluşturuluyor...",
+      "createAccount": "Hesap Oluştur",
+      "orDivider": "veya",
+      "doctorNotice": "Diplomalarınızı ve hekimlik ruhsatınızı yüklemeniz gerekecektir. Başvurunuz ekibimiz tarafından incelenecektir.",
+      "facilityNotice": "Kurum ruhsat belgesini yüklemeniz gerekecektir. Başvurunuz ekibimiz tarafından incelenecektir.",
+      "roles": {
+        "CLIENT": {
+          "label": "Danışan",
+          "description": "Tıbbi bakım arıyorum ve randevu almak istiyorum"
+        },
+        "DOCTOR": {
+          "label": "Doktor",
+          "description": "Hekimim ve tıbbi hizmet sunmak istiyorum"
+        },
+        "FACILITY": {
+          "label": "Kurum",
+          "description": "Bir tıp merkezini, laboratuvarı veya kurumu temsil ediyorum"
+        }
+      }
+    }
+  },
+  "selectRole": {
+    "welcomeTitle": "Hoş Geldiniz! 👋",
+    "welcomeSubtitle": "Platformu nasıl kullanmak istersiniz?",
+    "continueBtn": "Devam Et",
+    "continuing": "Devam ediliyor...",
+    "genericError": "Bir hata oluştu",
+    "connectionError": "Bağlantı hatası",
+    "roles": {
+      "CLIENT": {
+        "label": "Danışan / Hasta",
+        "subtitle": "Tıbbi bakım arayın",
+        "description": "Randevu alın, sağlık kaydınızı takip edin ve doktorlarla iletişim kurun."
+      },
+      "DOCTOR": {
+        "label": "Doktor",
+        "subtitle": "Tıbbi hizmet sunun",
+        "description": "Randevularınızı yönetin, hastalarınızla görüşün ve pratiğinizi geliştirin."
+      },
+      "FACILITY": {
+        "label": "Kurum",
+        "subtitle": "Tıp merkezi veya kuruluş",
+        "description": "Sağlık ekibinizi yönetin, hastaları kabul edin ve hizmetlerinizi büyütün."
+      }
+    }
+  },
+  "onboarding": {
+    "common": {
+      "errorGeneric": "Bir hata oluştu",
+      "errorConnection": "Bağlantı hatası",
+      "requiredFields": "Lütfen zorunlu alanları doldurun",
+      "allRequiredFields": "Lütfen tüm zorunlu alanları doldurun",
+      "genderLabel": "Cinsiyet",
+      "genderSelect": "Seçiniz",
+      "genderMale": "Erkek",
+      "genderFemale": "Kadın",
+      "phoneLabel": "Telefon numarası",
+      "phonePlaceholder": "+966 5XX XXX XXX",
+      "submitting": "Gönderiliyor...",
+      "submitRequest": "Başvuruyu Gönder"
+    },
+    "client": {
+      "title": "Profilinizi Tamamlayın",
+      "subtitle": "Daha iyi bir deneyim için temel bilgiler",
+      "fullNameLabel": "Ad soyad",
+      "fullNamePlaceholder": "Örn. Ahmet Yılmaz",
+      "dobLabel": "Doğum tarihi",
+      "saving": "Kaydediliyor...",
+      "completeBtn": "Kaydı Tamamla"
+    },
+    "facility": {
+      "title": "Sağlık Kurumu Kaydı",
+      "subtitle": "İnceleme için kurum bilgilerini girin",
+      "nameLabel": "Kurum adı",
+      "namePlaceholder": "Care Tıp Merkezi",
+      "typeLabel": "Kurum türü",
+      "typePlaceholder": "Kurum türünü seçin",
+      "phonePlaceholder": "+966 1XX XXX XXXX",
+      "licenseNumberLabel": "Ruhsat numarası",
+      "licenseNumberPlaceholder": "Kurum ruhsat numarası",
+      "licenseExpiryLabel": "Ruhsat bitiş tarihi",
+      "addressLabel": "Adres",
+      "addressPlaceholder": "Mahalle / Cadde",
+      "descriptionLabel": "Kurum açıklaması",
+      "descriptionPlaceholder": "Kurum ve hizmetleri hakkında kısa bir açıklama yazın...",
+      "reviewNotice": "⚠️ Kurum bilgileri ve ruhsatı 1–3 iş günü içinde incelenecektir",
+      "types": {
+        "CLINIC": "Klinik",
+        "HOSPITAL": "Hastane",
+        "MEDICAL_CENTER": "Tıp Merkezi",
+        "LABORATORY": "Laboratuvar",
+        "PHARMACY": "Eczane",
+        "SCIENTIFIC_INSTITUTE": "Bilimsel Enstitü",
+        "UNIVERSITY": "Üniversite",
+        "MEDICAL_COLLEGE": "Tıp Fakültesi"
+      }
+    },
+    "doctor": {
+      "title": "Doktor Kaydı",
+      "subtitle": "İnceleme ve onay için mesleki bilgilerinizi girin",
+      "steps": {
+        "personal": "Kişisel Bilgiler",
+        "professional": "Mesleki",
+        "credentials": "Sertifikalar",
+        "review": "İnceleme"
+      },
+      "personalSection": "Kişisel Bilgiler",
+      "firstNameLabel": "Ad",
+      "firstNamePlaceholder": "Mehmet",
+      "lastNameLabel": "Soyad",
+      "lastNamePlaceholder": "Demir",
+      "bioLabel": "Kısa özgeçmiş",
+      "bioPlaceholder": "Deneyiminiz, uzmanlığınız ve ilgi alanlarınız hakkında kısa bilgi yazın...",
+      "professionalSection": "Mesleki Bilgiler",
+      "specializationLabel": "Ana uzmanlık",
+      "specializationPlaceholder": "Uzmanlığınızı seçin",
+      "subSpecializationLabel": "Yan dal (isteğe bağlı)",
+      "subSpecializationPlaceholder": "Örn. Çocuk Kardiyolojisi",
+      "licenseNumberLabel": "Hekimlik ruhsat numarası",
+      "licenseNumberPlaceholder": "Yetkili kurumca verilen ruhsat no",
+      "yearsOfExperienceLabel": "Deneyim yılı",
+      "consultationFeeLabel": "Muayene ücreti (π Pi)",
+      "credentialsSection": "Diplomalar ve Akademik Belgeler",
+      "addCredential": "+ Belge Ekle",
+      "credentialsHintBefore": "Belge bilgilerini buraya girin (ad, kurum).",
+      "credentialsHintHighlight": "Belge görseli yükleme",
+      "credentialsHintAfter": "sonraki adımda yapılır: diploma, ruhsat, Dataflow, kimlik ve selfie.",
+      "credentialItem": "Belge {index}",
+      "removeCredential": "🗑 Sil",
+      "credTitleLabel": "Unvan / Derece",
+      "credTitlePlaceholder": "Örn. Tıp Doktoru Diploması",
+      "credLevelLabel": "Akademik derece",
+      "levels": {
+        "BACHELOR": "Lisans",
+        "MASTER": "Yüksek Lisans",
+        "PHD": "Doktora",
+        "DIPLOMA": "Diploma",
+        "BOARD": "Uzmanlık Kurulu",
+        "FELLOWSHIP": "Fellowship"
+      },
+      "credInstitutionLabel": "Üniversite / Kurum",
+      "credInstitutionPlaceholder": "Örn. İstanbul Üniversitesi",
+      "credYearLabel": "Mezuniyet yılı",
+      "reviewSection": "Bilgileri İncele",
+      "summaryPersonal": "Kişisel Bilgiler",
+      "summaryName": "Ad Soyad",
+      "summaryGender": "Cinsiyet",
+      "summaryPhone": "Telefon",
+      "summaryCity": "Şehir",
+      "summaryCountry": "Ülke",
+      "summaryProfessional": "Mesleki Bilgiler",
+      "summarySpecialization": "Uzmanlık",
+      "summarySubSpecialization": "Yan dal",
+      "summaryLicense": "Ruhsat numarası",
+      "summaryExperience": "Deneyim yılı",
+      "summaryFee": "Muayene ücreti",
+      "summaryCredentialsCount": "Belgeler ({count})",
+      "postSubmitNotice": "⚠️ Gönderdikten sonra belgelerinizi yüklemek için profil sayfanıza yönlendirileceksiniz.",
+      "prevBtn": "Önceki",
+      "nextBtn": "Sonraki",
+      "submitBtn": "✅ Başvuruyu Gönder",
+      "errors": {
+        "firstNameRequired": "Ad zorunludur",
+        "phoneRequired": "Telefon numarası zorunludur",
+        "genderRequired": "Cinsiyet zorunludur",
+        "specializationRequired": "Uzmanlık zorunludur",
+        "licenseRequired": "Ruhsat numarası zorunludur",
+        "credentialsIncomplete": "Lütfen tüm belge bilgilerini doldurun veya boş olanları silin"
+      },
+      "specializations": {
+        "cardiology": "Kardiyoloji",
+        "pediatrics": "Çocuk Sağlığı ve Hastalıkları",
+        "ophthalmology": "Göz Hastalıkları",
+        "dentistry": "Diş Hekimliği",
+        "generalSurgery": "Genel Cerrahi",
+        "obgyn": "Kadın Hastalıkları ve Doğum",
+        "neurology": "Nöroloji",
+        "internalMedicine": "İç Hastalıkları",
+        "orthopedics": "Ortopedi ve Travmatoloji",
+        "dermatology": "Dermatoloji",
+        "ent": "Kulak Burun Boğaz (KBB)",
+        "urology": "Üroloji",
+        "oncology": "Onkoloji",
+        "emergency": "Acil Tıp",
+        "psychiatry": "Psikiyatri",
+        "endocrinology": "Endokrinoloji",
+        "nephrology": "Nefroloji",
+        "gastroenterology": "Gastroenteroloji",
+        "pulmonology": "Göğüs Hastalıkları",
+        "generalMedicine": "Genel Tıp",
+        "familyMedicine": "Aile Hekimliği",
+        "anesthesiology": "Anesteziyoloji ve Reanimasyon",
+        "radiology": "Radyoloji"
+      }
+    }
+  },
+  "appointmentsPage": {
+    "title": "Randevularım",
+    "totalCount": "Toplam {count} randevu",
+    "bookNew": "+ Yeni Randevu Al",
+    "filters": {
+      "all": "Tümü",
+      "PENDING": "Beklemede",
+      "CONFIRMED": "Onaylandı",
+      "COMPLETED": "Tamamlandı",
+      "CANCELLED": "İptal Edildi"
+    },
+    "status": {
+      "PENDING": "Beklemede",
+      "CONFIRMED": "Onaylandı",
+      "COMPLETED": "Tamamlandı",
+      "CANCELLED": "İptal Edildi",
+      "NO_SHOW": "Gelmedi"
+    },
+    "emptyTitle": "Henüz randevu yok",
+    "emptyAction": "İlk randevunuzu alın",
+    "typeOnline": "💻 Çevrimiçi",
+    "typeInPerson": "🏥 Yüz yüze",
+    "minutes": "{minutes} dk",
+    "reasonPrefix": "Neden: {reason}",
+    "rateBtn": "⭐ Değerlendir",
+    "cancelBtn": "İptal Et",
+    "cancelConfirm": "Bu randevuyu iptal etmek istiyor musunuz?",
+    "cancelReason": "Danışan tarafından iptal edildi"
+  },
+  "ratingPage": {
+    "subtitle": "Başkalarına yardımcı olmak için deneyiminizi paylaşın",
+    "appointmentTitle": "Randevuyu Değerlendir",
+    "backToAppointments": "Randevulara dön",
+    "appointmentNotFound": "Randevu bulunamadı",
+    "appointmentAlreadyRated": "Bu randevuyu zaten değerlendirdiniz",
+    "appointmentOnlyCompleted": "Yalnızca tamamlanan randevular değerlendirilebilir",
+    "appointmentLoadError": "Randevu yüklenirken hata oluştu",
+    "consultTitle": "Anlık Danışmanlığı Değerlendir",
+    "backToConsult": "Anlık danışmanlığa dön",
+    "consultNotFound": "Danışmanlık bulunamadı",
+    "consultAlreadyRated": "Bu danışmanlığı zaten değerlendirdiniz",
+    "consultOnlyCompleted": "Yalnızca doktorla tamamlanan anlık danışmanlıklar değerlendirilebilir",
+    "consultLoadError": "Danışmanlık yüklenirken hata oluştu"
   }
 }

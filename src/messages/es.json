@@ -142,7 +142,10 @@
     "comment": "Tu comentario",
     "comment_placeholder": "Share your experience with this doctor...",
     "submit": "Enviar reseña",
-    "login_required": "You must be logged in to add a review"
+    "login_required": "You must be logged in to add a review",
+    "thank_you": "¡Gracias por tu calificación!",
+    "select_rating_error": "Por favor selecciona una calificación",
+    "submit_error": "Ocurrió un error"
   },
   "dashboard": {
     "welcome": "Bienvenido",
@@ -927,5 +930,313 @@
       "HIGH": "Alta",
       "URGENT": "Urgente"
     }
+  },
+  "auth": {
+    "brandSubtitle": "Plataforma médica confiable",
+    "trustSecure": "🔒 Conexión segura",
+    "trustPi": "🟣 Pi Network",
+    "trustTrusted": "✓ Verificado",
+    "back": "Volver",
+    "loginSubtitle": "Plataforma médica confiable · Pi Network",
+    "loginCardTitle": "Bienvenido",
+    "loginHint": "Inicia sesión o crea una cuenta nueva solo mediante Pi Network",
+    "noAccount": "¿No tienes cuenta?",
+    "createAccountPi": "Crear cuenta con Pi",
+    "piExclusivePrefix": "🔒 El acceso y el registro están disponibles exclusivamente en",
+    "piExclusiveBrand": "Pi Browser",
+    "loginDisclaimer": "Al continuar, aceptas usar tu cuenta de Pi Network para autenticarte en MRI",
+    "loginFailed": "Error al iniciar sesión",
+    "piVerifyingCompact": "Verificando...",
+    "piVerifying": "Verificando con Pi...",
+    "piSignInBtn": "🟣 Iniciar sesión con Pi Network",
+    "registerMetaTitle": "Crear cuenta",
+    "registerMetaDescription": "Crear una nueva cuenta mediante Pi Network",
+    "registerSubtitle": "Únete a MRI · Pi Network",
+    "registerCardTitle": "Crear cuenta",
+    "registerHint": "Elige tu tipo de cuenta y aprueba la autenticación en Pi Browser",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "signInWithPi": "Iniciar sesión con Pi",
+    "registerCreating": "Creando cuenta...",
+    "registerSubmitBtn": "🟣 Crear cuenta con Pi Network",
+    "registerExistingPiNotice": "Si tu cuenta Pi ya está vinculada, iniciarás sesión directamente",
+    "registerFailed": "No se pudo crear la cuenta",
+    "roles": {
+      "CLIENT": {
+        "label": "Paciente / Cliente",
+        "description": "Reservar citas y consultas"
+      },
+      "DOCTOR": {
+        "label": "Médico",
+        "description": "Ofrecer servicios médicos"
+      },
+      "FACILITY": {
+        "label": "Centro",
+        "description": "Clínica o laboratorio"
+      }
+    },
+    "legacy": {
+      "subtitle": "Crear una cuenta nueva",
+      "cardTitle": "Únete a la plataforma",
+      "chooseRoleHint": "Elige el tipo de cuenta",
+      "enterCredsHint": "Ingresa tus datos de acceso",
+      "hasAccount": "¿Ya tienes una cuenta?",
+      "signIn": "Iniciar sesión",
+      "nextBtn": "Siguiente",
+      "backBtn": "Volver",
+      "emailLabel": "Correo electrónico",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "8+ caracteres, mayúscula y número",
+      "togglePasswordAria": "Mostrar u ocultar contraseña",
+      "strengthPrefix": "Seguridad de la contraseña:",
+      "strength1": "Débil",
+      "strength2": "Aceptable",
+      "strength3": "Buena",
+      "strength4": "Fuerte",
+      "confirmPasswordLabel": "Confirmar contraseña",
+      "passwordMismatch": "Las contraseñas no coinciden",
+      "passwordWeak": "La contraseña es demasiado débil",
+      "emailExists": "Este correo ya está registrado",
+      "validationError": "Error en los datos ingresados",
+      "genericError": "Ocurrió un error, inténtalo de nuevo",
+      "createdSignIn": "Cuenta creada, inicia sesión",
+      "creating": "Creando...",
+      "createAccount": "Crear cuenta",
+      "orDivider": "o",
+      "doctorNotice": "Deberás subir tus títulos académicos y licencia médica. Nuestro equipo revisará tu solicitud.",
+      "facilityNotice": "Deberás subir la licencia del centro médico. Nuestro equipo revisará tu solicitud.",
+      "roles": {
+        "CLIENT": {
+          "label": "Paciente",
+          "description": "Busco atención médica y quiero reservar citas"
+        },
+        "DOCTOR": {
+          "label": "Médico",
+          "description": "Soy médico y quiero ofrecer mis servicios"
+        },
+        "FACILITY": {
+          "label": "Centro",
+          "description": "Represento un centro médico, laboratorio o institución"
+        }
+      }
+    }
+  },
+  "selectRole": {
+    "welcomeTitle": "¡Bienvenido! 👋",
+    "welcomeSubtitle": "¿Cómo deseas usar la plataforma?",
+    "continueBtn": "Continuar",
+    "continuing": "Continuando...",
+    "genericError": "Ocurrió un error",
+    "connectionError": "Error de conexión",
+    "roles": {
+      "CLIENT": {
+        "label": "Paciente",
+        "subtitle": "Buscar atención médica",
+        "description": "Reserva citas, sigue tu historial médico y comunícate con médicos."
+      },
+      "DOCTOR": {
+        "label": "Médico",
+        "subtitle": "Ofrecer servicios médicos",
+        "description": "Gestiona tus citas, atiende a tus pacientes y haz crecer tu práctica."
+      },
+      "FACILITY": {
+        "label": "Centro médico",
+        "subtitle": "Clínica o institución",
+        "description": "Administra tu equipo médico, recibe pacientes y amplía tus servicios."
+      }
+    }
+  },
+  "onboarding": {
+    "common": {
+      "errorGeneric": "Ocurrió un error",
+      "errorConnection": "Error de conexión",
+      "requiredFields": "Por favor completa los campos obligatorios",
+      "allRequiredFields": "Por favor completa todos los campos obligatorios",
+      "genderLabel": "Género",
+      "genderSelect": "Seleccionar",
+      "genderMale": "Masculino",
+      "genderFemale": "Femenino",
+      "phoneLabel": "Número de teléfono",
+      "phonePlaceholder": "+966 5XX XXX XXX",
+      "submitting": "Enviando...",
+      "submitRequest": "Enviar solicitud"
+    },
+    "client": {
+      "title": "Completa tu perfil",
+      "subtitle": "Datos básicos para una mejor experiencia",
+      "fullNameLabel": "Nombre completo",
+      "fullNamePlaceholder": "Ej. Carlos Mendoza",
+      "dobLabel": "Fecha de nacimiento",
+      "saving": "Guardando...",
+      "completeBtn": "Completar registro"
+    },
+    "facility": {
+      "title": "Registrar centro médico",
+      "subtitle": "Ingresa los datos del centro para revisión",
+      "nameLabel": "Nombre del centro",
+      "namePlaceholder": "Hospital Care Medical",
+      "typeLabel": "Tipo de centro",
+      "typePlaceholder": "Selecciona el tipo de centro",
+      "phonePlaceholder": "+966 1XX XXX XXXX",
+      "licenseNumberLabel": "Número de licencia",
+      "licenseNumberPlaceholder": "Número de licencia del centro",
+      "licenseExpiryLabel": "Fecha de vencimiento de licencia",
+      "addressLabel": "Dirección",
+      "addressPlaceholder": "Barrio / Calle",
+      "descriptionLabel": "Descripción del centro",
+      "descriptionPlaceholder": "Escribe una breve descripción sobre el centro y sus servicios...",
+      "reviewNotice": "⚠️ Los datos y la licencia se revisarán en 1–3 días hábiles",
+      "types": {
+        "CLINIC": "Clínica",
+        "HOSPITAL": "Hospital",
+        "MEDICAL_CENTER": "Centro médico",
+        "LABORATORY": "Laboratorio",
+        "PHARMACY": "Farmacia",
+        "SCIENTIFIC_INSTITUTE": "Instituto científico",
+        "UNIVERSITY": "Universidad",
+        "MEDICAL_COLLEGE": "Facultad de medicina"
+      }
+    },
+    "doctor": {
+      "title": "Registro de médico",
+      "subtitle": "Ingresa tus datos profesionales para revisión y acreditación",
+      "steps": {
+        "personal": "Datos personales",
+        "professional": "Profesional",
+        "credentials": "Títulos",
+        "review": "Revisión"
+      },
+      "personalSection": "Datos personales",
+      "firstNameLabel": "Nombre",
+      "firstNamePlaceholder": "Carlos",
+      "lastNameLabel": "Apellido",
+      "lastNamePlaceholder": "Ruiz",
+      "bioLabel": "Breve biografía",
+      "bioPlaceholder": "Describe tu experiencia, especialidad e intereses médicos...",
+      "professionalSection": "Información profesional",
+      "specializationLabel": "Especialidad principal",
+      "specializationPlaceholder": "Selecciona tu especialidad",
+      "subSpecializationLabel": "Subespecialidad (opcional)",
+      "subSpecializationPlaceholder": "Ej. Cardiología pediátrica",
+      "licenseNumberLabel": "Número de colegiación / licencia",
+      "licenseNumberPlaceholder": "Número oficial de licencia",
+      "yearsOfExperienceLabel": "Años de experiencia",
+      "consultationFeeLabel": "Tarifa de consulta (π Pi)",
+      "credentialsSection": "Títulos y credenciales académicas",
+      "addCredential": "+ Añadir título",
+      "credentialsHintBefore": "Ingresa aquí los datos del título (nombre, institución).",
+      "credentialsHintHighlight": "La carga de imágenes",
+      "credentialsHintAfter": "se realiza en el siguiente paso: título, licencia, Dataflow, documento e imagen selfie.",
+      "credentialItem": "Título {index}",
+      "removeCredential": "🗑 Eliminar",
+      "credTitleLabel": "Título / Grado",
+      "credTitlePlaceholder": "Ej. Grado en Medicina y Cirugía",
+      "credLevelLabel": "Nivel académico",
+      "levels": {
+        "BACHELOR": "Licenciatura / Grado",
+        "MASTER": "Máster",
+        "PHD": "Doctorado",
+        "DIPLOMA": "Diplomado",
+        "BOARD": "Especialidad (Board)",
+        "FELLOWSHIP": "Fellowship"
+      },
+      "credInstitutionLabel": "Universidad / Institución",
+      "credInstitutionPlaceholder": "Ej. Universidad Complutense",
+      "credYearLabel": "Año de graduación",
+      "reviewSection": "Revisar datos",
+      "summaryPersonal": "Datos personales",
+      "summaryName": "Nombre",
+      "summaryGender": "Género",
+      "summaryPhone": "Teléfono",
+      "summaryCity": "Ciudad",
+      "summaryCountry": "País",
+      "summaryProfessional": "Información profesional",
+      "summarySpecialization": "Especialidad",
+      "summarySubSpecialization": "Subespecialidad",
+      "summaryLicense": "Número de licencia",
+      "summaryExperience": "Años de experiencia",
+      "summaryFee": "Tarifa de consulta",
+      "summaryCredentialsCount": "Títulos ({count})",
+      "postSubmitNotice": "⚠️ Después de enviar, irás a tu perfil para subir los documentos desde la barra lateral.",
+      "prevBtn": "Anterior",
+      "nextBtn": "Siguiente",
+      "submitBtn": "✅ Enviar solicitud",
+      "errors": {
+        "firstNameRequired": "El nombre es obligatorio",
+        "phoneRequired": "El teléfono es obligatorio",
+        "genderRequired": "El género es obligatorio",
+        "specializationRequired": "La especialidad es obligatoria",
+        "licenseRequired": "El número de licencia es obligatorio",
+        "credentialsIncomplete": "Completa todos los títulos o elimina los vacíos"
+      },
+      "specializations": {
+        "cardiology": "Cardiología y Vascular",
+        "pediatrics": "Pediatría",
+        "ophthalmology": "Oftalmología",
+        "dentistry": "Odontología",
+        "generalSurgery": "Cirugía General",
+        "obgyn": "Ginecología y Obstetricia",
+        "neurology": "Neurología",
+        "internalMedicine": "Medicina Interna",
+        "orthopedics": "Traumatología y Ortopedia",
+        "dermatology": "Dermatología",
+        "ent": "Otorrinolaringología",
+        "urology": "Urología",
+        "oncology": "Oncología",
+        "emergency": "Medicina de Urgencias",
+        "psychiatry": "Psiquiatría",
+        "endocrinology": "Endocrinología",
+        "nephrology": "Nefrología",
+        "gastroenterology": "Gastroenterología",
+        "pulmonology": "Neumología",
+        "generalMedicine": "Medicina General",
+        "familyMedicine": "Medicina Familiar",
+        "anesthesiology": "Anestesiología",
+        "radiology": "Radiología"
+      }
+    }
+  },
+  "appointmentsPage": {
+    "title": "Mis citas",
+    "totalCount": "{count} citas en total",
+    "bookNew": "+ Reservar nueva cita",
+    "filters": {
+      "all": "Todas",
+      "PENDING": "Pendiente",
+      "CONFIRMED": "Confirmada",
+      "COMPLETED": "Completada",
+      "CANCELLED": "Cancelada"
+    },
+    "status": {
+      "PENDING": "Pendiente",
+      "CONFIRMED": "Confirmada",
+      "COMPLETED": "Completada",
+      "CANCELLED": "Cancelada",
+      "NO_SHOW": "No asistió"
+    },
+    "emptyTitle": "No hay citas",
+    "emptyAction": "Reserva tu primera cita",
+    "typeOnline": "💻 En línea",
+    "typeInPerson": "🏥 Presencial",
+    "minutes": "{minutes} min",
+    "reasonPrefix": "Motivo: {reason}",
+    "rateBtn": "⭐ Calificar",
+    "cancelBtn": "Cancelar",
+    "cancelConfirm": "¿Deseas cancelar esta cita?",
+    "cancelReason": "Cancelada por el paciente"
+  },
+  "ratingPage": {
+    "subtitle": "Comparte tu experiencia para ayudar a otros",
+    "appointmentTitle": "Calificar cita",
+    "backToAppointments": "Volver a las citas",
+    "appointmentNotFound": "Cita no encontrada",
+    "appointmentAlreadyRated": "Ya calificaste esta cita anteriormente",
+    "appointmentOnlyCompleted": "Solo se pueden calificar citas completadas",
+    "appointmentLoadError": "Error al cargar la cita",
+    "consultTitle": "Calificar consulta inmediata",
+    "backToConsult": "Volver a consulta inmediata",
+    "consultNotFound": "Consulta no encontrada",
+    "consultAlreadyRated": "Ya calificaste esta consulta anteriormente",
+    "consultOnlyCompleted": "Solo se pueden calificar consultas inmediatas completadas con un médico",
+    "consultLoadError": "Error al cargar la consulta"
   }
 }

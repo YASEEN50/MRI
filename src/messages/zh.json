@@ -142,7 +142,10 @@
     "comment": "Your Comment",
     "comment_placeholder": "Share your experience with this doctor...",
     "submit": "Submit Review",
-    "login_required": "You must be logged in to add a review"
+    "login_required": "You must be logged in to add a review",
+    "thank_you": "感谢您的评价！",
+    "select_rating_error": "请选择评分",
+    "submit_error": "发生错误"
   },
   "dashboard": {
     "welcome": "欢迎",
@@ -927,5 +930,313 @@
       "HIGH": "高",
       "URGENT": "紧急"
     }
+  },
+  "auth": {
+    "brandSubtitle": "值得信赖的医疗平台",
+    "trustSecure": "🔒 安全连接",
+    "trustPi": "🟣 Pi Network",
+    "trustTrusted": "✓ 官方认证",
+    "back": "返回",
+    "loginSubtitle": "值得信赖的医疗平台 · Pi Network",
+    "loginCardTitle": "欢迎回来",
+    "loginHint": "仅限通过 Pi Network 登录或创建新账户",
+    "noAccount": "还没有账户？",
+    "createAccountPi": "使用 Pi 创建账户",
+    "piExclusivePrefix": "🔒 登录与注册仅限通过",
+    "piExclusiveBrand": "Pi Browser",
+    "loginDisclaimer": "继续即表示您同意使用 Pi Network 账户在 MRI 进行身份验证",
+    "loginFailed": "登录失败",
+    "piVerifyingCompact": "验证中...",
+    "piVerifying": "正在通过 Pi 验证...",
+    "piSignInBtn": "🟣 使用 Pi Network 登录",
+    "registerMetaTitle": "创建账户",
+    "registerMetaDescription": "通过 Pi Network 创建新账户",
+    "registerSubtitle": "加入 MRI · Pi Network",
+    "registerCardTitle": "创建账户",
+    "registerHint": "选择账户类型，并在 Pi Browser 中确认授权",
+    "hasAccount": "已有账户？",
+    "signInWithPi": "使用 Pi 登录",
+    "registerCreating": "正在创建账户...",
+    "registerSubmitBtn": "🟣 使用 Pi Network 创建账户",
+    "registerExistingPiNotice": "若您的 Pi 账户已绑定，将直接为您登录",
+    "registerFailed": "创建账户失败",
+    "roles": {
+      "CLIENT": {
+        "label": "患者 / 用户",
+        "description": "预约挂号与在线问诊"
+      },
+      "DOCTOR": {
+        "label": "医生",
+        "description": "提供医疗专业服务"
+      },
+      "FACILITY": {
+        "label": "医疗机构",
+        "description": "诊所、医院或实验室"
+      }
+    },
+    "legacy": {
+      "subtitle": "创建新账户",
+      "cardTitle": "加入平台",
+      "chooseRoleHint": "选择账户类型",
+      "enterCredsHint": "输入登录信息",
+      "hasAccount": "已有账户？",
+      "signIn": "登录",
+      "nextBtn": "下一步",
+      "backBtn": "返回",
+      "emailLabel": "电子邮箱",
+      "passwordLabel": "密码",
+      "passwordPlaceholder": "8位以上，含大写字母和数字",
+      "togglePasswordAria": "显示或隐藏密码",
+      "strengthPrefix": "密码强度：",
+      "strength1": "弱",
+      "strength2": "一般",
+      "strength3": "良好",
+      "strength4": "强",
+      "confirmPasswordLabel": "确认密码",
+      "passwordMismatch": "两次输入的密码不一致",
+      "passwordWeak": "密码强度过弱",
+      "emailExists": "该电子邮箱已注册",
+      "validationError": "输入数据有误",
+      "genericError": "发生错误，请重试",
+      "createdSignIn": "账户已创建，请登录",
+      "creating": "正在创建...",
+      "createAccount": "创建账户",
+      "orDivider": "或",
+      "doctorNotice": "您需要上传学历证书和执业许可，我们的团队将审核您的申请。",
+      "facilityNotice": "您需要上传机构执业许可文件，我们的团队将审核您的申请。",
+      "roles": {
+        "CLIENT": {
+          "label": "用户",
+          "description": "寻找医疗服务并预约就诊"
+        },
+        "DOCTOR": {
+          "label": "医生",
+          "description": "我是医生，希望提供医疗服务"
+        },
+        "FACILITY": {
+          "label": "机构",
+          "description": "代表医疗中心、实验室或医学机构"
+        }
+      }
+    }
+  },
+  "selectRole": {
+    "welcomeTitle": "欢迎！👋",
+    "welcomeSubtitle": "您希望如何使用本平台？",
+    "continueBtn": "继续",
+    "continuing": "正在跳转...",
+    "genericError": "发生错误",
+    "connectionError": "连接错误",
+    "roles": {
+      "CLIENT": {
+        "label": "患者 / 用户",
+        "subtitle": "寻找医疗服务",
+        "description": "预约门诊、跟踪健康档案并与医生在线沟通。"
+      },
+      "DOCTOR": {
+        "label": "医生",
+        "subtitle": "提供医疗服务",
+        "description": "管理预约日程、联系患者并拓展您的执业服务。"
+      },
+      "FACILITY": {
+        "label": "医疗机构",
+        "subtitle": "医疗中心或专业机构",
+        "description": "管理医疗团队、接诊患者并完善机构服务。"
+      }
+    }
+  },
+  "onboarding": {
+    "common": {
+      "errorGeneric": "发生错误",
+      "errorConnection": "连接错误",
+      "requiredFields": "请填写必填项",
+      "allRequiredFields": "请填写所有必填项",
+      "genderLabel": "性别",
+      "genderSelect": "请选择",
+      "genderMale": "男",
+      "genderFemale": "女",
+      "phoneLabel": "电话号码",
+      "phonePlaceholder": "+966 5XX XXX XXX",
+      "submitting": "提交中...",
+      "submitRequest": "提交申请"
+    },
+    "client": {
+      "title": "完善您的个人资料",
+      "subtitle": "填写基础信息以获得更佳体验",
+      "fullNameLabel": "全名",
+      "fullNamePlaceholder": "张明",
+      "dobLabel": "出生日期",
+      "saving": "保存中...",
+      "completeBtn": "完成注册"
+    },
+    "facility": {
+      "title": "注册医疗机构",
+      "subtitle": "填写机构信息以便审核",
+      "nameLabel": "机构名称",
+      "namePlaceholder": "仁爱医疗中心",
+      "typeLabel": "机构类型",
+      "typePlaceholder": "选择机构类型",
+      "phonePlaceholder": "+966 1XX XXX XXXX",
+      "licenseNumberLabel": "执业许可证号",
+      "licenseNumberPlaceholder": "机构许可证编号",
+      "licenseExpiryLabel": "许可证有效期",
+      "addressLabel": "地址",
+      "addressPlaceholder": "街道 / 区域",
+      "descriptionLabel": "机构简介",
+      "descriptionPlaceholder": "简要介绍机构及其提供的医疗服务...",
+      "reviewNotice": "⚠️ 机构信息与资质将在 1–3 个工作日内完成审核",
+      "types": {
+        "CLINIC": "诊所",
+        "HOSPITAL": "医院",
+        "MEDICAL_CENTER": "医疗中心",
+        "LABORATORY": "实验室",
+        "PHARMACY": "药房",
+        "SCIENTIFIC_INSTITUTE": "科研院所",
+        "UNIVERSITY": "大学",
+        "MEDICAL_COLLEGE": "医学院"
+      }
+    },
+    "doctor": {
+      "title": "医生注册",
+      "subtitle": "请填写您的执业信息以便审核认证",
+      "steps": {
+        "personal": "个人信息",
+        "professional": "执业信息",
+        "credentials": "学历资质",
+        "review": "核对提交"
+      },
+      "personalSection": "个人信息",
+      "firstNameLabel": "名",
+      "firstNamePlaceholder": "明",
+      "lastNameLabel": "姓",
+      "lastNamePlaceholder": "张",
+      "bioLabel": "个人简介",
+      "bioPlaceholder": "简要介绍您的临床经验、专长与研究方向...",
+      "professionalSection": "执业信息",
+      "specializationLabel": "主要专科",
+      "specializationPlaceholder": "选择您的专科",
+      "subSpecializationLabel": "亚专科（选填）",
+      "subSpecializationPlaceholder": "例如：小儿心脏病学",
+      "licenseNumberLabel": "医师执业证书编号",
+      "licenseNumberPlaceholder": "主管部门颁发的执业编号",
+      "yearsOfExperienceLabel": "从业年限",
+      "consultationFeeLabel": "咨询费用 (π Pi)",
+      "credentialsSection": "学历与资格证书",
+      "addCredential": "+ 添加证书",
+      "credentialsHintBefore": "在此填写证书信息（名称、颁发机构）。",
+      "credentialsHintHighlight": "上传证件照片",
+      "credentialsHintAfter": "将在下一步完成：毕业证、执业证、Dataflow、身份证件及自拍验证。",
+      "credentialItem": "证书 {index}",
+      "removeCredential": "🗑 删除",
+      "credTitleLabel": "学位 / 证书名称",
+      "credTitlePlaceholder": "例如：临床医学学士",
+      "credLevelLabel": "学历层次",
+      "levels": {
+        "BACHELOR": "学士",
+        "MASTER": "硕士",
+        "PHD": "博士",
+        "DIPLOMA": "专科文凭",
+        "BOARD": "专科医师认证",
+        "FELLOWSHIP": "高级专科进修"
+      },
+      "credInstitutionLabel": "毕业院校 / 机构",
+      "credInstitutionPlaceholder": "例如：北京大学医学部",
+      "credYearLabel": "毕业年份",
+      "reviewSection": "信息核对",
+      "summaryPersonal": "个人信息",
+      "summaryName": "姓名",
+      "summaryGender": "性别",
+      "summaryPhone": "电话",
+      "summaryCity": "城市",
+      "summaryCountry": "国家/地区",
+      "summaryProfessional": "执业信息",
+      "summarySpecialization": "专科",
+      "summarySubSpecialization": "亚专科",
+      "summaryLicense": "执业证号",
+      "summaryExperience": "从业年限",
+      "summaryFee": "咨询费用",
+      "summaryCredentialsCount": "证书 ({count})",
+      "postSubmitNotice": "⚠️ 提交后将跳转至个人主页，您可在侧边栏上传各类证明文件。",
+      "prevBtn": "上一步",
+      "nextBtn": "下一步",
+      "submitBtn": "✅ 提交申请",
+      "errors": {
+        "firstNameRequired": "请填写名字",
+        "phoneRequired": "请填写电话号码",
+        "genderRequired": "请选择性别",
+        "specializationRequired": "请选择主要专科",
+        "licenseRequired": "请填写执业证号",
+        "credentialsIncomplete": "请完善所有证书信息或删除空白项"
+      },
+      "specializations": {
+        "cardiology": "心血管内科",
+        "pediatrics": "儿科",
+        "ophthalmology": "眼科",
+        "dentistry": "口腔科",
+        "generalSurgery": "普外科",
+        "obgyn": "妇产科",
+        "neurology": "神经内科",
+        "internalMedicine": "内科",
+        "orthopedics": "骨科",
+        "dermatology": "皮肤科",
+        "ent": "耳鼻咽喉科",
+        "urology": "泌尿外科",
+        "oncology": "肿瘤科",
+        "emergency": "急诊医学科",
+        "psychiatry": "精神心理科",
+        "endocrinology": "内分泌科",
+        "nephrology": "肾内科",
+        "gastroenterology": "消化内科",
+        "pulmonology": "呼吸内科",
+        "generalMedicine": "全科医学",
+        "familyMedicine": "家庭医学",
+        "anesthesiology": "麻醉与重症医学",
+        "radiology": "放射影像科"
+      }
+    }
+  },
+  "appointmentsPage": {
+    "title": "我的预约",
+    "totalCount": "共 {count} 个预约",
+    "bookNew": "+ 新建预约",
+    "filters": {
+      "all": "全部",
+      "PENDING": "待确认",
+      "CONFIRMED": "已确认",
+      "COMPLETED": "已完成",
+      "CANCELLED": "已取消"
+    },
+    "status": {
+      "PENDING": "待确认",
+      "CONFIRMED": "已确认",
+      "COMPLETED": "已完成",
+      "CANCELLED": "已取消",
+      "NO_SHOW": "未赴约"
+    },
+    "emptyTitle": "暂无预约",
+    "emptyAction": "立即预约首次就诊",
+    "typeOnline": "💻 在线问诊",
+    "typeInPerson": "🏥 线下面诊",
+    "minutes": "{minutes} 分钟",
+    "reasonPrefix": "就诊原因：{reason}",
+    "rateBtn": "⭐ 评价",
+    "cancelBtn": "取消",
+    "cancelConfirm": "确定要取消该预约吗？",
+    "cancelReason": "患者主动取消"
+  },
+  "ratingPage": {
+    "subtitle": "分享您的就诊体验，帮助更多患者",
+    "appointmentTitle": "评价预约",
+    "backToAppointments": "返回我的预约",
+    "appointmentNotFound": "未找到该预约",
+    "appointmentAlreadyRated": "您已评价过此次预约",
+    "appointmentOnlyCompleted": "仅限评价已完成的预约",
+    "appointmentLoadError": "加载预约失败",
+    "consultTitle": "评价即时问诊",
+    "backToConsult": "返回即时问诊",
+    "consultNotFound": "未找到该问诊记录",
+    "consultAlreadyRated": "您已评价过此次问诊",
+    "consultOnlyCompleted": "仅限评价已完成的医生即时问诊",
+    "consultLoadError": "加载问诊信息失败"
   }
 }

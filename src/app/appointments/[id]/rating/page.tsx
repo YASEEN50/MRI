@@ -1,9 +1,10 @@
 'use client'
-// src/app/appointments/[id]/rating/page.tsx
+
 import { useParams, useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { useEffect, useState, useCallback } from 'react'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import ReviewForm from '@/components/reviews/ReviewForm'
 import { useAppLocale } from '@/hooks/useAppLocale'
@@ -22,6 +23,7 @@ interface AppointmentDetail {
 export default function AppointmentRatingPage() {
   const { data: session, status } = useSession()
   const { locale, dir } = useAppLocale()
+  const t = useTranslations('ratingPage')
   const router = useRouter()
   const params = useParams()
   const appointmentId = params.id as string
@@ -37,25 +39,25 @@ export default function AppointmentRatingPage() {
       const apt = data.data as AppointmentDetail & { error?: boolean; message?: string }
 
       if (!res.ok || apt?.error) {
-        setError(apt?.message ?? 'الموعد غير موجود')
+        setError(apt?.message ?? t('appointmentNotFound'))
         return
       }
 
       setAppointment(apt)
 
       if (apt.hasReview) {
-        setError('لقد قمت بتقييم هذا الموعد مسبقاً')
+        setError(t('appointmentAlreadyRated'))
         return
       }
       if (!apt.canReview) {
-        setError('يمكن التقييم فقط للمواعيد المكتملة')
+        setError(t('appointmentOnlyCompleted'))
       }
     } catch {
-      setError('حدث خطأ في تحميل الموعد')
+      setError(t('appointmentLoadError'))
     } finally {
       setIsLoading(false)
     }
-  }, [appointmentId])
+  }, [appointmentId, t])
 
   useEffect(() => {
     if (status === 'unauthenticated') {
@@ -80,11 +82,11 @@ export default function AppointmentRatingPage() {
       <div className="max-w-md mx-auto px-4 sm:px-6 py-12">
         <div className="text-center mb-8">
           <div className="text-4xl mb-3">⭐</div>
-          <h1 className="text-2xl font-bold text-white">تقييم الموعد</h1>
+          <h1 className="text-2xl font-bold text-white">{t('appointmentTitle')}</h1>
           {(appointment?.doctor || appointment?.facility) && (
             <p className="text-slate-300 text-sm mt-2">{appointment.doctor ?? appointment.facility}</p>
           )}
-          <p className="text-slate-400 text-sm mt-1">شاركنا تجربتك لمساعدة الآخرين</p>
+          <p className="text-slate-400 text-sm mt-1">{t('subtitle')}</p>
         </div>
 
         <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
@@ -95,7 +97,7 @@ export default function AppointmentRatingPage() {
                 href="/dashboard/client/appointments"
                 className="mt-4 inline-block text-slate-400 hover:text-white text-sm transition-colors"
               >
-                ← العودة للمواعيد
+                {dir === 'rtl' ? `→ ${t('backToAppointments')}` : `← ${t('backToAppointments')}`}
               </Link>
             </div>
           ) : appointment?.canReview && (appointment.doctorId || appointment.facilityId) ? (
