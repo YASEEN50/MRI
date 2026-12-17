@@ -102,7 +102,9 @@ export function notificationActionPath(
   if (
     type === 'SUPPORT_TICKET_NEW' ||
     type === 'SUPPORT_TICKET_REPLY' ||
-    type === 'SUPPORT_TICKET_USER_REPLY'
+    type === 'SUPPORT_TICKET_USER_REPLY' ||
+    type === 'SUPPORT_TICKET_ASSIGNED' ||
+    type === 'SUPPORT_TICKET_STATUS'
   ) {
     if (typeof d.ticketId === 'string') return `/dashboard/support/${d.ticketId}`
     return '/dashboard/support'

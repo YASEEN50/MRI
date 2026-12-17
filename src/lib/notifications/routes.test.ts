@@ -52,4 +52,13 @@ describe('notificationActionPath', () => {
     expect(notificationActionPath('FACILITY_REJECTED', {}, 'FACILITY')).toBe('/facility/pending')
     expect(notificationActionPath('REVIEW_RECEIVED', {}, 'FACILITY')).toBe('/dashboard/facility/reviews')
   })
+
+  it('routes all support ticket notification types accurately', () => {
+    expect(notificationActionPath('SUPPORT_TICKET_NEW', { ticketId: 't-1' }, 'OWNER')).toBe('/dashboard/support/t-1')
+    expect(notificationActionPath('SUPPORT_TICKET_REPLY', { ticketId: 't-2' }, 'CLIENT')).toBe('/dashboard/support/t-2')
+    expect(notificationActionPath('SUPPORT_TICKET_USER_REPLY', { ticketId: 't-3' }, 'ADMIN')).toBe('/dashboard/support/t-3')
+    expect(notificationActionPath('SUPPORT_TICKET_ASSIGNED', { ticketId: 't-4' }, 'ADMIN')).toBe('/dashboard/support/t-4')
+    expect(notificationActionPath('SUPPORT_TICKET_STATUS', { ticketId: 't-5' }, 'DOCTOR')).toBe('/dashboard/support/t-5')
+    expect(notificationActionPath('SUPPORT_TICKET_NEW', {}, 'OWNER')).toBe('/dashboard/support')
+  })
 })

@@ -48,6 +48,11 @@ const TYPE_ICONS: Record<string, string> = {
   INSTANT_CONSULT_REFUNDED:   '↩️',
   INSTANT_CONSULT_CANCELLED:  '❌',
   CHAT_CLOSED:                '🔚',
+  SUPPORT_TICKET_NEW:         '🎫',
+  SUPPORT_TICKET_REPLY:       '💬',
+  SUPPORT_TICKET_USER_REPLY:  '📩',
+  SUPPORT_TICKET_ASSIGNED:    '📌',
+  SUPPORT_TICKET_STATUS:      '🔄',
   DEFAULT:                    '🔔',
 }
 

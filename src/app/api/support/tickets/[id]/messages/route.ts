@@ -12,7 +12,7 @@ import { canAccessSupportTicket, isSupportStaff, userMayReply } from '@/lib/supp
 import { notifySupportStaffUserReply, notifyTicketUserReply } from '@/lib/support/notify'
 
 const MessageSchema = z.object({
-  body: z.string().min(1).max(5000),
+  body: z.string().trim().min(1).max(5000),
 })
 
 export async function POST(
