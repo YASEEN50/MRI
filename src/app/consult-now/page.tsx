@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import { payForInstantConsult, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
 import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
 import { INSTANT_CONSULT_ACCEPT_TIMEOUT_SEC } from '@/lib/instant-consult/constants'
@@ -35,6 +36,7 @@ interface ClientConsultRequest {
 
 export default function ConsultNowPage() {
   const { data: session, status } = useSession()
+  const { locale, dir } = useAppLocale()
   const router = useRouter()
   const [payingDoctorId, setPayingDoctorId] = useState<string | null>(null)
   const [doctors, setDoctors] = useState<AvailableDoctor[]>([])
@@ -235,8 +237,8 @@ export default function ConsultNowPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">

@@ -211,9 +211,9 @@ export default function FacilityVerifyPage() {
 
   return (
 
-    <div className="min-h-screen bg-background" dir="rtl">
+    <div className="min-h-screen bg-background" dir={dir}>
 
-      <Navbar locale="ar" />
+      <Navbar locale={locale} />
 
       <div className="max-w-lg mx-auto px-4 py-10">
 

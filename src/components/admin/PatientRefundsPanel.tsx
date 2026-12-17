@@ -23,7 +23,7 @@ interface RefundRow {
 export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?: string }) {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { locale, dir } = useAppLocale()
+  const { locale, dir, dateLocale } = useAppLocale()
   const [rows, setRows] = useState<RefundRow[]>([])
   const [loading, setLoading] = useState(true)
   const [msg, setMsg] = useState('')
@@ -115,7 +115,7 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
                   <p className="text-white font-medium">
                     @{r.piUsername ?? r.patientContact ?? 'مريض'}
                   </p>
-                  <p className="text-slate-500 text-xs">{new Date(r.createdAt).toLocaleString('ar-SA')}</p>
+                  <p className="text-slate-500 text-xs">{new Date(r.createdAt).toLocaleString(dateLocale)}</p>
                 </div>
                 <p className="text-emerald-400 font-semibold">{r.amount.toFixed(4)} π → محفظة</p>
               </div>

@@ -834,5 +834,34 @@
       "rejected_msg": "✅ Demande rejetée",
       "action_error": "❌ Échec de l’action"
     }
+  },
+  "commonErrors": {
+    "notFound": {
+      "title": "Page introuvable",
+      "description": "La page que vous recherchez n'existe pas ou a été déplacée.",
+      "backHome": "Retour à l'accueil"
+    },
+    "errorPage": {
+      "title": "Une erreur est survenue",
+      "description": "Nous sommes désolés pour ce désagrément. Vous pouvez réessayer ou revenir à l’accueil.",
+      "retry": "Réessayer",
+      "backHome": "Accueil"
+    }
+  },
+  "verifyEmail": {
+    "successTitle": "E-mail vérifié !",
+    "successSubtitle": "Vous pouvez maintenant vous connecter et profiter de tous les services.",
+    "loginBtn": "Se connecter",
+    "failedTitle": "Échec de la vérification",
+    "invalidError": "Le lien de vérification est invalide ou expiré.",
+    "expiredError": "Le lien de vérification a expiré. Veuillez en demander un nouveau.",
+    "serverError": "Erreur serveur. Veuillez réessayer plus tard.",
+    "defaultError": "Une erreur inattendue est survenue.",
+    "checkTitle": "Vérifiez votre e-mail",
+    "checkSubtitle": "Un lien de confirmation a été envoyé à votre adresse e-mail.",
+    "checkSpam": "Si vous ne trouvez pas l’e-mail, vérifiez votre dossier spam."
+  },
+  "doctorVerify": {
+    "redirecting": "Redirection vers la vérification..."
   }
 }

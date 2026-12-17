@@ -53,7 +53,7 @@ export default function FacilityVerifyPage() {
   const router = useRouter()
   const params = useParams()
   const facilityId = params.id as string
-  const { locale, dir } = useAppLocale()
+  const { locale, dir, dateLocale } = useAppLocale()
 
   const [facility, setFacility] = useState<FacilityDetail | null>(null)
   const [documents, setDocuments] = useState<FacilityDocuments | null>(null)
@@ -171,7 +171,7 @@ export default function FacilityVerifyPage() {
                 { label: 'الاسم', value: facility.name },
                 { label: 'النوع', value: TYPE_LABELS[facility.type] ?? facility.type },
                 { label: 'رقم الترخيص', value: facility.licenseNumber },
-                { label: 'انتهاء الترخيص', value: facility.licenseExpiryDate ? new Date(facility.licenseExpiryDate).toLocaleDateString('ar-SA') : '—' },
+                { label: 'انتهاء الترخيص', value: facility.licenseExpiryDate ? new Date(facility.licenseExpiryDate).toLocaleDateString(dateLocale) : '—' },
                 { label: 'المدينة', value: facility.city },
                 { label: 'العنوان', value: facility.address },
                 { label: 'الهاتف', value: facility.phone ?? '—' },

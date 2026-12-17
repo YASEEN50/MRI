@@ -11,6 +11,7 @@ import CopyableText from '@/components/common/CopyableText'
 import Link from 'next/link'
 import Image from 'next/image'
 import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 // =====================================================================
 // الحالات الصحية
@@ -48,6 +49,7 @@ interface ProfileData {
 
 export default function ProfilePage() {
   const { data: session, status } = useSession()
+  const { locale, dir } = useAppLocale()
   const router = useRouter()
 
   const [profile, setProfile] = useState<ProfileData>({})
@@ -198,8 +200,8 @@ export default function ProfilePage() {
   const canUploadAvatar = isClient || isDoctor
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className={`mx-auto px-4 sm:px-6 py-12 ${isDoctor ? 'max-w-6xl' : 'max-w-2xl'}`}>
 
         {/* Header Card */}

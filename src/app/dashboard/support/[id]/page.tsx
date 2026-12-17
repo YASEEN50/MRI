@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import DashboardShell from '@/components/dashboard/DashboardShell'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { getApiError, isApiSuccess } from '@/lib/api-client'
 import { SUPPORT_CATEGORY_LABELS, SUPPORT_PRIORITY_LABELS, SUPPORT_STATUS_LABELS } from '@/lib/support/constants'
@@ -34,6 +35,7 @@ interface StaffOption {
 
 export default function SupportTicketPage() {
   const { session, isLoading, isAuthenticated } = useRequireAuth()
+  const { dir, dateLocale } = useAppLocale()
   const params = useParams()
   const id = params?.id as string
   const isStaff = ['OWNER', 'ADMIN'].includes(session?.user?.role ?? '')
@@ -127,7 +129,7 @@ export default function SupportTicketPage() {
 
   return (
     <DashboardShell>
-      <div className="max-w-2xl mx-auto px-4 py-8" dir="rtl">
+      <div className="max-w-2xl mx-auto px-4 py-8" dir={dir}>
         <Link href="/dashboard/support" className="text-slate-500 text-sm hover:text-white">
           ← العودة للتذاكر
         </Link>
@@ -206,7 +208,7 @@ export default function SupportTicketPage() {
                   <p className="text-slate-500 text-xs mt-2">
                     {m.isStaffReply ? 'فريق الدعم' : (m.sender.piUsername ? `@${m.sender.piUsername}` : 'أنت')}
                     {' · '}
-                    {new Date(m.createdAt).toLocaleString('ar-SA')}
+                    {new Date(m.createdAt).toLocaleString(dateLocale)}
                   </p>
                 </div>
               ))}

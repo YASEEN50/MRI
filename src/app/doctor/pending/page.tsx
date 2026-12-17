@@ -5,9 +5,11 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 export default function DoctorPendingPage() {
   const { data: session, status } = useSession()
+  const { locale, dir } = useAppLocale()
   const router = useRouter()
   const [verifyStatus, setVerifyStatus] = useState<string>('UNVERIFIED')
   const [loading, setLoading] = useState(true)
@@ -40,8 +42,8 @@ export default function DoctorPendingPage() {
   const isUnverified  = verifyStatus === 'UNVERIFIED'
 
   return (
-    <div className="min-h-screen" style={{background:'#080c14'}} dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen" style={{background:'#080c14'}} dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-lg mx-auto px-4 py-16">
 
         {/* مرفوض */}

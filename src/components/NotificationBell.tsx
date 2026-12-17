@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { notificationActionPath } from '@/lib/notifications/routes'
 import { isPiBrowser } from '@/lib/pi/pi-auth-client'
 import { PI_PUSH_POLL_VISIBLE_MS } from '@/lib/notifications/push-config'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface Notification {
   id:        string
@@ -52,6 +53,7 @@ const TYPE_ICONS: Record<string, string> = {
 
 export default function NotificationBell() {
   const { data: session } = useSession()
+  const { dateLocale } = useAppLocale()
   const router = useRouter()
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [open,          setOpen]          = useState(false)
@@ -156,7 +158,7 @@ export default function NotificationBell() {
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-white">{n.title}</p>
                       <p className="text-xs text-slate-400 mt-0.5 leading-relaxed line-clamp-2">{n.body}</p>
-                      <p className="text-xs text-slate-600 mt-1">{new Date(n.createdAt).toLocaleDateString('ar-SA')}</p>
+                      <p className="text-xs text-slate-600 mt-1">{new Date(n.createdAt).toLocaleDateString(dateLocale)}</p>
                     </div>
                     <div className="flex items-center gap-1 flex-shrink-0">
                       {!n.isRead && <div className="w-2 h-2 bg-accent rounded-full" />}

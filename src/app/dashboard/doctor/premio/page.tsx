@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import PremioBadge from '@/components/premio/PremioBadge'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
@@ -35,6 +36,7 @@ const BENEFIT_TIERS: Record<(typeof BENEFIT_KEYS)[number], PremioTier[]> = {
 export default function DoctorPremioPage() {
   const { status } = useSession()
   const router = useRouter()
+  const { dateLocale } = useAppLocale()
   const tp = useTranslations('premio')
   const [settings, setSettings] = useState<PremioSettings | null>(null)
   const [activePremio, setActivePremio] = useState<ActivePremio | null>(null)
@@ -122,7 +124,7 @@ export default function DoctorPremioPage() {
                   {activePremio.tier && <PremioBadge tier={activePremio.tier} size="md" />}
                 </p>
                 <p className="text-slate-400 text-sm mt-0.5">
-                  {activePremio.expiryDate ? `ينتهي: ${new Date(activePremio.expiryDate).toLocaleDateString('ar-SA')}` : 'لا ينتهي أبداً ♾️'}
+                  {activePremio.expiryDate ? `ينتهي: ${new Date(activePremio.expiryDate).toLocaleDateString(dateLocale)}` : 'لا ينتهي أبداً ♾️'}
                 </p>
               </div>
             </div>

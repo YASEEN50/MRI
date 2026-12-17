@@ -834,5 +834,34 @@
       "rejected_msg": "✅ 已拒绝申请",
       "action_error": "❌ 操作失败"
     }
+  },
+  "commonErrors": {
+    "notFound": {
+      "title": "页面未找到",
+      "description": "您访问的页面不存在或已被移动。",
+      "backHome": "返回首页"
+    },
+    "errorPage": {
+      "title": "发生意外错误",
+      "description": "抱歉给您带来不便，请重试或返回首页。",
+      "retry": "重试",
+      "backHome": "首页"
+    }
+  },
+  "verifyEmail": {
+    "successTitle": "邮箱验证成功！",
+    "successSubtitle": "您现在可以登录并使用平台全部服务。",
+    "loginBtn": "登录",
+    "failedTitle": "验证失败",
+    "invalidError": "验证链接无效或已过期。",
+    "expiredError": "验证链接已过期，请重新申请。",
+    "serverError": "服务器错误，请稍后再试。",
+    "defaultError": "发生未知错误。",
+    "checkTitle": "请查收您的邮箱",
+    "checkSubtitle": "确认链接已发送至您的电子邮箱。",
+    "checkSpam": "若未收到邮件，请检查垃圾邮件文件夹。"
+  },
+  "doctorVerify": {
+    "redirecting": "正在跳转至认证页面..."
   }
 }

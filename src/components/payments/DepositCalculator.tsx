@@ -1,5 +1,6 @@
 'use client'
 // src/components/payments/DepositCalculator.tsx
+import { useAppLocale } from '@/hooks/useAppLocale'
 interface Props {
   fee: number
   paymentPolicy: 'PAY_BEFORE_BOOKING' | 'DEPOSIT_AND_PAY_LATER' | 'PAY_ON_SERVICE'
@@ -8,11 +9,12 @@ interface Props {
 }
 
 export default function DepositCalculator({ fee, paymentPolicy, depositPercentage = 30, isDepositPaid = false }: Props) {
+  const { dir } = useAppLocale()
   const depositAmount = fee * (depositPercentage / 100)
   const remainingAmount = fee - depositAmount
 
   if (paymentPolicy === 'PAY_ON_SERVICE') return (
-    <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4" dir="rtl">
+    <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4" dir={dir}>
       <p className="text-slate-400 text-xs mb-2">💳 سياسة الدفع</p>
       <div className="flex justify-between items-center">
         <span className="text-slate-300 text-sm">دفع بعد إتمام الموعد</span>
@@ -22,7 +24,7 @@ export default function DepositCalculator({ fee, paymentPolicy, depositPercentag
   )
 
   if (paymentPolicy === 'PAY_BEFORE_BOOKING') return (
-    <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4" dir="rtl">
+    <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4" dir={dir}>
       <p className="text-slate-400 text-xs mb-2">💳 سياسة الدفع</p>
       <div className="flex justify-between items-center">
         <span className="text-slate-300 text-sm">دفع كامل مسبقاً</span>
@@ -32,7 +34,7 @@ export default function DepositCalculator({ fee, paymentPolicy, depositPercentag
   )
 
   return (
-    <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4" dir="rtl">
+    <div className="bg-white/[0.03] border border-white/[0.08] rounded-xl p-4" dir={dir}>
       <p className="text-slate-400 text-xs mb-3">💳 تفاصيل الدفع</p>
       <div className="space-y-2">
         <div className="flex justify-between text-sm">

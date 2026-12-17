@@ -28,7 +28,7 @@ const STATUS_STYLES: Record<string,string> = {
 export default function ModerationPanel({ backHref = '/owner' }: { backHref?: string }) {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { locale, dir } = useAppLocale()
+  const { locale, dir, dateLocale } = useAppLocale()
   const [reports,  setReports]  = useState<any[]>([])
   const [loading,  setLoading]  = useState(true)
   const [filter,   setFilter]   = useState('PENDING')
@@ -165,7 +165,7 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
                 </div>
                 <p className="text-amber-400 text-xs font-medium mb-1">{REASON_LABELS[r.reason] ?? r.reason}</p>
                 {r.description && <p className="text-slate-400 text-xs line-clamp-2">{r.description}</p>}
-                <p className="text-slate-600 text-xs mt-2">{new Date(r.createdAt).toLocaleDateString('ar-SA')}</p>
+                <p className="text-slate-600 text-xs mt-2">{new Date(r.createdAt).toLocaleDateString(dateLocale)}</p>
               </div>
             ))}
           </div>

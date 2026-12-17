@@ -834,5 +834,34 @@
       "rejected_msg": "✅ Antrag abgelehnt",
       "action_error": "❌ Aktion fehlgeschlagen"
     }
+  },
+  "commonErrors": {
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
+      "backHome": "Zur Startseite"
+    },
+    "errorPage": {
+      "title": "Etwas ist schiefgelaufen",
+      "description": "Entschuldigung für die Unannehmlichkeiten. Versuchen Sie es erneut oder kehren Sie zur Startseite zurück.",
+      "retry": "Erneut versuchen",
+      "backHome": "Startseite"
+    }
+  },
+  "verifyEmail": {
+    "successTitle": "E-Mail bestätigt!",
+    "successSubtitle": "Sie können sich jetzt anmelden und alle Plattformdienste nutzen.",
+    "loginBtn": "Anmelden",
+    "failedTitle": "Verifizierung fehlgeschlagen",
+    "invalidError": "Der Bestätigungslink ist ungültig oder abgelaufen.",
+    "expiredError": "Der Bestätigungslink ist abgelaufen. Bitte fordern Sie einen neuen an.",
+    "serverError": "Serverfehler. Bitte versuchen Sie es später erneut.",
+    "defaultError": "Ein unerwarteter Fehler ist aufgetreten.",
+    "checkTitle": "Prüfen Sie Ihre E-Mails",
+    "checkSubtitle": "Ein Bestätigungslink wurde an Ihre E-Mail-Adresse gesendet.",
+    "checkSpam": "Falls keine E-Mail ankommt, prüfen Sie bitte Ihren Spam-Ordner."
+  },
+  "doctorVerify": {
+    "redirecting": "Weiterleitung zur Verifizierung..."
   }
 }

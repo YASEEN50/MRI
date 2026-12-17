@@ -2,6 +2,7 @@
 // src/app/publications/page.tsx
 import { useState, useEffect, useCallback } from 'react'
 import Navbar from '@/components/common/Navbar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
 import Image from 'next/image'
 import { publicationTypeLabel, PUBLICATION_TYPE_COLORS } from '@/lib/publications/constants'
@@ -15,6 +16,7 @@ interface Pub {
 }
 
 export default function PublicationsPage() {
+  const { locale, dir } = useAppLocale()
   const [pubs,    setPubs]    = useState<Pub[]>([])
   const [loading, setLoading] = useState(true)
   const [search,  setSearch]  = useState('')
@@ -39,8 +41,8 @@ export default function PublicationsPage() {
   useEffect(() => { void fetchPubs() }, [fetchPubs])
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         {/* Header */}
         <div className="text-center mb-10">

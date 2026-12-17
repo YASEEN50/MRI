@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface TxRow {
   id: string
@@ -27,6 +28,7 @@ const STATUS_LABELS: Record<string, string> = {
 
 export default function DoctorTransactionsPage() {
   const { status } = useSession()
+  const { dateLocale } = useAppLocale()
   const router = useRouter()
   const [balance, setBalance] = useState(0)
   const [items, setItems] = useState<TxRow[]>([])
@@ -95,7 +97,7 @@ export default function DoctorTransactionsPage() {
               {items.map((tx) => (
                 <tr key={tx.id} className="border-t border-white/[0.05] hover:bg-white/[0.02]">
                   <td className="p-3 text-slate-400 text-xs whitespace-nowrap">
-                    {new Date(tx.createdAt).toLocaleString('ar-SA')}
+                    {new Date(tx.createdAt).toLocaleString(dateLocale)}
                   </td>
                   <td className="p-3 text-white">{tx.typeLabel}</td>
                   <td className="p-3 text-emerald-400 font-medium" dir="ltr">

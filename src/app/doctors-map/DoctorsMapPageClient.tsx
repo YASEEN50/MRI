@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import Navbar from '@/components/common/Navbar'
+import { getLocaleMeta } from '@/i18n/locales'
 
 const DoctorsMapView = dynamic(
   () => import('@/components/maps/DoctorsMapView'),
@@ -20,8 +21,9 @@ interface Props {
 }
 
 export default function DoctorsMapPageClient({ locale }: Props) {
+  const { dir } = getLocaleMeta(locale)
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
+    <div className="min-h-screen bg-slate-950" dir={dir}>
       <Navbar locale={locale} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="mb-6">

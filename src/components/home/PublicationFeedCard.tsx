@@ -4,6 +4,7 @@ import { publicationTypeLabel, PUBLICATION_TYPE_COLORS } from '@/lib/publication
 import { publicationExcerpt, hasPublicationBody } from '@/lib/publications/excerpt'
 import { estimateReadTimeMinutes, formatReadTime } from '@/lib/publications/read-time'
 import type { HomePublication } from '@/lib/home/get-home-publications'
+import { getLocaleMeta } from '@/i18n/locales'
 
 interface PublicationFeedCardProps {
   pub: HomePublication
@@ -12,6 +13,7 @@ interface PublicationFeedCardProps {
 }
 
 export default function PublicationFeedCard({ pub, locale, compact }: PublicationFeedCardProps) {
+  const { dateLocale } = getLocaleMeta(locale)
   const authorName = pub.doctor
     ? locale === 'ar'
       ? `د. ${pub.doctor.firstName} ${pub.doctor.lastName}`
@@ -81,7 +83,7 @@ export default function PublicationFeedCard({ pub, locale, compact }: Publicatio
             <span>👁 {pub.viewCount.toLocaleString()}</span>
             {pub.publishedAt && (
               <span>
-                {new Date(pub.publishedAt).toLocaleDateString(locale === 'ar' ? 'ar-SA' : 'en-US', {
+                {new Date(pub.publishedAt).toLocaleDateString(dateLocale, {
                   day: 'numeric',
                   month: 'short',
                 })}

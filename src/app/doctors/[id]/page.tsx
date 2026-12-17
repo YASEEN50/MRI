@@ -1,6 +1,7 @@
 // src/app/doctors/[id]/page.tsx
 import { notFound } from 'next/navigation'
 import { getLocale } from 'next-intl/server'
+import { getLocaleMeta } from '@/i18n/locales'
 import Navbar from '@/components/common/Navbar'
 import AppointmentForm from '@/components/appointments/AppointmentForm'
 import Link from 'next/link'
@@ -23,7 +24,8 @@ const STAR = (filled: boolean) => (
 
 export default async function DoctorPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
-  const locale  = await getLocale() as 'ar' | 'en'
+  const rawLocale = await getLocale()
+  const { code: locale, dir, dateLocale } = getLocaleMeta(rawLocale)
 
   await expireStalePremios()
 
@@ -68,7 +70,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col" dir="rtl">
+    <div className="min-h-screen bg-background flex flex-col" dir={dir}>
       <Navbar locale={locale} />
 
       {/* Hero Banner */}
@@ -238,7 +240,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                       </span>
                       <div className="flex-1 min-w-0">
                         <p className="text-white text-sm font-medium truncate">{p.title}</p>
-                        <p className="text-slate-500 text-xs mt-0.5">👁 {p.viewCount} · {p.publishedAt ? new Date(p.publishedAt).toLocaleDateString('ar-SA') : ''}</p>
+                        <p className="text-slate-500 text-xs mt-0.5">👁 {p.viewCount} · {p.publishedAt ? new Date(p.publishedAt).toLocaleDateString(dateLocale) : ''}</p>
                       </div>
                     </Link>
                   ))}
@@ -304,7 +306,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                             <p className="text-slate-300 text-sm mt-1 leading-relaxed">{r.comment}</p>
                           )}
                           <p className="text-slate-600 text-xs mt-1.5">
-                            {new Date(r.createdAt).toLocaleDateString('ar-SA')}
+                            {new Date(r.createdAt).toLocaleDateString(dateLocale)}
                           </p>
                         </div>
                       </div>

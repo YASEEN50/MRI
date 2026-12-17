@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/cn'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface SearchResult {
   doctors:      any[]
@@ -17,6 +18,7 @@ interface SearchBarProps {
 
 export default function SearchBar({ variant = 'default' }: SearchBarProps) {
   const t = useTranslations('home')
+  const { dir } = useAppLocale()
   const [query,   setQuery]   = useState('')
   const [results, setResults] = useState<SearchResult | null>(null)
   const [loading, setLoading] = useState(false)
@@ -75,7 +77,7 @@ export default function SearchBar({ variant = 'default' }: SearchBarProps) {
               ? 'w-full py-4 pe-12 ps-5 text-base rounded-2xl shadow-card hover:border-white/20'
               : 'rounded-xl px-4 py-2 text-sm w-56 focus:w-72',
           )}
-          dir="rtl"
+          dir={dir}
         />
         {loading && (
           <div className="absolute left-3 top-1/2 -translate-y-1/2">

@@ -1,12 +1,19 @@
 {
-  "name": "Medical Platform",
-  "short_name": "MedPlatform",
-  "description": "منصة طبية وعلمية متكاملة",
+  "name": "MRI — Medical Platform",
+  "short_name": "MRI",
+  "description": "منصة MRI الطبية الموثوقة تربط المرضى بالأطباء والمنشآت المعتمدة عبر Pi Network",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0a0f1e",
   "theme_color": "#10b981",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ]
 }

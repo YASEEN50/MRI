@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
 import AppBackBar from '@/components/common/AppBackBar'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 const facilityTypes = [
   { value: 'CLINIC', label: 'عيادة' },
@@ -20,6 +21,7 @@ const facilityTypes = [
 
 export default function FacilityOnboardingPage() {
   const router = useRouter()
+  const { dir } = useAppLocale()
   const { update } = useSession()
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
@@ -72,7 +74,7 @@ export default function FacilityOnboardingPage() {
   return (
     <>
       <AppBackBar />
-    <div className="min-h-screen bg-[#0a0f1e] flex items-center justify-center p-4" dir="rtl">
+    <div className="min-h-screen bg-[#0a0f1e] flex items-center justify-center p-4" dir={dir}>
       <div className="fixed inset-0 bg-[linear-gradient(rgba(16,185,129,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.03)_1px,transparent_1px)] bg-[size:64px_64px]" />
 
       <div className="relative w-full max-w-lg">

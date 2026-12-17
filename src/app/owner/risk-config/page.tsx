@@ -7,6 +7,7 @@ import { useSession }  from 'next-auth/react'
 import { useRouter }   from 'next/navigation'
 import Navbar          from '@/components/common/Navbar'
 import Link            from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 // ─── Labels ───────────────────────────────────────────────────────────────────
 
@@ -45,6 +46,7 @@ interface WeightRow {
 
 export default function RiskConfigPage() {
   const { data: session, status } = useSession()
+  const { locale, dir } = useAppLocale()
   const router = useRouter()
 
   const [weights,   setWeights]   = useState<WeightRow[]>([])
@@ -145,8 +147,8 @@ export default function RiskConfigPage() {
   )
 
   return (
-    <div className="min-h-screen" style={{ background: '#080c14' }} dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen" style={{ background: '#080c14' }} dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-4xl mx-auto px-4 py-8">
 
         {/* Header */}

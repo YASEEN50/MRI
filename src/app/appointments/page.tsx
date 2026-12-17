@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 const statusColors: Record<string, string> = {
   PENDING:   'bg-amber-500/10 text-amber-400 border-amber-500/20',
@@ -23,6 +24,7 @@ const statusLabels: Record<string, string> = {
 
 export default function AppointmentsPage() {
   const { data: session, status } = useSession()
+  const { locale, dir, dateLocale } = useAppLocale()
   const router = useRouter()
   const [activeFilter, setActiveFilter] = useState('all')
 
@@ -42,8 +44,8 @@ export default function AppointmentsPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
         <div className="flex items-center justify-between mb-8">
           <div>
@@ -100,12 +102,12 @@ export default function AppointmentsPage() {
                     </div>
 
                     <p className="text-white font-semibold">
-                      {new Date(apt.scheduledAt).toLocaleDateString('ar-SA', {
+                      {new Date(apt.scheduledAt).toLocaleDateString(dateLocale, {
                         weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
                       })}
                     </p>
                     <p className="text-slate-400 text-sm mt-0.5">
-                      {new Date(apt.scheduledAt).toLocaleTimeString('ar-SA', {
+                      {new Date(apt.scheduledAt).toLocaleTimeString(dateLocale, {
                         hour: '2-digit', minute: '2-digit',
                       })} · {apt.duration} دقيقة
                     </p>

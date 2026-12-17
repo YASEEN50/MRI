@@ -834,5 +834,34 @@
       "rejected_msg": "✅ Facility request rejected",
       "action_error": "❌ Action failed"
     }
+  },
+  "commonErrors": {
+    "notFound": {
+      "title": "Page Not Found",
+      "description": "The page you are looking for does not exist or has been moved.",
+      "backHome": "Back to Home"
+    },
+    "errorPage": {
+      "title": "Something went wrong",
+      "description": "Sorry for the inconvenience. You can try again or return to the homepage.",
+      "retry": "Try Again",
+      "backHome": "Home"
+    }
+  },
+  "verifyEmail": {
+    "successTitle": "Email Verified!",
+    "successSubtitle": "You can now sign in and enjoy all platform services.",
+    "loginBtn": "Sign In",
+    "failedTitle": "Verification Failed",
+    "invalidError": "The verification link is invalid or has expired.",
+    "expiredError": "The verification link has expired. Please request a new one.",
+    "serverError": "A server error occurred. Please try again later.",
+    "defaultError": "An unexpected error occurred.",
+    "checkTitle": "Check Your Email",
+    "checkSubtitle": "A confirmation link has been sent to your email address.",
+    "checkSpam": "If you do not see the email, please check your spam folder."
+  },
+  "doctorVerify": {
+    "redirecting": "Redirecting to verification..."
   }
 }

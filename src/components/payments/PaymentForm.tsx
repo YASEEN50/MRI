@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { payForAppointment, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
 import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import {
   resolveAppointmentPayment,
   type AppointmentPaymentPolicy,
@@ -36,6 +37,7 @@ export default function PaymentForm({
   variant = 'full',
 }: PaymentFormProps) {
   const router = useRouter()
+  const { dir } = useAppLocale()
   const [isPaying, setIsPaying] = useState(false)
   const [paymentConsent, setPaymentConsent] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
@@ -131,7 +133,7 @@ export default function PaymentForm({
   }
 
   return (
-    <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5" dir="rtl">
+    <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5" dir={dir}>
       <h3 className="text-white font-semibold mb-4">💳 إتمام الدفع</h3>
       <div className="space-y-2 mb-4">
         <div className="flex justify-between text-sm">

@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface WithdrawalRow {
   id: string
@@ -26,6 +27,7 @@ const STATUS_LABELS: Record<string, string> = {
 
 export default function DoctorWithdrawalsPage() {
   const { status } = useSession()
+  const { dateLocale } = useAppLocale()
   const router = useRouter()
   const [balance, setBalance] = useState(0)
   const [minWithdrawal, setMinWithdrawal] = useState(1)
@@ -179,7 +181,7 @@ export default function DoctorWithdrawalsPage() {
                 <span className="text-xs text-slate-400">{STATUS_LABELS[r.status] ?? r.status}</span>
               </div>
               <p className="text-slate-500 text-xs mt-1">
-                {new Date(r.createdAt).toLocaleString('ar-SA')}
+                {new Date(r.createdAt).toLocaleString(dateLocale)}
                 {r.piUsername && ` — @${r.piUsername}`}
               </p>
               {r.txHash && (

@@ -834,5 +834,34 @@
       "rejected_msg": "✅ Başvuru reddedildi",
       "action_error": "❌ İşlem başarısız"
     }
+  },
+  "commonErrors": {
+    "notFound": {
+      "title": "Sayfa Bulunamadı",
+      "description": "Aradığınız sayfa mevcut değil veya taşınmış.",
+      "backHome": "Ana Sayfaya Dön"
+    },
+    "errorPage": {
+      "title": "Beklenmeyen Bir Hata Oluştu",
+      "description": "Rahatsızlık için özür dileriz. Tekrar deneyebilir veya ana sayfaya dönebilirsiniz.",
+      "retry": "Tekrar Dene",
+      "backHome": "Ana Sayfa"
+    }
+  },
+  "verifyEmail": {
+    "successTitle": "E-posta Doğrulandı!",
+    "successSubtitle": "Artık giriş yapabilir ve tüm platform hizmetlerinden yararlanabilirsiniz.",
+    "loginBtn": "Giriş Yap",
+    "failedTitle": "Doğrulama Başarısız",
+    "invalidError": "Doğrulama bağlantısı geçersiz veya süresi dolmuş.",
+    "expiredError": "Doğrulama bağlantısının süresi doldu. Lütfen yeni bir bağlantı isteyin.",
+    "serverError": "Sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.",
+    "defaultError": "Beklenmeyen bir hata oluştu.",
+    "checkTitle": "E-postanızı Kontrol Edin",
+    "checkSubtitle": "E-posta adresinize bir onay bağlantısı gönderildi.",
+    "checkSpam": "E-postayı göremiyorsanız spam klasörünü kontrol edin."
+  },
+  "doctorVerify": {
+    "redirecting": "Doğrulama sayfasına yönlendiriliyor..."
   }
 }

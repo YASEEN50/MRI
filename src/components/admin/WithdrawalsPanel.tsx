@@ -32,7 +32,7 @@ const STATUS_LABELS: Record<string, string> = {
 export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: string }) {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { locale, dir } = useAppLocale()
+  const { locale, dir, dateLocale } = useAppLocale()
   const [rows, setRows] = useState<WithdrawalRow[]>([])
   const [loading, setLoading] = useState(true)
   const [msg, setMsg] = useState('')
@@ -132,7 +132,7 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
                   <p className="text-xs text-slate-500">{STATUS_LABELS[r.status] ?? r.status}</p>
                 </div>
               </div>
-              <p className="text-slate-500 text-xs">{new Date(r.createdAt).toLocaleString('ar-SA')}</p>
+              <p className="text-slate-500 text-xs">{new Date(r.createdAt).toLocaleString(dateLocale)}</p>
               {r.piPaymentId && (
                 <p className="text-purple-300 text-xs mt-1 truncate" dir="ltr">
                   payment: {r.piPaymentId}

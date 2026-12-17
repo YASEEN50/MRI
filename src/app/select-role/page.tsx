@@ -4,6 +4,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 const roles = [
   {
@@ -46,6 +47,7 @@ const roles = [
 
 export default function SelectRolePage() {
   const router = useRouter()
+  const { dir } = useAppLocale()
   const { update } = useSession()
   const [selected, setSelected] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
@@ -81,7 +83,7 @@ export default function SelectRolePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0f1e] flex items-center justify-center p-4" dir="rtl">
+    <div className="min-h-screen bg-[#0a0f1e] flex items-center justify-center p-4" dir={dir}>
       {/* Background */}
       <div className="fixed inset-0 bg-[linear-gradient(rgba(16,185,129,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.03)_1px,transparent_1px)] bg-[size:64px_64px]" />
       <div className="fixed top-1/3 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />

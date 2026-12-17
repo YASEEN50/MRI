@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import QRCode from 'qrcode'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import {
   formatPrescriptionClipboardText,
   type ClinicalReportPayload,
@@ -29,6 +30,7 @@ interface Props {
 }
 
 export default function PrescriptionSheetModal({ record, onClose }: Props) {
+  const { dir, dateLocale } = useAppLocale()
   const [copied, setCopied] = useState(false)
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
 
@@ -117,7 +119,7 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
 
         <div
           id="rx-print-sheet"
-          dir="rtl"
+          dir={dir}
           className="bg-white text-slate-900 rounded-2xl shadow-2xl border border-slate-200 p-5 sm:p-8 space-y-5"
         >
           {/* Header */}
@@ -141,7 +143,7 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
               </p>
               <p className="text-slate-600">
                 التاريخ:{' '}
-                {new Date(rx.issuedAt || record.createdAt).toLocaleDateString('ar-SA', {
+                {new Date(rx.issuedAt || record.createdAt).toLocaleDateString(dateLocale, {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric',

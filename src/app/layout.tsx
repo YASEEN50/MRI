@@ -10,6 +10,7 @@ import { PiAuthProvider } from '@/components/auth/PiAuthProvider'
 import { PiSdkScript } from '@/components/auth/PiSdkScript'
 import { PiPushProvider } from '@/components/notifications/PiPushProvider'
 import { PI_BROWSER_REDIRECT_SCRIPT } from '@/lib/pi/pi-browser-redirect-script'
+import { resolveAppBaseUrl } from '@/lib/seo/base-url'
 import './globals.css'
 
 import { Cairo, Inter } from 'next/font/google'
@@ -27,8 +28,25 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(resolveAppBaseUrl()),
   title: { default: 'MRI', template: '%s | MRI' },
   description: 'MRI — منصة طبية موثوقة تربط المرضى بالأطباء والمنشآت المعتمدة',
+  manifest: '/site.webmanifest',
+  icons: {
+    icon: '/favicon.svg',
+    apple: '/favicon.svg',
+  },
+  openGraph: {
+    type: 'website',
+    siteName: 'MRI',
+    title: 'MRI — Medical Platform',
+    description: 'MRI — منصة طبية موثوقة تربط المرضى بالأطباء والمنشآت المعتمدة',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'MRI — Medical Platform',
+    description: 'MRI — منصة طبية موثوقة تربط المرضى بالأطباء والمنشآت المعتمدة',
+  },
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

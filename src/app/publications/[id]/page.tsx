@@ -5,9 +5,11 @@ import { useParams, useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 export default function PublicationDetailPage() {
   const params = useParams()
+  const { locale, dir, dateLocale } = useAppLocale()
   const router = useRouter()
   const [pub,     setPub]     = useState<any>(null)
   const [loading, setLoading] = useState(true)
@@ -31,8 +33,8 @@ export default function PublicationDetailPage() {
   if (!pub) return null
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
         {/* Back */}
         <Link href="/publications" className="text-slate-400 hover:text-white text-sm transition-colors mb-6 inline-block">
@@ -77,7 +79,7 @@ export default function PublicationDetailPage() {
             <span>👁 {pub.viewCount} مشاهدة</span>
             <span>❤️ {pub.likeCount}</span>
             {pub.publishedAt && (
-              <span>{new Date(pub.publishedAt).toLocaleDateString('ar-SA')}</span>
+              <span>{new Date(pub.publishedAt).toLocaleDateString(dateLocale)}</span>
             )}
           </div>
         </div>

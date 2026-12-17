@@ -6,6 +6,7 @@ import { useEffect, useState, useCallback } from 'react'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
 import ReviewForm from '@/components/reviews/ReviewForm'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface AppointmentDetail {
   id: string
@@ -20,6 +21,7 @@ interface AppointmentDetail {
 
 export default function AppointmentRatingPage() {
   const { data: session, status } = useSession()
+  const { locale, dir } = useAppLocale()
   const router = useRouter()
   const params = useParams()
   const appointmentId = params.id as string
@@ -73,8 +75,8 @@ export default function AppointmentRatingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-md mx-auto px-4 sm:px-6 py-12">
         <div className="text-center mb-8">
           <div className="text-4xl mb-3">⭐</div>

@@ -20,7 +20,7 @@ const RISK_BADGE: Record<string, string> = {
 export default function IntelligencePage() {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { locale, dir } = useAppLocale()
+  const { locale, dir, dateLocale } = useAppLocale()
 
   const [view,    setView]    = useState<View>('overview')
   const [data,    setData]    = useState<any>(null)
@@ -277,7 +277,7 @@ export default function IntelligencePage() {
                       </div>
                     </div>
                     <p className="text-slate-600 text-xs mt-1 font-mono">
-                      آخر ظهور: {new Date(dev.lastSeenAt).toLocaleDateString('ar-SA')}
+                      آخر ظهور: {new Date(dev.lastSeenAt).toLocaleDateString(dateLocale)}
                     </p>
                   </div>
                 ))

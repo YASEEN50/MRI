@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import DashboardShell from '@/components/dashboard/DashboardShell'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { getApiError, isApiSuccess } from '@/lib/api-client'
 import { SUPPORT_CATEGORY_LABELS, SUPPORT_STATUS_LABELS } from '@/lib/support/constants'
@@ -39,6 +40,7 @@ interface TicketRow {
 
 export default function SupportPage() {
   const { session, isLoading, isAuthenticated } = useRequireAuth()
+  const { dir, dateLocale } = useAppLocale()
   const router = useRouter()
   const isStaff = ['OWNER', 'ADMIN'].includes(session?.user?.role ?? '')
 
@@ -109,7 +111,7 @@ export default function SupportPage() {
 
   return (
     <DashboardShell>
-      <div className="max-w-5xl mx-auto px-4 py-8" dir="rtl">
+      <div className="max-w-5xl mx-auto px-4 py-8" dir={dir}>
         <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
           <div>
             <h1 className="text-2xl font-bold text-white">🎫 الدعم الفني</h1>
@@ -227,7 +229,7 @@ export default function SupportPage() {
                     <p className="text-slate-400 text-sm line-clamp-2 mb-3">{t.lastMessage.body}</p>
                   )}
                   <p className="text-slate-600 text-xs">
-                    {new Date(t.createdAt).toLocaleDateString('ar-SA', {
+                    {new Date(t.createdAt).toLocaleDateString(dateLocale, {
                       year: 'numeric',
                       month: 'short',
                       day: 'numeric',

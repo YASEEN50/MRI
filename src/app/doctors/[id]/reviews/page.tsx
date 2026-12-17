@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
 import StarRating from '@/components/reviews/StarRating'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface Review {
   id: string
@@ -25,6 +26,7 @@ interface DoctorSummary {
 
 export default function DoctorReviewsPage() {
   const params = useParams()
+  const { locale, dir, dateLocale } = useAppLocale()
   const doctorId = params.id as string
 
   const [doctor, setDoctor]     = useState<DoctorSummary | null>(null)
@@ -72,8 +74,8 @@ export default function DoctorReviewsPage() {
   }))
 
   return (
-    <div className="min-h-screen bg-slate-950" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-slate-950" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <Link href={`/doctors/${doctorId}`} className="text-slate-400 hover:text-white text-sm mb-6 inline-block">
           ← العودة لملف الطبيب
@@ -135,7 +137,7 @@ export default function DoctorReviewsPage() {
                   <div>
                     <p className="text-white font-medium">{r.client.name}</p>
                     <p className="text-slate-500 text-xs mt-1">
-                      {new Date(r.createdAt).toLocaleDateString('ar-SA', {
+                      {new Date(r.createdAt).toLocaleDateString(dateLocale, {
                         year: 'numeric', month: 'long', day: 'numeric',
                       })}
                     </p>

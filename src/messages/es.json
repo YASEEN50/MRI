@@ -834,5 +834,34 @@
       "rejected_msg": "✅ Solicitud rechazada",
       "action_error": "❌ Error al ejecutar la acción"
     }
+  },
+  "commonErrors": {
+    "notFound": {
+      "title": "Página no encontrada",
+      "description": "La página que buscas no existe o ha sido movida.",
+      "backHome": "Volver al inicio"
+    },
+    "errorPage": {
+      "title": "Ocurrió un error inesperado",
+      "description": "Disculpa las molestias. Puedes intentarlo de nuevo o volver al inicio.",
+      "retry": "Reintentar",
+      "backHome": "Inicio"
+    }
+  },
+  "verifyEmail": {
+    "successTitle": "¡Correo verificado!",
+    "successSubtitle": "Ahora puedes iniciar sesión y disfrutar de todos los servicios.",
+    "loginBtn": "Iniciar sesión",
+    "failedTitle": "Error de verificación",
+    "invalidError": "El enlace de verificación no es válido o ha caducado.",
+    "expiredError": "El enlace de verificación ha caducado. Solicita uno nuevo.",
+    "serverError": "Error del servidor. Inténtalo más tarde.",
+    "defaultError": "Ocurrió un error inesperado.",
+    "checkTitle": "Revisa tu correo",
+    "checkSubtitle": "Se ha enviado un enlace de confirmación a tu correo electrónico.",
+    "checkSpam": "Si no ves el correo, revisa tu carpeta de spam."
+  },
+  "doctorVerify": {
+    "redirecting": "Redirigiendo a verificación..."
   }
 }

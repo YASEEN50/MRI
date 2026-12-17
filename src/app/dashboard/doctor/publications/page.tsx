@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface Pub { id: string; title: string; type: string; status: string; viewCount: number; likeCount: number; publishedAt?: string; createdAt: string }
 
@@ -26,6 +27,7 @@ const STATUS_LABELS: Record<string, { label: string; cls: string }> = {
 
 export default function DoctorPublicationsPage() {
   const { data: session, status } = useSession()
+  const { dir, dateLocale } = useAppLocale()
   const router  = useRouter()
   const [pubs,    setPubs]    = useState<Pub[]>([])
   const [loading, setLoading] = useState(true)
@@ -142,7 +144,7 @@ export default function DoctorPublicationsPage() {
                   <div className="flex items-center gap-3 mt-1 text-slate-500 text-xs">
                     <span>👁 {pub.viewCount}</span>
                     <span>❤️ {pub.likeCount}</span>
-                    <span>{new Date(pub.createdAt).toLocaleDateString('ar-SA')}</span>
+                    <span>{new Date(pub.createdAt).toLocaleDateString(dateLocale)}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
@@ -175,7 +177,7 @@ export default function DoctorPublicationsPage() {
 
         {showNew && (
           <div className="fixed inset-0 bg-black/70 flex items-start justify-center z-50 overflow-y-auto py-8 px-4">
-            <div className="bg-slate-900 border border-white/[0.08] rounded-2xl p-6 w-full max-w-2xl" dir="rtl">
+            <div className="bg-slate-900 border border-white/[0.08] rounded-2xl p-6 w-full max-w-2xl" dir={dir}>
               <h3 className="text-white font-bold text-lg mb-5">منشور جديد</h3>
               <div className="space-y-4">
                 <div>

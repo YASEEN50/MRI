@@ -7,6 +7,7 @@ import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
 import { payForAdvertisement, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
 import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface Pricing {
   sidebarWeeklyPricePi: number
@@ -19,6 +20,7 @@ type AdPlan = 'WEEKLY' | 'MONTHLY'
 
 export default function AdvertisePage() {
   const { data: session, status } = useSession()
+  const { locale, dir } = useAppLocale()
   const router = useRouter()
   const [pricing, setPricing] = useState<Pricing | null>(null)
   const [adPlan, setAdPlan] = useState<AdPlan>('MONTHLY')
@@ -131,8 +133,8 @@ export default function AdvertisePage() {
   }
 
   return (
-    <div className="min-h-screen bg-background" dir="rtl">
-      <Navbar locale="ar" />
+    <div className="min-h-screen bg-background" dir={dir}>
+      <Navbar locale={locale} />
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-white mb-2">إعلان مدفوع في MRI</h1>

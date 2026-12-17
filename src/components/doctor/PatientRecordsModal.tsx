@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import type { ClinicalReportPayload } from '@/lib/medical-records/prescription'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import PrescriptionSheetModal, {
   type PrescriptionSheetRecord,
 } from '@/components/medical-records/PrescriptionSheetModal'
@@ -71,6 +72,7 @@ export default function PatientRecordsModal({
   instantConsultId,
   chatRoomId,
 }: Props) {
+  const { dir, dateLocale } = useAppLocale()
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [patient, setPatient] = useState<PatientInfo | null>(null)
@@ -127,7 +129,7 @@ export default function PatientRecordsModal({
     <>
       <div className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
         <div
-          dir="rtl"
+          dir={dir}
           className="bg-slate-900 border border-white/10 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl"
         >
           <div className="sticky top-0 z-10 bg-slate-900/95 backdrop-blur border-b border-white/10 px-5 py-4 flex items-center justify-between gap-3">
@@ -239,7 +241,7 @@ export default function PatientRecordsModal({
                             <div>
                               <p className="text-white font-medium text-sm">{rec.title}</p>
                               <p className="text-slate-400 text-xs">
-                                {meta.label} · {new Date(rec.createdAt).toLocaleDateString('ar-SA')}
+                                {meta.label} · {new Date(rec.createdAt).toLocaleDateString(dateLocale)}
                                 {rec.doctor ? ` · ${rec.doctor}` : ' · مرفوع من المريض'}
                               </p>
                             </div>

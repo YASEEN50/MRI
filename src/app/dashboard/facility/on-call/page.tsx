@@ -166,7 +166,7 @@ export default function FacilityOnCallPage() {
   function formatRange(start: string, end: string) {
     const s = new Date(start)
     const e = new Date(end)
-    return `${s.toLocaleString('ar-SA', { dateStyle: 'short', timeStyle: 'short' })} → ${e.toLocaleString('ar-SA', { timeStyle: 'short' })}`
+    return `${s.toLocaleString(dateLocale, { dateStyle: 'short', timeStyle: 'short' })} → ${e.toLocaleString(dateLocale, { timeStyle: 'short' })}`
   }
 
   return (
