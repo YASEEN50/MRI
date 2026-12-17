@@ -31,6 +31,7 @@ export default function InstantConsultVideoPage() {
   const roomFromUrl = searchParams.get('room')
   const { data: session } = useSession()
   const t = useTranslations('dashboard.chat')
+  const tv = useTranslations('videoCall')
   const [videoSession, setVideoSession] = useState<VideoSession | null>(null)
   const [loading, setLoading] = useState(true)
   const [recordsOpen, setRecordsOpen] = useState(false)
@@ -52,11 +53,11 @@ export default function InstantConsultVideoPage() {
         setVideoSession({
           canJoin: false,
           error: true,
-          message: 'تعذر تحميل مكالمة الفيديو',
+          message: tv('loadError'),
         }),
       )
       .finally(() => setLoading(false))
-  }, [id])
+  }, [id, tv])
 
   const chatHref = useMemo(() => {
     const roomId = roomFromUrl ?? videoSession?.chatRoomId ?? null
@@ -64,10 +65,10 @@ export default function InstantConsultVideoPage() {
   }, [roomFromUrl, videoSession?.chatRoomId, session?.user?.role])
 
   const reasonMessage = (reason?: string | null) => {
-    if (reason === 'expired') return 'انتهت مدة الاستشارة'
-    if (reason === 'not_accepted') return 'لم يُقبل الطلب بعد'
-    if (reason === 'disabled') return 'مكالمات الفيديو غير مفعّلة'
-    return 'المكالمة غير متاحة'
+    if (reason === 'expired') return tv('reasonExpired')
+    if (reason === 'not_accepted') return tv('reasonNotAccepted')
+    if (reason === 'disabled') return tv('reasonDisabled')
+    return tv('reasonUnavailable')
   }
 
   return (
@@ -100,8 +101,10 @@ export default function InstantConsultVideoPage() {
             {isDoctor && (
               <div className="mb-3 p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="text-xs sm:text-sm text-slate-300">
-                  🩺 المريض:{' '}
-                  <strong className="text-white">{videoSession.patientName ?? 'المريض'}</strong>
+                  {tv('patientLabel')}{' '}
+                  <strong className="text-white">
+                    {videoSession.patientName ?? tv('defaultPatientName')}
+                  </strong>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -109,14 +112,14 @@ export default function InstantConsultVideoPage() {
                     onClick={() => setRecordsOpen(true)}
                     className="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-500/35 hover:bg-sky-500/30 text-sky-200 text-xs font-medium transition-all"
                   >
-                    📂 ملف وتحاليل المريض
+                    {tv('patientRecordsBtn')}
                   </button>
                   <button
                     type="button"
                     onClick={() => setRxOpen(true)}
                     className="px-3.5 py-2 rounded-xl bg-purple-500/20 border border-purple-500/35 hover:bg-purple-500/30 text-purple-200 text-xs font-medium transition-all"
                   >
-                    💊 إصدار وصفة / تقرير
+                    {tv('issueRxBtn')}
                   </button>
                 </div>
               </div>
@@ -124,7 +127,7 @@ export default function InstantConsultVideoPage() {
             <JitsiVideoEmbed
               serverUrl={videoSession.serverUrl}
               roomName={videoSession.roomName}
-              displayName={videoSession.displayName ?? 'مستخدم'}
+              displayName={videoSession.displayName ?? tv('defaultUserName')}
               returnUrl={chatHref}
             />
             <div className="mt-4 p-4 rounded-xl bg-white/[0.03] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center gap-3">
@@ -162,7 +165,7 @@ export default function InstantConsultVideoPage() {
             patientLabel={videoSession?.patientName}
             onClose={() => setRxOpen(false)}
             onSaved={() => {
-              setRxToast('✅ تم حفظ التقرير والوصفة وإشعار المريض بنجاح')
+              setRxToast(tv('rxSavedToast'))
               window.setTimeout(() => setRxToast(''), 4000)
             }}
           />

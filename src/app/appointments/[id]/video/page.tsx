@@ -29,6 +29,7 @@ export default function AppointmentVideoPage() {
   const router = useRouter()
   const { data: authSession } = useSession()
   const tv = useTranslations('appointment.video')
+  const tCall = useTranslations('videoCall')
   const [session, setSession] = useState<VideoSession | null>(null)
   const [loading, setLoading] = useState(true)
   const [recordsOpen, setRecordsOpen] = useState(false)
@@ -39,8 +40,8 @@ export default function AppointmentVideoPage() {
 
   useEffect(() => {
     fetch(`/api/appointments/${id}/video`)
-      .then(r => r.json())
-      .then(d => {
+      .then((r) => r.json())
+      .then((d) => {
         if (d.data?.error) {
           setSession({ canJoin: false, error: true, message: d.data.message })
         } else {
@@ -69,6 +70,7 @@ export default function AppointmentVideoPage() {
             <p className="text-slate-400 text-sm mt-1">{tv('subtitle')}</p>
           </div>
           <button
+            type="button"
             onClick={() => router.back()}
             className="px-4 py-2 bg-white/5 border border-white/10 text-slate-300 rounded-xl text-sm hover:bg-white/10 transition-all"
           >
@@ -83,7 +85,10 @@ export default function AppointmentVideoPage() {
         ) : session?.error ? (
           <div className="text-center py-16 mpi-card">
             <p className="text-red-400 mb-4">{session.message}</p>
-            <Link href="/dashboard/client/appointments" className="text-emerald-400 text-sm hover:underline">
+            <Link
+              href="/dashboard/client/appointments"
+              className="text-emerald-400 text-sm hover:underline"
+            >
               {tv('back_to_appointments')}
             </Link>
           </div>
@@ -97,7 +102,10 @@ export default function AppointmentVideoPage() {
             {isDoctor && (
               <div className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <div className="text-xs sm:text-sm text-slate-300">
-                  🩺 المريض: <strong className="text-white">{session.patientName ?? 'المريض'}</strong>
+                  {tCall('patientLabel')}{' '}
+                  <strong className="text-white">
+                    {session.patientName ?? tCall('defaultPatientName')}
+                  </strong>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
@@ -105,14 +113,14 @@ export default function AppointmentVideoPage() {
                     onClick={() => setRecordsOpen(true)}
                     className="px-3.5 py-2 rounded-xl bg-sky-500/20 border border-sky-500/35 hover:bg-sky-500/30 text-sky-200 text-xs font-medium transition-all"
                   >
-                    📂 ملف وتحاليل المريض
+                    {tCall('patientRecordsBtn')}
                   </button>
                   <button
                     type="button"
                     onClick={() => setRxOpen(true)}
                     className="px-3.5 py-2 rounded-xl bg-purple-500/20 border border-purple-500/35 hover:bg-purple-500/30 text-purple-200 text-xs font-medium transition-all"
                   >
-                    💊 إصدار وصفة / تقرير
+                    {tCall('issueRxBtn')}
                   </button>
                 </div>
               </div>
@@ -120,7 +128,7 @@ export default function AppointmentVideoPage() {
             <JitsiVideoEmbed
               serverUrl={session.serverUrl}
               roomName={session.roomName}
-              displayName={session.displayName ?? 'مستخدم'}
+              displayName={session.displayName ?? tCall('defaultUserName')}
               returnUrl={backPath}
             />
           </div>
@@ -133,7 +141,10 @@ export default function AppointmentVideoPage() {
                 {new Date(session.scheduledAt).toLocaleString()}
               </p>
             )}
-            <Link href="/dashboard/client/appointments" className="text-emerald-400 text-sm hover:underline">
+            <Link
+              href="/dashboard/client/appointments"
+              className="text-emerald-400 text-sm hover:underline"
+            >
               {tv('back_to_appointments')}
             </Link>
           </div>
@@ -153,7 +164,7 @@ export default function AppointmentVideoPage() {
             patientLabel={session?.patientName}
             onClose={() => setRxOpen(false)}
             onSaved={() => {
-              setRxToast('✅ تم حفظ التقرير والوصفة وإشعار المريض بنجاح')
+              setRxToast(tCall('rxSavedToast'))
               window.setTimeout(() => setRxToast(''), 4000)
             }}
           />

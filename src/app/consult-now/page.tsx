@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import { payForInstantConsult, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
@@ -34,9 +35,37 @@ interface ClientConsultRequest {
   doctor?: { fullName: string }
 }
 
+const SPEC_KEY_MAP: Record<string, string> = {
+  'طب القلب والأوعية الدموية': 'cardiology',
+  'طب الأطفال': 'pediatrics',
+  'طب العيون': 'ophthalmology',
+  'طب الأسنان': 'dentistry',
+  'الجراحة العامة': 'generalSurgery',
+  'طب النساء والتوليد': 'obgyn',
+  'طب الأعصاب': 'neurology',
+  'الطب الباطني': 'internalMedicine',
+  'طب العظام والمفاصل': 'orthopedics',
+  'طب الجلدية': 'dermatology',
+  'طب الأنف والأذن والحنجرة': 'ent',
+  'طب المسالك البولية': 'urology',
+  'طب الأورام': 'oncology',
+  'طب الطوارئ': 'emergency',
+  'الطب النفسي': 'psychiatry',
+  'طب الغدد الصماء': 'endocrinology',
+  'طب الكلى': 'nephrology',
+  'طب الجهاز الهضمي': 'gastroenterology',
+  'طب الرئة والصدر': 'pulmonology',
+  'الطب العام': 'generalMedicine',
+  'طب الأسرة': 'familyMedicine',
+  'التخدير والإنعاش': 'anesthesiology',
+  'طب الأشعة': 'radiology',
+}
+
 export default function ConsultNowPage() {
   const { data: session, status } = useSession()
   const { locale, dir } = useAppLocale()
+  const t = useTranslations('consultNow')
+  const tSpecs = useTranslations('onboarding.doctor.specializations')
   const router = useRouter()
   const [payingDoctorId, setPayingDoctorId] = useState<string | null>(null)
   const [doctors, setDoctors] = useState<AvailableDoctor[]>([])
@@ -52,6 +81,14 @@ export default function ConsultNowPage() {
   const [broadcastingSpec, setBroadcastingSpec] = useState<string | null>(null)
   const [pendingReviews, setPendingReviews] = useState<ClientConsultRequest[]>([])
   const [paymentConsent, setPaymentConsent] = useState(false)
+
+  const localizeSpec = useCallback(
+    (spec: string) => {
+      const key = SPEC_KEY_MAP[spec]
+      return key ? tSpecs(key) : spec
+    },
+    [tSpecs],
+  )
 
   const loadPendingReviews = useCallback(async () => {
     if (status !== 'authenticated') return
@@ -72,11 +109,11 @@ export default function ConsultNowPage() {
       const data = await res.json()
       setDoctors(data.data ?? [])
     } catch {
-      setError('تعذر تحميل الأطباء المتاحين')
+      setError(t('errors.loadDoctorsFailed'))
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [t])
 
   useEffect(() => {
     void loadDoctors()
@@ -118,9 +155,7 @@ export default function ConsultNowPage() {
           })
           .catch(() => {})
         setError(
-          req.status === 'EXPIRED'
-            ? 'انتهت مهلة انتظار الطبيب — أُرجِع المبلغ إلى رصيدك في المنصة (الملف الشخصي)'
-            : 'رفض الطبيب الطلب — أُرجِع المبلغ إلى رصيدك في المنصة (الملف الشخصي)',
+          req.status === 'EXPIRED' ? t('errors.expiredRefunded') : t('errors.rejectedRefunded'),
         )
       }
     }
@@ -128,18 +163,18 @@ export default function ConsultNowPage() {
     void poll()
     const timer = window.setInterval(poll, 3000)
     return () => window.clearInterval(timer)
-  }, [phase, requestId, loadPendingReviews])
+  }, [phase, requestId, loadPendingReviews, t])
 
   useEffect(() => {
     if (phase !== 'waiting') return
     if (countdown <= 0) {
       setPhase('failed')
-      setError('انتهت مهلة انتظار الطبيب')
+      setError(t('errors.waitTimeout'))
       return
     }
-    const t = window.setTimeout(() => setCountdown((c) => c - 1), 1000)
-    return () => window.clearTimeout(t)
-  }, [phase, countdown])
+    const timerId = window.setTimeout(() => setCountdown((c) => c - 1), 1000)
+    return () => window.clearTimeout(timerId)
+  }, [phase, countdown, t])
 
   useEffect(() => {
     if (status === 'unauthenticated') router.push('/login?redirect=/consult-now')
@@ -161,7 +196,7 @@ export default function ConsultNowPage() {
       return
     }
     if (!paymentConsent) {
-      setError('يرجى الموافقة على شروط الدفع عبر Pi')
+      setError(t('errors.consentRequired'))
       return
     }
     setError('')
@@ -175,15 +210,16 @@ export default function ConsultNowPage() {
       })
       const data = await res.json()
       if (!data.success || data.data?.error) {
-        setError(data.data?.message ?? 'تعذر إنشاء الطلب')
+        setError(data.data?.message ?? t('errors.createRequestFailed'))
         return
       }
 
       const id = data.data.id as string
       const fee = Number(data.data.fee)
+      const label = t('broadcastDoctorLabel', { specialization: localizeSpec(specialization) })
       setSelected({
         id: 'broadcast',
-        fullName: `أطباء ${specialization}`,
+        fullName: label,
         specialization,
         avatarUrl: null,
         averageRating: 0,
@@ -191,7 +227,7 @@ export default function ConsultNowPage() {
         fee,
         durationMinutes: 0,
       })
-      await payAndWait(id, `أطباء ${specialization}`, fee)
+      await payAndWait(id, label, fee)
     } catch (err) {
       setError(piPaymentErrorMessage(err))
     } finally {
@@ -205,7 +241,7 @@ export default function ConsultNowPage() {
       return
     }
     if (!paymentConsent) {
-      setError('يرجى الموافقة على شروط الدفع عبر Pi')
+      setError(t('errors.consentRequired'))
       return
     }
     setSelected(doctor)
@@ -220,7 +256,7 @@ export default function ConsultNowPage() {
       })
       const data = await res.json()
       if (!data.success || data.data?.error) {
-        setError(data.data?.message ?? 'تعذر إنشاء الطلب')
+        setError(data.data?.message ?? t('errors.createRequestFailed'))
         setPhase('browse')
         setPayingDoctorId(null)
         return
@@ -242,47 +278,50 @@ export default function ConsultNowPage() {
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
-          <h1 className="text-2xl font-bold text-white">⚡ استشارة فورية</h1>
-          <p className="text-slate-400 text-sm mt-1">
-            تحدث مع طبيب متاح الآن — الدفع بـ π Pi عبر Pi Browser
-          </p>
+          <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
+          <p className="text-slate-400 text-sm mt-1">{t('subtitle')}</p>
         </div>
 
         <div className="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-200 text-sm">
-          ⚠️ للحالات الطارئة اتصل بالإسعاف 997 — هذه الخدمة للاستشارات غير الطارئة فقط.
+          {t('emergencyBanner')}
         </div>
 
         {piCredit > 0 && phase === 'browse' && (
           <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-200 text-sm">
-            💰 رصيدك في المنصة: <strong>{piCredit.toFixed(4)} π</strong> — يُستخدم تلقائياً عند الدفع
+            {t('creditBannerPrefix')} <strong>{piCredit.toFixed(4)} π</strong>{' '}
+            {t('creditBannerSuffix')}
           </div>
         )}
 
         {phase === 'waiting' && selected && (
           <div className="mb-6 p-6 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-center">
             <div className="animate-pulse text-4xl mb-3">⏳</div>
-            <p className="text-white font-medium">بانتظار قبول {selected.fullName}</p>
-            <p className="text-purple-300 text-2xl font-bold mt-2">{countdown} ث</p>
-            <p className="text-slate-400 text-xs mt-2">سيُبلّغ الطبيب (أو الأطباء) فوراً</p>
+            <p className="text-white font-medium">
+              {t('waitingTitle', { name: selected.fullName })}
+            </p>
+            <p className="text-purple-300 text-2xl font-bold mt-2">
+              {t('secondsSuffix', { seconds: countdown })}
+            </p>
+            <p className="text-slate-400 text-xs mt-2">{t('waitingSubtitle')}</p>
           </div>
         )}
 
         {phase === 'accepted' && chatRoomId && (
           <div className="mb-6 p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
-            <p className="text-emerald-400 font-medium mb-4">✅ تم قبول الاستشارة!</p>
+            <p className="text-emerald-400 font-medium mb-4">{t('acceptedTitle')}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={`/dashboard/client/chat?room=${chatRoomId}`}
                 className="inline-block px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-sm font-medium"
               >
-                فتح المحادثة →
+                {dir === 'rtl' ? `${t('openChatBtn')} ←` : `${t('openChatBtn')} →`}
               </Link>
               {requestId && (
                 <Link
                   href={`/consult-now/${requestId}/video?room=${chatRoomId}`}
                   className="inline-block px-6 py-3 bg-purple-600 hover:bg-purple-500 text-white rounded-xl text-sm font-medium"
                 >
-                  📹 بدء مكالمة فيديو
+                  {t('startVideoBtn')}
                 </Link>
               )}
             </div>
@@ -291,14 +330,14 @@ export default function ConsultNowPage() {
 
         {phase === 'completed' && requestId && (
           <div className="mb-6 p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
-            <p className="text-emerald-400 font-medium mb-2">✅ انتهت الاستشارة</p>
-            <p className="text-slate-400 text-sm mb-4">شاركنا رأيك في تجربتك مع الطبيب</p>
+            <p className="text-emerald-400 font-medium mb-2">{t('completedTitle')}</p>
+            <p className="text-slate-400 text-sm mb-4">{t('completedSubtitle')}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={instantConsultRatingPath(requestId)}
                 className="inline-block px-6 py-3 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-sm font-medium"
               >
-                ⭐ قيّم الاستشارة
+                {t('rateConsultBtn')}
               </Link>
               <button
                 type="button"
@@ -312,7 +351,7 @@ export default function ConsultNowPage() {
                 }}
                 className="inline-block px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm font-medium"
               >
-                استشارة جديدة
+                {t('newConsultBtn')}
               </button>
             </div>
           </div>
@@ -323,33 +362,34 @@ export default function ConsultNowPage() {
             {error}
             <button
               type="button"
-              onClick={() => { setPhase('browse'); void loadDoctors() }}
+              onClick={() => {
+                setPhase('browse')
+                void loadDoctors()
+              }}
               className="block mt-3 text-white underline text-xs"
             >
-              المحاولة مجدداً
+              {t('tryAgainBtn')}
             </button>
           </div>
         )}
 
-        {error && phase === 'browse' && (
-          <p className="mb-4 text-red-400 text-sm">{error}</p>
-        )}
+        {error && phase === 'browse' && <p className="mb-4 text-red-400 text-sm">{error}</p>}
 
         {phase === 'browse' && pendingReviews.length > 0 && (
           <div className="mb-6 rounded-2xl border border-amber-500/25 bg-amber-500/10 px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
               <p className="text-amber-300 font-medium text-sm">
-                لديك {pendingReviews.length} استشارة بانتظار التقييم
+                {t('pendingReviewsCount', { count: pendingReviews.length })}
               </p>
               <p className="text-slate-400 text-xs mt-1">
-                {pendingReviews[0].doctor?.fullName ?? 'طبيب'}
+                {pendingReviews[0].doctor?.fullName ?? t('defaultDoctorName')}
               </p>
             </div>
             <Link
               href={instantConsultRatingPath(pendingReviews[0].id)}
               className="px-4 py-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 text-amber-200 rounded-xl text-sm font-medium text-center transition-all"
             >
-              قيّم الآن
+              {t('rateNowBtn')}
             </Link>
           </div>
         )}
@@ -357,11 +397,11 @@ export default function ConsultNowPage() {
         {phase === 'browse' && (
           <>
             <div className="mb-6">
-              <label className="block text-slate-400 text-xs mb-1">سبب الاستشارة (اختياري)</label>
+              <label className="block text-slate-400 text-xs mb-1">{t('reasonLabel')}</label>
               <input
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                placeholder="مثال: صداع مفاجئ، استفسار عن دواء..."
+                placeholder={t('reasonPlaceholder')}
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
               />
             </div>
@@ -370,7 +410,7 @@ export default function ConsultNowPage() {
               <PiPaymentConsent
                 checked={paymentConsent}
                 onCheckedChange={setPaymentConsent}
-                serviceLabel="استشارة فورية"
+                serviceLabel={t('serviceLabel')}
                 showRefundNote
               />
             )}
@@ -382,23 +422,23 @@ export default function ConsultNowPage() {
             ) : doctors.length === 0 ? (
               <div className="text-center py-16 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
                 <p className="text-4xl mb-3">😴</p>
-                <p className="text-slate-400">لا يوجد أطباء متاحون الآن</p>
+                <p className="text-slate-400">{t('noDoctorsTitle')}</p>
                 <p className="text-slate-500 text-xs mt-2 max-w-sm mx-auto">
-                  يظهر الطبيب هنا عند تفعيل «متاح الآن» وتحديد رسوم الاستشارة من لوحة الطبيب
+                  {t('noDoctorsHint')}
                 </p>
                 <button
                   type="button"
                   onClick={() => void loadDoctors()}
                   className="mt-4 text-purple-400 text-sm hover:underline"
                 >
-                  ↻ تحديث
+                  {t('refreshBtn')}
                 </button>
               </div>
             ) : (
               <>
                 {specializations.length > 0 && (
                   <div className="mb-6 p-4 rounded-2xl bg-purple-500/10 border border-purple-500/30">
-                    <p className="text-white font-medium text-sm mb-3">📡 بث سريع — أول طبيب يقبل</p>
+                    <p className="text-white font-medium text-sm mb-3">{t('broadcastTitle')}</p>
                     <div className="flex flex-wrap gap-2">
                       {specializations.map((spec) => (
                         <button
@@ -408,44 +448,49 @@ export default function ConsultNowPage() {
                           onClick={() => void startBroadcast(spec)}
                           className="px-4 py-2 rounded-xl bg-purple-600/80 hover:bg-purple-500 text-white text-xs font-medium disabled:opacity-50"
                         >
-                          {broadcastingSpec === spec ? '...' : spec}
+                          {broadcastingSpec === spec ? '...' : localizeSpec(spec)}
                         </button>
                       ))}
                     </div>
                   </div>
                 )}
-              <div className="space-y-3">
-                {doctors.map((d) => (
-                  <div
-                    key={d.id}
-                    className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08]"
-                  >
-                    <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-emerald-500/10 flex-shrink-0">
-                      {d.avatarUrl ? (
-                        <Image src={d.avatarUrl} alt="" fill unoptimized className="object-cover" />
-                      ) : (
-                        <span className="flex items-center justify-center w-full h-full text-xl">👨‍⚕️</span>
-                      )}
-                      <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 rounded-full border-2 border-slate-900" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-white font-medium">{d.fullName}</p>
-                      <p className="text-emerald-400 text-xs">{d.specialization}</p>
-                      <p className="text-slate-500 text-xs mt-0.5">
-                        ⭐ {d.averageRating.toFixed(1)} · {d.durationMinutes} د · {d.fee} π
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={!!payingDoctorId || !paymentConsent}
-                      onClick={() => void startConsult(d)}
-                      className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium disabled:opacity-50 flex-shrink-0"
+                <div className="space-y-3">
+                  {doctors.map((d) => (
+                    <div
+                      key={d.id}
+                      className="flex items-center gap-4 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08]"
                     >
-                      {payingDoctorId === d.id ? '...' : 'ابدأ'}
-                    </button>
-                  </div>
-                ))}
-              </div>
+                      <div className="relative w-14 h-14 rounded-xl overflow-hidden bg-emerald-500/10 flex-shrink-0">
+                        {d.avatarUrl ? (
+                          <Image src={d.avatarUrl} alt="" fill unoptimized className="object-cover" />
+                        ) : (
+                          <span className="flex items-center justify-center w-full h-full text-xl">
+                            👨‍⚕️
+                          </span>
+                        )}
+                        <span className="absolute bottom-0 end-0 w-3 h-3 bg-emerald-400 rounded-full border-2 border-slate-900" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-white font-medium">{d.fullName}</p>
+                        <p className="text-emerald-400 text-xs">
+                          {localizeSpec(d.specialization)}
+                        </p>
+                        <p className="text-slate-500 text-xs mt-0.5">
+                          ⭐ {d.averageRating.toFixed(1)} ·{' '}
+                          {t('minutesShort', { minutes: d.durationMinutes })} · {d.fee} π
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={!!payingDoctorId || !paymentConsent}
+                        onClick={() => void startConsult(d)}
+                        className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium disabled:opacity-50 flex-shrink-0"
+                      >
+                        {payingDoctorId === d.id ? '...' : t('startBtn')}
+                      </button>
+                    </div>
+                  ))}
+                </div>
               </>
             )}
           </>

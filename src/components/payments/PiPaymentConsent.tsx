@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
 export const PI_REFUND_DISCLOSURE_AR =
   'استردادات الاستشارة الفورية (عند الرفض أو انتهاء المهلة): الجزء المدفوع من محفظة Pi يُرجَع إلى محفظتك (A2U)؛ الجزء من رصيد المنصة يُعاد إلى رصيدك الداخلي.'
@@ -14,7 +15,7 @@ interface PiPaymentConsentProps {
   amount?: number
   serviceLabel?: string
   showRefundNote?: boolean
-  locale?: 'ar' | 'en'
+  locale?: string
 }
 
 export default function PiPaymentConsent({
@@ -23,17 +24,17 @@ export default function PiPaymentConsent({
   amount,
   serviceLabel,
   showRefundNote = false,
-  locale = 'ar',
 }: PiPaymentConsentProps) {
-  const isAr = locale === 'ar'
-  const amountText =
-    amount != null && amount > 0 ? `${amount.toFixed(4)} π` : ''
+  const t = useTranslations('paymentConsent')
+  const amountText = amount != null && amount > 0 ? `${amount.toFixed(4)} π` : ''
+  const amountPrefix = t('amountPrefix')
+  const servicePrefix = t('servicePrefix')
 
   return (
     <div className="space-y-2 rounded-xl border border-purple-500/20 bg-purple-500/5 px-3 py-3">
       {showRefundNote && (
         <p className="text-slate-400 text-xs leading-relaxed">
-          {isAr ? PI_REFUND_DISCLOSURE_AR : PI_REFUND_DISCLOSURE_EN}
+          {t('refundDisclosure')}
         </p>
       )}
       <label className="flex items-start gap-2.5 cursor-pointer text-xs text-slate-300 leading-relaxed">
@@ -44,36 +45,19 @@ export default function PiPaymentConsent({
           className="mt-0.5 rounded border-white/20"
         />
         <span>
-          {isAr ? (
-            <>
-              أوافق على الدفع{amountText ? ` بمبلغ ${amountText}` : ''}
-              {serviceLabel ? ` مقابل ${serviceLabel}` : ''} عبر{' '}
-              <strong className="text-purple-300">Pi Network</strong>، وأقر بأن المعاملة نهائية على
-              البلوك تشين بعد التأكيد. راجع{' '}
-              <Link href="/terms" className="text-emerald-400 hover:underline">
-                الشروط
-              </Link>{' '}
-              و{' '}
-              <Link href="/privacy" className="text-emerald-400 hover:underline">
-                الخصوصية
-              </Link>
-              .
-            </>
-          ) : (
-            <>
-              I agree to pay{amountText ? ` ${amountText}` : ''}
-              {serviceLabel ? ` for ${serviceLabel}` : ''} via{' '}
-              <strong className="text-purple-300">Pi Network</strong>. See{' '}
-              <Link href="/terms" className="text-emerald-400 hover:underline">
-                Terms
-              </Link>{' '}
-              and{' '}
-              <Link href="/privacy" className="text-emerald-400 hover:underline">
-                Privacy
-              </Link>
-              .
-            </>
-          )}
+          {t('agreePrefix')}
+          {amountText ? ` ${amountPrefix ? `${amountPrefix} ` : ''}${amountText}` : ''}
+          {serviceLabel ? ` ${servicePrefix} ${serviceLabel}` : ''} {t('viaText')}{' '}
+          <strong className="text-purple-300">Pi Network</strong>
+          {t('agreeSuffix')}{' '}
+          <Link href="/terms" className="text-emerald-400 hover:underline">
+            {t('termsLink')}
+          </Link>{' '}
+          {t('andText')}{' '}
+          <Link href="/privacy" className="text-emerald-400 hover:underline">
+            {t('privacyLink')}
+          </Link>
+          .
         </span>
       </label>
     </div>

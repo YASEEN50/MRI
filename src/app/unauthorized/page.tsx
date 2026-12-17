@@ -1,14 +1,26 @@
 import Link from 'next/link'
+import { getLocale, getTranslations } from 'next-intl/server'
+import { isRtlLocale } from '@/i18n/locales'
 
-export default function UnauthorizedPage() {
+export default async function UnauthorizedPage() {
+  const locale = await getLocale()
+  const t = await getTranslations('unauthorizedPage')
+  const dir = isRtlLocale(locale) ? 'rtl' : 'ltr'
+
   return (
-    <div style={{ minHeight: '100vh', background: '#020617', display: 'flex', alignItems: 'center', justifyContent: 'center', direction: 'rtl' }}>
-      <div style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '4rem', marginBottom: '1rem' }}>🚫</div>
-        <h1 style={{ color: 'white', fontSize: '1.5rem', marginBottom: '0.5rem' }}>غير مصرح</h1>
-        <p style={{ color: '#94a3b8', marginBottom: '1.5rem' }}>ليس لديك صلاحية للوصول لهذه الصفحة</p>
-        <Link href="/" style={{ padding: '0.75rem 1.5rem', background: '#10b981', color: 'white', borderRadius: '0.75rem', textDecoration: 'none', display: 'inline-block' }}>
-          العودة للرئيسية
+    <div
+      className="min-h-screen bg-slate-950 flex items-center justify-center px-4"
+      dir={dir}
+    >
+      <div className="text-center">
+        <div className="text-6xl mb-4">🚫</div>
+        <h1 className="text-white text-2xl font-bold mb-2">{t('title')}</h1>
+        <p className="text-slate-400 mb-6">{t('description')}</p>
+        <Link
+          href="/"
+          className="inline-block px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl font-medium transition-colors"
+        >
+          {t('backHome')}
         </Link>
       </div>
     </div>

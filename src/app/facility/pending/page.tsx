@@ -3,15 +3,16 @@
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import Navbar from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 export default function FacilityPendingPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const { locale, dir } = useAppLocale()
-  const isAr = locale === 'ar'
+  const t = useTranslations('pendingPages.facility')
   const [approvalNotes, setApprovalNotes] = useState<string | null>(null)
 
   useEffect(() => {
@@ -51,17 +52,11 @@ export default function FacilityPendingPage() {
           {isRejected ? (
             <>
               <div className="text-5xl mb-4">❌</div>
-              <h1 className="text-2xl font-bold text-white mb-3">
-                {isAr ? 'تم رفض طلبك' : 'Application Rejected'}
-              </h1>
-              <p className="text-slate-400 mb-4 leading-relaxed">
-                {isAr
-                  ? 'للأسف، تم رفض طلب تسجيل منشأتك. يرجى مراجعة الملاحظات والمستندات المطلوبة ثم إعادة التقديم.'
-                  : 'Your facility application was rejected. Please review the notes and required documents, then resubmit.'}
-              </p>
+              <h1 className="text-2xl font-bold text-white mb-3">{t('rejectedTitle')}</h1>
+              <p className="text-slate-400 mb-4 leading-relaxed">{t('rejectedDesc')}</p>
               {approvalNotes && (
                 <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-sm text-start">
-                  <p className="font-semibold mb-1">{isAr ? 'سبب الرفض:' : 'Rejection reason:'}</p>
+                  <p className="font-semibold mb-1">{t('rejectionReasonLabel')}</p>
                   <p>{approvalNotes}</p>
                 </div>
               )}
@@ -70,48 +65,36 @@ export default function FacilityPendingPage() {
                   href="/onboarding/facility"
                   className="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-medium transition-all"
                 >
-                  {isAr ? 'تعديل البيانات وإعادة التقديم' : 'Update & Resubmit'}
+                  {t('updateResubmitBtn')}
                 </Link>
                 <Link
                   href="/facility/verify"
                   className="px-6 py-3 bg-white/10 hover:bg-white/15 border border-white/10 text-white rounded-xl text-sm font-medium transition-all"
                 >
-                  {isAr ? 'رفع المستندات' : 'Upload Documents'}
+                  {t('uploadDocsBtn')}
                 </Link>
               </div>
             </>
           ) : (
             <>
               <div className="text-5xl mb-4">⏳</div>
-              <h1 className="text-2xl font-bold text-white mb-3">
-                {isAr ? 'منشأتك قيد المراجعة' : 'Facility Under Review'}
-              </h1>
-              <p className="text-slate-400 mb-6 leading-relaxed">
-                {isAr
-                  ? 'شكراً لتسجيل منشأتك! يقوم فريقنا حالياً بمراجعة المستندات والترخيص. سيتم إعلامك فور اتخاذ القرار.'
-                  : 'Thank you for registering your facility! Our team is reviewing your license and documents.'}
-              </p>
+              <h1 className="text-2xl font-bold text-white mb-3">{t('underReviewTitle')}</h1>
+              <p className="text-slate-400 mb-6 leading-relaxed">{t('underReviewDesc')}</p>
               <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-3 bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3 text-start">
                   <span className="text-2xl">📋</span>
                   <div>
                     <p className="text-amber-400 font-medium text-sm">
-                      {isAr ? 'ماذا يحدث الآن؟' : 'What happens now?'}
+                      {t('whatHappensNowTitle')}
                     </p>
-                    <p className="text-slate-400 text-xs mt-0.5">
-                      {isAr ? 'يراجع فريقنا ترخيص منشأتك ومستنداتها' : 'Our verification team reviews your facility license'}
-                    </p>
+                    <p className="text-slate-400 text-xs mt-0.5">{t('whatHappensNowDesc')}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 bg-blue-500/10 border border-blue-500/20 rounded-xl px-4 py-3 text-start">
                   <span className="text-2xl">⏱</span>
                   <div>
-                    <p className="text-blue-400 font-medium text-sm">
-                      {isAr ? 'المدة المتوقعة' : 'Expected time'}
-                    </p>
-                    <p className="text-slate-400 text-xs mt-0.5">
-                      {isAr ? 'عادةً خلال 1-3 أيام عمل' : 'Usually 1–3 business days'}
-                    </p>
+                    <p className="text-blue-400 font-medium text-sm">{t('expectedTimeTitle')}</p>
+                    <p className="text-slate-400 text-xs mt-0.5">{t('expectedTimeDesc')}</p>
                   </div>
                 </div>
               </div>
@@ -119,10 +102,13 @@ export default function FacilityPendingPage() {
                 href="/facility/verify"
                 className="inline-block mt-4 px-6 py-2.5 rounded-xl text-sm text-violet-400 border border-violet-500/30 bg-violet-500/10 hover:bg-violet-500/20 transition-all"
               >
-                📄 {isAr ? 'رفع / تحديث المستندات' : 'Upload / Update Documents'}
+                {t('uploadUpdateDocsBtn')}
               </Link>
-              <Link href="/" className="inline-block mt-4 ms-3 text-sm text-slate-400 hover:text-white transition-colors">
-                {isAr ? 'العودة للصفحة الرئيسية' : 'Back to Home'}
+              <Link
+                href="/"
+                className="inline-block mt-4 ms-3 text-sm text-slate-400 hover:text-white transition-colors"
+              >
+                {t('backHome')}
               </Link>
             </>
           )}
