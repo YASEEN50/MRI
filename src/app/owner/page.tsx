@@ -11,6 +11,7 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface Stats {
   totalUsers: number; totalDoctors: number; totalClients: number; totalFacilities: number
+  totalAdmins?: number; suspendedUsers?: number
   pendingDoctors: number; pendingFacilities: number; pendingPublications: number
   totalAppointments: number; completedAppointments: number; totalReviews: number; platformRevenue?: number
 }
@@ -88,9 +89,9 @@ export default function OwnerDashboard() {
   const doctorApprovalRate = stats?.totalDoctors ? Math.round(((stats.totalDoctors - stats.pendingDoctors) / stats.totalDoctors) * 100) : 0
 
   const statCards = [
-    { label: to('stat_users'), value: stats?.totalUsers ?? 0, icon: '👥', clr: '#6366f1', sub: `${stats?.totalClients ?? 0} ${to('stat_patients')}`, href: null },
-    { label: to('stat_doctors'), value: stats?.totalDoctors ?? 0, icon: '👨‍⚕️', clr: '#10b981', sub: `${stats?.pendingDoctors ?? 0} ${to('stat_pending')}`, href: '/dashboard/admin/pending' },
-    { label: to('stat_facilities'), value: stats?.totalFacilities ?? 0, icon: '🏥', clr: '#3b82f6', sub: `${stats?.pendingFacilities ?? 0} ${to('stat_pending')}`, href: '/dashboard/admin/pending' },
+    { label: to('stat_users'), value: stats?.totalUsers ?? 0, icon: '👥', clr: '#6366f1', sub: `${stats?.totalClients ?? 0} ${to('stat_patients')}`, href: '/owner/users' },
+    { label: to('stat_doctors'), value: stats?.totalDoctors ?? 0, icon: '👨‍⚕️', clr: '#10b981', sub: `${stats?.pendingDoctors ?? 0} ${to('stat_pending')}`, href: '/admin/doctors' },
+    { label: to('stat_facilities'), value: stats?.totalFacilities ?? 0, icon: '🏥', clr: '#3b82f6', sub: `${stats?.pendingFacilities ?? 0} ${to('stat_pending')}`, href: '/admin/facilities' },
     { label: to('stat_appointments'), value: stats?.totalAppointments ?? 0, icon: '📅', clr: '#f59e0b', sub: `${completionRate}% ${to('stat_completed_pct')}`, href: null },
     { label: to('stat_completed'), value: stats?.completedAppointments ?? 0, icon: '✅', clr: '#14b8a6', sub: to('stat_successful'), href: null },
     { label: to('stat_reviews'), value: stats?.totalReviews ?? 0, icon: '⭐', clr: '#f97316', sub: to('stat_rating'), href: null },
@@ -100,6 +101,7 @@ export default function OwnerDashboard() {
     { href: '/owner/finance', icon: '💰', label: to('qa_finance'), desc: to('qa_finance_desc'), clr: '#10b981' },
     { href: '/owner/audit-logs', icon: '📜', label: to('qa_audit'), desc: to('qa_audit_desc'), clr: '#818cf8' },
     { href: '/owner/settings', icon: '⚙️', label: to('qa_settings'), desc: to('qa_settings_desc'), clr: '#a78bfa' },
+    { href: '/owner/users', icon: '👥', label: to('qa_users'), desc: `${stats?.totalUsers ?? 0} · ${stats?.totalClients ?? 0} ${to('stat_patients')}`, clr: '#6366f1' },
     { href: '/owner/assign-admin', icon: '🛡️', label: to('qa_admins'), desc: to('qa_admins_desc'), clr: '#60a5fa' },
     { href: '/owner/account-actions', icon: '⚖️', label: to('qa_accounts'), desc: to('qa_accounts_desc'), clr: '#ef4444' },
     { href: '/owner/withdrawals', icon: '💸', label: to('qa_withdrawals'), desc: finance?.pendingWithdrawalsCount ? `${finance.pendingWithdrawalsCount} ${to('stat_pending')}` : to('qa_withdrawals_desc'), clr: '#34d399' },

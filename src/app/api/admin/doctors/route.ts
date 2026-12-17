@@ -1,6 +1,6 @@
 // src/app/api/admin/doctors/route.ts
 import { NextRequest } from 'next/server'
-import { ApprovalStatus, Prisma } from '@prisma/client'
+import { ApprovalStatus, Prisma, Role } from '@prisma/client'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
@@ -23,7 +23,10 @@ export async function GET(req: NextRequest) {
     const limit = Math.min(100, Math.max(1, Number(req.nextUrl.searchParams.get('limit') ?? 25) || 25))
     const skip = (page - 1) * limit
 
-    const where: Prisma.DoctorProfileWhereInput = { deletedAt: null }
+    const where: Prisma.DoctorProfileWhereInput = {
+      deletedAt: null,
+      user: { role: { not: Role.OWNER }, deletedAt: null },
+    }
 
     if (statusParam === 'PENDING_ALL') {
       where.approvalStatus = { in: [ApprovalStatus.PENDING, ApprovalStatus.DOCUMENTS_REVIEW] }

@@ -1,5 +1,6 @@
 // src/app/api/admin/stats/route.ts
 import { NextRequest } from 'next/server'
+import { Role } from '@prisma/client'
 import { requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
 import { hasAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
@@ -16,10 +17,17 @@ export async function GET(_req: NextRequest) {
       ADMIN_PERMISSION_KEYS.canViewAnalytics,
     )
 
+    const nonPreviewUserWhere = {
+      role: { not: Role.OWNER },
+      deletedAt: null,
+    }
+
     const [
       totalUsers,
-      totalDoctors,
       totalClients,
+      totalAdmins,
+      suspendedUsers,
+      totalDoctors,
       totalFacilities,
       pendingDoctors,
       pendingFacilities,
@@ -37,19 +45,27 @@ export async function GET(_req: NextRequest) {
       platformRevenue,
     ] = await Promise.all([
       prisma.user.count({ where: { deletedAt: null } }),
-      prisma.doctorProfile.count({ where: { deletedAt: null } }),
-      prisma.clientProfile.count({ where: { deletedAt: null } }),
-      prisma.facilityProfile.count({ where: { deletedAt: null } }),
+      prisma.user.count({ where: { role: Role.CLIENT, deletedAt: null } }),
+      prisma.user.count({ where: { role: Role.ADMIN, deletedAt: null } }),
+      prisma.user.count({ where: { deletedAt: null, isActive: false, role: { not: Role.OWNER } } }),
+      prisma.doctorProfile.count({
+        where: { deletedAt: null, user: nonPreviewUserWhere },
+      }),
+      prisma.facilityProfile.count({
+        where: { deletedAt: null, user: nonPreviewUserWhere },
+      }),
       prisma.doctorProfile.count({
         where: {
           approvalStatus: { in: ['PENDING', 'DOCUMENTS_REVIEW'] },
           deletedAt: null,
+          user: nonPreviewUserWhere,
         },
       }),
       prisma.facilityProfile.count({
         where: {
           approvalStatus: { in: ['PENDING', 'DOCUMENTS_REVIEW'] },
           deletedAt: null,
+          user: nonPreviewUserWhere,
         },
       }),
       prisma.publication.count({
@@ -95,6 +111,8 @@ export async function GET(_req: NextRequest) {
       totalDoctors,
       totalClients,
       totalFacilities,
+      totalAdmins,
+      suspendedUsers,
       pendingDoctors,
       pendingFacilities,
       pendingPublications,

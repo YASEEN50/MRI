@@ -56,6 +56,7 @@ const SEGMENT_LABELS: Record<string, { ar: string; en: string }> = {
   'account-actions': { ar: 'إدارة الحسابات', en: 'Account actions' },
   'risk-config': { ar: 'إعداد المخاطر', en: 'Risk config' },
   'assign-admin': { ar: 'تعيين مشرف', en: 'Assign admin' },
+  users: { ar: 'الأعضاء والمرضى', en: 'Members & Patients' },
   'give-premio': { ar: 'منح بريميو', en: 'Give premio' },
   'premio-settings': { ar: 'إعدادات بريميو', en: 'Premio settings' },
   stats: { ar: 'الإحصائيات', en: 'Statistics' },

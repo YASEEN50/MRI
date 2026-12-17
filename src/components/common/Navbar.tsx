@@ -92,6 +92,7 @@ function getRoleNavLinks(
     return [
       { href: '/',                              label: t('nav.home') },
       { href: getDashboardLink(role),          label: role === Role.OWNER ? t('nav.owner_panel') : t('nav.dashboard') },
+      ...(role === Role.OWNER ? [{ href: '/owner/users', label: t('nav.owner_users') }] : []),
       ...(role === Role.ADMIN ? [{ href: '/admin/tasks', label: t('nav.admin_tasks') }] : []),
       { href: role === Role.OWNER ? '/owner/ads' : '/admin/ads', label: t('nav.admin_ads') },
       { href: '/dashboard/admin/pending',      label: t('nav.pending') },
