@@ -1753,5 +1753,229 @@
       "ANNOUNCEMENT": "公告",
       "TIP": "医学提示"
     }
+  },
+  "doctorHub": {
+    "titleWithName": "医生工作台 — {name}",
+    "titleDefault": "医生工作台 🩺",
+    "subtitleDefault": "快速管理预约、视频问诊、处方与诊所设置",
+    "scheduleBtn": "日程安排",
+    "settingsBtn": "诊所设置",
+    "statsUpcoming": "待诊预约",
+    "statsCompleted": "已完成",
+    "statsRating": "评分",
+    "statsPiBalance": "Pi 余额 (π)",
+    "toolsHeading": "医生工具与工作区",
+    "recentAppointments": "最近预约",
+    "fullScheduleLink": "查看完整日程",
+    "noAppointments": "暂无预约。",
+    "patientFallback": "患者",
+    "joinVideo": "进入视频",
+    "manageOrRx": "管理 / 处方",
+    "previewTitle": "👑 所有者医生预览模式已开启",
+    "previewDesc": "可安全体验日程、视频问诊、患者病历和开具处方，随时返回所有者面板。",
+    "previewCreateLoading": "正在准备...",
+    "previewCreateBtn": "🧪 创建示例就诊",
+    "previewExitLoading": "正在返回...",
+    "previewExitBtn": "↩ 返回所有者面板",
+    "previewSampleReady": "✅ 示例视频预约与化验记录已就绪！",
+    "previewOpenVideo": "🎥 打开视频诊室",
+    "previewOpenSchedule": "📅 在日程中查看",
+    "previewCreateError": "无法创建预览预约",
+    "previewExitError": "无法返回所有者面板",
+    "connectionError": "连接出错",
+    "sections": {
+      "schedule": {
+        "title": "日程与处方",
+        "desc": "管理预约、患者病历与处方"
+      },
+      "instantConsult": {
+        "title": "即时问诊",
+        "desc": "接收紧急在线视频问诊"
+      },
+      "chat": {
+        "title": "患者聊天",
+        "desc": "跟进消息并开具报告处方"
+      },
+      "settings": {
+        "title": "诊所与地图",
+        "desc": "设置城市、处方地址与费用"
+      },
+      "availability": {
+        "title": "出诊时间",
+        "desc": "配置每周出诊时间段"
+      },
+      "paymentSettings": {
+        "title": "Pi 支付政策",
+        "desc": "预付、定金或到诊支付"
+      },
+      "analytics": {
+        "title": "数据分析",
+        "desc": "绩效指标与收入明细"
+      },
+      "withdrawals": {
+        "title": "Pi 提现",
+        "desc": "将收益提现至 Pi 钱包"
+      },
+      "transactions": {
+        "title": "交易记录",
+        "desc": "查看所有收款与手续费"
+      },
+      "publications": {
+        "title": "医学文献",
+        "desc": "发布经认证的科普与文章"
+      },
+      "referrals": {
+        "title": "转诊管理",
+        "desc": "在专科医生间转诊患者"
+      },
+      "premio": {
+        "title": "Premio 计划",
+        "desc": "提升地图与搜索曝光度"
+      },
+      "personalCare": {
+        "title": "我的个人医疗",
+        "desc": "预约同行医生及查看个人处方"
+      }
+    }
+  },
+  "doctorInstantConsult": {
+    "pageTitle": "⚡ 即时问诊",
+    "pageSubtitle": "接收患者的紧急非危重问诊请求",
+    "feeRequiredWarning": "⚠️ 上线前请先设置问诊费用 (π) 并保存",
+    "onlineSuccess": "您已上线 — 患者现在可以看到您 ✅",
+    "offlineSuccess": "已关闭接诊状态",
+    "savedSuccess": "已保存 ✅",
+    "acceptError": "接受请求失败",
+    "acceptSuccess": "✅ 已接受请求",
+    "rejectError": "拒绝请求失败",
+    "broadcastDismissed": "已忽略广播请求 — 在过期或指定医生拒绝前不会退款",
+    "rejectedRefunded": "已拒绝请求 — 费用已退回患者平台余额",
+    "availableNowTitle": "当前可接即时问诊",
+    "availableNowHint": "开启后将显示在 /consult-now（无需 Premio）",
+    "statusOnline": "🟢 在线",
+    "statusOffline": "⚫ 离线",
+    "feeLabel": "问诊费用 (π)",
+    "durationLabel": "会话时长 (分钟)",
+    "saveSettings": "保存设置",
+    "incomingTitle": "待处理请求",
+    "incomingHint": "患者付款后您有 {seconds} 秒时间接单",
+    "noIncoming": "当前没有请求",
+    "broadcastBadge": "📡 广播 — {spec}",
+    "generalSpecialty": "全科",
+    "acceptBtn": "✅ 接受",
+    "ignoreBtn": "忽略",
+    "rejectBtn": "拒绝",
+    "continueChat": "继续聊天",
+    "patientRecordsBtn": "📂 患者病历",
+    "issueRxBtn": "💊 开具报告 / 处方",
+    "rxSavedToast": "✅ 报告和处方已发送给患者"
+  },
+  "doctorScheduleExtra": {
+    "earningsAfterFee": "您的净收益（扣除 5% 服务费）",
+    "patientRecordsBtn": "📂 患者病历",
+    "editRxBtn": "💊 编辑处方 / 报告",
+    "issueRxBtn": "💊 开具报告 / 处方",
+    "rxSavedToast": "✅ 报告与处方已保存并通知患者",
+    "withdrawEarnings": "💸 提现收益"
+  },
+  "medicalModals": {
+    "records": {
+      "title": "📂 患者档案与病历",
+      "subtitleFallback": "患者与您共享的健康数据与记录",
+      "closeAria": "关闭",
+      "loadError": "无法加载患者病历",
+      "connectionError": "无法连接服务器",
+      "ageYears": "{age} 岁",
+      "male": "男",
+      "female": "女",
+      "patientDataFallback": "已登记的患者信息",
+      "bloodType": "🩸 血型：{type}",
+      "allergiesLabel": "⚠️ 过敏史：",
+      "chronicLabel": "🩺 慢性病：",
+      "tabAll": "全部 ({count})",
+      "tabRx": "处方与报告",
+      "tabLabs": "化验与附件",
+      "empty": "该分类下暂无共享病历或附件",
+      "uploadedByPatient": "由患者上传",
+      "byYou": "由您开具",
+      "diagnosisLabel": "诊断：{diagnosis}",
+      "medicationsLabel": "💊 药物 ({count})：",
+      "viewRxBtn": "📄 查看 / 打印处方",
+      "openFileBtn": "📎 打开附件 / 化验单",
+      "types": {
+        "PRESCRIPTION": "处方",
+        "LAB_RESULT": "化验结果",
+        "RADIOLOGY_REPORT": "影像报告",
+        "DIAGNOSIS": "诊断报告",
+        "DISCHARGE_SUMMARY": "出院小结",
+        "VACCINATION": "疫苗接种",
+        "OTHER": "医疗文档"
+      }
+    },
+    "rxForm": {
+      "titleEdit": "编辑医疗报告与处方",
+      "titleCreate": "开具诊疗报告与处方",
+      "patientLabel": "患者：{name}",
+      "subtitleDefault": "将作为正式电子处方展示给患者与药师",
+      "closeAria": "关闭",
+      "diagnosisRequired": "请填写医疗诊断",
+      "saveError": "无法保存处方",
+      "connectionError": "服务器连接错误",
+      "diagnosisLabel": "医疗诊断 *",
+      "diagnosisPlaceholder": "例如：急性咽炎 / 高血压...",
+      "reportLabel": "诊疗报告与建议",
+      "reportPlaceholder": "总结检查结果、建议化验或治疗方案...",
+      "medsLabel": "处方药物（展示给药师）",
+      "medsHint": "若仅为报告无需开药，请将药名留空",
+      "addMedBtn": "+ 添加药物",
+      "medItemTitle": "药物 #{index}",
+      "removeMedBtn": "删除",
+      "medNamePlaceholder": "药名与规格（如 Amoxicillin 500mg）",
+      "medDosagePlaceholder": "剂量（如 1 粒 / 5 ml）",
+      "medFrequencyPlaceholder": "频次（如 每 8 小时一次）",
+      "medDurationPlaceholder": "疗程（如 7 天）",
+      "medInstructionsPlaceholder": "补充说明（选填：饭后服用）",
+      "followUpLabel": "复诊备注（选填）",
+      "followUpPlaceholder": "例如：两周后携带化验单复诊",
+      "savingBtn": "正在保存并发送...",
+      "submitEditBtn": "保存更新并通知患者",
+      "submitCreateBtn": "向患者签发报告与处方",
+      "cancelBtn": "取消",
+      "defaults": {
+        "dosage": "遵医嘱",
+        "frequency": "每日",
+        "duration": "按需"
+      }
+    },
+    "rxSheet": {
+      "printBtn": "🖨️ 打印 / 保存 PDF 给药师",
+      "copiedBtn": "✅ 已复制",
+      "copyBtn": "📋 复制文本",
+      "closeBtn": "✕ 关闭",
+      "titleWithMeds": "电子处方与诊疗报告",
+      "titleReportOnly": "医疗诊疗报告",
+      "platformSubtitle": "MRI 可信医疗平台",
+      "dateLabel": "日期：",
+      "doctorSection": "接诊医生",
+      "doctorFallback": "认证医生",
+      "specialtyLabel": "专科：{value}",
+      "licenseLabel": "执业证号：{value}",
+      "patientSection": "患者信息",
+      "patientFallback": "患者",
+      "bloodTypeLabel": "血型：{value}",
+      "allergyWarning": "⚠️ 过敏提示：{value}",
+      "diagnosisLabel": "诊断",
+      "reportLabel": "报告与建议",
+      "medsHeading": "处方药物清单",
+      "medsCount": "共 {count} 项",
+      "colMed": "药品与规格",
+      "colDosage": "剂量",
+      "colFrequency": "频次",
+      "colDuration": "疗程",
+      "colNotes": "备注",
+      "followUpLabel": "复诊提示：",
+      "footerNotice": "本处方由 MRI 平台电子签发 — 仅限药师按处方调配药物使用。",
+      "refLabel": "参考编号：{value}"
+    }
   }
 }

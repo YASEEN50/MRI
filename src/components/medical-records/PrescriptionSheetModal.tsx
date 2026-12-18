@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import QRCode from 'qrcode'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import {
   formatPrescriptionClipboardText,
@@ -30,7 +31,9 @@ interface Props {
 }
 
 export default function PrescriptionSheetModal({ record, onClose }: Props) {
-  const { dir, dateLocale } = useAppLocale()
+  const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('medicalModals.rxSheet')
+  const listSep = locale === 'ar' ? '، ' : ', '
   const [copied, setCopied] = useState(false)
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
 
@@ -98,14 +101,14 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
               onClick={() => window.print()}
               className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-xs sm:text-sm font-semibold transition-all"
             >
-              🖨️ طباعة / حفظ PDF للصيدلاني
+              {t('printBtn')}
             </button>
             <button
               type="button"
               onClick={() => void handleCopy()}
               className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm transition-all"
             >
-              {copied ? '✅ تم النسخ' : '📋 نسخ النص'}
+              {copied ? t('copiedBtn') : t('copyBtn')}
             </button>
           </div>
           <button
@@ -113,7 +116,7 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
             onClick={onClose}
             className="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs sm:text-sm"
           >
-            ✕ إغلاق
+            {t('closeBtn')}
           </button>
         </div>
 
@@ -131,18 +134,18 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
                 </span>
                 <div>
                   <h2 className="font-bold text-lg text-slate-900">
-                    {rx.medications.length > 0 ? 'وصفة طبية وتقرير معاينة' : 'تقرير معاينة طبية'}
+                    {rx.medications.length > 0 ? t('titleWithMeds') : t('titleReportOnly')}
                   </h2>
-                  <p className="text-xs text-slate-500">منصة MRI الطبية الموثوقة</p>
+                  <p className="text-xs text-slate-500">{t('platformSubtitle')}</p>
                 </div>
               </div>
             </div>
-            <div className="text-left text-xs space-y-1">
-              <p className="font-mono font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded">
+            <div className="text-end text-xs space-y-1">
+              <p className="font-mono font-bold text-sky-800 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded" dir="ltr">
                 {rx.rxNumber}
               </p>
               <p className="text-slate-600">
-                التاريخ:{' '}
+                {t('dateLabel')}{' '}
                 {new Date(rx.issuedAt || record.createdAt).toLocaleDateString(dateLocale, {
                   year: 'numeric',
                   month: 'long',
@@ -155,14 +158,14 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
           {/* Doctor & Patient Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
-              <p className="text-xs font-semibold text-slate-500">الطبيب المعالج</p>
-              <p className="font-bold text-slate-900">{record.doctor ?? 'طبيب معتمد'}</p>
+              <p className="text-xs font-semibold text-slate-500">{t('doctorSection')}</p>
+              <p className="font-bold text-slate-900">{record.doctor ?? t('doctorFallback')}</p>
               {record.doctorSpecialty && (
-                <p className="text-xs text-slate-700">التخصص: {record.doctorSpecialty}</p>
+                <p className="text-xs text-slate-700">{t('specialtyLabel', { value: record.doctorSpecialty })}</p>
               )}
               {record.doctorLicense && (
                 <p className="text-xs text-slate-700 font-mono">
-                  رقم الترخيص: {record.doctorLicense}
+                  {t('licenseLabel', { value: record.doctorLicense })}
                 </p>
               )}
               {(record.doctorCity || record.doctorAddress) && (
@@ -173,14 +176,14 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
             </div>
 
             <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
-              <p className="text-xs font-semibold text-slate-500">بيانات المريض</p>
-              <p className="font-bold text-slate-900">{record.patientName ?? 'المريض'}</p>
+              <p className="text-xs font-semibold text-slate-500">{t('patientSection')}</p>
+              <p className="font-bold text-slate-900">{record.patientName ?? t('patientFallback')}</p>
               {record.patientBloodType && (
-                <p className="text-xs text-slate-700">فصيلة الدم: {record.patientBloodType}</p>
+                <p className="text-xs text-slate-700">{t('bloodTypeLabel', { value: record.patientBloodType })}</p>
               )}
               {record.patientAllergies && record.patientAllergies.length > 0 && (
                 <p className="text-xs text-red-700 font-medium">
-                  ⚠️ حساسية دوائية/غذائية: {record.patientAllergies.join('، ')}
+                  {t('allergyWarning', { value: record.patientAllergies.join(listSep) })}
                 </p>
               )}
             </div>
@@ -189,13 +192,13 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
           {/* Diagnosis & Report */}
           <div className="space-y-3">
             <div className="rounded-xl border border-slate-200 p-3.5">
-              <p className="text-xs font-semibold text-slate-500 mb-1">التشخيص</p>
+              <p className="text-xs font-semibold text-slate-500 mb-1">{t('diagnosisLabel')}</p>
               <p className="font-semibold text-slate-900 text-sm">{rx.diagnosis}</p>
             </div>
 
             {rx.report && (
               <div className="rounded-xl border border-slate-200 p-3.5">
-                <p className="text-xs font-semibold text-slate-500 mb-1">تقرير المعاينة والتوصيات</p>
+                <p className="text-xs font-semibold text-slate-500 mb-1">{t('reportLabel')}</p>
                 <p className="text-slate-800 text-sm whitespace-pre-line leading-relaxed">
                   {rx.report}
                 </p>
@@ -209,20 +212,20 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
               <div className="flex items-center justify-between mb-2">
                 <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
                   <span className="font-serif italic text-sky-700 text-lg">Rx</span>
-                  <span>الأدوية الموصوفة للصرف من الصيدلية</span>
+                  <span>{t('medsHeading')}</span>
                 </h3>
-                <span className="text-xs text-slate-500">{rx.medications.length} أصناف</span>
+                <span className="text-xs text-slate-500">{t('medsCount', { count: rx.medications.length })}</span>
               </div>
               <div className="overflow-x-auto border border-slate-300 rounded-xl">
-                <table className="w-full text-right text-xs sm:text-sm border-collapse">
+                <table className="w-full text-start text-xs sm:text-sm border-collapse">
                   <thead>
                     <tr className="bg-slate-100 text-slate-700 border-b border-slate-300">
                       <th className="py-2.5 px-3 font-semibold">#</th>
-                      <th className="py-2.5 px-3 font-semibold">الدواء والتركيز</th>
-                      <th className="py-2.5 px-3 font-semibold">الجرعة</th>
-                      <th className="py-2.5 px-3 font-semibold">التكرار</th>
-                      <th className="py-2.5 px-3 font-semibold">المدة</th>
-                      <th className="py-2.5 px-3 font-semibold">ملاحظات</th>
+                      <th className="py-2.5 px-3 font-semibold">{t('colMed')}</th>
+                      <th className="py-2.5 px-3 font-semibold">{t('colDosage')}</th>
+                      <th className="py-2.5 px-3 font-semibold">{t('colFrequency')}</th>
+                      <th className="py-2.5 px-3 font-semibold">{t('colDuration')}</th>
+                      <th className="py-2.5 px-3 font-semibold">{t('colNotes')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -246,7 +249,7 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
 
           {rx.followUpNote && (
             <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
-              <strong>ملاحظة المتابعة:</strong> {rx.followUpNote}
+              <strong>{t('followUpLabel')}</strong> {rx.followUpNote}
             </div>
           )}
 
@@ -254,9 +257,9 @@ export default function PrescriptionSheetModal({ record, onClose }: Props) {
           <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-slate-500">
             <div className="space-y-1">
               <p>
-                تم إصدار هذه الوصفة إلكترونياً عبر منصة MRI — تُعرض للصيدلاني لصرف الأدوية الموصوفة فقط.
+                {t('footerNotice')}
               </p>
-              <p className="font-mono text-slate-700 font-semibold">رقم المرجع: {rx.rxNumber}</p>
+              <p className="font-mono text-slate-700 font-semibold">{t('refLabel', { value: rx.rxNumber })}</p>
             </div>
             {qrDataUrl && (
               <div className="flex items-center gap-2 self-end sm:self-center">

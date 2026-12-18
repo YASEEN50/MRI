@@ -1753,5 +1753,229 @@
       "ANNOUNCEMENT": "Ankündigung",
       "TIP": "Medizinischer Tipp"
     }
+  },
+  "doctorHub": {
+    "titleWithName": "Arzt-Zentrale — {name}",
+    "titleDefault": "Arzt-Zentrale 🩺",
+    "subtitleDefault": "Schnellzugriff auf Termine, Video, Rezepte & Praxis",
+    "scheduleBtn": "Terminplan",
+    "settingsBtn": "Praxiseinstellungen",
+    "statsUpcoming": "Bevorstehende Termine",
+    "statsCompleted": "Abgeschlossen",
+    "statsRating": "Bewertung",
+    "statsPiBalance": "Pi-Guthaben (π)",
+    "toolsHeading": "Arzt-Tools & Arbeitsbereich",
+    "recentAppointments": "Aktuelle Termine",
+    "fullScheduleLink": "Vollständiger Plan",
+    "noAppointments": "Noch keine Termine.",
+    "patientFallback": "Patient",
+    "joinVideo": "Video beitreten",
+    "manageOrRx": "Verwalten / Rezept",
+    "previewTitle": "👑 Eigentümer-Arztvorschau aktiv",
+    "previewDesc": "Testen Sie Terminplan, Videosprechstunde, Akten und Rezepte sicher und kehren Sie jederzeit zum Eigentümerbereich zurück.",
+    "previewCreateLoading": "Wird vorbereitet...",
+    "previewCreateBtn": "🧪 Testtermin erstellen",
+    "previewExitLoading": "Rückkehr...",
+    "previewExitBtn": "↩ Zum Eigentümerbereich",
+    "previewSampleReady": "✅ Test-Videotermin + Laborbefund bereit!",
+    "previewOpenVideo": "🎥 Videoraum öffnen",
+    "previewOpenSchedule": "📅 Im Terminplan öffnen",
+    "previewCreateError": "Testtermin konnte nicht erstellt werden",
+    "previewExitError": "Rückkehr zum Eigentümerbereich fehlgeschlagen",
+    "connectionError": "Verbindungsfehler aufgetreten",
+    "sections": {
+      "schedule": {
+        "title": "Terminplan & Rezepte",
+        "desc": "Termine, Patientenakten & Rezepte verwalten"
+      },
+      "instantConsult": {
+        "title": "Sofortberatung",
+        "desc": "Dringende Live-Videosprechstunden annehmen"
+      },
+      "chat": {
+        "title": "Patienten-Chat",
+        "desc": "Nachrichten verfolgen & Rezepte ausstellen"
+      },
+      "settings": {
+        "title": "Praxis & Karte",
+        "desc": "Stadt, Praxisadresse & Gebühr festlegen"
+      },
+      "availability": {
+        "title": "Verfügbarkeit",
+        "desc": "Wöchentliche Sprechzeiten konfigurieren"
+      },
+      "paymentSettings": {
+        "title": "Pi-Zahlungsrichtlinie",
+        "desc": "Vorauszahlung, Anzahlung oder vor Ort"
+      },
+      "analytics": {
+        "title": "Analysen",
+        "desc": "Leistungskennzahlen & Umsätze"
+      },
+      "withdrawals": {
+        "title": "Pi-Auszahlungen",
+        "desc": "Verdiente Pi auf Wallet auszahlen"
+      },
+      "transactions": {
+        "title": "Transaktionen",
+        "desc": "Alle Zahlungen & Gebühren ansehen"
+      },
+      "publications": {
+        "title": "Publikationen",
+        "desc": "Verifizierte Fachartikel veröffentlichen"
+      },
+      "referrals": {
+        "title": "Überweisungen",
+        "desc": "Patienten an Fachärzte überweisen"
+      },
+      "premio": {
+        "title": "Premio-Plan",
+        "desc": "Sichtbarkeit auf Karte & in Suche erhöhen"
+      },
+      "personalCare": {
+        "title": "Meine Vorsorge",
+        "desc": "Termine bei Kollegen & eigene Rezepte"
+      }
+    }
+  },
+  "doctorInstantConsult": {
+    "pageTitle": "⚡ Sofortberatung",
+    "pageSubtitle": "Dringende nicht-notfallmäßige Patientenanfragen erhalten",
+    "feeRequiredWarning": "⚠️ Gebühr (π) festlegen und speichern, bevor Sie online gehen",
+    "onlineSuccess": "Sie sind jetzt online — für Patienten sichtbar ✅",
+    "offlineSuccess": "Verfügbarkeit deaktiviert",
+    "savedSuccess": "Gespeichert ✅",
+    "acceptError": "Anfrage konnte nicht angenommen werden",
+    "acceptSuccess": "✅ Anfrage angenommen",
+    "rejectError": "Anfrage konnte nicht abgelehnt werden",
+    "broadcastDismissed": "Broadcast ignoriert — keine Erstattung bis Ablauf oder Ablehnung",
+    "rejectedRefunded": "Anfrage abgelehnt — Betrag an Patienten erstattet",
+    "availableNowTitle": "Jetzt für Sofortberatung verfügbar",
+    "availableNowHint": "Aktiviert sichtbar unter /consult-now (kein Premio nötig)",
+    "statusOnline": "🟢 Verfügbar",
+    "statusOffline": "⚫ Nicht verfügbar",
+    "feeLabel": "Beratungsgebühr (π)",
+    "durationLabel": "Sitzungsdauer (Min.)",
+    "saveSettings": "Einstellungen speichern",
+    "incomingTitle": "Eingehende Anfragen",
+    "incomingHint": "Sie haben {seconds} Sekunden zur Annahme nach Zahlung",
+    "noIncoming": "Derzeit keine Anfragen",
+    "broadcastBadge": "📡 Broadcast — {spec}",
+    "generalSpecialty": "Allgemein",
+    "acceptBtn": "✅ Annehmen",
+    "ignoreBtn": "Ignorieren",
+    "rejectBtn": "Ablehnen",
+    "continueChat": "Chat fortsetzen",
+    "patientRecordsBtn": "📂 Patientenakte",
+    "issueRxBtn": "💊 Bericht / Rezept erstellen",
+    "rxSavedToast": "✅ Bericht und Rezept gesendet"
+  },
+  "doctorScheduleExtra": {
+    "earningsAfterFee": "Ihre Einnahmen (nach 5 % Gebühr)",
+    "patientRecordsBtn": "📂 Patientenakte",
+    "editRxBtn": "💊 Rezept / Bericht bearbeiten",
+    "issueRxBtn": "💊 Bericht / Rezept erstellen",
+    "rxSavedToast": "✅ Bericht & Rezept gespeichert, Patient benachrichtigt",
+    "withdrawEarnings": "💸 Einnahmen auszahlen"
+  },
+  "medicalModals": {
+    "records": {
+      "title": "📂 Patientenakte & Befunde",
+      "subtitleFallback": "Mit Ihnen geteilte Gesundheitsdaten und Dokumente",
+      "closeAria": "Schließen",
+      "loadError": "Patientenakte konnte nicht geladen werden",
+      "connectionError": "Server nicht erreichbar",
+      "ageYears": "{age} Jahre",
+      "male": "Männlich",
+      "female": "Weiblich",
+      "patientDataFallback": "Registrierte Patientendaten",
+      "bloodType": "🩸 Blutgruppe: {type}",
+      "allergiesLabel": "⚠️ Allergien:",
+      "chronicLabel": "🩺 Chronische Krankheiten:",
+      "tabAll": "Alle ({count})",
+      "tabRx": "Rezepte & Berichte",
+      "tabLabs": "Labor & Anhänge",
+      "empty": "Keine geteilten Einträge in diesem Bereich",
+      "uploadedByPatient": "Vom Patienten hochgeladen",
+      "byYou": "Von Ihnen",
+      "diagnosisLabel": "Diagnose: {diagnosis}",
+      "medicationsLabel": "💊 Medikamente ({count}):",
+      "viewRxBtn": "📄 Rezept anzeigen / drucken",
+      "openFileBtn": "📎 Anhang öffnen",
+      "types": {
+        "PRESCRIPTION": "Rezept",
+        "LAB_RESULT": "Laborbefund",
+        "RADIOLOGY_REPORT": "Radiologiebericht",
+        "DIAGNOSIS": "Diagnose & Bericht",
+        "DISCHARGE_SUMMARY": "Entlassungsbericht",
+        "VACCINATION": "Impfung",
+        "OTHER": "Medizinisches Dokument"
+      }
+    },
+    "rxForm": {
+      "titleEdit": "Bericht & Rezept bearbeiten",
+      "titleCreate": "Arztbericht & Rezept ausstellen",
+      "patientLabel": "Patient: {name}",
+      "subtitleDefault": "Für Patienten als offizielles Rezept für die Apotheke sichtbar",
+      "closeAria": "Schließen",
+      "diagnosisRequired": "Bitte geben Sie die Diagnose ein",
+      "saveError": "Rezept konnte nicht gespeichert werden",
+      "connectionError": "Verbindungsfehler zum Server",
+      "diagnosisLabel": "Medizinische Diagnose *",
+      "diagnosisPlaceholder": "z. B. Akute Pharyngitis / Hypertonie...",
+      "reportLabel": "Untersuchungsbericht & Empfehlungen",
+      "reportPlaceholder": "Befunde, Tests oder Empfehlungen zusammenfassen...",
+      "medsLabel": "Verordnete Medikamente (Apotheke)",
+      "medsHint": "Leer lassen für reinen Bericht ohne Medikamente",
+      "addMedBtn": "+ Medikament hinzufügen",
+      "medItemTitle": "Medikament #{index}",
+      "removeMedBtn": "Entfernen",
+      "medNamePlaceholder": "Name & Stärke (z. B. Amoxicillin 500mg)",
+      "medDosagePlaceholder": "Dosis (z. B. 1 Kapsel / 5 ml)",
+      "medFrequencyPlaceholder": "Häufigkeit (z. B. alle 8 Std.)",
+      "medDurationPlaceholder": "Dauer (z. B. 7 Tage)",
+      "medInstructionsPlaceholder": "Hinweise (optional: nach dem Essen)",
+      "followUpLabel": "Kontrollhinweis (optional)",
+      "followUpPlaceholder": "z. B. Kontrolle in 2 Wochen mit Labor",
+      "savingBtn": "Wird gespeichert...",
+      "submitEditBtn": "Speichern & Patient informieren",
+      "submitCreateBtn": "Bericht & Rezept ausstellen",
+      "cancelBtn": "Abbrechen",
+      "defaults": {
+        "dosage": "Nach Anweisung",
+        "frequency": "Täglich",
+        "duration": "Nach Bedarf"
+      }
+    },
+    "rxSheet": {
+      "printBtn": "🖨️ Drucken / PDF für Apotheke",
+      "copiedBtn": "✅ Kopiert",
+      "copyBtn": "📋 Text kopieren",
+      "closeBtn": "✕ Schließen",
+      "titleWithMeds": "Rezept & Untersuchungsbericht",
+      "titleReportOnly": "Medizinischer Bericht",
+      "platformSubtitle": "MRI Vertrauenswürdige Medizinplattform",
+      "dateLabel": "Datum:",
+      "doctorSection": "Behandelnder Arzt",
+      "doctorFallback": "Verifizierter Arzt",
+      "specialtyLabel": "Fachgebiet: {value}",
+      "licenseLabel": "Lizenz-Nr.: {value}",
+      "patientSection": "Patientendaten",
+      "patientFallback": "Patient",
+      "bloodTypeLabel": "Blutgruppe: {value}",
+      "allergyWarning": "⚠️ Allergien: {value}",
+      "diagnosisLabel": "Diagnose",
+      "reportLabel": "Bericht & Empfehlungen",
+      "medsHeading": "Verordnete Medikamente",
+      "medsCount": "{count} Positionen",
+      "colMed": "Medikament & Stärke",
+      "colDosage": "Dosis",
+      "colFrequency": "Häufigkeit",
+      "colDuration": "Dauer",
+      "colNotes": "Hinweise",
+      "followUpLabel": "Nachsorge:",
+      "footerNotice": "Elektronisch über MRI ausgestellt — nur zur Abgabe der verordneten Medikamente in der Apotheke.",
+      "refLabel": "Referenz-Nr.: {value}"
+    }
   }
 }

@@ -1753,5 +1753,229 @@
       "ANNOUNCEMENT": "Anuncio",
       "TIP": "Consejo médico"
     }
+  },
+  "doctorHub": {
+    "titleWithName": "Centro médico — {name}",
+    "titleDefault": "Centro médico 🩺",
+    "subtitleDefault": "Acceso rápido a citas, video, recetas y clínica",
+    "scheduleBtn": "Agenda",
+    "settingsBtn": "Ajustes de clínica",
+    "statsUpcoming": "Próximas citas",
+    "statsCompleted": "Completadas",
+    "statsRating": "Valoración",
+    "statsPiBalance": "Saldo Pi (π)",
+    "toolsHeading": "Herramientas del médico",
+    "recentAppointments": "Citas recientes",
+    "fullScheduleLink": "Agenda completa",
+    "noAppointments": "Aún no hay citas.",
+    "patientFallback": "Paciente",
+    "joinVideo": "Entrar al video",
+    "manageOrRx": "Gestionar / Receta",
+    "previewTitle": "👑 Modo vista previa de médico del propietario activo",
+    "previewDesc": "Prueba agenda, videollamadas, expedientes y recetas con seguridad, luego vuelve al panel del propietario.",
+    "previewCreateLoading": "Preparando...",
+    "previewCreateBtn": "🧪 Crear cita de prueba",
+    "previewExitLoading": "Volviendo...",
+    "previewExitBtn": "↩ Salir al panel propietario",
+    "previewSampleReady": "✅ ¡Cita de video de prueba + laboratorio listos!",
+    "previewOpenVideo": "🎥 Abrir sala de video",
+    "previewOpenSchedule": "📅 Ver en la agenda",
+    "previewCreateError": "No se pudo crear la cita de prueba",
+    "previewExitError": "No se pudo volver al panel propietario",
+    "connectionError": "Ocurrió un error de conexión",
+    "sections": {
+      "schedule": {
+        "title": "Agenda y recetas",
+        "desc": "Gestionar visitas, expedientes y recetas"
+      },
+      "instantConsult": {
+        "title": "Consulta instantánea",
+        "desc": "Aceptar videoconsultas urgentes"
+      },
+      "chat": {
+        "title": "Chat de pacientes",
+        "desc": "Seguimiento de mensajes y recetas"
+      },
+      "settings": {
+        "title": "Clínica y mapa",
+        "desc": "Ciudad en mapa, dirección y tarifa"
+      },
+      "availability": {
+        "title": "Disponibilidad",
+        "desc": "Configurar horarios semanales"
+      },
+      "paymentSettings": {
+        "title": "Política de pago Pi",
+        "desc": "Pago previo, depósito o en consulta"
+      },
+      "analytics": {
+        "title": "Analíticas",
+        "desc": "Métricas de rendimiento e ingresos"
+      },
+      "withdrawals": {
+        "title": "Retiros Pi",
+        "desc": "Retirar Pi ganado a tu cartera"
+      },
+      "transactions": {
+        "title": "Transacciones",
+        "desc": "Ver todos los pagos y comisiones"
+      },
+      "publications": {
+        "title": "Publicaciones",
+        "desc": "Publicar artículos médicos verificados"
+      },
+      "referrals": {
+        "title": "Derivaciones",
+        "desc": "Derivar pacientes a especialistas"
+      },
+      "premio": {
+        "title": "Plan Premio",
+        "desc": "Mayor visibilidad en mapa y búsqueda"
+      },
+      "personalCare": {
+        "title": "Mi cuidado personal",
+        "desc": "Reservar con colegas y ver mis recetas"
+      }
+    }
+  },
+  "doctorInstantConsult": {
+    "pageTitle": "⚡ Consulta instantánea",
+    "pageSubtitle": "Recibe solicitudes urgentes no críticas de pacientes",
+    "feeRequiredWarning": "⚠️ Configura la tarifa (π) y guarda antes de activarte",
+    "onlineSuccess": "Ahora estás en línea — visible para pacientes ✅",
+    "offlineSuccess": "Disponibilidad desactivada",
+    "savedSuccess": "Guardado ✅",
+    "acceptError": "Error al aceptar la solicitud",
+    "acceptSuccess": "✅ Solicitud aceptada",
+    "rejectError": "Error al rechazar la solicitud",
+    "broadcastDismissed": "Difusión ignorada — sin reembolso hasta que expire o rechace el médico asignado",
+    "rejectedRefunded": "Solicitud rechazada — importe devuelto al saldo del paciente",
+    "availableNowTitle": "Disponible ahora para consulta instantánea",
+    "availableNowHint": "Al activar, aparecerás en /consult-now (no requiere Premio)",
+    "statusOnline": "🟢 Disponible",
+    "statusOffline": "⚫ No disponible",
+    "feeLabel": "Tarifa de consulta (π)",
+    "durationLabel": "Duración (min)",
+    "saveSettings": "Guardar ajustes",
+    "incomingTitle": "Solicitudes entrantes",
+    "incomingHint": "Tienes {seconds} segundos para aceptar tras el pago",
+    "noIncoming": "No hay solicitudes ahora",
+    "broadcastBadge": "📡 Difusión — {spec}",
+    "generalSpecialty": "General",
+    "acceptBtn": "✅ Aceptar",
+    "ignoreBtn": "Ignorar",
+    "rejectBtn": "Rechazar",
+    "continueChat": "Continuar chat",
+    "patientRecordsBtn": "📂 Expediente",
+    "issueRxBtn": "💊 Emitir informe / receta",
+    "rxSavedToast": "✅ Informe y receta enviados al paciente"
+  },
+  "doctorScheduleExtra": {
+    "earningsAfterFee": "Tus ingresos (tras 5% comisión)",
+    "patientRecordsBtn": "📂 Expediente",
+    "editRxBtn": "💊 Editar receta / informe",
+    "issueRxBtn": "💊 Emitir informe / receta",
+    "rxSavedToast": "✅ Informe y receta guardados, paciente notificado",
+    "withdrawEarnings": "💸 Retirar ingresos"
+  },
+  "medicalModals": {
+    "records": {
+      "title": "📂 Expediente y registros del paciente",
+      "subtitleFallback": "Datos de salud y documentos compartidos contigo",
+      "closeAria": "Cerrar",
+      "loadError": "No se pudo cargar el expediente del paciente",
+      "connectionError": "No se pudo conectar con el servidor",
+      "ageYears": "{age} años",
+      "male": "Masculino",
+      "female": "Femenino",
+      "patientDataFallback": "Datos registrados del paciente",
+      "bloodType": "🩸 Tipo de sangre: {type}",
+      "allergiesLabel": "⚠️ Alergias:",
+      "chronicLabel": "🩺 Enfermedades crónicas:",
+      "tabAll": "Todo ({count})",
+      "tabRx": "Recetas e informes",
+      "tabLabs": "Análisis y adjuntos",
+      "empty": "No hay registros médicos ni archivos en esta sección",
+      "uploadedByPatient": "Subido por el paciente",
+      "byYou": "Por ti",
+      "diagnosisLabel": "Diagnóstico: {diagnosis}",
+      "medicationsLabel": "💊 Medicamentos ({count}):",
+      "viewRxBtn": "📄 Ver / Imprimir receta",
+      "openFileBtn": "📎 Abrir archivo adjunto",
+      "types": {
+        "PRESCRIPTION": "Receta médica",
+        "LAB_RESULT": "Análisis clínico",
+        "RADIOLOGY_REPORT": "Informe radiológico",
+        "DIAGNOSIS": "Diagnóstico e informe",
+        "DISCHARGE_SUMMARY": "Informe de alta",
+        "VACCINATION": "Vacunación",
+        "OTHER": "Documento médico"
+      }
+    },
+    "rxForm": {
+      "titleEdit": "Editar informe y receta médica",
+      "titleCreate": "Emitir informe y receta médica",
+      "patientLabel": "Paciente: {name}",
+      "subtitleDefault": "Se muestra al paciente como receta oficial para farmacia",
+      "closeAria": "Cerrar",
+      "diagnosisRequired": "Introduce el diagnóstico médico",
+      "saveError": "No se pudo guardar la receta",
+      "connectionError": "Error de conexión con el servidor",
+      "diagnosisLabel": "Diagnóstico médico *",
+      "diagnosisPlaceholder": "ej. Faringitis aguda / Hipertensión...",
+      "reportLabel": "Informe de consulta y recomendaciones",
+      "reportPlaceholder": "Resume hallazgos, pruebas o recomendaciones...",
+      "medsLabel": "Medicamentos recetados (para farmacia)",
+      "medsHint": "Deja el nombre vacío si es un informe sin medicamentos",
+      "addMedBtn": "+ Añadir medicamento",
+      "medItemTitle": "Medicamento #{index}",
+      "removeMedBtn": "Eliminar",
+      "medNamePlaceholder": "Nombre y dosis (ej. Amoxicilina 500mg)",
+      "medDosagePlaceholder": "Dosis (ej. 1 cápsula / 5 ml)",
+      "medFrequencyPlaceholder": "Frecuencia (ej. cada 8 horas)",
+      "medDurationPlaceholder": "Duración (ej. 7 días)",
+      "medInstructionsPlaceholder": "Instrucciones extra (opcional: tras comidas)",
+      "followUpLabel": "Nota de seguimiento (opcional)",
+      "followUpPlaceholder": "ej. Revisión en 2 semanas con análisis",
+      "savingBtn": "Guardando y enviando...",
+      "submitEditBtn": "Guardar cambios y notificar",
+      "submitCreateBtn": "Emitir informe y receta",
+      "cancelBtn": "Cancelar",
+      "defaults": {
+        "dosage": "Según indicación",
+        "frequency": "Diario",
+        "duration": "Según necesidad"
+      }
+    },
+    "rxSheet": {
+      "printBtn": "🖨️ Imprimir / PDF para farmacia",
+      "copiedBtn": "✅ Copiado",
+      "copyBtn": "📋 Copiar texto",
+      "closeBtn": "✕ Cerrar",
+      "titleWithMeds": "Receta e informe médico",
+      "titleReportOnly": "Informe médico",
+      "platformSubtitle": "Plataforma médica confiable MRI",
+      "dateLabel": "Fecha:",
+      "doctorSection": "Médico tratante",
+      "doctorFallback": "Médico verificado",
+      "specialtyLabel": "Especialidad: {value}",
+      "licenseLabel": "N.º licencia: {value}",
+      "patientSection": "Datos del paciente",
+      "patientFallback": "Paciente",
+      "bloodTypeLabel": "Tipo de sangre: {value}",
+      "allergyWarning": "⚠️ Alergias: {value}",
+      "diagnosisLabel": "Diagnóstico",
+      "reportLabel": "Informe y recomendaciones",
+      "medsHeading": "Medicamentos recetados",
+      "medsCount": "{count} medicamentos",
+      "colMed": "Medicamento y dosis",
+      "colDosage": "Dosis",
+      "colFrequency": "Frecuencia",
+      "colDuration": "Duración",
+      "colNotes": "Notas",
+      "followUpLabel": "Seguimiento:",
+      "footerNotice": "Emitida electrónicamente en MRI — presentar al farmacéutico únicamente para dispensar los medicamentos recetados.",
+      "refLabel": "Referencia: {value}"
+    }
   }
 }

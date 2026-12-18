@@ -23,6 +23,7 @@ export default function DoctorSchedulePage() {
   const td = useTranslations('dashboard')
   const tdoc = useTranslations('dashboard.doctor')
   const tn = useTranslations('dashboard.nav')
+  const tx = useTranslations('doctorScheduleExtra')
   const { dateLocale } = useAppLocale()
   const { data: session } = useSession()
   const { appointments, total, isLoading, confirmAppointment, completeAppointment, refetch } = useAppointments()
@@ -112,7 +113,7 @@ export default function DoctorSchedulePage() {
         {piBalance != null && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-purple-500/10 border border-purple-500/25">
             <div>
-              <p className="text-slate-400 text-xs">مستحقاتك (بعد عمولة 5%)</p>
+              <p className="text-slate-400 text-xs">{tx('earningsAfterFee')}</p>
               <p className="text-2xl font-bold text-purple-300" dir="ltr">{piBalance.toFixed(4)} π</p>
             </div>
             <Link
@@ -232,7 +233,7 @@ export default function DoctorSchedulePage() {
                             }
                             className="px-3 py-1.5 bg-sky-500/20 border border-sky-500/30 text-sky-300 rounded-lg text-xs font-medium hover:bg-sky-500/30 transition-all"
                           >
-                            📂 ملف المريض
+                            {tx('patientRecordsBtn')}
                           </button>
                           <button
                             type="button"
@@ -244,7 +245,7 @@ export default function DoctorSchedulePage() {
                             }
                             className="px-3 py-1.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium hover:bg-purple-500/30 transition-all"
                           >
-                            {apt.medicalRecordId ? '💊 تعديل الوصفة / التقرير' : '💊 إصدار تقرير / وصفة'}
+                            {apt.medicalRecordId ? tx('editRxBtn') : tx('issueRxBtn')}
                           </button>
                           <button onClick={() => completeAppointment(apt.id)}
                             className="px-3 py-1.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-medium hover:bg-emerald-500/30 transition-all">
@@ -283,7 +284,7 @@ export default function DoctorSchedulePage() {
                       }
                       className="px-3 py-1.5 bg-sky-500/20 border border-sky-500/30 text-sky-300 rounded-lg text-xs font-medium hover:bg-sky-500/30 transition-all"
                     >
-                      📂 ملف المريض
+                      {tx('patientRecordsBtn')}
                     </button>
                     <button
                       type="button"
@@ -295,7 +296,7 @@ export default function DoctorSchedulePage() {
                       }
                       className="px-3 py-1.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium hover:bg-purple-500/30 transition-all"
                     >
-                      {apt.medicalRecordId ? '💊 تعديل الوصفة / التقرير' : '💊 إصدار تقرير / وصفة'}
+                      {apt.medicalRecordId ? tx('editRxBtn') : tx('issueRxBtn')}
                     </button>
                     <span className="text-xs text-emerald-400">✅ {t('appointment.status.COMPLETED')}</span>
                   </div>
@@ -324,7 +325,7 @@ export default function DoctorSchedulePage() {
         patientLabel={rxModal?.patientLabel}
         onClose={() => setRxModal(null)}
         onSaved={() => {
-          setRxToast('✅ تم حفظ التقرير والوصفة وإرسال إشعار للمريض')
+          setRxToast(tx('rxSavedToast'))
           void refetch()
           window.setTimeout(() => setRxToast(''), 4000)
         }}

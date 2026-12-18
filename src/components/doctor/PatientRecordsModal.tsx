@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import type { ClinicalReportPayload } from '@/lib/medical-records/prescription'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import PrescriptionSheetModal, {
@@ -46,22 +47,22 @@ interface Props {
   chatRoomId?: string
 }
 
-const TYPE_BADGES: Record<string, { icon: string; label: string }> = {
-  PRESCRIPTION: { icon: '💊', label: 'وصفة طبية' },
-  LAB_RESULT: { icon: '🧪', label: 'تحليل مخبري' },
-  RADIOLOGY_REPORT: { icon: '🩻', label: 'تقرير أشعة' },
-  DIAGNOSIS: { icon: '🔬', label: 'تشخيص وتقرير' },
-  DISCHARGE_SUMMARY: { icon: '📋', label: 'ملخص خروج' },
-  VACCINATION: { icon: '💉', label: 'تطعيم' },
-  OTHER: { icon: '📄', label: 'مستند طبي' },
+const TYPE_ICONS: Record<string, string> = {
+  PRESCRIPTION: '💊',
+  LAB_RESULT: '🧪',
+  RADIOLOGY_REPORT: '🩻',
+  DIAGNOSIS: '🔬',
+  DISCHARGE_SUMMARY: '📋',
+  VACCINATION: '💉',
+  OTHER: '📄',
 }
 
-function formatAge(dob?: string | null): string | null {
+function getAgeYears(dob?: string | null): number | null {
   if (!dob) return null
   const d = new Date(dob)
   if (Number.isNaN(d.getTime())) return null
   const age = Math.floor((Date.now() - d.getTime()) / (365.25 * 24 * 60 * 60 * 1000))
-  return age >= 0 && age < 130 ? `${age} سنة` : null
+  return age >= 0 && age < 130 ? age : null
 }
 
 export default function PatientRecordsModal({
@@ -72,7 +73,9 @@ export default function PatientRecordsModal({
   instantConsultId,
   chatRoomId,
 }: Props) {
-  const { dir, dateLocale } = useAppLocale()
+  const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('medicalModals.records')
+  const listSep = locale === 'ar' ? '، ' : ', '
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [patient, setPatient] = useState<PatientInfo | null>(null)
@@ -97,14 +100,14 @@ export default function PatientRecordsModal({
       .then((res) => {
         if (!active) return
         if (!res?.success || res?.data?.error) {
-          setError(res?.error?.message ?? res?.data?.message ?? 'تعذر تحميل ملف المريض')
+          setError(res?.error?.message ?? res?.data?.message ?? t('loadError'))
           return
         }
         setPatient(res.data.patient ?? null)
         setRecords(res.data.records ?? [])
       })
       .catch(() => {
-        if (active) setError('تعذر الاتصال بالخادم')
+        if (active) setError(t('connectionError'))
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -113,7 +116,7 @@ export default function PatientRecordsModal({
     return () => {
       active = false
     }
-  }, [open, appointmentId, instantConsultId, chatRoomId])
+  }, [open, appointmentId, instantConsultId, chatRoomId, t])
 
   if (!open) return null
 
@@ -123,7 +126,16 @@ export default function PatientRecordsModal({
     return true
   })
 
-  const ageLabel = formatAge(patient?.dateOfBirth)
+  const age = getAgeYears(patient?.dateOfBirth)
+  const ageLabel = age !== null ? t('ageYears', { age }) : null
+
+  const getTypeLabel = (type: string) => {
+    const key = type in TYPE_ICONS ? type : 'OTHER'
+    return {
+      icon: TYPE_ICONS[key] ?? TYPE_ICONS.OTHER,
+      label: t(`types.${key}`),
+    }
+  }
 
   return (
     <>
@@ -134,16 +146,16 @@ export default function PatientRecordsModal({
         >
           <div className="sticky top-0 z-10 bg-slate-900/95 backdrop-blur border-b border-white/10 px-5 py-4 flex items-center justify-between gap-3">
             <div>
-              <h3 className="text-white font-bold text-base">📂 ملف وسجلات المريض</h3>
+              <h3 className="text-white font-bold text-base">{t('title')}</h3>
               <p className="text-slate-400 text-xs mt-0.5">
-                {patient?.fullName ?? patientLabel ?? 'البيانات الصحية والسجلات المشاركة معك'}
+                {patient?.fullName ?? patientLabel ?? t('subtitleFallback')}
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
               className="text-slate-400 hover:text-white px-2 py-1 text-lg"
-              aria-label="إغلاق"
+              aria-label={t('closeAria')}
             >
               ✕
             </button>
@@ -168,31 +180,31 @@ export default function PatientRecordsModal({
                         {[
                           ageLabel,
                           patient.gender === 'MALE'
-                            ? 'ذكر'
+                            ? t('male')
                             : patient.gender === 'FEMALE'
-                              ? 'أنثى'
+                              ? t('female')
                               : patient.gender,
                         ]
                           .filter(Boolean)
-                          .join(' · ') || 'بيانات المريض المسجلة'}
+                          .join(' · ') || t('patientDataFallback')}
                       </p>
                     </div>
                     {patient.bloodType && (
                       <span className="px-3 py-1 rounded-full bg-red-500/15 border border-red-500/30 text-red-300 text-xs font-semibold">
-                        🩸 فصيلة الدم: {patient.bloodType}
+                        {t('bloodType', { type: patient.bloodType })}
                       </span>
                     )}
                   </div>
 
                   {patient.allergies.length > 0 && (
                     <div className="rounded-xl bg-red-500/10 border border-red-500/25 px-3.5 py-2 text-xs text-red-200">
-                      <strong>⚠️ الحساسية المسجلة:</strong> {patient.allergies.join('، ')}
+                      <strong>{t('allergiesLabel')}</strong> {patient.allergies.join(listSep)}
                     </div>
                   )}
 
                   {patient.chronicDiseases.length > 0 && (
                     <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 px-3.5 py-2 text-xs text-amber-200">
-                      <strong>🩺 الأمراض المزمنة:</strong> {patient.chronicDiseases.join('، ')}
+                      <strong>{t('chronicLabel')}</strong> {patient.chronicDiseases.join(listSep)}
                     </div>
                   )}
                 </div>
@@ -200,9 +212,9 @@ export default function PatientRecordsModal({
 
               <div className="flex flex-wrap items-center gap-2">
                 {[
-                  { key: 'all' as const, label: `الكل (${records.length})` },
-                  { key: 'rx' as const, label: 'الوصفات والتقارير' },
-                  { key: 'labs' as const, label: 'التحاليل والمرفقات' },
+                  { key: 'all' as const, label: t('tabAll', { count: records.length }) },
+                  { key: 'rx' as const, label: t('tabRx') },
+                  { key: 'labs' as const, label: t('tabLabs') },
                 ].map((item) => (
                   <button
                     key={item.key}
@@ -223,13 +235,13 @@ export default function PatientRecordsModal({
                 <div className="text-center py-12 rounded-2xl bg-white/[0.02] border border-white/[0.06]">
                   <p className="text-3xl mb-2">📋</p>
                   <p className="text-slate-400 text-sm">
-                    لا توجد سجلات طبية مشاركة أو تحاليل مرفوعة في هذا القسم
+                    {t('empty')}
                   </p>
                 </div>
               ) : (
                 <div className="space-y-3">
                   {filtered.map((rec) => {
-                    const meta = TYPE_BADGES[rec.type] ?? TYPE_BADGES.OTHER
+                    const meta = getTypeLabel(rec.type)
                     return (
                       <div
                         key={rec.id}
@@ -242,13 +254,13 @@ export default function PatientRecordsModal({
                               <p className="text-white font-medium text-sm">{rec.title}</p>
                               <p className="text-slate-400 text-xs">
                                 {meta.label} · {new Date(rec.createdAt).toLocaleDateString(dateLocale)}
-                                {rec.doctor ? ` · ${rec.doctor}` : ' · مرفوع من المريض'}
+                                {rec.doctor ? ` · ${rec.doctor}` : ` · ${t('uploadedByPatient')}`}
                               </p>
                             </div>
                           </div>
                           {rec.isMine && (
                             <span className="text-[11px] px-2 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/25 text-purple-300">
-                              بواسطتك
+                              {t('byYou')}
                             </span>
                           )}
                         </div>
@@ -256,7 +268,7 @@ export default function PatientRecordsModal({
                         {rec.clinicalReport ? (
                           <div className="rounded-xl bg-white/[0.02] border border-white/[0.06] p-3 space-y-1.5 text-xs">
                             <p className="text-slate-200 font-medium">
-                              التشخيص: {rec.clinicalReport.diagnosis}
+                              {t('diagnosisLabel', { diagnosis: rec.clinicalReport.diagnosis })}
                             </p>
                             {rec.clinicalReport.report && (
                               <p className="text-slate-400 whitespace-pre-line">
@@ -265,8 +277,8 @@ export default function PatientRecordsModal({
                             )}
                             {rec.clinicalReport.medications.length > 0 && (
                               <p className="text-emerald-300">
-                                💊 الأدوية ({rec.clinicalReport.medications.length}):{' '}
-                                {rec.clinicalReport.medications.map((m) => m.name).join('، ')}
+                                {t('medicationsLabel', { count: rec.clinicalReport.medications.length })}{' '}
+                                {rec.clinicalReport.medications.map((m) => m.name).join(listSep)}
                               </p>
                             )}
                           </div>
@@ -287,7 +299,7 @@ export default function PatientRecordsModal({
                               }
                               className="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium"
                             >
-                              📄 عرض الروشتة / الطباعة
+                              {t('viewRxBtn')}
                             </button>
                           )}
                           {rec.fileUrl && (
@@ -297,7 +309,7 @@ export default function PatientRecordsModal({
                               rel="noreferrer"
                               className="px-3 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-medium"
                             >
-                              📎 فتح الملف / التحليل المرفق
+                              {t('openFileBtn')}
                             </a>
                           )}
                         </div>

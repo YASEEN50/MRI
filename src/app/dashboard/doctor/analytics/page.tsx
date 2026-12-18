@@ -15,6 +15,7 @@ export default function DoctorAnalyticsPage() {
   const t = useTranslations()
   const tdoc = useTranslations('dashboard.doctor')
   const tp = useTranslations('premio')
+  const tx = useTranslations('doctorScheduleExtra')
   const { dateLocale } = useAppLocale()
   const [data,    setData]    = useState<any>(null)
   const [loading, setLoading] = useState(true)
@@ -82,7 +83,7 @@ export default function DoctorAnalyticsPage() {
           )}
           <Link href="/dashboard/doctor/withdrawals"
             className="px-4 py-2 bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 rounded-xl text-sm hover:bg-emerald-500/30 transition-all">
-            💸 سحب المستحقات
+            {tx('withdrawEarnings')}
           </Link>
         </div>
 

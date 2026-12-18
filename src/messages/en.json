@@ -1753,5 +1753,229 @@
       "ANNOUNCEMENT": "Announcement",
       "TIP": "Medical tip"
     }
+  },
+  "doctorHub": {
+    "titleWithName": "Doctor Command Hub — {name}",
+    "titleDefault": "Doctor Command Hub 🩺",
+    "subtitleDefault": "Quick access to appointments, video rooms, Rx & clinic settings",
+    "scheduleBtn": "Schedule",
+    "settingsBtn": "Clinic Settings",
+    "statsUpcoming": "Upcoming Visits",
+    "statsCompleted": "Completed",
+    "statsRating": "Rating",
+    "statsPiBalance": "Pi Balance",
+    "toolsHeading": "Doctor Tools & Workspace",
+    "recentAppointments": "Recent Appointments",
+    "fullScheduleLink": "Full Schedule",
+    "noAppointments": "No appointments yet.",
+    "patientFallback": "Patient",
+    "joinVideo": "Join Video",
+    "manageOrRx": "Manage / Rx",
+    "previewTitle": "👑 Owner Doctor-Preview Mode Active",
+    "previewDesc": "Test schedule, video calls, patient medical records and prescriptions safely, then return to Owner Panel anytime.",
+    "previewCreateLoading": "Preparing...",
+    "previewCreateBtn": "🧪 Create Sample Visit",
+    "previewExitLoading": "Returning...",
+    "previewExitBtn": "↩ Exit to Owner Panel",
+    "previewSampleReady": "✅ Sample confirmed video visit + lab record ready!",
+    "previewOpenVideo": "🎥 Open Video Exam Room",
+    "previewOpenSchedule": "📅 Open in Schedule",
+    "previewCreateError": "Could not create preview appointment",
+    "previewExitError": "Could not return to Owner Panel",
+    "connectionError": "A connection error occurred",
+    "sections": {
+      "schedule": {
+        "title": "Schedule & Rx",
+        "desc": "Manage visits, patient records & Rx"
+      },
+      "instantConsult": {
+        "title": "Instant Consult",
+        "desc": "Accept urgent live video consultations"
+      },
+      "chat": {
+        "title": "Patient Chat",
+        "desc": "Follow up with patients & issue Rx"
+      },
+      "settings": {
+        "title": "Clinic & Map Settings",
+        "desc": "Set map city, clinic address & fee"
+      },
+      "availability": {
+        "title": "Availability",
+        "desc": "Configure weekly consultation hours"
+      },
+      "paymentSettings": {
+        "title": "Payment Policy",
+        "desc": "Configure Pi payment & deposit policy"
+      },
+      "analytics": {
+        "title": "Analytics",
+        "desc": "Performance metrics & revenue breakdown"
+      },
+      "withdrawals": {
+        "title": "Pi Withdrawals",
+        "desc": "Withdraw earned Pi to wallet"
+      },
+      "transactions": {
+        "title": "Transactions",
+        "desc": "View all completed payments & fees"
+      },
+      "publications": {
+        "title": "Publications",
+        "desc": "Publish verified medical articles"
+      },
+      "referrals": {
+        "title": "Referrals",
+        "desc": "Refer patients across specialists"
+      },
+      "premio": {
+        "title": "Premio Plan",
+        "desc": "Boost profile visibility on map & search"
+      },
+      "personalCare": {
+        "title": "My Personal Care",
+        "desc": "Book visits with colleague doctors & view personal Rx"
+      }
+    }
+  },
+  "doctorInstantConsult": {
+    "pageTitle": "⚡ Instant Consultation",
+    "pageSubtitle": "Receive urgent non-emergency patient requests",
+    "feeRequiredWarning": "⚠️ Set the consultation fee (π) and save before going online",
+    "onlineSuccess": "You are now online — patients can see you ✅",
+    "offlineSuccess": "Availability turned off",
+    "savedSuccess": "Saved ✅",
+    "acceptError": "Failed to accept request",
+    "acceptSuccess": "✅ Request accepted",
+    "rejectError": "Failed to reject request",
+    "broadcastDismissed": "Broadcast ignored — patient is not refunded until it expires or the assigned doctor declines",
+    "rejectedRefunded": "Request declined — amount refunded to patient platform balance",
+    "availableNowTitle": "Available now for instant consult",
+    "availableNowHint": "When enabled, your name appears on /consult-now (Premio not required)",
+    "statusOnline": "🟢 Available",
+    "statusOffline": "⚫ Unavailable",
+    "feeLabel": "Consultation Fee (π)",
+    "durationLabel": "Session Duration (min)",
+    "saveSettings": "Save Settings",
+    "incomingTitle": "Incoming Requests",
+    "incomingHint": "You have {seconds} seconds to accept after patient payment",
+    "noIncoming": "No requests right now",
+    "broadcastBadge": "📡 Broadcast — {spec}",
+    "generalSpecialty": "General",
+    "acceptBtn": "✅ Accept",
+    "ignoreBtn": "Ignore",
+    "rejectBtn": "Decline",
+    "continueChat": "Continue chat",
+    "patientRecordsBtn": "📂 Patient Records",
+    "issueRxBtn": "💊 Issue Report / Rx",
+    "rxSavedToast": "✅ Report and prescription issued and sent to patient"
+  },
+  "doctorScheduleExtra": {
+    "earningsAfterFee": "Your earnings (after 5% fee)",
+    "patientRecordsBtn": "📂 Patient Records",
+    "editRxBtn": "💊 Edit Rx / Report",
+    "issueRxBtn": "💊 Issue Report / Rx",
+    "rxSavedToast": "✅ Report and prescription saved and patient notified",
+    "withdrawEarnings": "💸 Withdraw Earnings"
+  },
+  "medicalModals": {
+    "records": {
+      "title": "📂 Patient Profile & Records",
+      "subtitleFallback": "Health data and records shared with you",
+      "closeAria": "Close",
+      "loadError": "Could not load patient records",
+      "connectionError": "Could not connect to server",
+      "ageYears": "{age} yrs",
+      "male": "Male",
+      "female": "Female",
+      "patientDataFallback": "Registered patient details",
+      "bloodType": "🩸 Blood Type: {type}",
+      "allergiesLabel": "⚠️ Allergies:",
+      "chronicLabel": "🩺 Chronic Conditions:",
+      "tabAll": "All ({count})",
+      "tabRx": "Prescriptions & Reports",
+      "tabLabs": "Labs & Attachments",
+      "empty": "No shared medical records or lab files in this section",
+      "uploadedByPatient": "Uploaded by patient",
+      "byYou": "By you",
+      "diagnosisLabel": "Diagnosis: {diagnosis}",
+      "medicationsLabel": "💊 Medications ({count}):",
+      "viewRxBtn": "📄 View / Print Prescription",
+      "openFileBtn": "📎 Open Attached File / Lab",
+      "types": {
+        "PRESCRIPTION": "Prescription",
+        "LAB_RESULT": "Lab Result",
+        "RADIOLOGY_REPORT": "Radiology Report",
+        "DIAGNOSIS": "Diagnosis & Report",
+        "DISCHARGE_SUMMARY": "Discharge Summary",
+        "VACCINATION": "Vaccination",
+        "OTHER": "Medical Document"
+      }
+    },
+    "rxForm": {
+      "titleEdit": "Edit Medical Report & Prescription",
+      "titleCreate": "Issue Exam Report & Prescription",
+      "patientLabel": "Patient: {name}",
+      "subtitleDefault": "Shown to the patient as an official prescription for pharmacists",
+      "closeAria": "Close",
+      "diagnosisRequired": "Please enter the medical diagnosis",
+      "saveError": "Could not save prescription",
+      "connectionError": "Server connection error",
+      "diagnosisLabel": "Medical Diagnosis *",
+      "diagnosisPlaceholder": "e.g. Acute pharyngitis / Hypertension...",
+      "reportLabel": "Exam Report & Recommendations",
+      "reportPlaceholder": "Summarize findings, requested tests, or treatment advice...",
+      "medsLabel": "Prescribed Medications (shown to pharmacist)",
+      "medsHint": "Leave medication name empty if issuing a report without medications",
+      "addMedBtn": "+ Add medication",
+      "medItemTitle": "Medication #{index}",
+      "removeMedBtn": "Remove",
+      "medNamePlaceholder": "Medication & strength (e.g. Amoxicillin 500mg)",
+      "medDosagePlaceholder": "Dosage (e.g. 1 capsule / 5 ml)",
+      "medFrequencyPlaceholder": "Frequency (e.g. every 8 hours)",
+      "medDurationPlaceholder": "Duration (e.g. 7 days)",
+      "medInstructionsPlaceholder": "Extra instructions (optional: after meals)",
+      "followUpLabel": "Follow-up Note (optional)",
+      "followUpPlaceholder": "e.g. Follow up in 2 weeks with lab results",
+      "savingBtn": "Saving & sending...",
+      "submitEditBtn": "Save Update & Notify Patient",
+      "submitCreateBtn": "Issue Report & Rx to Patient",
+      "cancelBtn": "Cancel",
+      "defaults": {
+        "dosage": "As directed",
+        "frequency": "Daily",
+        "duration": "As needed"
+      }
+    },
+    "rxSheet": {
+      "printBtn": "🖨️ Print / Save PDF for Pharmacist",
+      "copiedBtn": "✅ Copied",
+      "copyBtn": "📋 Copy text",
+      "closeBtn": "✕ Close",
+      "titleWithMeds": "Prescription & Exam Report",
+      "titleReportOnly": "Medical Exam Report",
+      "platformSubtitle": "MRI Trusted Medical Platform",
+      "dateLabel": "Date:",
+      "doctorSection": "Attending Physician",
+      "doctorFallback": "Verified Doctor",
+      "specialtyLabel": "Specialty: {value}",
+      "licenseLabel": "License No.: {value}",
+      "patientSection": "Patient Details",
+      "patientFallback": "Patient",
+      "bloodTypeLabel": "Blood Type: {value}",
+      "allergyWarning": "⚠️ Drug/Food Allergies: {value}",
+      "diagnosisLabel": "Diagnosis",
+      "reportLabel": "Exam Report & Recommendations",
+      "medsHeading": "Prescribed Medications for Dispensing",
+      "medsCount": "{count} items",
+      "colMed": "Medication & Strength",
+      "colDosage": "Dosage",
+      "colFrequency": "Frequency",
+      "colDuration": "Duration",
+      "colNotes": "Notes",
+      "followUpLabel": "Follow-up Note:",
+      "footerNotice": "Issued electronically via MRI Platform — present to pharmacist to dispense prescribed medications only.",
+      "refLabel": "Reference No.: {value}"
+    }
   }
 }

@@ -1753,5 +1753,229 @@
       "ANNOUNCEMENT": "Duyuru",
       "TIP": "Tıbbi öneri"
     }
+  },
+  "doctorHub": {
+    "titleWithName": "Doktor Merkezi — {name}",
+    "titleDefault": "Doktor Merkezi 🩺",
+    "subtitleDefault": "Randevulara, videoya, reçetelere ve klinik ayarlarına hızlı erişim",
+    "scheduleBtn": "Takvim",
+    "settingsBtn": "Klinik Ayarları",
+    "statsUpcoming": "Yaklaşan Randevular",
+    "statsCompleted": "Tamamlanan",
+    "statsRating": "Puan",
+    "statsPiBalance": "Pi Bakiyesi (π)",
+    "toolsHeading": "Doktor Araçları ve Çalışma Alanı",
+    "recentAppointments": "Son Randevular",
+    "fullScheduleLink": "Tüm Takvim",
+    "noAppointments": "Henüz randevu yok.",
+    "patientFallback": "Hasta",
+    "joinVideo": "Videoya Katıl",
+    "manageOrRx": "Yönet / Reçete",
+    "previewTitle": "👑 Sahip Doktor Önizleme Modu Aktif",
+    "previewDesc": "Takvim, video görüşme, hasta dosyaları ve reçeteleri güvenle test edip istediğiniz an sahip paneline dönebilirsiniz.",
+    "previewCreateLoading": "Hazırlanıyor...",
+    "previewCreateBtn": "🧪 Örnek Randevu Oluştur",
+    "previewExitLoading": "Dönülüyor...",
+    "previewExitBtn": "↩ Sahip Paneline Dön",
+    "previewSampleReady": "✅ Örnek görüntülü randevu + laboratuvar kaydı hazır!",
+    "previewOpenVideo": "🎥 Video Odasını Aç",
+    "previewOpenSchedule": "📅 Takvimde Göster",
+    "previewCreateError": "Önizleme randevusu oluşturulamadı",
+    "previewExitError": "Sahip paneline dönülemedi",
+    "connectionError": "Bağlantı hatası oluştu",
+    "sections": {
+      "schedule": {
+        "title": "Takvim ve Reçeteler",
+        "desc": "Randevu, hasta dosyası ve reçete yönetimi"
+      },
+      "instantConsult": {
+        "title": "Anında Danışma",
+        "desc": "Acil canlı video taleplerini kabul et"
+      },
+      "chat": {
+        "title": "Hasta Sohbeti",
+        "desc": "Mesaj takibi ve reçete düzenleme"
+      },
+      "settings": {
+        "title": "Klinik ve Harita",
+        "desc": "Harita şehri, klinik adresi ve ücret"
+      },
+      "availability": {
+        "title": "Uygunluk Saatleri",
+        "desc": "Haftalık çalışma saatlerini ayarla"
+      },
+      "paymentSettings": {
+        "title": "Pi Ödeme Politikası",
+        "desc": "Ön ödeme, kapora veya hizmet anında ödeme"
+      },
+      "analytics": {
+        "title": "Analizler",
+        "desc": "Performans ve gelir detayları"
+      },
+      "withdrawals": {
+        "title": "Pi Çekimleri",
+        "desc": "Kazanılan Pi bakiyesini cüzdana çek"
+      },
+      "transactions": {
+        "title": "İşlemler",
+        "desc": "Tüm ödemeleri ve komisyonları gör"
+      },
+      "publications": {
+        "title": "Yayınlar",
+        "desc": "Doğrulanmış tıbbi makaleler yayınla"
+      },
+      "referrals": {
+        "title": "Sevkler",
+        "desc": "Hastaları uzmanlara yönlendir"
+      },
+      "premio": {
+        "title": "Premio Planı",
+        "desc": "Harita ve aramada görünürlüğü artır"
+      },
+      "personalCare": {
+        "title": "Kişisel Sağlığım",
+        "desc": "Meslektaşlardan randevu ve kendi reçetelerim"
+      }
+    }
+  },
+  "doctorInstantConsult": {
+    "pageTitle": "⚡ Anında Danışma",
+    "pageSubtitle": "Acil olmayan hızlı hasta taleplerini alın",
+    "feeRequiredWarning": "⚠️ Çevrimiçi olmadan önce ücreti (π) belirleyip kaydedin",
+    "onlineSuccess": "Artık çevrimiçisiniz — hastalar sizi görebilir ✅",
+    "offlineSuccess": "Uygunluk kapatıldı",
+    "savedSuccess": "Kaydedildi ✅",
+    "acceptError": "Talep kabul edilemedi",
+    "acceptSuccess": "✅ Talep kabul edildi",
+    "rejectError": "Talep reddedilemedi",
+    "broadcastDismissed": "Yayın yok sayıldı — süre dolana veya atanan doktor reddedene kadar iade yapılmaz",
+    "rejectedRefunded": "Talep reddedildi — tutar hasta bakiyesine iade edildi",
+    "availableNowTitle": "Anında danışma için şimdi müsait",
+    "availableNowHint": "Etkinleştirildiğinde /consult-now sayfasında görünürsünüz",
+    "statusOnline": "🟢 Müsait",
+    "statusOffline": "⚫ Müsait değil",
+    "feeLabel": "Danışma Ücreti (π)",
+    "durationLabel": "Süre (dk)",
+    "saveSettings": "Ayarları Kaydet",
+    "incomingTitle": "Gelen Talepler",
+    "incomingHint": "Ödemeden sonra kabul için {seconds} saniyeniz var",
+    "noIncoming": "Şu anda talep yok",
+    "broadcastBadge": "📡 Yayın — {spec}",
+    "generalSpecialty": "Genel",
+    "acceptBtn": "✅ Kabul Et",
+    "ignoreBtn": "Yoksay",
+    "rejectBtn": "Reddet",
+    "continueChat": "Sohbete devam et",
+    "patientRecordsBtn": "📂 Hasta Dosyası",
+    "issueRxBtn": "💊 Rapor / Reçete Yaz",
+    "rxSavedToast": "✅ Rapor ve reçete hastaya gönderildi"
+  },
+  "doctorScheduleExtra": {
+    "earningsAfterFee": "Kazancınız (%5 komisyon sonrası)",
+    "patientRecordsBtn": "📂 Hasta Dosyası",
+    "editRxBtn": "💊 Reçeteyi / Raporu Düzenle",
+    "issueRxBtn": "💊 Rapor / Reçete Yaz",
+    "rxSavedToast": "✅ Rapor ve reçete kaydedildi, hasta bilgilendirildi",
+    "withdrawEarnings": "💸 Kazancı Çek"
+  },
+  "medicalModals": {
+    "records": {
+      "title": "📂 Hasta Dosyası ve Kayıtlar",
+      "subtitleFallback": "Sizinle paylaşılan sağlık verileri ve belgeler",
+      "closeAria": "Kapat",
+      "loadError": "Hasta dosyası yüklenemedi",
+      "connectionError": "Sunucuya bağlanılamadı",
+      "ageYears": "{age} yaş",
+      "male": "Erkek",
+      "female": "Kadın",
+      "patientDataFallback": "Kayıtlı hasta bilgileri",
+      "bloodType": "🩸 Kan Grubu: {type}",
+      "allergiesLabel": "⚠️ Alerjiler:",
+      "chronicLabel": "🩺 Kronik Hastalıklar:",
+      "tabAll": "Tümü ({count})",
+      "tabRx": "Reçeteler ve Raporlar",
+      "tabLabs": "Tahliller ve Ekler",
+      "empty": "Bu bölümde paylaşılan kayıt veya dosya yok",
+      "uploadedByPatient": "Hasta tarafından yüklendi",
+      "byYou": "Sizin tarafınızdan",
+      "diagnosisLabel": "Tanı: {diagnosis}",
+      "medicationsLabel": "💊 İlaçlar ({count}):",
+      "viewRxBtn": "📄 Reçeteyi Gör / Yazdır",
+      "openFileBtn": "📎 Ekli Dosyayı Aç",
+      "types": {
+        "PRESCRIPTION": "Reçete",
+        "LAB_RESULT": "Laboratuvar Sonucu",
+        "RADIOLOGY_REPORT": "Radyoloji Raporu",
+        "DIAGNOSIS": "Tanı ve Rapor",
+        "DISCHARGE_SUMMARY": "Taburcu Özeti",
+        "VACCINATION": "Aşı",
+        "OTHER": "Tıbbi Belge"
+      }
+    },
+    "rxForm": {
+      "titleEdit": "Tıbbi Rapor ve Reçeteyi Düzenle",
+      "titleCreate": "Muayene Raporu ve Reçete Oluştur",
+      "patientLabel": "Hasta: {name}",
+      "subtitleDefault": "Eczacıya gösterilebilecek resmi reçete olarak sunulur",
+      "closeAria": "Kapat",
+      "diagnosisRequired": "Lütfen tıbbi tanıyı girin",
+      "saveError": "Reçete kaydedilemedi",
+      "connectionError": "Sunucu bağlantı hatası",
+      "diagnosisLabel": "Tıbbi Tanı *",
+      "diagnosisPlaceholder": "örn. Akut farenjit / Hipertansiyon...",
+      "reportLabel": "Muayene Raporu ve Öneriler",
+      "reportPlaceholder": "Bulguları, istenen testleri veya tedavi önerilerini yazın...",
+      "medsLabel": "Reçete Edilen İlaçlar (Eczacı için)",
+      "medsHint": "İlaçsız rapor için ilaç adını boş bırakın",
+      "addMedBtn": "+ İlaç ekle",
+      "medItemTitle": "İlaç #{index}",
+      "removeMedBtn": "Sil",
+      "medNamePlaceholder": "İlaç adı ve dozu (örn. Amoxicillin 500mg)",
+      "medDosagePlaceholder": "Doz (örn. 1 kapsül / 5 ml)",
+      "medFrequencyPlaceholder": "Sıklık (örn. 8 saatte bir)",
+      "medDurationPlaceholder": "Süre (örn. 7 gün)",
+      "medInstructionsPlaceholder": "Ek talimatlar (isteğe bağlı: yemekten sonra)",
+      "followUpLabel": "Kontrol Notu (isteğe bağlı)",
+      "followUpPlaceholder": "örn. 2 hafta sonra tahlil sonucuyla kontrol",
+      "savingBtn": "Kaydediliyor...",
+      "submitEditBtn": "Kaydet ve Hastayı Bilgilendir",
+      "submitCreateBtn": "Rapor ve Reçeteyi Gönder",
+      "cancelBtn": "İptal",
+      "defaults": {
+        "dosage": "Önerildiği gibi",
+        "frequency": "Günlük",
+        "duration": "Gerektiğinde"
+      }
+    },
+    "rxSheet": {
+      "printBtn": "🖨️ Yazdır / Eczacı için PDF",
+      "copiedBtn": "✅ Kopyalandı",
+      "copyBtn": "📋 Metni Kopyala",
+      "closeBtn": "✕ Kapat",
+      "titleWithMeds": "Reçete ve Muayene Raporu",
+      "titleReportOnly": "Tıbbi Muayene Raporu",
+      "platformSubtitle": "MRI Güvenilir Tıbbi Platform",
+      "dateLabel": "Tarih:",
+      "doctorSection": "Sorumlu Doktor",
+      "doctorFallback": "Doğrulanmış Doktor",
+      "specialtyLabel": "Uzmanlık: {value}",
+      "licenseLabel": "Lisans No: {value}",
+      "patientSection": "Hasta Bilgileri",
+      "patientFallback": "Hasta",
+      "bloodTypeLabel": "Kan Grubu: {value}",
+      "allergyWarning": "⚠️ Alerjiler: {value}",
+      "diagnosisLabel": "Tanı",
+      "reportLabel": "Rapor ve Öneriler",
+      "medsHeading": "Reçete Edilen İlaçlar",
+      "medsCount": "{count} kalem",
+      "colMed": "İlaç ve Doz",
+      "colDosage": "Doz",
+      "colFrequency": "Sıklık",
+      "colDuration": "Süre",
+      "colNotes": "Notlar",
+      "followUpLabel": "Kontrol Notu:",
+      "footerNotice": "MRI üzerinden elektronik olarak düzenlenmiştir — yalnızca reçete edilen ilaçların temini için eczacıya gösterin.",
+      "refLabel": "Referans No: {value}"
+    }
   }
 }

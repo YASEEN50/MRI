@@ -1753,5 +1753,229 @@
       "ANNOUNCEMENT": "Annonce",
       "TIP": "Conseil médical"
     }
+  },
+  "doctorHub": {
+    "titleWithName": "Centre médecin — {name}",
+    "titleDefault": "Centre médecin 🩺",
+    "subtitleDefault": "Accès rapide aux rendez-vous, vidéo, ordonnances et cabinet",
+    "scheduleBtn": "Agenda",
+    "settingsBtn": "Paramètres cabinet",
+    "statsUpcoming": "RDV à venir",
+    "statsCompleted": "Terminés",
+    "statsRating": "Note",
+    "statsPiBalance": "Solde Pi (π)",
+    "toolsHeading": "Outils et espace médecin",
+    "recentAppointments": "Rendez-vous récents",
+    "fullScheduleLink": "Agenda complet",
+    "noAppointments": "Aucun rendez-vous pour le moment.",
+    "patientFallback": "Patient",
+    "joinVideo": "Rejoindre la vidéo",
+    "manageOrRx": "Gérer / Ordonnance",
+    "previewTitle": "👑 Mode aperçu médecin du propriétaire actif",
+    "previewDesc": "Testez l'agenda, la vidéo, les dossiers patients et ordonnances en toute sécurité, puis revenez au panneau propriétaire.",
+    "previewCreateLoading": "Préparation...",
+    "previewCreateBtn": "🧪 Créer une visite test",
+    "previewExitLoading": "Retour...",
+    "previewExitBtn": "↩ Retour au panneau propriétaire",
+    "previewSampleReady": "✅ Visite vidéo test + résultat labo prêts !",
+    "previewOpenVideo": "🎥 Ouvrir la salle vidéo",
+    "previewOpenSchedule": "📅 Voir dans l’agenda",
+    "previewCreateError": "Impossible de créer la visite d'aperçu",
+    "previewExitError": "Impossible de revenir au panneau propriétaire",
+    "connectionError": "Une erreur de connexion est survenue",
+    "sections": {
+      "schedule": {
+        "title": "Agenda & ordonnances",
+        "desc": "Gérer les visites, dossiers patients et ordonnances"
+      },
+      "instantConsult": {
+        "title": "Consultation instantanée",
+        "desc": "Accepter les consultations vidéo urgentes"
+      },
+      "chat": {
+        "title": "Chat patients",
+        "desc": "Suivre les messages et émettre des ordonnances"
+      },
+      "settings": {
+        "title": "Cabinet & carte",
+        "desc": "Configurer la ville, l’adresse et le tarif"
+      },
+      "availability": {
+        "title": "Disponibilités",
+        "desc": "Définir les horaires hebdomadaires"
+      },
+      "paymentSettings": {
+        "title": "Politique de paiement Pi",
+        "desc": "Prépaiement, acompte ou paiement sur place"
+      },
+      "analytics": {
+        "title": "Analytique",
+        "desc": "Indicateurs de performance et revenus"
+      },
+      "withdrawals": {
+        "title": "Retraits Pi",
+        "desc": "Retirer les gains Pi vers le portefeuille"
+      },
+      "transactions": {
+        "title": "Transactions",
+        "desc": "Voir tous les paiements et frais"
+      },
+      "publications": {
+        "title": "Publications",
+        "desc": "Publier des articles médicaux vérifiés"
+      },
+      "referrals": {
+        "title": "Orientations",
+        "desc": "Orienter les patients vers des spécialistes"
+      },
+      "premio": {
+        "title": "Plan Premio",
+        "desc": "Améliorer la visibilité sur la carte et la recherche"
+      },
+      "personalCare": {
+        "title": "Mes soins personnels",
+        "desc": "Prendre RDV avec des confrères et consulter mes ordonnances"
+      }
+    }
+  },
+  "doctorInstantConsult": {
+    "pageTitle": "⚡ Consultation instantanée",
+    "pageSubtitle": "Recevez les demandes urgentes non critiques des patients",
+    "feeRequiredWarning": "⚠️ Définissez le tarif (π) et enregistrez avant d’activer",
+    "onlineSuccess": "Vous êtes en ligne — visible par les patients ✅",
+    "offlineSuccess": "Disponibilité désactivée",
+    "savedSuccess": "Enregistré ✅",
+    "acceptError": "Échec de l'acceptation de la demande",
+    "acceptSuccess": "✅ Demande acceptée",
+    "rejectError": "Échec du refus de la demande",
+    "broadcastDismissed": "Diffusion ignorée — aucun remboursement avant expiration ou refus du médecin désigné",
+    "rejectedRefunded": "Demande refusée — montant remboursé sur le solde patient",
+    "availableNowTitle": "Disponible maintenant en consultation instantanée",
+    "availableNowHint": "Visible sur /consult-now lorsque activé (Premio non requis)",
+    "statusOnline": "🟢 Disponible",
+    "statusOffline": "⚫ Indisponible",
+    "feeLabel": "Tarif consultation (π)",
+    "durationLabel": "Durée (min)",
+    "saveSettings": "Enregistrer les paramètres",
+    "incomingTitle": "Demandes entrantes",
+    "incomingHint": "Vous avez {seconds} secondes pour accepter après paiement",
+    "noIncoming": "Aucune demande actuellement",
+    "broadcastBadge": "📡 Diffusion — {spec}",
+    "generalSpecialty": "Généraliste",
+    "acceptBtn": "✅ Accepter",
+    "ignoreBtn": "Ignorer",
+    "rejectBtn": "Refuser",
+    "continueChat": "Continuer le chat",
+    "patientRecordsBtn": "📂 Dossier patient",
+    "issueRxBtn": "💊 Émettre rapport / ordonnance",
+    "rxSavedToast": "✅ Rapport et ordonnance émis et envoyés au patient"
+  },
+  "doctorScheduleExtra": {
+    "earningsAfterFee": "Vos gains (après 5 % de frais)",
+    "patientRecordsBtn": "📂 Dossier patient",
+    "editRxBtn": "💊 Modifier ordonnance / rapport",
+    "issueRxBtn": "💊 Émettre rapport / ordonnance",
+    "rxSavedToast": "✅ Rapport et ordonnance enregistrés, patient notifié",
+    "withdrawEarnings": "💸 Retirer les gains"
+  },
+  "medicalModals": {
+    "records": {
+      "title": "📂 Dossier et historique du patient",
+      "subtitleFallback": "Données de santé et documents partagés avec vous",
+      "closeAria": "Fermer",
+      "loadError": "Impossible de charger le dossier du patient",
+      "connectionError": "Impossible de joindre le serveur",
+      "ageYears": "{age} ans",
+      "male": "Homme",
+      "female": "Femme",
+      "patientDataFallback": "Informations du patient",
+      "bloodType": "🩸 Groupe sanguin : {type}",
+      "allergiesLabel": "⚠️ Allergies :",
+      "chronicLabel": "🩺 Maladies chroniques :",
+      "tabAll": "Tout ({count})",
+      "tabRx": "Ordonnances & rapports",
+      "tabLabs": "Analyses & pièces jointes",
+      "empty": "Aucun dossier partagé ou fichier dans cette section",
+      "uploadedByPatient": "Ajouté par le patient",
+      "byYou": "Par vous",
+      "diagnosisLabel": "Diagnostic : {diagnosis}",
+      "medicationsLabel": "💊 Médicaments ({count}) :",
+      "viewRxBtn": "📄 Voir / Imprimer ordonnance",
+      "openFileBtn": "📎 Ouvrir le fichier joint",
+      "types": {
+        "PRESCRIPTION": "Ordonnance",
+        "LAB_RESULT": "Analyse médicale",
+        "RADIOLOGY_REPORT": "Rapport radiologie",
+        "DIAGNOSIS": "Diagnostic & rapport",
+        "DISCHARGE_SUMMARY": "Compte rendu sortie",
+        "VACCINATION": "Vaccination",
+        "OTHER": "Document médical"
+      }
+    },
+    "rxForm": {
+      "titleEdit": "Modifier le rapport et l’ordonnance",
+      "titleCreate": "Émettre un rapport et une ordonnance",
+      "patientLabel": "Patient : {name}",
+      "subtitleDefault": "Affichée au patient comme ordonnance officielle pour le pharmacien",
+      "closeAria": "Fermer",
+      "diagnosisRequired": "Veuillez saisir le diagnostic médical",
+      "saveError": "Impossible d'enregistrer l'ordonnance",
+      "connectionError": "Erreur de connexion au serveur",
+      "diagnosisLabel": "Diagnostic médical *",
+      "diagnosisPlaceholder": "ex. Angine aiguë / Hypertension...",
+      "reportLabel": "Compte rendu et recommandations",
+      "reportPlaceholder": "Résumez l’examen, les analyses demandées ou les conseils...",
+      "medsLabel": "Médicaments prescrits (pharmacien)",
+      "medsHint": "Laissez vide si le rapport ne contient pas de médicaments",
+      "addMedBtn": "+ Ajouter un médicament",
+      "medItemTitle": "Médicament #{index}",
+      "removeMedBtn": "Supprimer",
+      "medNamePlaceholder": "Nom et dosage (ex. Amoxicilline 500mg)",
+      "medDosagePlaceholder": "Posologie (ex. 1 gélule / 5 ml)",
+      "medFrequencyPlaceholder": "Fréquence (ex. toutes les 8 h)",
+      "medDurationPlaceholder": "Durée (ex. 7 jours)",
+      "medInstructionsPlaceholder": "Instructions (optionnel : après repas)",
+      "followUpLabel": "Note de suivi (optionnel)",
+      "followUpPlaceholder": "ex. Revoir dans 2 semaines avec les analyses",
+      "savingBtn": "Enregistrement...",
+      "submitEditBtn": "Enregistrer et notifier le patient",
+      "submitCreateBtn": "Émettre pour le patient",
+      "cancelBtn": "Annuler",
+      "defaults": {
+        "dosage": "Selon prescription",
+        "frequency": "Quotidien",
+        "duration": "Selon besoin"
+      }
+    },
+    "rxSheet": {
+      "printBtn": "🖨️ Imprimer / PDF pour pharmacien",
+      "copiedBtn": "✅ Copié",
+      "copyBtn": "📋 Copier le texte",
+      "closeBtn": "✕ Fermer",
+      "titleWithMeds": "Ordonnance & compte rendu",
+      "titleReportOnly": "Compte rendu médical",
+      "platformSubtitle": "Plateforme médicale fiable MRI",
+      "dateLabel": "Date :",
+      "doctorSection": "Médecin traitant",
+      "doctorFallback": "Médecin vérifié",
+      "specialtyLabel": "Spécialité : {value}",
+      "licenseLabel": "N° licence : {value}",
+      "patientSection": "Informations patient",
+      "patientFallback": "Patient",
+      "bloodTypeLabel": "Groupe sanguin : {value}",
+      "allergyWarning": "⚠️ Allergies : {value}",
+      "diagnosisLabel": "Diagnostic",
+      "reportLabel": "Compte rendu et recommandations",
+      "medsHeading": "Médicaments prescrits",
+      "medsCount": "{count} lignes",
+      "colMed": "Médicament et dosage",
+      "colDosage": "Posologie",
+      "colFrequency": "Fréquence",
+      "colDuration": "Durée",
+      "colNotes": "Notes",
+      "followUpLabel": "Note de suivi :",
+      "footerNotice": "Ordonnance émise électroniquement via MRI — à présenter au pharmacien uniquement pour les médicaments prescrits.",
+      "refLabel": "Référence : {value}"
+    }
   }
 }

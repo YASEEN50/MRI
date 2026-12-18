@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import type { PrescriptionMedication } from '@/lib/medical-records/prescription'
 
 interface Props {
@@ -30,6 +32,8 @@ export default function PrescriptionReportModal({
   instantConsultId,
   chatRoomId,
 }: Props) {
+  const t = useTranslations('medicalModals.rxForm')
+  const { dir } = useAppLocale()
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -105,16 +109,16 @@ export default function PrescriptionReportModal({
     e.preventDefault()
     setError('')
     if (diagnosis.trim().length < 2) {
-      setError('يرجى كتابة التشخيص الطبي')
+      setError(t('diagnosisRequired'))
       return
     }
 
     const filledMeds = medications
       .map((m) => ({
         name: m.name.trim(),
-        dosage: m.dosage.trim() || 'حسب الإرشاد',
-        frequency: m.frequency.trim() || 'يومياً',
-        duration: m.duration.trim() || 'حسب الحاجة',
+        dosage: m.dosage.trim() || t('defaults.dosage'),
+        frequency: m.frequency.trim() || t('defaults.frequency'),
+        duration: m.duration.trim() || t('defaults.duration'),
         instructions: m.instructions?.trim() || undefined,
       }))
       .filter((m) => m.name.length > 0)
@@ -136,13 +140,13 @@ export default function PrescriptionReportModal({
       })
       const data = await res.json()
       if (!res.ok || !data?.success || data?.data?.error) {
-        setError(data?.error?.message ?? data?.data?.message ?? data?.message ?? 'تعذر حفظ الوصفة')
+        setError(data?.error?.message ?? data?.data?.message ?? data?.message ?? t('saveError'))
         return
       }
       onSaved?.(data.data.id)
       onClose()
     } catch {
-      setError('خطأ في الاتصال بالخادم')
+      setError(t('connectionError'))
     } finally {
       setSaving(false)
     }
@@ -150,14 +154,17 @@ export default function PrescriptionReportModal({
 
   return (
     <div className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-slate-900 border border-white/10 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div
+        dir={dir}
+        className="bg-slate-900 border border-white/10 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl"
+      >
         <div className="sticky top-0 z-10 bg-slate-900/95 backdrop-blur border-b border-white/10 px-5 py-4 flex items-center justify-between gap-3">
           <div>
             <h3 className="text-white font-bold text-base">
-              💊 {existingRxNumber ? 'تعديل التقرير والوصفة الطبية' : 'إصدار تقرير معاينة ووصفة طبية'}
+              💊 {existingRxNumber ? t('titleEdit') : t('titleCreate')}
             </h3>
             <p className="text-slate-400 text-xs mt-0.5">
-              {patientLabel ? `المريض: ${patientLabel}` : 'تظهر للمريض كروشتة رسمية قابلة للعرض للصيدلاني'}
+              {patientLabel ? t('patientLabel', { name: patientLabel }) : t('subtitleDefault')}
               {existingRxNumber ? ` · ${existingRxNumber}` : ''}
             </p>
           </div>
@@ -165,7 +172,7 @@ export default function PrescriptionReportModal({
             type="button"
             onClick={onClose}
             className="text-slate-400 hover:text-white px-2 py-1 text-lg"
-            aria-label="إغلاق"
+            aria-label={t('closeAria')}
           >
             ✕
           </button>
@@ -173,25 +180,25 @@ export default function PrescriptionReportModal({
 
         {loading ? (
           <div className="py-16 flex justify-center">
-            <div className="animate-spin w-7 h-7 border-2 border-emerald-500 border-t-transparent rounded-full" />
+            <div className="animate-spin w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full" />
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-5 space-y-5">
             {error && (
-              <div className="px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-sm">
+              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
                 {error}
               </div>
             )}
 
             <div>
               <label className="block text-slate-300 text-sm font-medium mb-1.5">
-                التشخيص الطبي *
+                {t('diagnosisLabel')}
               </label>
               <input
                 type="text"
                 value={diagnosis}
                 onChange={(e) => setDiagnosis(e.target.value)}
-                placeholder="مثال: التهاب الحلق الحاد / ارتفاع ضغط الدم..."
+                placeholder={t('diagnosisPlaceholder')}
                 required
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/50"
               />
@@ -199,13 +206,13 @@ export default function PrescriptionReportModal({
 
             <div>
               <label className="block text-slate-300 text-sm font-medium mb-1.5">
-                تقرير المعاينة والتوصيات الطبية
+                {t('reportLabel')}
               </label>
               <textarea
                 value={report}
                 onChange={(e) => setReport(e.target.value)}
                 rows={3}
-                placeholder="اكتب خلاصة المعاينة، الفحوصات المطلوبة، أو النصائح العلاجية للمريض..."
+                placeholder={t('reportPlaceholder')}
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/50 resize-none"
               />
             </div>
@@ -214,10 +221,10 @@ export default function PrescriptionReportModal({
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <label className="text-slate-200 text-sm font-medium">
-                    الأدوية الموصوفة (تُعرض للصيدلاني)
+                    {t('medsLabel')}
                   </label>
                   <p className="text-slate-500 text-xs">
-                    اترك اسم الدواء فارغاً إذا كان تقريراً طبياً بدون أدوية
+                    {t('medsHint')}
                   </p>
                 </div>
                 <button
@@ -225,7 +232,7 @@ export default function PrescriptionReportModal({
                   onClick={addMedRow}
                   className="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-medium hover:bg-emerald-500/25"
                 >
-                  + إضافة دواء
+                  {t('addMedBtn')}
                 </button>
               </div>
 
@@ -237,7 +244,7 @@ export default function PrescriptionReportModal({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-medium text-emerald-400">
-                        دواء #{idx + 1}
+                        {t('medItemTitle', { index: idx + 1 })}
                       </span>
                       {medications.length > 1 && (
                         <button
@@ -245,7 +252,7 @@ export default function PrescriptionReportModal({
                           onClick={() => removeMedRow(idx)}
                           className="text-xs text-red-400 hover:text-red-300"
                         >
-                          حذف
+                          {t('removeMedBtn')}
                         </button>
                       )}
                     </div>
@@ -255,28 +262,28 @@ export default function PrescriptionReportModal({
                         type="text"
                         value={med.name}
                         onChange={(e) => updateMed(idx, 'name', e.target.value)}
-                        placeholder="اسم الدواء والتركيز (مثال: Amoxicillin 500mg)"
+                        placeholder={t('medNamePlaceholder')}
                         className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500/50"
                       />
                       <input
                         type="text"
                         value={med.dosage}
                         onChange={(e) => updateMed(idx, 'dosage', e.target.value)}
-                        placeholder="الجرعة (مثال: كبسولة واحدة / 5 مل)"
+                        placeholder={t('medDosagePlaceholder')}
                         className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500/50"
                       />
                       <input
                         type="text"
                         value={med.frequency}
                         onChange={(e) => updateMed(idx, 'frequency', e.target.value)}
-                        placeholder="التكرار (مثال: كل 8 ساعات)"
+                        placeholder={t('medFrequencyPlaceholder')}
                         className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500/50"
                       />
                       <input
                         type="text"
                         value={med.duration}
                         onChange={(e) => updateMed(idx, 'duration', e.target.value)}
-                        placeholder="المدة (مثال: 7 أيام)"
+                        placeholder={t('medDurationPlaceholder')}
                         className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500/50"
                       />
                     </div>
@@ -284,7 +291,7 @@ export default function PrescriptionReportModal({
                       type="text"
                       value={med.instructions ?? ''}
                       onChange={(e) => updateMed(idx, 'instructions', e.target.value)}
-                      placeholder="تعليمات إضافية للصيدلاني/المريض (اختياري: بعد الأكل)"
+                      placeholder={t('medInstructionsPlaceholder')}
                       className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500/50"
                     />
                   </div>
@@ -294,13 +301,13 @@ export default function PrescriptionReportModal({
 
             <div>
               <label className="block text-slate-300 text-sm font-medium mb-1.5">
-                ملاحظة المراجعة (اختياري)
+                {t('followUpLabel')}
               </label>
               <input
                 type="text"
                 value={followUpNote}
                 onChange={(e) => setFollowUpNote(e.target.value)}
-                placeholder="مثال: مراجعة بعد أسبوعين مع نتيجة التحليل"
+                placeholder={t('followUpPlaceholder')}
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/50"
               />
             </div>
@@ -312,17 +319,17 @@ export default function PrescriptionReportModal({
                 className="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 disabled:opacity-50 text-white font-semibold text-sm transition-all"
               >
                 {saving
-                  ? 'جاري الحفظ والإرسال...'
+                  ? t('savingBtn')
                   : existingRxNumber
-                    ? 'حفظ التحديث وإشعار المريض'
-                    : 'إصدار التقرير والوصفة للمريض'}
+                    ? t('submitEditBtn')
+                    : t('submitCreateBtn')}
               </button>
               <button
                 type="button"
                 onClick={onClose}
                 className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-sm"
               >
-                إلغاء
+                {t('cancelBtn')}
               </button>
             </div>
           </form>

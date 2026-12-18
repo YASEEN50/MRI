@@ -1753,5 +1753,229 @@
       "ANNOUNCEMENT": "إعلان",
       "TIP": "نصيحة طبية"
     }
+  },
+  "doctorHub": {
+    "titleWithName": "مركز إدارة الطبيب — {name}",
+    "titleDefault": "مركز إدارة الطبيب 🩺",
+    "subtitleDefault": "الوصول السريع للمواعيد، الفيديو، الوصفات، وإعدادات العيادة",
+    "scheduleBtn": "جدول المواعيد",
+    "settingsBtn": "إعدادات العيادة",
+    "statsUpcoming": "مواعيد قادمة",
+    "statsCompleted": "استشارات مكتملة",
+    "statsRating": "متوسط التقييم",
+    "statsPiBalance": "رصيدك المتاح (π)",
+    "toolsHeading": "أقسام وأدوات الطبيب",
+    "recentAppointments": "أحدث المواعيد",
+    "fullScheduleLink": "عرض الجدول الكامل",
+    "noAppointments": "لا توجد مواعيد حالياً.",
+    "patientFallback": "مريض",
+    "joinVideo": "دخول الفيديو",
+    "manageOrRx": "إدارة / وصفة",
+    "previewTitle": "👑 أنت تتصفح المنصة الآن بوضع معاينة الطبيب (خاص بالمالك)",
+    "previewDesc": "يمكنك تجربة جدول الطبيب، غرفة الفيديو، فحص ملف المريض، وإصدار الوصفة الطبية والعودة للوحة المالك في أي لحظة.",
+    "previewCreateLoading": "جاري التجهيز...",
+    "previewCreateBtn": "🧪 إنشاء موعد وملف مريض تجريبي",
+    "previewExitLoading": "جاري العودة...",
+    "previewExitBtn": "↩ العودة إلى لوحة المالك",
+    "previewSampleReady": "✅ تم تجهيز موعد فيديو تجريبي + تحليل مخبري للمريض!",
+    "previewOpenVideo": "🎥 فتح غرفة الفيديو والفحص الآن",
+    "previewOpenSchedule": "📅 عرض في جدول المواعيد",
+    "previewCreateError": "تعذر إنشاء موعد المعاينة",
+    "previewExitError": "تعذر العودة إلى لوحة المالك",
+    "connectionError": "حدث خطأ في الاتصال",
+    "sections": {
+      "schedule": {
+        "title": "جدول المواعيد والوصفات",
+        "desc": "تأكيد المواعيد، فتح ملف المريض وإصدار الوصفات"
+      },
+      "instantConsult": {
+        "title": "الاستشارات الفورية",
+        "desc": "استقبال طلبات الفيديو الفورية بالـ Pi"
+      },
+      "chat": {
+        "title": "محادثات المرضى",
+        "desc": "متابعة الرسائل وإصدار التقارير من الدردشة"
+      },
+      "settings": {
+        "title": "إعدادات العيادة والموقع",
+        "desc": "تحديد المدينة على الخريطة وعنوان الوصفة والرسوم"
+      },
+      "availability": {
+        "title": "ساعات التوفر",
+        "desc": "ضبط أيام وأوقات العمل الأسبوعية"
+      },
+      "paymentSettings": {
+        "title": "سياسة الدفع بالـ Pi",
+        "desc": "الدفع المسبق أو الإيداع أو عند الزيارة"
+      },
+      "analytics": {
+        "title": "التحليلات والأداء",
+        "desc": "إحصائيات المواعيد والتقييمات والأرباح"
+      },
+      "withdrawals": {
+        "title": "سحب مستحقات Pi",
+        "desc": "طلب تحويل الأرباح إلى محفظة Pi"
+      },
+      "transactions": {
+        "title": "السجل المالي",
+        "desc": "متابعة جميع الدفعات والعمولات"
+      },
+      "publications": {
+        "title": "المنشورات الطبية",
+        "desc": "نشر مقالات وتوعية طبية للمرضى"
+      },
+      "referrals": {
+        "title": "التحويلات الطبية",
+        "desc": "إحالة المرضى بين الأطباء المتخصصين"
+      },
+      "premio": {
+        "title": "اشتراك بريميو",
+        "desc": "تفعيل ظهور ملفك في البحث والخريطة"
+      },
+      "personalCare": {
+        "title": "رعايتي الشخصية (كمريض)",
+        "desc": "حجز مواعيدك لدى زملائك الأطباء وسجلك الطبي"
+      }
+    }
+  },
+  "doctorInstantConsult": {
+    "pageTitle": "⚡ الاستشارة الفورية",
+    "pageSubtitle": "استقبل طلبات المرضى العاجلة غير الطارئة",
+    "feeRequiredWarning": "⚠️ حدّد رسوم الاستشارة (π) ثم احفظ قبل التفعيل",
+    "onlineSuccess": "أنت متاح الآن — سيظهر اسمك للمرضى ✅",
+    "offlineSuccess": "تم إيقاف التوفر",
+    "savedSuccess": "تم الحفظ ✅",
+    "acceptError": "فشل قبول الطلب",
+    "acceptSuccess": "✅ تم قبول الطلب",
+    "rejectError": "فشل رفض الطلب",
+    "broadcastDismissed": "تم تجاهل طلب البث — لا يُسترد للمريض حتى ينتهي الطلب أو يرفض الطبيب المعيّن",
+    "rejectedRefunded": "تم رفض الطلب — أُرجِع المبلغ لرصيد المريض في المنصة",
+    "availableNowTitle": "متاح الآن للاستشارة الفورية",
+    "availableNowHint": "عند التفعيل يظهر اسمك في /consult-now (لا يشترط البريميو)",
+    "statusOnline": "🟢 متاح",
+    "statusOffline": "⚫ غير متاح",
+    "feeLabel": "رسوم الاستشارة (π)",
+    "durationLabel": "مدة الجلسة (دقيقة)",
+    "saveSettings": "حفظ الإعدادات",
+    "incomingTitle": "طلبات واردة",
+    "incomingHint": "لديك {seconds} ثانية للقبول بعد دفع المريض",
+    "noIncoming": "لا توجد طلبات حالياً",
+    "broadcastBadge": "📡 بث — {spec}",
+    "generalSpecialty": "تخصص عام",
+    "acceptBtn": "✅ قبول",
+    "ignoreBtn": "تجاهل",
+    "rejectBtn": "رفض",
+    "continueChat": "متابعة المحادثة",
+    "patientRecordsBtn": "📂 ملف المريض",
+    "issueRxBtn": "💊 إصدار تقرير / وصفة طبية",
+    "rxSavedToast": "✅ تم إصدار التقرير والوصفة وإرسالها للمريض"
+  },
+  "doctorScheduleExtra": {
+    "earningsAfterFee": "مستحقاتك (بعد عمولة 5%)",
+    "patientRecordsBtn": "📂 ملف المريض",
+    "editRxBtn": "💊 تعديل الوصفة / التقرير",
+    "issueRxBtn": "💊 إصدار تقرير / وصفة",
+    "rxSavedToast": "✅ تم حفظ التقرير والوصفة وإرسال إشعار للمريض",
+    "withdrawEarnings": "💸 سحب المستحقات"
+  },
+  "medicalModals": {
+    "records": {
+      "title": "📂 ملف وسجلات المريض",
+      "subtitleFallback": "البيانات الصحية والسجلات المشاركة معك",
+      "closeAria": "إغلاق",
+      "loadError": "تعذر تحميل ملف المريض",
+      "connectionError": "تعذر الاتصال بالخادم",
+      "ageYears": "{age} سنة",
+      "male": "ذكر",
+      "female": "أنثى",
+      "patientDataFallback": "بيانات المريض المسجلة",
+      "bloodType": "🩸 فصيلة الدم: {type}",
+      "allergiesLabel": "⚠️ الحساسية المسجلة:",
+      "chronicLabel": "🩺 الأمراض المزمنة:",
+      "tabAll": "الكل ({count})",
+      "tabRx": "الوصفات والتقارير",
+      "tabLabs": "التحاليل والمرفقات",
+      "empty": "لا توجد سجلات طبية مشاركة أو تحاليل مرفوعة في هذا القسم",
+      "uploadedByPatient": "مرفوع من المريض",
+      "byYou": "بواسطتك",
+      "diagnosisLabel": "التشخيص: {diagnosis}",
+      "medicationsLabel": "💊 الأدوية ({count}):",
+      "viewRxBtn": "📄 عرض الروشتة / الطباعة",
+      "openFileBtn": "📎 فتح الملف / التحليل المرفق",
+      "types": {
+        "PRESCRIPTION": "وصفة طبية",
+        "LAB_RESULT": "تحليل مخبري",
+        "RADIOLOGY_REPORT": "تقرير أشعة",
+        "DIAGNOSIS": "تشخيص وتقرير",
+        "DISCHARGE_SUMMARY": "ملخص خروج",
+        "VACCINATION": "تطعيم",
+        "OTHER": "مستند طبي"
+      }
+    },
+    "rxForm": {
+      "titleEdit": "تعديل التقرير والوصفة الطبية",
+      "titleCreate": "إصدار تقرير معاينة ووصفة طبية",
+      "patientLabel": "المريض: {name}",
+      "subtitleDefault": "تظهر للمريض كروشتة رسمية قابلة للعرض للصيدلاني",
+      "closeAria": "إغلاق",
+      "diagnosisRequired": "يرجى كتابة التشخيص الطبي",
+      "saveError": "تعذر حفظ الوصفة",
+      "connectionError": "خطأ في الاتصال بالخادم",
+      "diagnosisLabel": "التشخيص الطبي *",
+      "diagnosisPlaceholder": "مثال: التهاب الحلق الحاد / ارتفاع ضغط الدم...",
+      "reportLabel": "تقرير المعاينة والتوصيات الطبية",
+      "reportPlaceholder": "اكتب خلاصة المعاينة، الفحوصات المطلوبة، أو النصائح العلاجية للمريض...",
+      "medsLabel": "الأدوية الموصوفة (تُعرض للصيدلاني)",
+      "medsHint": "اترك اسم الدواء فارغاً إذا كان تقريراً طبياً بدون أدوية",
+      "addMedBtn": "+ إضافة دواء",
+      "medItemTitle": "دواء #{index}",
+      "removeMedBtn": "حذف",
+      "medNamePlaceholder": "اسم الدواء والتركيز (مثال: Amoxicillin 500mg)",
+      "medDosagePlaceholder": "الجرعة (مثال: كبسولة واحدة / 5 مل)",
+      "medFrequencyPlaceholder": "التكرار (مثال: كل 8 ساعات)",
+      "medDurationPlaceholder": "المدة (مثال: 7 أيام)",
+      "medInstructionsPlaceholder": "تعليمات إضافية للصيدلاني/المريض (اختياري: بعد الأكل)",
+      "followUpLabel": "ملاحظة المراجعة (اختياري)",
+      "followUpPlaceholder": "مثال: مراجعة بعد أسبوعين مع نتيجة التحليل",
+      "savingBtn": "جاري الحفظ والإرسال...",
+      "submitEditBtn": "حفظ التحديث وإشعار المريض",
+      "submitCreateBtn": "إصدار التقرير والوصفة للمريض",
+      "cancelBtn": "إلغاء",
+      "defaults": {
+        "dosage": "حسب الإرشاد",
+        "frequency": "يومياً",
+        "duration": "حسب الحاجة"
+      }
+    },
+    "rxSheet": {
+      "printBtn": "🖨️ طباعة / حفظ PDF للصيدلاني",
+      "copiedBtn": "✅ تم النسخ",
+      "copyBtn": "📋 نسخ النص",
+      "closeBtn": "✕ إغلاق",
+      "titleWithMeds": "وصفة طبية وتقرير معاينة",
+      "titleReportOnly": "تقرير معاينة طبية",
+      "platformSubtitle": "منصة MRI الطبية الموثوقة",
+      "dateLabel": "التاريخ:",
+      "doctorSection": "الطبيب المعالج",
+      "doctorFallback": "طبيب معتمد",
+      "specialtyLabel": "التخصص: {value}",
+      "licenseLabel": "رقم الترخيص: {value}",
+      "patientSection": "بيانات المريض",
+      "patientFallback": "المريض",
+      "bloodTypeLabel": "فصيلة الدم: {value}",
+      "allergyWarning": "⚠️ حساسية دوائية/غذائية: {value}",
+      "diagnosisLabel": "التشخيص",
+      "reportLabel": "تقرير المعاينة والتوصيات",
+      "medsHeading": "الأدوية الموصوفة للصرف من الصيدلية",
+      "medsCount": "{count} أصناف",
+      "colMed": "الدواء والتركيز",
+      "colDosage": "الجرعة",
+      "colFrequency": "التكرار",
+      "colDuration": "المدة",
+      "colNotes": "ملاحظات",
+      "followUpLabel": "ملاحظة المتابعة:",
+      "footerNotice": "تم إصدار هذه الوصفة إلكترونياً عبر منصة MRI — تُعرض للصيدلاني لصرف الأدوية الموصوفة فقط.",
+      "refLabel": "رقم المرجع: {value}"
+    }
   }
 }

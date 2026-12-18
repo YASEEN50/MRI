@@ -1753,5 +1753,229 @@
       "ANNOUNCEMENT": "Объявление",
       "TIP": "Медицинский совет"
     }
+  },
+  "doctorHub": {
+    "titleWithName": "Кабинет врача — {name}",
+    "titleDefault": "Кабинет врача 🩺",
+    "subtitleDefault": "Быстрый доступ к записям, видео, рецептам и настройкам клиники",
+    "scheduleBtn": "Расписание",
+    "settingsBtn": "Настройки клиники",
+    "statsUpcoming": "Ближайшие визиты",
+    "statsCompleted": "Завершённые",
+    "statsRating": "Рейтинг",
+    "statsPiBalance": "Баланс Pi (π)",
+    "toolsHeading": "Инструменты врача",
+    "recentAppointments": "Последние записи",
+    "fullScheduleLink": "Полное расписание",
+    "noAppointments": "Записей пока нет.",
+    "patientFallback": "Пациент",
+    "joinVideo": "Войти в видео",
+    "manageOrRx": "Управление / Рецепт",
+    "previewTitle": "👑 Активен режим предпросмотра врача (владелец)",
+    "previewDesc": "Безопасно проверьте расписание, видеокомнату, карты пациентов и рецепты, затем вернитесь в панель владельца.",
+    "previewCreateLoading": "Подготовка...",
+    "previewCreateBtn": "🧪 Создать тестовый визит",
+    "previewExitLoading": "Возврат...",
+    "previewExitBtn": "↩ В панель владельца",
+    "previewSampleReady": "✅ Тестовый видеовизит и анализ готовы!",
+    "previewOpenVideo": "🎥 Открыть видеокомнату",
+    "previewOpenSchedule": "📅 Открыть в расписании",
+    "previewCreateError": "Не удалось создать тестовый визит",
+    "previewExitError": "Не удалось вернуться в панель владельца",
+    "connectionError": "Ошибка подключения",
+    "sections": {
+      "schedule": {
+        "title": "Расписание и рецепты",
+        "desc": "Визиты, карты пациентов и рецепты"
+      },
+      "instantConsult": {
+        "title": "Мгновенная консультация",
+        "desc": "Приём срочных видеоконсультаций"
+      },
+      "chat": {
+        "title": "Чат с пациентами",
+        "desc": "Сообщения и выдача рецептов"
+      },
+      "settings": {
+        "title": "Клиника и карта",
+        "desc": "Город, адрес клиники и стоимость"
+      },
+      "availability": {
+        "title": "Часы работы",
+        "desc": "Настройка еженедельного графика"
+      },
+      "paymentSettings": {
+        "title": "Политика оплаты Pi",
+        "desc": "Предоплата, депозит или оплата на приёме"
+      },
+      "analytics": {
+        "title": "Аналитика",
+        "desc": "Показатели работы и доходов"
+      },
+      "withdrawals": {
+        "title": "Вывод Pi",
+        "desc": "Вывод заработанных Pi на кошелёк"
+      },
+      "transactions": {
+        "title": "Транзакции",
+        "desc": "Все платежи и комиссии"
+      },
+      "publications": {
+        "title": "Публикации",
+        "desc": "Публикация проверенных медицинских статей"
+      },
+      "referrals": {
+        "title": "Направления",
+        "desc": "Направление пациентов к специалистам"
+      },
+      "premio": {
+        "title": "План Premio",
+        "desc": "Продвижение профиля на карте и в поиске"
+      },
+      "personalCare": {
+        "title": "Моё здоровье",
+        "desc": "Запись к коллегам и личные рецепты"
+      }
+    }
+  },
+  "doctorInstantConsult": {
+    "pageTitle": "⚡ Мгновенная консультация",
+    "pageSubtitle": "Принимайте срочные некритические запросы пациентов",
+    "feeRequiredWarning": "⚠️ Укажите стоимость (π) и сохраните перед выходом в онлайн",
+    "onlineSuccess": "Вы онлайн — пациенты видят вас ✅",
+    "offlineSuccess": "Доступность отключена",
+    "savedSuccess": "Сохранено ✅",
+    "acceptError": "Не удалось принять запрос",
+    "acceptSuccess": "✅ Запрос принят",
+    "rejectError": "Не удалось отклонить запрос",
+    "broadcastDismissed": "Рассылка скрыта — возврат не выполняется до истечения срока или отказа врача",
+    "rejectedRefunded": "Запрос отклонён — сумма возвращена на баланс пациента",
+    "availableNowTitle": "Доступен для мгновенной консультации",
+    "availableNowHint": "При включении вы видны на /consult-now (Premio не требуется)",
+    "statusOnline": "🟢 Доступен",
+    "statusOffline": "⚫ Недоступен",
+    "feeLabel": "Стоимость (π)",
+    "durationLabel": "Длительность (мин)",
+    "saveSettings": "Сохранить настройки",
+    "incomingTitle": "Входящие запросы",
+    "incomingHint": "У вас есть {seconds} сек. для принятия после оплаты",
+    "noIncoming": "Сейчас запросов нет",
+    "broadcastBadge": "📡 Рассылка — {spec}",
+    "generalSpecialty": "Общая практика",
+    "acceptBtn": "✅ Принять",
+    "ignoreBtn": "Скрыть",
+    "rejectBtn": "Отклонить",
+    "continueChat": "Перейти в чат",
+    "patientRecordsBtn": "📂 Карта пациента",
+    "issueRxBtn": "💊 Выдать отчёт / рецепт",
+    "rxSavedToast": "✅ Отчёт и рецепт отправлены пациенту"
+  },
+  "doctorScheduleExtra": {
+    "earningsAfterFee": "Ваш доход (после комиссии 5%)",
+    "patientRecordsBtn": "📂 Карта пациента",
+    "editRxBtn": "💊 Изменить рецепт / отчёт",
+    "issueRxBtn": "💊 Выдать отчёт / рецепт",
+    "rxSavedToast": "✅ Отчёт и рецепт сохранены, пациент уведомлён",
+    "withdrawEarnings": "💸 Вывести доход"
+  },
+  "medicalModals": {
+    "records": {
+      "title": "📂 Карта и записи пациента",
+      "subtitleFallback": "Данные о здоровье и документы, открытые вам",
+      "closeAria": "Закрыть",
+      "loadError": "Не удалось загрузить карту пациента",
+      "connectionError": "Не удалось подключиться к серверу",
+      "ageYears": "{age} лет",
+      "male": "Мужской",
+      "female": "Женский",
+      "patientDataFallback": "Зарегистрированные данные пациента",
+      "bloodType": "🩸 Группа крови: {type}",
+      "allergiesLabel": "⚠️ Аллергии:",
+      "chronicLabel": "🩺 Хронические заболевания:",
+      "tabAll": "Все ({count})",
+      "tabRx": "Рецепты и отчёты",
+      "tabLabs": "Анализы и файлы",
+      "empty": "В этом разделе нет доступных записей",
+      "uploadedByPatient": "Загружено пациентом",
+      "byYou": "Вами",
+      "diagnosisLabel": "Диагноз: {diagnosis}",
+      "medicationsLabel": "💊 Препараты ({count}):",
+      "viewRxBtn": "📄 Открыть / Печать рецепта",
+      "openFileBtn": "📎 Открыть вложение",
+      "types": {
+        "PRESCRIPTION": "Рецепт",
+        "LAB_RESULT": "Анализ",
+        "RADIOLOGY_REPORT": "Снимок / заключение",
+        "DIAGNOSIS": "Диагноз и отчёт",
+        "DISCHARGE_SUMMARY": "Выписка",
+        "VACCINATION": "Вакцинация",
+        "OTHER": "Медицинский документ"
+      }
+    },
+    "rxForm": {
+      "titleEdit": "Редактировать отчёт и рецепт",
+      "titleCreate": "Выдать заключение и рецепт",
+      "patientLabel": "Пациент: {name}",
+      "subtitleDefault": "Отображается пациенту как официальный рецепт для аптеки",
+      "closeAria": "Закрыть",
+      "diagnosisRequired": "Введите медицинский диагноз",
+      "saveError": "Не удалось сохранить рецепт",
+      "connectionError": "Ошибка соединения с сервером",
+      "diagnosisLabel": "Медицинский диагноз *",
+      "diagnosisPlaceholder": "например: острый фарингит / гипертония...",
+      "reportLabel": "Заключение и рекомендации",
+      "reportPlaceholder": "Опишите осмотр, анализы и рекомендации...",
+      "medsLabel": "Назначенные препараты (для аптеки)",
+      "medsHint": "Оставьте название пустым для отчёта без лекарств",
+      "addMedBtn": "+ Добавить препарат",
+      "medItemTitle": "Препарат #{index}",
+      "removeMedBtn": "Удалить",
+      "medNamePlaceholder": "Название и доза (напр. Amoxicillin 500mg)",
+      "medDosagePlaceholder": "Дозировка (напр. 1 капсула / 5 мл)",
+      "medFrequencyPlaceholder": "Частота (напр. каждые 8 ч)",
+      "medDurationPlaceholder": "Длительность (напр. 7 дней)",
+      "medInstructionsPlaceholder": "Инструкции (необязательно: после еды)",
+      "followUpLabel": "Заметка о контрольном визите (необязательно)",
+      "followUpPlaceholder": "напр. повторный приём через 2 недели",
+      "savingBtn": "Сохранение...",
+      "submitEditBtn": "Сохранить и уведомить пациента",
+      "submitCreateBtn": "Выдать отчёт и рецепт",
+      "cancelBtn": "Отмена",
+      "defaults": {
+        "dosage": "По назначению",
+        "frequency": "Ежедневно",
+        "duration": "По необходимости"
+      }
+    },
+    "rxSheet": {
+      "printBtn": "🖨️ Печать / PDF для аптеки",
+      "copiedBtn": "✅ Скопировано",
+      "copyBtn": "📋 Копировать текст",
+      "closeBtn": "✕ Закрыть",
+      "titleWithMeds": "Рецепт и медицинское заключение",
+      "titleReportOnly": "Медицинское заключение",
+      "platformSubtitle": "Надёжная медицинская платформа MRI",
+      "dateLabel": "Дата:",
+      "doctorSection": "Лечащий врач",
+      "doctorFallback": "Подтверждённый врач",
+      "specialtyLabel": "Специальность: {value}",
+      "licenseLabel": "№ лицензии: {value}",
+      "patientSection": "Данные пациента",
+      "patientFallback": "Пациент",
+      "bloodTypeLabel": "Группа крови: {value}",
+      "allergyWarning": "⚠️ Аллергии: {value}",
+      "diagnosisLabel": "Диагноз",
+      "reportLabel": "Заключение и рекомендации",
+      "medsHeading": "Назначенные препараты",
+      "medsCount": "{count} поз.",
+      "colMed": "Препарат и дозировка",
+      "colDosage": "Доза",
+      "colFrequency": "Частота",
+      "colDuration": "Срок",
+      "colNotes": "Примечания",
+      "followUpLabel": "Контроль:",
+      "footerNotice": "Выдано электронно через MRI — предъявить фармацевту только для отпуска назначенных препаратов.",
+      "refLabel": "Номер ссылки: {value}"
+    }
   }
 }
