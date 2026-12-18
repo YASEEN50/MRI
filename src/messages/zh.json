@@ -2757,5 +2757,104 @@
       "canManageWithdrawals": "审批医生提现",
       "canAssignTasks": "向其他管理员分配任务"
     }
+  },
+  "adminDocumentModal": {
+    "close": "关闭"
+  },
+  "adminSettings": {
+    "back": "返回",
+    "title": "验证系统设置",
+    "saveSuccess": "✅ 设置已保存",
+    "errorGeneric": "❌ 发生错误",
+    "saving": "正在保存...",
+    "saveBtn": "保存设置",
+    "fields": {
+      "ai_confidence_threshold": {
+        "label": "AI 置信度阈值 (%)",
+        "desc": "自动通过证书的最低分数"
+      },
+      "face_match_threshold": {
+        "label": "人脸匹配阈值 (%)",
+        "desc": "接受人脸匹配的最低分数"
+      },
+      "name_match_threshold": {
+        "label": "姓名匹配阈值 (%)",
+        "desc": "与证书姓名匹配的最低分数"
+      },
+      "max_upload_attempts": {
+        "label": "最大上传次数",
+        "desc": "允许上传文档的最大次数"
+      },
+      "require_human_review": {
+        "label": "强制人工审核",
+        "desc": "AI 审核后是否必须进行人工复核？"
+      }
+    }
+  },
+  "adminVerificationStats": {
+    "title": "📊 验证统计",
+    "subtitle": "审核队列快速概览",
+    "backToV2": "验证 v2",
+    "pendingHuman": "待审核",
+    "unassigned": "未分配",
+    "myAssigned": "我的任务",
+    "highRiskPending": "高风险",
+    "suspiciousDocs": "可疑文档",
+    "approvedWeek": "已通过（7天）",
+    "rejectedWeek": "已拒绝（7天）",
+    "avgPendingScore": "待审平均分"
+  },
+  "adminStats": {
+    "title": "平台统计",
+    "subtitle": "来自 /api/admin/stats 的实时数据",
+    "backToAdmin": "管理后台",
+    "loadError": "加载统计数据失败",
+    "totalUsers": "总用户数",
+    "totalDoctors": "医生",
+    "totalClients": "用户",
+    "totalFacilities": "机构",
+    "pendingDoctors": "待审批医生",
+    "pendingFacilities": "待审批机构",
+    "totalAppointments": "总预约数",
+    "completedAppointments": "已完成预约",
+    "totalReviews": "评价数"
+  },
+  "adminPublications": {
+    "backToAdmin": "管理后台",
+    "title": "审核发布内容 📝",
+    "pendingCount": "{count} 篇内容待批准",
+    "loadError": "无法加载发布列表",
+    "connectionError": "连接出错 — 请刷新页面",
+    "empty": "暂无待审核内容",
+    "statusPending": "审核中",
+    "hide": "隐藏",
+    "showContent": "查看内容",
+    "approveBtn": "✅ 批准",
+    "rejectBtn": "❌ 拒绝",
+    "rejectReasonLabel": "拒绝原因（可选）",
+    "confirmRejectBtn": "确认拒绝",
+    "types": {
+      "ARTICLE": "文章",
+      "RESEARCH": "研究",
+      "CASE_STUDY": "病例研究",
+      "ANNOUNCEMENT": "公告",
+      "TIP": "健康贴士"
+    }
+  },
+  "adminPatientRefunds": {
+    "title": "↩️ 患者退款 (A2U)",
+    "subtitle": "将应退 π 从应用钱包转回患者钱包",
+    "whenTitle": "何时显示在此处？",
+    "whenBody": "当即时咨询被拒绝或超时，从 Pi 钱包支付的部分将以 A2U 退款。Sandbox 会自动完成；Production 请从应用钱包转出 π 并填写 txid。",
+    "enterTxid": "❌ 请输入区块链 txid",
+    "failedFallback": "失败",
+    "confirmedMsg": "✅ 已确认患者退款",
+    "waitingCount": "{count} 笔退款等待 txid",
+    "empty": "暂无待处理退款",
+    "patientFallback": "患者",
+    "amountToWallet": "{amount} π → 钱包",
+    "creditRefundNote": "+ {amount} π 已自动退回平台余额",
+    "txidPlaceholder": "区块链 txid",
+    "confirmTransferBtn": "确认转账"
   }
 }

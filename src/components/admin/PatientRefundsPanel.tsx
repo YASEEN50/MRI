@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
 
@@ -23,7 +24,8 @@ interface RefundRow {
 export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?: string }) {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('adminPatientRefunds')
+  const { dateLocale } = useAppLocale()
   const [rows, setRows] = useState<RefundRow[]>([])
   const [loading, setLoading] = useState(true)
   const [msg, setMsg] = useState('')
@@ -55,7 +57,7 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
   async function complete(transactionId: string) {
     const txHash = txInputs[transactionId]?.trim()
     if (!txHash) {
-      setMsg('❌ أدخل txid من البلوكشين')
+      setMsg(t('enterTxid'))
       return
     }
     setBusy(transactionId)
@@ -67,9 +69,9 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
     })
     const data = await res.json()
     if (!data.success || data.data?.error) {
-      setMsg(`❌ ${data.data?.message ?? 'فشل'}`)
+      setMsg(`❌ ${data.data?.message ?? t('failedFallback')}`)
     } else {
-      setMsg('✅ تم تأكيد استرداد المريض')
+      setMsg(t('confirmedMsg'))
     }
     await load()
     setBusy(null)
@@ -85,14 +87,13 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
 
   return (
     <OwnerSubpageLayout backHref={session?.user?.role === "OWNER" ? backHref : "/admin"}
-      title="↩️ استردادات المرضى (A2U)"
-      subtitle="تحويل π المستردة من محفظة التطبيق إلى محفظة المريض"
+      title={t('title')}
+      subtitle={t('subtitle')}
     >
       <div className="mb-6 p-4 rounded-xl bg-blue-500/10 border border-blue-500/30 text-sm text-blue-100">
-        <p className="font-medium mb-1">متى تظهر هنا؟</p>
+        <p className="font-medium mb-1">{t('whenTitle')}</p>
         <p className="text-xs text-blue-200/90">
-          عند رفض استشارة فورية أو انتهاء المهلة — الجزء المدفوع من محفظة Pi يُحوَّل A2U. في
-          Sandbox يتم تلقائياً؛ في Production أرسل π من محفظة التطبيق ثم أدخل txid.
+          {t('whenBody')}
         </p>
       </div>
 
@@ -102,10 +103,10 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
         </p>
       )}
 
-      <p className="text-slate-400 text-sm mb-4">{rows.length} استرداد بانتظار txid</p>
+      <p className="text-slate-400 text-sm mb-4">{t('waitingCount', { count: rows.length })}</p>
 
       {rows.length === 0 ? (
-        <p className="text-slate-500 text-center py-12">لا توجد استردادات معلّقة</p>
+        <p className="text-slate-500 text-center py-12">{t('empty')}</p>
       ) : (
         <div className="space-y-4">
           {rows.map((r) => (
@@ -113,15 +114,15 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
               <div className="flex flex-wrap justify-between gap-2 mb-2">
                 <div>
                   <p className="text-white font-medium">
-                    @{r.piUsername ?? r.patientContact ?? 'مريض'}
+                    @{r.piUsername ?? r.patientContact ?? t('patientFallback')}
                   </p>
                   <p className="text-slate-500 text-xs">{new Date(r.createdAt).toLocaleString(dateLocale)}</p>
                 </div>
-                <p className="text-emerald-400 font-semibold">{r.amount.toFixed(4)} π → محفظة</p>
+                <p className="text-emerald-400 font-semibold">{t('amountToWallet', { amount: r.amount.toFixed(4) })}</p>
               </div>
               {r.creditRefund > 0 && (
                 <p className="text-slate-400 text-xs mb-2">
-                  + {r.creditRefund.toFixed(4)} π أُضيفت لرصيد المنصة تلقائياً
+                  {t('creditRefundNote', { amount: r.creditRefund.toFixed(4) })}
                 </p>
               )}
               {r.piPaymentId && (
@@ -133,7 +134,7 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
               <div className="flex flex-wrap gap-2 mt-3">
                 <input
                   type="text"
-                  placeholder="txid من البلوكشين"
+                  placeholder={t('txidPlaceholder')}
                   value={txInputs[r.id] ?? ''}
                   onChange={(e) => setTxInputs((s) => ({ ...s, [r.id]: e.target.value }))}
                   className="flex-1 min-w-[200px] bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm"
@@ -143,7 +144,7 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
                   disabled={busy === r.id}
                   className="px-4 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 rounded-xl text-sm disabled:opacity-50"
                 >
-                  {busy === r.id ? '...' : 'تأكيد التحويل'}
+                  {busy === r.id ? '...' : t('confirmTransferBtn')}
                 </button>
               </div>
             </div>

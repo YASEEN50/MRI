@@ -2757,5 +2757,104 @@
       "canManageWithdrawals": "Arztauszahlungen freigeben",
       "canAssignTasks": "Aufgaben an Admins zuweisen"
     }
+  },
+  "adminDocumentModal": {
+    "close": "Schließen"
+  },
+  "adminSettings": {
+    "back": "Zurück",
+    "title": "Einstellungen des Verifizierungssystems",
+    "saveSuccess": "✅ Einstellungen gespeichert",
+    "errorGeneric": "❌ Ein Fehler ist aufgetreten",
+    "saving": "Speichern...",
+    "saveBtn": "Einstellungen speichern",
+    "fields": {
+      "ai_confidence_threshold": {
+        "label": "KI-Vertrauensschwelle (%)",
+        "desc": "Mindestwert für automatische Zertifikatsannahme"
+      },
+      "face_match_threshold": {
+        "label": "Gesichtsabgleich-Schwelle (%)",
+        "desc": "Mindestwert für Gesichtsübereinstimmung"
+      },
+      "name_match_threshold": {
+        "label": "Namensabgleich-Schwelle (%)",
+        "desc": "Mindestwert für Namensübereinstimmung mit Zertifikat"
+      },
+      "max_upload_attempts": {
+        "label": "Max. Upload-Versuche",
+        "desc": "Maximal erlaubte Dokumenten-Uploads"
+      },
+      "require_human_review": {
+        "label": "Obligatorische manuelle Prüfung",
+        "desc": "Immer eine manuelle Prüfung nach der KI verlangen?"
+      }
+    }
+  },
+  "adminVerificationStats": {
+    "title": "📊 Verifizierungsstatistiken",
+    "subtitle": "Schnellübersicht der Prüfliste",
+    "backToV2": "Verifizierung v2",
+    "pendingHuman": "Prüfung ausstehend",
+    "unassigned": "Nicht zugewiesen",
+    "myAssigned": "Meine Aufgaben",
+    "highRiskPending": "Hohes Risiko",
+    "suspiciousDocs": "Verdächtige Dokumente",
+    "approvedWeek": "Genehmigt (7 Tage)",
+    "rejectedWeek": "Abgelehnt (7 Tage)",
+    "avgPendingScore": "Ø Wert ausstehend"
+  },
+  "adminStats": {
+    "title": "Plattformstatistiken",
+    "subtitle": "Live-Daten von /api/admin/stats",
+    "backToAdmin": "Admin-Bereich",
+    "loadError": "Statistiken konnten nicht geladen werden",
+    "totalUsers": "Nutzer gesamt",
+    "totalDoctors": "Ärzte",
+    "totalClients": "Patienten",
+    "totalFacilities": "Einrichtungen",
+    "pendingDoctors": "Wartende Ärzte",
+    "pendingFacilities": "Wartende Einrichtungen",
+    "totalAppointments": "Termine gesamt",
+    "completedAppointments": "Abgeschlossene Termine",
+    "totalReviews": "Bewertungen"
+  },
+  "adminPublications": {
+    "backToAdmin": "Admin-Bereich",
+    "title": "Veröffentlichungen prüfen 📝",
+    "pendingCount": "{count} Beiträge warten auf Freigabe",
+    "loadError": "Beitragsliste konnte nicht geladen werden",
+    "connectionError": "Verbindungsfehler — Seite neu laden",
+    "empty": "Keine Beiträge zur Prüfung vorhanden",
+    "statusPending": "In Prüfung",
+    "hide": "Ausblenden",
+    "showContent": "Inhalt ansehen",
+    "approveBtn": "✅ Genehmigen",
+    "rejectBtn": "❌ Ablehnen",
+    "rejectReasonLabel": "Ablehnungsgrund (optional)",
+    "confirmRejectBtn": "Ablehnung bestätigen",
+    "types": {
+      "ARTICLE": "Artikel",
+      "RESEARCH": "Forschung",
+      "CASE_STUDY": "Fallstudie",
+      "ANNOUNCEMENT": "Ankündigung",
+      "TIP": "Tipp"
+    }
+  },
+  "adminPatientRefunds": {
+    "title": "↩️ Patientenerstattungen (A2U)",
+    "subtitle": "Erstattete π aus der App-Wallet an die Patienten-Wallet senden",
+    "whenTitle": "Wann erscheinen Erstattungen hier?",
+    "whenBody": "Bei abgelehnter oder abgelaufener Sofortberatung wird der per Pi-Wallet gezahlte Teil per A2U erstattet. In Sandbox automatisch; in Production π senden und txid eingeben.",
+    "enterTxid": "❌ txid aus der Blockchain eingeben",
+    "failedFallback": "Fehlgeschlagen",
+    "confirmedMsg": "✅ Erstattung bestätigt",
+    "waitingCount": "{count} Erstattungen warten auf txid",
+    "empty": "Keine offenen Erstattungen",
+    "patientFallback": "Patient",
+    "amountToWallet": "{amount} π → Wallet",
+    "creditRefundNote": "+ {amount} π automatisch dem Plattformguthaben gutgeschrieben",
+    "txidPlaceholder": "Blockchain-txid",
+    "confirmTransferBtn": "Überweisung bestätigen"
   }
 }

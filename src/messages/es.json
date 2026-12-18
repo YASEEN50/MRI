@@ -2757,5 +2757,104 @@
       "canManageWithdrawals": "Aprobar retiros de médicos",
       "canAssignTasks": "Asignar tareas a otros admins"
     }
+  },
+  "adminDocumentModal": {
+    "close": "Cerrar"
+  },
+  "adminSettings": {
+    "back": "Volver",
+    "title": "Configuración del sistema de verificación",
+    "saveSuccess": "✅ Configuración guardada",
+    "errorGeneric": "❌ Ocurrió un error",
+    "saving": "Guardando...",
+    "saveBtn": "Guardar configuración",
+    "fields": {
+      "ai_confidence_threshold": {
+        "label": "Umbral de confianza IA (%)",
+        "desc": "Puntuación mínima para aceptar automáticamente un certificado"
+      },
+      "face_match_threshold": {
+        "label": "Umbral de coincidencia facial (%)",
+        "desc": "Puntuación mínima para aceptar la coincidencia facial"
+      },
+      "name_match_threshold": {
+        "label": "Umbral de coincidencia de nombre (%)",
+        "desc": "Puntuación mínima para coincidir el nombre con el certificado"
+      },
+      "max_upload_attempts": {
+        "label": "Máximo de intentos de carga",
+        "desc": "Número máximo de cargas de documentos permitidas"
+      },
+      "require_human_review": {
+        "label": "Revisión humana obligatoria",
+        "desc": "¿Requerir siempre revisión humana después de la IA?"
+      }
+    }
+  },
+  "adminVerificationStats": {
+    "title": "📊 Estadísticas de verificación",
+    "subtitle": "Resumen rápido de la cola de revisión",
+    "backToV2": "Verificación v2",
+    "pendingHuman": "Pendiente de revisión",
+    "unassigned": "Sin asignar",
+    "myAssigned": "Mis tareas",
+    "highRiskPending": "Alto riesgo",
+    "suspiciousDocs": "Documentos sospechosos",
+    "approvedWeek": "Aprobados (7 días)",
+    "rejectedWeek": "Rechazados (7 días)",
+    "avgPendingScore": "Puntuación media pendiente"
+  },
+  "adminStats": {
+    "title": "Estadísticas de la plataforma",
+    "subtitle": "Datos en vivo desde /api/admin/stats",
+    "backToAdmin": "Panel de administración",
+    "loadError": "Error al cargar estadísticas",
+    "totalUsers": "Usuarios totales",
+    "totalDoctors": "Médicos",
+    "totalClients": "Clientes",
+    "totalFacilities": "Centros",
+    "pendingDoctors": "Médicos pendientes",
+    "pendingFacilities": "Centros pendientes",
+    "totalAppointments": "Citas totales",
+    "completedAppointments": "Citas completadas",
+    "totalReviews": "Reseñas"
+  },
+  "adminPublications": {
+    "backToAdmin": "Panel de administración",
+    "title": "Revisión de publicaciones 📝",
+    "pendingCount": "{count} publicaciones esperando aprobación",
+    "loadError": "No se pudo cargar la lista de publicaciones",
+    "connectionError": "Error de conexión — recarga la página",
+    "empty": "No hay publicaciones pendientes de revisión",
+    "statusPending": "En revisión",
+    "hide": "Ocultar",
+    "showContent": "Ver contenido",
+    "approveBtn": "✅ Aprobar",
+    "rejectBtn": "❌ Rechazar",
+    "rejectReasonLabel": "Motivo del rechazo (opcional)",
+    "confirmRejectBtn": "Confirmar rechazo",
+    "types": {
+      "ARTICLE": "Artículo",
+      "RESEARCH": "Investigación",
+      "CASE_STUDY": "Estudio de caso",
+      "ANNOUNCEMENT": "Anuncio",
+      "TIP": "Consejo"
+    }
+  },
+  "adminPatientRefunds": {
+    "title": "↩️ Reembolsos a pacientes (A2U)",
+    "subtitle": "Transferir π reembolsados de la billetera de la app a la del paciente",
+    "whenTitle": "¿Cuándo aparecen aquí?",
+    "whenBody": "Al rechazar o expirar una consulta instantánea, la parte pagada con billetera Pi se reembolsa A2U. En Sandbox es automático; en Production envía π e introduce el txid.",
+    "enterTxid": "❌ Introduce el txid de la blockchain",
+    "failedFallback": "Falló",
+    "confirmedMsg": "✅ Reembolso confirmado",
+    "waitingCount": "{count} reembolsos esperando txid",
+    "empty": "No hay reembolsos pendientes",
+    "patientFallback": "paciente",
+    "amountToWallet": "{amount} π → billetera",
+    "creditRefundNote": "+ {amount} π añadidos automáticamente al saldo de la plataforma",
+    "txidPlaceholder": "txid de la blockchain",
+    "confirmTransferBtn": "Confirmar transferencia"
   }
 }

@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface PendingPub {
@@ -19,13 +20,12 @@ interface PendingPub {
   doctor?: { id: string; name: string; specialization?: string; email?: string }
 }
 
-const TYPE_LABELS: Record<string, string> = {
-  ARTICLE: 'مقال', RESEARCH: 'بحث', CASE_STUDY: 'دراسة حالة', ANNOUNCEMENT: 'إعلان', TIP: 'نصيحة',
-}
+const TYPE_KEYS = new Set(['ARTICLE', 'RESEARCH', 'CASE_STUDY', 'ANNOUNCEMENT', 'TIP'])
 
 export default function AdminPublicationsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const t = useTranslations('adminPublications')
   const { locale, dir } = useAppLocale()
   const [pubs, setPubs] = useState<PendingPub[]>([])
   const [loading, setLoading] = useState(true)
@@ -44,11 +44,11 @@ export default function AdminPublicationsPage() {
         setPubs(data.data ?? [])
         return
       }
-      setLoadError(data?.error?.message ?? 'تعذّر تحميل قائمة المنشورات')
+      setLoadError(data?.error?.message ?? t('loadError'))
     } catch {
-      setLoadError('خطأ في الاتصال — أعد تحميل الصفحة')
+      setLoadError(t('connectionError'))
     } finally { setLoading(false) }
-  }, [])
+  }, [t])
 
   useEffect(() => {
     if (status === 'unauthenticated') { router.push('/login'); return }
@@ -79,10 +79,10 @@ export default function AdminPublicationsPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">
         <div className="mb-8">
           <Link href="/admin" className="text-slate-400 hover:text-white text-sm mb-2 inline-block">
-            ← لوحة الإدارة
+            {dir === 'rtl' ? '→' : '←'} {t('backToAdmin')}
           </Link>
-          <h1 className="text-2xl font-bold text-white">مراجعة المنشورات 📝</h1>
-          <p className="text-slate-400 text-sm mt-1">{pubs.length} منشور بانتظار الموافقة</p>
+          <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
+          <p className="text-slate-400 text-sm mt-1">{t('pendingCount', { count: pubs.length })}</p>
         </div>
 
         {loadError && (
@@ -98,7 +98,7 @@ export default function AdminPublicationsPage() {
         ) : pubs.length === 0 ? (
           <div className="text-center py-20 mpi-card rounded-2xl">
             <div className="text-4xl mb-3">✅</div>
-            <p className="text-slate-400">لا توجد منشورات بانتظار المراجعة</p>
+            <p className="text-slate-400">{t('empty')}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -108,9 +108,9 @@ export default function AdminPublicationsPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400">
-                        قيد المراجعة
+                        {t('statusPending')}
                       </span>
-                      <span className="text-slate-500 text-xs">{TYPE_LABELS[pub.type] ?? pub.type}</span>
+                      <span className="text-slate-500 text-xs">{TYPE_KEYS.has(pub.type) ? t(`types.${pub.type}`) : pub.type}</span>
                     </div>
                     <h3 className="text-white font-semibold">{pub.title}</h3>
                     {pub.doctor && (
@@ -125,19 +125,19 @@ export default function AdminPublicationsPage() {
                     <button
                       onClick={() => setExpanded(expanded === pub.id ? null : pub.id)}
                       className="px-3 py-1.5 text-xs rounded-lg border border-white/10 text-slate-300 hover:bg-white/5">
-                      {expanded === pub.id ? 'إخفاء' : 'عرض المحتوى'}
+                      {expanded === pub.id ? t('hide') : t('showContent')}
                     </button>
                     <button
                       onClick={() => review(pub.id, 'approve')}
                       disabled={submitting === pub.id}
                       className="px-4 py-1.5 text-xs rounded-lg bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/30 disabled:opacity-50">
-                      ✅ موافقة
+                      {t('approveBtn')}
                     </button>
                     <button
                       onClick={() => setRejectId(rejectId === pub.id ? null : pub.id)}
                       disabled={submitting === pub.id}
                       className="px-4 py-1.5 text-xs rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 disabled:opacity-50">
-                      ❌ رفض
+                      {t('rejectBtn')}
                     </button>
                   </div>
                 </div>
@@ -150,7 +150,7 @@ export default function AdminPublicationsPage() {
 
                 {rejectId === pub.id && (
                   <div className="mt-4 p-4 rounded-xl bg-red-500/5 border border-red-500/20">
-                    <label className="text-slate-300 text-xs block mb-2">سبب الرفض (اختياري)</label>
+                    <label className="text-slate-300 text-xs block mb-2">{t('rejectReasonLabel')}</label>
                     <textarea
                       value={rejectNotes}
                       onChange={e => setRejectNotes(e.target.value)}
@@ -161,7 +161,7 @@ export default function AdminPublicationsPage() {
                       onClick={() => review(pub.id, 'reject', rejectNotes)}
                       disabled={submitting === pub.id}
                       className="px-4 py-2 rounded-lg bg-red-500/20 text-red-400 text-xs font-medium disabled:opacity-50">
-                      تأكيد الرفض
+                      {t('confirmRejectBtn')}
                     </button>
                   </div>
                 )}

@@ -2757,5 +2757,104 @@
       "canManageWithdrawals": "Doktor Çekimlerini Onayla",
       "canAssignTasks": "Diğer Yöneticilere Görev Ata"
     }
+  },
+  "adminDocumentModal": {
+    "close": "Kapat"
+  },
+  "adminSettings": {
+    "back": "Geri",
+    "title": "Doğrulama Sistemi Ayarları",
+    "saveSuccess": "✅ Ayarlar kaydedildi",
+    "errorGeneric": "❌ Bir hata oluştu",
+    "saving": "Kaydediliyor...",
+    "saveBtn": "Ayarları Kaydet",
+    "fields": {
+      "ai_confidence_threshold": {
+        "label": "Yapay Zeka Güven Eşiği (%)",
+        "desc": "Belgenin otomatik kabulü için minimum puan"
+      },
+      "face_match_threshold": {
+        "label": "Yüz Eşleşme Eşiği (%)",
+        "desc": "Yüz eşleşmesini kabul etmek için minimum puan"
+      },
+      "name_match_threshold": {
+        "label": "İsim Eşleşme Eşiği (%)",
+        "desc": "Belgeyle isim eşleşmesi için minimum puan"
+      },
+      "max_upload_attempts": {
+        "label": "Maks. Yükleme Denemesi",
+        "desc": "İzin verilen maksimum belge yükleme sayısı"
+      },
+      "require_human_review": {
+        "label": "Zorunlu İnsan İncelemesi",
+        "desc": "Yapay zeka sonrası her zaman insan incelemesi gerekli mi?"
+      }
+    }
+  },
+  "adminVerificationStats": {
+    "title": "📊 Doğrulama İstatistikleri",
+    "subtitle": "İnceleme kuyruğuna hızlı bakış",
+    "backToV2": "Doğrulama v2",
+    "pendingHuman": "İnceleme Bekliyor",
+    "unassigned": "Atanmamış",
+    "myAssigned": "Görevlerim",
+    "highRiskPending": "Yüksek Risk",
+    "suspiciousDocs": "Şüpheli Belgeler",
+    "approvedWeek": "Onaylanan (7 gün)",
+    "rejectedWeek": "Reddedilen (7 gün)",
+    "avgPendingScore": "Ort. Bekleyen Puan"
+  },
+  "adminStats": {
+    "title": "Platform İstatistikleri",
+    "subtitle": "/api/admin/stats üzerinden canlı veriler",
+    "backToAdmin": "Yönetim Paneli",
+    "loadError": "İstatistikler yüklenemedi",
+    "totalUsers": "Toplam Kullanıcı",
+    "totalDoctors": "Doktorlar",
+    "totalClients": "Danışanlar",
+    "totalFacilities": "Kurumlar",
+    "pendingDoctors": "Onay Bekleyen Doktorlar",
+    "pendingFacilities": "Onay Bekleyen Kurumlar",
+    "totalAppointments": "Toplam Randevu",
+    "completedAppointments": "Tamamlanan Randevu",
+    "totalReviews": "Değerlendirmeler"
+  },
+  "adminPublications": {
+    "backToAdmin": "Yönetim Paneli",
+    "title": "Yayın İnceleme 📝",
+    "pendingCount": "Onay bekleyen {count} yayın",
+    "loadError": "Yayın listesi yüklenemedi",
+    "connectionError": "Bağlantı hatası — sayfayı yenileyin",
+    "empty": "İnceleme bekleyen yayın yok",
+    "statusPending": "İncelemede",
+    "hide": "Gizle",
+    "showContent": "İçeriği Gör",
+    "approveBtn": "✅ Onayla",
+    "rejectBtn": "❌ Reddet",
+    "rejectReasonLabel": "Red nedeni (isteğe bağlı)",
+    "confirmRejectBtn": "Reddi Onayla",
+    "types": {
+      "ARTICLE": "Makale",
+      "RESEARCH": "Araştırma",
+      "CASE_STUDY": "Vaka Çalışması",
+      "ANNOUNCEMENT": "Duyuru",
+      "TIP": "İpucu"
+    }
+  },
+  "adminPatientRefunds": {
+    "title": "↩️ Hasta İadeleri (A2U)",
+    "subtitle": "İade edilen π tutarını uygulama cüzdanından hasta cüzdanına gönderin",
+    "whenTitle": "Burada ne zaman görünür?",
+    "whenBody": "Anında danışmanlık reddedildiğinde veya süresi dolduğunda Pi cüzdanından ödenen kısım A2U iade edilir. Sandbox ortamında otomatik yapılır; Production ortamında π gönderip txid girin.",
+    "enterTxid": "❌ Blokzincir txid değerini girin",
+    "failedFallback": "Başarısız",
+    "confirmedMsg": "✅ Hasta iadesi onaylandı",
+    "waitingCount": "txid bekleyen {count} iade",
+    "empty": "Bekleyen iade yok",
+    "patientFallback": "hasta",
+    "amountToWallet": "{amount} π → cüzdan",
+    "creditRefundNote": "+ {amount} π platform bakiyesine otomatik eklendi",
+    "txidPlaceholder": "Blokzincir txid",
+    "confirmTransferBtn": "Transferi Onayla"
   }
 }

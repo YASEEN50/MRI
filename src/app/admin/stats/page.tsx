@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface Stats {
@@ -23,6 +24,7 @@ interface Stats {
 export default function AdminStatsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const t = useTranslations('adminStats')
   const { locale, dir } = useAppLocale()
   const [stats, setStats] = useState<Stats | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -39,24 +41,24 @@ export default function AdminStatsPage() {
     fetch('/api/admin/stats')
       .then(async r => {
         const d = await r.json()
-        if (!r.ok) throw new Error(d?.message ?? 'فشل تحميل الإحصائيات')
+        if (!r.ok) throw new Error(d?.message ?? t('loadError'))
         setStats(d.data)
       })
       .catch(e => setError(e.message))
       .finally(() => setIsLoading(false))
-  }, [session, status, router])
+  }, [session, status, router, t])
 
   const cards = stats
     ? [
-        { label: 'إجمالي المستخدمين', value: stats.totalUsers, color: 'text-slate-300' },
-        { label: 'الأطباء', value: stats.totalDoctors, color: 'text-emerald-400' },
-        { label: 'العملاء', value: stats.totalClients, color: 'text-pink-400' },
-        { label: 'المنشآت', value: stats.totalFacilities, color: 'text-blue-400' },
-        { label: 'أطباء بانتظار الموافقة', value: stats.pendingDoctors, color: 'text-amber-400' },
-        { label: 'منشآت بانتظار الموافقة', value: stats.pendingFacilities, color: 'text-amber-400' },
-        { label: 'إجمالي المواعيد', value: stats.totalAppointments, color: 'text-purple-400' },
-        { label: 'مواعيد مكتملة', value: stats.completedAppointments, color: 'text-teal-400' },
-        { label: 'التقييمات', value: stats.totalReviews, color: 'text-yellow-400' },
+        { label: t('totalUsers'), value: stats.totalUsers, color: 'text-slate-300' },
+        { label: t('totalDoctors'), value: stats.totalDoctors, color: 'text-emerald-400' },
+        { label: t('totalClients'), value: stats.totalClients, color: 'text-pink-400' },
+        { label: t('totalFacilities'), value: stats.totalFacilities, color: 'text-blue-400' },
+        { label: t('pendingDoctors'), value: stats.pendingDoctors, color: 'text-amber-400' },
+        { label: t('pendingFacilities'), value: stats.pendingFacilities, color: 'text-amber-400' },
+        { label: t('totalAppointments'), value: stats.totalAppointments, color: 'text-purple-400' },
+        { label: t('completedAppointments'), value: stats.completedAppointments, color: 'text-teal-400' },
+        { label: t('totalReviews'), value: stats.totalReviews, color: 'text-yellow-400' },
       ]
     : []
 
@@ -66,14 +68,14 @@ export default function AdminStatsPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-white">إحصائيات المنصة</h1>
-            <p className="text-slate-400 text-sm mt-1">بيانات مباشرة من /api/admin/stats</p>
+            <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
+            <p className="text-slate-400 text-sm mt-1">{t('subtitle')}</p>
           </div>
           <Link
             href="/admin"
             className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm"
           >
-            ← لوحة الإدارة
+            {dir === 'rtl' ? '→' : '←'} {t('backToAdmin')}
           </Link>
         </div>
 

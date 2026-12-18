@@ -6,19 +6,21 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
-const CONFIG_LABELS: Record<string, { label: string; desc: string; type: 'number' | 'bool' }> = {
-  ai_confidence_threshold: { label: 'حد ثقة AI (%)',         desc: 'الحد الأدنى لقبول الشهادة تلقائياً',       type: 'number' },
-  face_match_threshold:    { label: 'حد تطابق الوجه (%)',    desc: 'الحد الأدنى لقبول تطابق الوجه',            type: 'number' },
-  name_match_threshold:    { label: 'حد تطابق الاسم (%)',    desc: 'الحد الأدنى لمطابقة الاسم مع الشهادة',     type: 'number' },
-  max_upload_attempts:     { label: 'أقصى محاولات رفع',      desc: 'عدد مرات رفع المستندات المسموحة',          type: 'number' },
-  require_human_review:    { label: 'مراجعة بشرية إجبارية',  desc: 'هل يجب دائماً مراجعة بشرية بعد AI؟',       type: 'bool'   },
+const CONFIG_FIELDS: Record<string, { type: 'number' | 'bool' }> = {
+  ai_confidence_threshold: { type: 'number' },
+  face_match_threshold:    { type: 'number' },
+  name_match_threshold:    { type: 'number' },
+  max_upload_attempts:     { type: 'number' },
+  require_human_review:    { type: 'bool'   },
 }
 
 export default function AdminSettingsPage() {
   const { data: session, status } = useSession()
   const router    = useRouter()
+  const t = useTranslations('adminSettings')
   const { locale, dir } = useAppLocale()
   const [config,  setConfig]  = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
@@ -50,9 +52,9 @@ export default function AdminSettingsPage() {
         body:    JSON.stringify(config),
       })
       const data = await res.json()
-      setMessage(data.data?.error ? data.data.message : '✅ تم حفظ الإعدادات')
+      setMessage(data.data?.error ? data.data.message : t('saveSuccess'))
     } catch {
-      setMessage('❌ حدث خطأ')
+      setMessage(t('errorGeneric'))
     } finally {
       setSaving(false)
     }
@@ -65,9 +67,9 @@ export default function AdminSettingsPage() {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex items-center gap-4 mb-8">
           <Link href="/admin/verification" className="text-slate-400 hover:text-white text-sm transition-colors">
-            ← رجوع
+            {dir === 'rtl' ? '→' : '←'} {t('back')}
           </Link>
-          <h1 className="text-xl font-bold text-white">إعدادات نظام التحقق</h1>
+          <h1 className="text-xl font-bold text-white">{t('title')}</h1>
         </div>
 
         {loading ? (
@@ -76,12 +78,12 @@ export default function AdminSettingsPage() {
           </div>
         ) : (
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 space-y-5">
-            {Object.entries(CONFIG_LABELS).map(([key, meta]) => (
+            {Object.entries(CONFIG_FIELDS).map(([key, meta]) => (
               <div key={key}>
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <label className="text-white font-medium text-sm">{meta.label}</label>
-                    <p className="text-slate-500 text-xs mt-0.5">{meta.desc}</p>
+                    <label className="text-white font-medium text-sm">{t(`fields.${key}.label`)}</label>
+                    <p className="text-slate-500 text-xs mt-0.5">{t(`fields.${key}.desc`)}</p>
                   </div>
                   {meta.type === 'bool' ? (
                     <button
@@ -110,7 +112,7 @@ export default function AdminSettingsPage() {
 
             <button onClick={handleSave} disabled={saving}
               className="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 disabled:opacity-50 text-white font-semibold rounded-xl transition-all">
-              {saving ? 'جاري الحفظ...' : 'حفظ الإعدادات'}
+              {saving ? t('saving') : t('saveBtn')}
             </button>
           </div>
         )}

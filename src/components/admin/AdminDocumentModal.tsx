@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 
 interface AdminDocumentModalProps {
   url: string
@@ -17,6 +18,7 @@ export default function AdminDocumentModal({
   open,
   onClose,
 }: AdminDocumentModalProps) {
+  const t = useTranslations('adminDocumentModal')
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -44,7 +46,7 @@ export default function AdminDocumentModal({
       <button
         type="button"
         className="absolute inset-0 bg-black/70"
-        aria-label="إغلاق"
+        aria-label={t('close')}
         onClick={onClose}
       />
       <div className="relative z-10 w-full sm:max-w-4xl max-h-[92vh] sm:max-h-[88vh] flex flex-col rounded-t-2xl sm:rounded-2xl overflow-hidden bg-[#0f172a] border border-white/10 shadow-2xl">
@@ -55,7 +57,7 @@ export default function AdminDocumentModal({
             onClick={onClose}
             className="shrink-0 px-3 py-1.5 rounded-lg text-sm text-slate-300 bg-white/10 hover:bg-white/15 border border-white/10"
           >
-            إغلاق
+            {t('close')}
           </button>
         </div>
         <div className="flex-1 overflow-auto p-3 sm:p-4">

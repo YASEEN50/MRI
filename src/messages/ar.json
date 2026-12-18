@@ -2757,5 +2757,104 @@
       "canManageWithdrawals": "موافقة سحب مستحقات الأطباء",
       "canAssignTasks": "إسناد المهام لأدمن آخر"
     }
+  },
+  "adminDocumentModal": {
+    "close": "إغلاق"
+  },
+  "adminSettings": {
+    "back": "رجوع",
+    "title": "إعدادات نظام التحقق",
+    "saveSuccess": "✅ تم حفظ الإعدادات",
+    "errorGeneric": "❌ حدث خطأ",
+    "saving": "جاري الحفظ...",
+    "saveBtn": "حفظ الإعدادات",
+    "fields": {
+      "ai_confidence_threshold": {
+        "label": "حد ثقة AI (%)",
+        "desc": "الحد الأدنى لقبول الشهادة تلقائياً"
+      },
+      "face_match_threshold": {
+        "label": "حد تطابق الوجه (%)",
+        "desc": "الحد الأدنى لقبول تطابق الوجه"
+      },
+      "name_match_threshold": {
+        "label": "حد تطابق الاسم (%)",
+        "desc": "الحد الأدنى لمطابقة الاسم مع الشهادة"
+      },
+      "max_upload_attempts": {
+        "label": "أقصى محاولات رفع",
+        "desc": "عدد مرات رفع المستندات المسموحة"
+      },
+      "require_human_review": {
+        "label": "مراجعة بشرية إجبارية",
+        "desc": "هل يجب دائماً مراجعة بشرية بعد AI؟"
+      }
+    }
+  },
+  "adminVerificationStats": {
+    "title": "📊 إحصائيات التحقق",
+    "subtitle": "نظرة سريعة على قائمة المراجعة",
+    "backToV2": "التحقق v2",
+    "pendingHuman": "بانتظار المراجعة",
+    "unassigned": "غير مُسنَد",
+    "myAssigned": "مهامي",
+    "highRiskPending": "مخاطرة عالية",
+    "suspiciousDocs": "مستندات مشبوهة",
+    "approvedWeek": "مقبول (7 أيام)",
+    "rejectedWeek": "مرفوض (7 أيام)",
+    "avgPendingScore": "متوسط درجة المعلّق"
+  },
+  "adminStats": {
+    "title": "إحصائيات المنصة",
+    "subtitle": "بيانات مباشرة من /api/admin/stats",
+    "backToAdmin": "لوحة الإدارة",
+    "loadError": "فشل تحميل الإحصائيات",
+    "totalUsers": "إجمالي المستخدمين",
+    "totalDoctors": "الأطباء",
+    "totalClients": "العملاء",
+    "totalFacilities": "المنشآت",
+    "pendingDoctors": "أطباء بانتظار الموافقة",
+    "pendingFacilities": "منشآت بانتظار الموافقة",
+    "totalAppointments": "إجمالي المواعيد",
+    "completedAppointments": "مواعيد مكتملة",
+    "totalReviews": "التقييمات"
+  },
+  "adminPublications": {
+    "backToAdmin": "لوحة الإدارة",
+    "title": "مراجعة المنشورات 📝",
+    "pendingCount": "{count} منشور بانتظار الموافقة",
+    "loadError": "تعذّر تحميل قائمة المنشورات",
+    "connectionError": "خطأ في الاتصال — أعد تحميل الصفحة",
+    "empty": "لا توجد منشورات بانتظار المراجعة",
+    "statusPending": "قيد المراجعة",
+    "hide": "إخفاء",
+    "showContent": "عرض المحتوى",
+    "approveBtn": "✅ موافقة",
+    "rejectBtn": "❌ رفض",
+    "rejectReasonLabel": "سبب الرفض (اختياري)",
+    "confirmRejectBtn": "تأكيد الرفض",
+    "types": {
+      "ARTICLE": "مقال",
+      "RESEARCH": "بحث",
+      "CASE_STUDY": "دراسة حالة",
+      "ANNOUNCEMENT": "إعلان",
+      "TIP": "نصيحة"
+    }
+  },
+  "adminPatientRefunds": {
+    "title": "↩️ استردادات المرضى (A2U)",
+    "subtitle": "تحويل π المستردة من محفظة التطبيق إلى محفظة المريض",
+    "whenTitle": "متى تظهر هنا؟",
+    "whenBody": "عند رفض استشارة فورية أو انتهاء المهلة — الجزء المدفوع من محفظة Pi يُحوَّل A2U. في Sandbox يتم تلقائياً؛ في Production أرسل π من محفظة التطبيق ثم أدخل txid.",
+    "enterTxid": "❌ أدخل txid من البلوكشين",
+    "failedFallback": "فشل",
+    "confirmedMsg": "✅ تم تأكيد استرداد المريض",
+    "waitingCount": "{count} استرداد بانتظار txid",
+    "empty": "لا توجد استردادات معلّقة",
+    "patientFallback": "مريض",
+    "amountToWallet": "{amount} π → محفظة",
+    "creditRefundNote": "+ {amount} π أُضيفت لرصيد المنصة تلقائياً",
+    "txidPlaceholder": "txid من البلوكشين",
+    "confirmTransferBtn": "تأكيد التحويل"
   }
 }

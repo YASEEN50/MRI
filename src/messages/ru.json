@@ -2757,5 +2757,104 @@
       "canManageWithdrawals": "Одобрять выводы врачей",
       "canAssignTasks": "Назначать задачи другим админам"
     }
+  },
+  "adminDocumentModal": {
+    "close": "Закрыть"
+  },
+  "adminSettings": {
+    "back": "Назад",
+    "title": "Настройки системы верификации",
+    "saveSuccess": "✅ Настройки сохранены",
+    "errorGeneric": "❌ Произошла ошибка",
+    "saving": "Сохранение...",
+    "saveBtn": "Сохранить настройки",
+    "fields": {
+      "ai_confidence_threshold": {
+        "label": "Порог доверия ИИ (%)",
+        "desc": "Минимальный балл для автоподтверждения сертификата"
+      },
+      "face_match_threshold": {
+        "label": "Порог совпадения лица (%)",
+        "desc": "Минимальный балл для подтверждения лица"
+      },
+      "name_match_threshold": {
+        "label": "Порог совпадения имени (%)",
+        "desc": "Минимальный балл совпадения имени с сертификатом"
+      },
+      "max_upload_attempts": {
+        "label": "Макс. попыток загрузки",
+        "desc": "Максимальное количество загрузок документов"
+      },
+      "require_human_review": {
+        "label": "Обязательная ручная проверка",
+        "desc": "Всегда требовать ручную проверку после ИИ?"
+      }
+    }
+  },
+  "adminVerificationStats": {
+    "title": "📊 Статистика верификации",
+    "subtitle": "Краткий обзор очереди проверок",
+    "backToV2": "Верификация v2",
+    "pendingHuman": "Ожидают проверки",
+    "unassigned": "Не назначены",
+    "myAssigned": "Мои задачи",
+    "highRiskPending": "Высокий риск",
+    "suspiciousDocs": "Подозрительные док.",
+    "approvedWeek": "Одобрено (7 дней)",
+    "rejectedWeek": "Отклонено (7 дней)",
+    "avgPendingScore": "Средний балл очереди"
+  },
+  "adminStats": {
+    "title": "Статистика платформы",
+    "subtitle": "Данные в реальном времени из /api/admin/stats",
+    "backToAdmin": "Панель админа",
+    "loadError": "Не удалось загрузить статистику",
+    "totalUsers": "Всего пользователей",
+    "totalDoctors": "Врачи",
+    "totalClients": "Клиенты",
+    "totalFacilities": "Учреждения",
+    "pendingDoctors": "Врачи на проверке",
+    "pendingFacilities": "Учреждения на проверке",
+    "totalAppointments": "Всего приёмов",
+    "completedAppointments": "Завершённые приёмы",
+    "totalReviews": "Отзывы"
+  },
+  "adminPublications": {
+    "backToAdmin": "Панель админа",
+    "title": "Проверка публикаций 📝",
+    "pendingCount": "Ожидают одобрения: {count}",
+    "loadError": "Не удалось загрузить список публикаций",
+    "connectionError": "Ошибка соединения — обновите страницу",
+    "empty": "Нет публикаций на проверке",
+    "statusPending": "На проверке",
+    "hide": "Скрыть",
+    "showContent": "Показать текст",
+    "approveBtn": "✅ Одобрить",
+    "rejectBtn": "❌ Отклонить",
+    "rejectReasonLabel": "Причина отказа (необязательно)",
+    "confirmRejectBtn": "Подтвердить отказ",
+    "types": {
+      "ARTICLE": "Статья",
+      "RESEARCH": "Исследование",
+      "CASE_STUDY": "Клинический случай",
+      "ANNOUNCEMENT": "Объявление",
+      "TIP": "Совет"
+    }
+  },
+  "adminPatientRefunds": {
+    "title": "↩️ Возвраты пациентам (A2U)",
+    "subtitle": "Перевод возвращённых π с кошелька приложения на кошелёк пациента",
+    "whenTitle": "Когда они появляются здесь?",
+    "whenBody": "При отклонении или истечении срочной консультации часть, оплаченная с Pi-кошелька, возвращается A2U. В Sandbox это автоматически; в Production отправьте π и введите txid.",
+    "enterTxid": "❌ Введите txid из блокчейна",
+    "failedFallback": "Ошибка",
+    "confirmedMsg": "✅ Возврат пациенту подтверждён",
+    "waitingCount": "Ожидают txid: {count}",
+    "empty": "Нет ожидающих возвратов",
+    "patientFallback": "пациент",
+    "amountToWallet": "{amount} π → кошелёк",
+    "creditRefundNote": "+ {amount} π автоматически зачислено на баланс платформы",
+    "txidPlaceholder": "txid из блокчейна",
+    "confirmTransferBtn": "Подтвердить перевод"
   }
 }

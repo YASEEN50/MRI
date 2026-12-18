@@ -2757,5 +2757,104 @@
       "canManageWithdrawals": "Approve Doctor Withdrawals",
       "canAssignTasks": "Assign Tasks to Other Admins"
     }
+  },
+  "adminDocumentModal": {
+    "close": "Close"
+  },
+  "adminSettings": {
+    "back": "Back",
+    "title": "Verification System Settings",
+    "saveSuccess": "✅ Settings saved",
+    "errorGeneric": "❌ An error occurred",
+    "saving": "Saving...",
+    "saveBtn": "Save Settings",
+    "fields": {
+      "ai_confidence_threshold": {
+        "label": "AI Confidence Threshold (%)",
+        "desc": "Minimum score to auto-accept a certificate"
+      },
+      "face_match_threshold": {
+        "label": "Face Match Threshold (%)",
+        "desc": "Minimum score to accept face match"
+      },
+      "name_match_threshold": {
+        "label": "Name Match Threshold (%)",
+        "desc": "Minimum score to match name with certificate"
+      },
+      "max_upload_attempts": {
+        "label": "Max Upload Attempts",
+        "desc": "Maximum number of allowed document uploads"
+      },
+      "require_human_review": {
+        "label": "Mandatory Human Review",
+        "desc": "Always require human review after AI?"
+      }
+    }
+  },
+  "adminVerificationStats": {
+    "title": "📊 Verification Stats",
+    "subtitle": "Quick overview of the review queue",
+    "backToV2": "Verification v2",
+    "pendingHuman": "Pending Review",
+    "unassigned": "Unassigned",
+    "myAssigned": "My Tasks",
+    "highRiskPending": "High Risk",
+    "suspiciousDocs": "Suspicious Docs",
+    "approvedWeek": "Approved (7 days)",
+    "rejectedWeek": "Rejected (7 days)",
+    "avgPendingScore": "Avg. Pending Score"
+  },
+  "adminStats": {
+    "title": "Platform Statistics",
+    "subtitle": "Live data from /api/admin/stats",
+    "backToAdmin": "Admin Panel",
+    "loadError": "Failed to load statistics",
+    "totalUsers": "Total Users",
+    "totalDoctors": "Doctors",
+    "totalClients": "Clients",
+    "totalFacilities": "Facilities",
+    "pendingDoctors": "Doctors Pending Approval",
+    "pendingFacilities": "Facilities Pending Approval",
+    "totalAppointments": "Total Appointments",
+    "completedAppointments": "Completed Appointments",
+    "totalReviews": "Reviews"
+  },
+  "adminPublications": {
+    "backToAdmin": "Admin Panel",
+    "title": "Review Publications 📝",
+    "pendingCount": "{count} publications awaiting approval",
+    "loadError": "Failed to load publications list",
+    "connectionError": "Connection error — please reload the page",
+    "empty": "No publications pending review",
+    "statusPending": "Pending Review",
+    "hide": "Hide",
+    "showContent": "View Content",
+    "approveBtn": "✅ Approve",
+    "rejectBtn": "❌ Reject",
+    "rejectReasonLabel": "Rejection reason (optional)",
+    "confirmRejectBtn": "Confirm Rejection",
+    "types": {
+      "ARTICLE": "Article",
+      "RESEARCH": "Research",
+      "CASE_STUDY": "Case Study",
+      "ANNOUNCEMENT": "Announcement",
+      "TIP": "Tip"
+    }
+  },
+  "adminPatientRefunds": {
+    "title": "↩️ Patient Refunds (A2U)",
+    "subtitle": "Transfer refunded π from app wallet to patient wallet",
+    "whenTitle": "When do refunds appear here?",
+    "whenBody": "When an instant consultation is rejected or expires — the portion paid from a Pi wallet is refunded A2U. In Sandbox it happens automatically; in Production send π from the app wallet and enter txid.",
+    "enterTxid": "❌ Enter txid from the blockchain",
+    "failedFallback": "Failed",
+    "confirmedMsg": "✅ Patient refund confirmed",
+    "waitingCount": "{count} refunds awaiting txid",
+    "empty": "No pending refunds",
+    "patientFallback": "patient",
+    "amountToWallet": "{amount} π → wallet",
+    "creditRefundNote": "+ {amount} π automatically added to platform credit",
+    "txidPlaceholder": "txid from blockchain",
+    "confirmTransferBtn": "Confirm Transfer"
   }
 }
