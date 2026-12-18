@@ -18,6 +18,7 @@ interface SearchBarProps {
 
 export default function SearchBar({ variant = 'default' }: SearchBarProps) {
   const t = useTranslations('home')
+  const ts = useTranslations('shellExtra')
   const { dir } = useAppLocale()
   const [query,   setQuery]   = useState('')
   const [results, setResults] = useState<SearchResult | null>(null)
@@ -92,13 +93,13 @@ export default function SearchBar({ variant = 'default' }: SearchBarProps) {
           isHero ? 'left-0 right-0 w-full' : 'left-0 w-80',
         )}>
           {!hasResults ? (
-            <div className="text-center py-6 text-slate-500 text-sm">{`لا توجد نتائج لـ "${query}"`}</div>
+            <div className="text-center py-6 text-slate-500 text-sm">{ts('searchNoResults', { query })}</div>
           ) : (
             <div className="max-h-80 overflow-y-auto">
               {/* أطباء */}
               {results!.doctors.length > 0 && (
                 <div>
-                  <div className="px-4 py-2 text-xs text-slate-400 font-medium border-b border-white/5">الأطباء</div>
+                  <div className="px-4 py-2 text-xs text-slate-400 font-medium border-b border-white/5">{ts('searchDoctors')}</div>
                   {results!.doctors.map(d => (
                     <Link key={d.id} href={`/doctors/${d.id}`} onClick={() => setOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-all">
@@ -118,7 +119,7 @@ export default function SearchBar({ variant = 'default' }: SearchBarProps) {
               {/* منشآت */}
               {results!.facilities.length > 0 && (
                 <div>
-                  <div className="px-4 py-2 text-xs text-slate-400 font-medium border-b border-white/5 border-t border-t-white/5">المنشآت</div>
+                  <div className="px-4 py-2 text-xs text-slate-400 font-medium border-b border-white/5 border-t border-t-white/5">{ts('searchFacilities')}</div>
                   {results!.facilities.map(f => (
                     <Link key={f.id} href={`/facilities/${f.id}`} onClick={() => setOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-all">
@@ -137,7 +138,7 @@ export default function SearchBar({ variant = 'default' }: SearchBarProps) {
               {/* منشورات */}
               {results!.publications.length > 0 && (
                 <div>
-                  <div className="px-4 py-2 text-xs text-slate-400 font-medium border-b border-white/5 border-t border-t-white/5">المنشورات</div>
+                  <div className="px-4 py-2 text-xs text-slate-400 font-medium border-b border-white/5 border-t border-t-white/5">{ts('searchPublications')}</div>
                   {results!.publications.map(p => (
                     <Link key={p.id} href={`/publications/${p.id}`} onClick={() => setOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 hover:bg-white/5 transition-all">
@@ -157,7 +158,7 @@ export default function SearchBar({ variant = 'default' }: SearchBarProps) {
                   onClick={() => setOpen(false)}
                   className="block px-4 py-3 text-center text-sm text-accent hover:bg-white/5 border-t border-white/5"
                 >
-                  عرض كل الأطباء ←
+                  {ts('searchViewAllDoctors')} {dir === 'rtl' ? '←' : '→'}
                 </Link>
               )}
             </div>

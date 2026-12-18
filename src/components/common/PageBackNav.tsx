@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
+import { isRtlLocale } from '@/i18n/locales'
 import { buildNavigationTrail } from '@/lib/navigation/breadcrumbs'
 import { markScrollRestoreOnNextNav } from '@/lib/navigation/scroll-restoration'
 
@@ -15,6 +17,8 @@ export default function PageBackNav({ locale }: PageBackNavProps) {
   const searchParams = useSearchParams()
   const router = useRouter()
   const { data: session } = useSession()
+  const ts = useTranslations('shellExtra')
+  const backArrow = isRtlLocale(locale) ? '→' : '←'
   const trail = buildNavigationTrail(pathname, locale, session?.user?.role, {
     roomId: searchParams.get('room'),
   })
@@ -38,13 +42,13 @@ export default function PageBackNav({ locale }: PageBackNavProps) {
           onClick={handleBack}
           className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-white bg-white/5 border border-white/10 hover:bg-primary/15 hover:border-primary/30 hover:text-accent transition-all shrink-0 w-fit"
         >
-          <span aria-hidden className="text-base leading-none">←</span>
-          <span>{backLabel ?? (locale === 'ar' ? 'رجوع' : 'Back')}</span>
+          <span aria-hidden className="text-base leading-none">{backArrow}</span>
+          <span>{backLabel ?? ts('backFallback')}</span>
         </button>
 
         <nav
           className="flex items-center flex-wrap gap-x-1.5 gap-y-1 text-xs sm:text-sm min-w-0"
-          aria-label={locale === 'ar' ? 'مسار التنقل' : 'Breadcrumb'}
+          aria-label={ts('breadcrumbAria')}
         >
           {crumbs.map((crumb, i) => {
             const isLast = i === crumbs.length - 1

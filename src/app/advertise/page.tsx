@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
 import { payForAdvertisement, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
@@ -21,6 +22,7 @@ type AdPlan = 'WEEKLY' | 'MONTHLY'
 export default function AdvertisePage() {
   const { data: session, status } = useSession()
   const { locale, dir } = useAppLocale()
+  const t = useTranslations('advertisePage')
   const router = useRouter()
   const [pricing, setPricing] = useState<Pricing | null>(null)
   const [adPlan, setAdPlan] = useState<AdPlan>('MONTHLY')
@@ -70,14 +72,13 @@ export default function AdvertisePage() {
       return
     }
     if (!pricing?.isAcceptingRequests) {
-      setResult({ type: 'error', msg: 'استقبال طلبات الإعلان متوقف حالياً' })
+      setResult({ type: 'error', msg: t('requestsPausedError') })
       return
     }
     if (!paymentConsent) {
-      setResult({ type: 'error', msg: 'يرجى الموافقة على شروط الدفع عبر Pi' })
+      setResult({ type: 'error', msg: t('consentRequired') })
       return
     }
-
     setSubmitting(true)
     setResult(null)
     try {
@@ -96,17 +97,14 @@ export default function AdvertisePage() {
       const data = await res.json()
       const payload = data.data ?? data
       if (payload?.error || data.error) {
-        setResult({ type: 'error', msg: payload?.message ?? data.error?.message ?? 'حدث خطأ' })
+        setResult({ type: 'error', msg: payload?.message ?? data.error?.message ?? t('genericError') })
         return
       }
-
       const { id, pricePi } = payload as { id: string; pricePi: number }
-
       await payForAdvertisement(id, pricePi, adPlan, form.title)
-
       setResult({
         type: 'success',
-        msg: '✅ تم الدفع بنجاح — طلبك بانتظار مراجعة الإدارة قبل النشر',
+        msg: t('paymentSuccess'),
       })
       setForm({
         title: '',
@@ -137,63 +135,60 @@ export default function AdvertisePage() {
       <Navbar locale={locale} />
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">إعلان مدفوع في MRI</h1>
-          <p className="text-slate-400 text-sm leading-relaxed">
-            اعرض خدماتك أو منتجاتك الطبية في الشريط الجانبي للصفحة الرئيسية. يُراجع كل إعلان قبل النشر
-            بعد الدفع بعملة Pi.
-          </p>
+          <h1 className="text-3xl font-bold text-white mb-2">{t('title')}</h1>
+          <p className="text-slate-400 text-sm leading-relaxed">{t('subtitle')}</p>
         </div>
 
         <div className="mpi-card p-6 mb-6">
-          <h2 className="text-white font-semibold mb-3">اختر مدة الإعلان</h2>
+          <h2 className="text-white font-semibold mb-3">{t('chooseDuration')}</h2>
           {pricing ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {([
-                { key: 'WEEKLY' as const, label: 'أسبوع', price: pricing.sidebarWeeklyPricePi, days: 7 },
-                { key: 'MONTHLY' as const, label: 'شهر', price: pricing.sidebarMonthlyPricePi, days: pricing.defaultDurationDays },
+                { key: 'WEEKLY' as const, label: t('planWeekly'), price: pricing.sidebarWeeklyPricePi, days: 7 },
+                { key: 'MONTHLY' as const, label: t('planMonthly'), price: pricing.sidebarMonthlyPricePi, days: pricing.defaultDurationDays },
               ]).map((plan) => (
                 <button
                   key={plan.key}
                   type="button"
                   onClick={() => setAdPlan(plan.key)}
-                  className={`p-4 rounded-xl border text-right transition-all ${
+                  className={`p-4 rounded-xl border text-start transition-all ${
                     adPlan === plan.key
                       ? 'border-amber-500/50 bg-amber-500/10'
                       : 'border-white/10 bg-white/[0.02] hover:border-white/20'
                   }`}
                 >
                   <p className="text-white font-semibold">{plan.label}</p>
-                  <p className="text-amber-300 text-lg font-bold mt-1">{plan.price} π</p>
-                  <p className="text-slate-500 text-xs mt-1">{plan.days} يوم عرض</p>
+                  <p className="text-amber-300 text-lg font-bold mt-1" dir="ltr">{plan.price} π</p>
+                  <p className="text-slate-500 text-xs mt-1">{t('daysShown', { days: plan.days })}</p>
                 </button>
               ))}
             </div>
           ) : (
-            <p className="text-slate-500 text-sm">جاري تحميل الأسعار...</p>
+            <p className="text-slate-500 text-sm">{t('loadingPricing')}</p>
           )}
           {!pricing?.isAcceptingRequests && pricing && (
-            <p className="text-red-400 text-sm mt-3">⚠️ استقبال الطلبات متوقف مؤقتاً</p>
+            <p className="text-red-400 text-sm mt-3">{t('requestsPaused')}</p>
           )}
         </div>
 
         <div className="mpi-card p-6 mb-6">
-          <h2 className="text-white font-semibold mb-3">المميزات</h2>
+          <h2 className="text-white font-semibold mb-3">{t('featuresTitle')}</h2>
           <ul className="text-slate-400 text-sm space-y-2 list-disc list-inside">
-            <li>ظهور في الصفحة الرئيسية بجانب منشورات الأطباء</li>
-            <li>استهداف زوار المنصة الطبية</li>
-            <li>تتبع النقرات</li>
-            <li>مراجعة إدارية قبل النشر</li>
+            <li>{t('feature1')}</li>
+            <li>{t('feature2')}</li>
+            <li>{t('feature3')}</li>
+            <li>{t('feature4')}</li>
           </ul>
         </div>
 
         <form onSubmit={handleSubmit} className="mpi-card p-6 space-y-4">
           {[
-            { key: 'advertiserName', label: 'اسم المعلن / الشركة', required: true },
-            { key: 'advertiserEmail', label: 'البريد الإلكتروني', type: 'email', required: true },
-            { key: 'advertiserPhone', label: 'رقم الجوال (اختياري)' },
-            { key: 'title', label: 'عنوان الإعلان', required: true },
-            { key: 'linkUrl', label: 'رابط الإعلان (URL)', type: 'url', required: true },
-            { key: 'imageUrl', label: 'رابط صورة الإعلان (اختياري)', type: 'url' },
+            { key: 'advertiserName', label: t('fields.advertiserName'), required: true },
+            { key: 'advertiserEmail', label: t('fields.advertiserEmail'), type: 'email', required: true },
+            { key: 'advertiserPhone', label: t('fields.advertiserPhone') },
+            { key: 'title', label: t('fields.title'), required: true },
+            { key: 'linkUrl', label: t('fields.linkUrl'), type: 'url', required: true },
+            { key: 'imageUrl', label: t('fields.imageUrl'), type: 'url' },
           ].map((field) => (
             <div key={field.key}>
               <label className="block text-sm text-slate-300 mb-1.5">{field.label}</label>
@@ -206,9 +201,8 @@ export default function AdvertisePage() {
               />
             </div>
           ))}
-
           <div>
-            <label className="block text-sm text-slate-300 mb-1.5">وصف قصير</label>
+            <label className="block text-sm text-slate-300 mb-1.5">{t('fields.description')}</label>
             <textarea
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
@@ -234,7 +228,7 @@ export default function AdvertisePage() {
             checked={paymentConsent}
             onCheckedChange={setPaymentConsent}
             amount={selectedPrice ?? undefined}
-            serviceLabel="نشر إعلان"
+            serviceLabel={t('serviceLabel')}
           />
 
           <button
@@ -243,17 +237,17 @@ export default function AdvertisePage() {
             className="w-full py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 transition-all"
           >
             {submitting
-              ? 'جاري الدفع عبر Pi...'
+              ? t('paying')
               : selectedPrice != null
-                ? `الدفع ${selectedPrice} π وإرسال الطلب`
-                : 'إرسال طلب الإعلان'}
+                ? t('submitWithPrice', { price: selectedPrice })
+                : t('submitDefault')}
           </button>
         </form>
 
         <p className="text-slate-500 text-xs text-center mt-6">
-          للاستفسار:{' '}
+          {t('inquiryPrefix')}{' '}
           <Link href="/contact" className="text-accent hover:underline">
-            اتصل بنا
+            {t('contactLink')}
           </Link>
         </p>
       </div>

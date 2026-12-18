@@ -115,6 +115,7 @@ export default function Navbar(_props: NavbarProps) {
   const { data: session, status, update } = useSession()
   const [exitingPreview, setExitingPreview] = useState(false)
   const t = useTranslations()
+  const ts = useTranslations('shellExtra')
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
@@ -172,7 +173,7 @@ export default function Navbar(_props: NavbarProps) {
             <div className="hidden sm:block">
               <span className="font-bold text-white text-base leading-tight block tracking-wide">MRI</span>
               <span className="text-[10px] text-slate-400 leading-none">
-                {locale === 'ar' ? 'منصة طبية موثوقة' : 'Trusted Medical Platform'}
+                {ts('trustedPlatform')}
               </span>
             </div>
           </Link>
@@ -196,8 +197,8 @@ export default function Navbar(_props: NavbarProps) {
                 className="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/35 text-xs font-semibold text-purple-200 transition-all disabled:opacity-50"
               >
                 {exitingPreview
-                  ? (locale === 'ar' ? 'جاري العودة...' : 'Exiting...')
-                  : (locale === 'ar' ? '👑 عودة للمالك' : '👑 Owner')}
+                  ? ts('exitingOwner')
+                  : ts('ownerBtn')}
               </button>
             )}
             {isLoggedIn && <NotificationBell />}
@@ -288,11 +289,11 @@ export default function Navbar(_props: NavbarProps) {
                     )}
                     <Link href="/profile" onClick={() => setUserMenuOpen(false)}
                       className="flex items-center gap-2 px-3 py-2.5 text-sm text-slate-300 hover:bg-primary/10 hover:text-white transition-all">
-                      👤 {locale === 'ar' ? 'الملف الشخصي' : 'Profile'}
+                      👤 {ts('profileMenu')}
                     </Link>
                     <button type="button" onClick={() => void handleLogout()} disabled={loggingOut}
                       className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-red-400 hover:bg-danger/10 transition-all disabled:opacity-50">
-                      🚪 {loggingOut ? (locale === 'ar' ? 'جاري الخروج...' : 'Signing out...') : t('nav.logout')}
+                      🚪 {loggingOut ? ts('signingOut') : t('nav.logout')}
                     </button>
                   </div>
                 )}

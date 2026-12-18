@@ -2,34 +2,33 @@
 // src/components/common/Footer.tsx
 
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 
 interface FooterProps {
   locale?: string
 }
 
-export default function Footer({ locale = 'ar' }: FooterProps) {
-  const isAr = locale === 'ar'
+export default function Footer(_props: FooterProps) {
+  const t = useTranslations('footer')
   const year = new Date().getFullYear()
 
   const quickLinks = [
-    { href: '/doctors', label: isAr ? 'الأطباء' : 'Doctors' },
-    { href: '/facilities', label: isAr ? 'المنشآت' : 'Facilities' },
-    { href: '/publications', label: isAr ? 'المنشورات' : 'Publications' },
-    { href: '/consult-now', label: isAr ? 'استشارة فورية' : 'Instant consult' },
+    { href: '/doctors', label: t('links.doctors') },
+    { href: '/facilities', label: t('links.facilities') },
+    { href: '/publications', label: t('links.publications') },
+    { href: '/consult-now', label: t('links.consultNow') },
   ]
-
   const supportLinks = [
-    { href: '/dashboard/support', label: isAr ? 'مركز الدعم' : 'Support center' },
-    { href: '/contact', label: isAr ? 'اتصل بنا' : 'Contact us' },
-    { href: '/privacy', label: isAr ? 'الخصوصية' : 'Privacy' },
-    { href: '/terms', label: isAr ? 'الشروط' : 'Terms' },
-    { href: '/advertise', label: isAr ? 'الإعلانات' : 'Advertising' },
+    { href: '/dashboard/support', label: t('links.supportCenter') },
+    { href: '/contact', label: t('links.contact') },
+    { href: '/privacy', label: t('links.privacy') },
+    { href: '/terms', label: t('links.terms') },
+    { href: '/advertise', label: t('links.advertise') },
   ]
-
   const aboutLinks = [
-    { href: '/about', label: isAr ? 'من نحن' : 'About us' },
-    { href: '/register', label: isAr ? 'إنشاء حساب' : 'Register' },
-    { href: '/login', label: isAr ? 'تسجيل الدخول' : 'Login' },
+    { href: '/about', label: t('links.about') },
+    { href: '/register', label: t('links.register') },
+    { href: '/login', label: t('links.login') },
   ]
 
   return (
@@ -46,20 +45,13 @@ export default function Footer({ locale = 'ar' }: FooterProps) {
               </div>
               <div>
                 <span className="font-bold text-white text-lg leading-tight block">MRI</span>
-                <span className="text-[11px] text-slate-400">
-                  {isAr ? 'منصة طبية موثوقة' : 'Trusted Medical Platform'}
-                </span>
+                <span className="text-[11px] text-slate-400">{t('tagline')}</span>
               </div>
             </div>
-            <p className="text-slate-500 text-sm leading-relaxed">
-              {isAr
-                ? 'منصة طبية متكاملة تربط المرضى بالأطباء والمنشآت الصحية المعتمدة — حجز، استشارة، ومحتوى طبي موثوق.'
-                : 'Integrated medical platform connecting patients with verified doctors and facilities — booking, consults, and trusted content.'}
-            </p>
+            <p className="text-slate-500 text-sm leading-relaxed">{t('description')}</p>
           </div>
-
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4">{isAr ? 'روابط سريعة' : 'Quick links'}</h4>
+            <h4 className="text-white font-semibold text-sm mb-4">{t('quickLinksTitle')}</h4>
             <ul className="space-y-2.5">
               {quickLinks.map(link => (
                 <li key={link.href}>
@@ -70,9 +62,8 @@ export default function Footer({ locale = 'ar' }: FooterProps) {
               ))}
             </ul>
           </div>
-
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4">{isAr ? 'الدعم' : 'Support'}</h4>
+            <h4 className="text-white font-semibold text-sm mb-4">{t('supportTitle')}</h4>
             <ul className="space-y-2.5">
               {supportLinks.map(link => (
                 <li key={link.href}>
@@ -83,9 +74,8 @@ export default function Footer({ locale = 'ar' }: FooterProps) {
               ))}
             </ul>
           </div>
-
           <div>
-            <h4 className="text-white font-semibold text-sm mb-4">{isAr ? 'عن MRI' : 'About MRI'}</h4>
+            <h4 className="text-white font-semibold text-sm mb-4">{t('aboutTitle')}</h4>
             <ul className="space-y-2.5 mb-5">
               {aboutLinks.map(link => (
                 <li key={link.href}>
@@ -95,14 +85,13 @@ export default function Footer({ locale = 'ar' }: FooterProps) {
                 </li>
               ))}
             </ul>
-            <h4 className="text-white font-semibold text-sm mb-3">{isAr ? 'مدعوم من' : 'Powered by'}</h4>
+            <h4 className="text-white font-semibold text-sm mb-3">{t('poweredByTitle')}</h4>
             <p className="text-slate-500 text-sm">Pi Network</p>
           </div>
         </div>
-
         <div className="pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-600 text-xs">
-          <p>© {year} MRI. {isAr ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
-          <p className="text-slate-600">{isAr ? 'صُمم للرعاية الصحية الرقمية' : 'Built for digital healthcare'}</p>
+          <p>© {year} MRI. {t('rights')}</p>
+          <p className="text-slate-600">{t('builtFor')}</p>
         </div>
       </div>
     </footer>

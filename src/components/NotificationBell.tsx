@@ -4,6 +4,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { notificationActionPath } from '@/lib/notifications/routes'
 import { isPiBrowser } from '@/lib/pi/pi-auth-client'
 import { PI_PUSH_POLL_VISIBLE_MS } from '@/lib/notifications/push-config'
@@ -59,6 +60,7 @@ const TYPE_ICONS: Record<string, string> = {
 export default function NotificationBell() {
   const { data: session } = useSession()
   const { dateLocale } = useAppLocale()
+  const ts = useTranslations('shellExtra')
   const router = useRouter()
   const [notifications, setNotifications] = useState<Notification[]>([])
   const [open,          setOpen]          = useState(false)
@@ -140,10 +142,10 @@ export default function NotificationBell() {
         <div className="absolute top-full mt-2 w-80 bg-surface-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50 end-0">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
-            <h3 className="font-semibold text-white text-sm">الإشعارات</h3>
+            <h3 className="font-semibold text-white text-sm">{ts('notificationsTitle')}</h3>
             {unread > 0 && (
               <button onClick={markAllRead} className="text-xs text-accent hover:text-white transition-colors">
-                تحديد الكل كمقروء
+                {ts('markAllRead')}
               </button>
             )}
           </div>
@@ -151,7 +153,7 @@ export default function NotificationBell() {
           {/* القائمة */}
           <div className="max-h-80 overflow-y-auto">
             {notifications.length === 0 ? (
-              <div className="text-center py-8 text-slate-500 text-sm">لا توجد إشعارات</div>
+              <div className="text-center py-8 text-slate-500 text-sm">{ts('noNotifications')}</div>
             ) : (
               notifications.slice(0, 15).map(n => (
                 <div key={n.id}
