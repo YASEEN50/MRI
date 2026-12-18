@@ -1,6 +1,7 @@
 'use client'
-// src/app/owner/admins/[id]/page.tsx — إدارة أدمن محدد: مهامه وصلاحياته
+// src/app/owner/admins/[id]/page.tsx
 import { useState, useEffect, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { useSession } from 'next-auth/react'
 import { useRouter, useParams } from 'next/navigation'
 import Navbar from '@/components/common/Navbar'
@@ -13,25 +14,41 @@ const CATEGORY_COLORS: Record<string,string> = {
   'المستخدمون':  '#3b82f6',
   'الدعم':       '#10b981',
   'التقارير':    '#8b5cf6',
+  'المالية':     '#14b8a6',
   'الإدارة':     '#f97316',
 }
 
-const PRIORITY_STYLES: Record<string,{bg:string,text:string,label:string}> = {
-  LOW:    { bg:'rgba(100,116,139,0.15)', text:'#94a3b8', label:'منخفضة' },
-  MEDIUM: { bg:'rgba(59,130,246,0.15)',  text:'#60a5fa', label:'متوسطة' },
-  HIGH:   { bg:'rgba(245,158,11,0.15)',  text:'#fbbf24', label:'عالية' },
-  URGENT: { bg:'rgba(239,68,68,0.15)',   text:'#f87171', label:'عاجلة' },
+const PERM_CATEGORY_KEYS: Record<string,string> = {
+  'التحقق': 'verification',
+  'المحتوى': 'content',
+  'المستخدمون': 'users',
+  'الدعم': 'support',
+  'التقارير': 'reports',
+  'المالية': 'finance',
+  'الإدارة': 'management',
 }
 
-const TASK_STATUS: Record<string,string> = {
-  PENDING:'⏳ معلق', IN_PROGRESS:'🔄 جاري', COMPLETED:'✅ مكتمل', CANCELLED:'❌ ملغي',
+const PERM_LABEL_KEYS = new Set([
+  'canApproveDoctor', 'canRejectDoctor', 'canApproveFacility', 'canViewVerification',
+  'canModerateContent', 'canHideContent', 'canDeleteReviews', 'canBanUsers',
+  'canViewUsers', 'canManageSupport', 'canViewAnalytics', 'canManageWithdrawals', 'canAssignTasks',
+])
+
+const PRIORITY_STYLES: Record<string,{bg:string,text:string}> = {
+  LOW:    { bg:'rgba(100,116,139,0.15)', text:'#94a3b8' },
+  MEDIUM: { bg:'rgba(59,130,246,0.15)',  text:'#60a5fa' },
+  HIGH:   { bg:'rgba(245,158,11,0.15)',  text:'#fbbf24' },
+  URGENT: { bg:'rgba(239,68,68,0.15)',   text:'#f87171' },
 }
+
+const TASK_STATUS_KEYS = new Set(['PENDING', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED'])
 
 export default function AdminDetailPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const params = useParams()
   const adminId = params.id as string
+  const tx = useTranslations('ownerAdminDetail')
   const { locale, dir, dateLocale } = useAppLocale()
 
   const [admin,       setAdmin]       = useState<any>(null)
@@ -43,7 +60,7 @@ export default function AdminDetailPage() {
   const [saving,      setSaving]      = useState(false)
   const [msg,         setMsg]         = useState('')
 
-  // نموذج مهمة جديدة
+  // New task form
   const [newTask, setNewTask] = useState({
     title: '', description: '', category: 'VERIFICATION',
     priority: 'MEDIUM', dueDate: '',
@@ -60,7 +77,7 @@ export default function AdminDetailPage() {
       const [permData, taskData] = await Promise.all([permRes.json(), taskRes.json()])
       setPermissions(permData.data?.permissions ?? [])
       setAllPerms(permData.data?.allPermissions ?? [])
-      // فلترة مهام هذا الأدمن
+      // Filter tasks for this admin
       setTasks((taskData.data ?? []).filter((t: any) => t.assignedTo === adminId))
     } catch {}
     finally { setLoading(false) }
@@ -87,7 +104,7 @@ export default function AdminDetailPage() {
         body:    JSON.stringify({ adminId, permissions }),
       })
       const data = await res.json()
-      setMsg(data.data?.error ? '❌ ' + data.data.message : '✅ تم حفظ الصلاحيات')
+      setMsg(data.data?.error ? '❌ ' + data.data.message : tx('permissionsSaved'))
       setTimeout(() => setMsg(''), 3000)
     } catch {}
     finally { setSaving(false) }
@@ -104,7 +121,7 @@ export default function AdminDetailPage() {
       })
       setShowTaskForm(false)
       setNewTask({ title:'', description:'', category:'VERIFICATION', priority:'MEDIUM', dueDate:'' })
-      setMsg('✅ تم إسناد المهمة')
+      setMsg(tx('taskAssigned'))
       setTimeout(() => setMsg(''), 3000)
       fetchData()
     } catch {}
@@ -120,7 +137,7 @@ export default function AdminDetailPage() {
     fetchData()
   }
 
-  // تجميع الصلاحيات حسب الفئة
+  // Group permissions by category
   const permsByCategory = allPerms.reduce((acc: any, p: any) => {
     if (!acc[p.category]) acc[p.category] = []
     acc[p.category].push(p)
@@ -140,11 +157,11 @@ export default function AdminDetailPage() {
 
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 mb-6 text-sm">
-          <Link href="/owner" className="text-slate-500 hover:text-slate-300 transition-colors">لوحة التحكم</Link>
+          <Link href="/owner" className="text-slate-500 hover:text-slate-300 transition-colors">{tx('breadcrumbDashboard')}</Link>
           <span className="text-slate-600">/</span>
-          <Link href="/owner/assign-admin" className="text-slate-500 hover:text-slate-300 transition-colors">المديرون</Link>
+          <Link href="/owner/assign-admin" className="text-slate-500 hover:text-slate-300 transition-colors">{tx('breadcrumbAdmins')}</Link>
           <span className="text-slate-600">/</span>
-          <span className="text-white">إدارة الأدمن</span>
+          <span className="text-white">{tx('breadcrumbCurrent')}</span>
         </div>
 
         {/* Header */}
@@ -155,15 +172,15 @@ export default function AdminDetailPage() {
             🛡️
           </div>
           <div className="flex-1">
-            <p className="text-white font-bold text-lg">مدير: {adminId.slice(0,8)}...</p>
+            <p className="text-white font-bold text-lg">{tx('adminTitle', { id: adminId.slice(0,8) })}</p>
             <div className="flex items-center gap-3 mt-1">
               <span className="text-xs px-2 py-0.5 rounded-full"
                 style={{background:'rgba(16,185,129,0.15)',color:'#34d399',border:'1px solid rgba(16,185,129,0.2)'}}>
-                {permissions.length} صلاحية نشطة
+                {tx('activePermsBadge', { count: permissions.length })}
               </span>
               <span className="text-xs px-2 py-0.5 rounded-full"
                 style={{background:'rgba(59,130,246,0.15)',color:'#60a5fa',border:'1px solid rgba(59,130,246,0.2)'}}>
-                {tasks.filter(t => t.status !== 'COMPLETED').length} مهمة نشطة
+                {tx('activeTasksBadge', { count: tasks.filter(t => t.status !== 'COMPLETED').length })}
               </span>
             </div>
           </div>
@@ -178,8 +195,8 @@ export default function AdminDetailPage() {
         {/* Tabs */}
         <div className="flex gap-3 mb-6">
           {[
-            { k:'permissions', label:'🔑 الصلاحيات' },
-            { k:'tasks',       label:'📋 المهام' },
+            { k:'permissions', label: tx('tabPermissions') },
+            { k:'tasks',       label: tx('tabTasks') },
           ].map(t => (
             <button key={t.k} onClick={() => setTab(t.k as any)}
               className={`px-5 py-2.5 rounded-xl text-sm font-medium border transition-all
@@ -189,7 +206,7 @@ export default function AdminDetailPage() {
           ))}
         </div>
 
-        {/* الصلاحيات */}
+        {/* Permissions */}
         {tab === 'permissions' && (
           <div className="space-y-4">
             {Object.entries(permsByCategory).map(([cat, perms]: [string, any]) => (
@@ -198,19 +215,19 @@ export default function AdminDetailPage() {
                 <h3 className="font-semibold mb-3 text-sm flex items-center gap-2"
                   style={{color: CATEGORY_COLORS[cat] ?? '#94a3b8'}}>
                   <span className="w-1 h-4 rounded-full inline-block" style={{background: CATEGORY_COLORS[cat]}} />
-                  {cat}
+                  {PERM_CATEGORY_KEYS[cat] ? tx(`permCategories.${PERM_CATEGORY_KEYS[cat]}`) : cat}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {perms.map((p: any) => {
                     const active = permissions.includes(p.key)
                     return (
                       <button key={p.key} onClick={() => togglePermission(p.key)}
-                        className="flex items-center justify-between px-4 py-3 rounded-xl border transition-all text-right"
+                        className="flex items-center justify-between px-4 py-3 rounded-xl border transition-all text-start"
                         style={{
                           background: active ? `${CATEGORY_COLORS[cat]}15` : 'rgba(255,255,255,0.03)',
                           border:     active ? `1px solid ${CATEGORY_COLORS[cat]}40` : '1px solid rgba(255,255,255,0.07)',
                         }}>
-                        <span className="text-sm" style={{color: active ? 'white' : '#64748b'}}>{p.label}</span>
+                        <span className="text-sm" style={{color: active ? 'white' : '#64748b'}}>{PERM_LABEL_KEYS.has(p.key) ? tx(`permLabels.${p.key}`) : p.label}</span>
                         <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all flex-shrink-0`}
                           style={{
                             background:   active ? CATEGORY_COLORS[cat] : 'transparent',
@@ -228,55 +245,53 @@ export default function AdminDetailPage() {
             <button onClick={savePermissions} disabled={saving}
               className="w-full py-3.5 rounded-xl text-white font-semibold text-sm transition-all disabled:opacity-50"
               style={{background:'linear-gradient(135deg,#6366f1,#8b5cf6)'}}>
-              {saving ? 'جاري الحفظ...' : `حفظ الصلاحيات (${permissions.length} نشطة)`}
+              {saving ? tx('saving') : tx('savePermissionsBtn', { count: permissions.length })}
             </button>
           </div>
         )}
 
-        {/* المهام */}
+        {/* Tasks */}
         {tab === 'tasks' && (
           <div className="space-y-4">
-            {/* زر إضافة مهمة */}
             <button onClick={() => setShowTaskForm(!showTaskForm)}
               className="w-full py-3 rounded-2xl text-sm font-medium border-2 border-dashed transition-all"
               style={{borderColor:'rgba(16,185,129,0.3)',color:'#34d399',background:'rgba(16,185,129,0.05)'}}>
-              + إسناد مهمة جديدة
+              {tx('addTaskBtn')}
             </button>
 
-            {/* نموذج مهمة جديدة */}
             {showTaskForm && (
               <div className="rounded-2xl p-5 space-y-4"
                 style={{background:'rgba(16,185,129,0.05)',border:'1px solid rgba(16,185,129,0.2)'}}>
-                <h3 className="text-white font-semibold text-sm">مهمة جديدة</h3>
+                <h3 className="text-white font-semibold text-sm">{tx('newTaskTitle')}</h3>
                 <input value={newTask.title} onChange={e => setNewTask(p=>({...p,title:e.target.value}))}
-                  placeholder="عنوان المهمة *"
+                  placeholder={tx('taskTitlePlaceholder')}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/50" />
                 <textarea value={newTask.description} onChange={e => setNewTask(p=>({...p,description:e.target.value}))}
-                  placeholder="وصف تفصيلي (اختياري)" rows={3}
+                  placeholder={tx('taskDescPlaceholder')} rows={3}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/50 resize-none" />
                 <div className="grid grid-cols-3 gap-3">
                   <div>
-                    <label className="text-slate-400 text-xs mb-1 block">الفئة</label>
+                    <label className="text-slate-400 text-xs mb-1 block">{tx('categoryLabel')}</label>
                     <select value={newTask.category} onChange={e => setNewTask(p=>({...p,category:e.target.value}))}
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none">
                       {['VERIFICATION','MODERATION','SUPPORT','OTHER'].map(c => (
                         <option key={c} value={c} className="bg-slate-900">
-                          {{VERIFICATION:'التحقق',MODERATION:'المحتوى',SUPPORT:'الدعم',OTHER:'أخرى'}[c]}
+                          {tx(`taskCategories.${c}`)}
                         </option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="text-slate-400 text-xs mb-1 block">الأولوية</label>
+                    <label className="text-slate-400 text-xs mb-1 block">{tx('priorityLabel')}</label>
                     <select value={newTask.priority} onChange={e => setNewTask(p=>({...p,priority:e.target.value}))}
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none">
-                      {Object.entries(PRIORITY_STYLES).map(([k,v]) => (
-                        <option key={k} value={k} className="bg-slate-900">{v.label}</option>
+                      {Object.keys(PRIORITY_STYLES).map(k => (
+                        <option key={k} value={k} className="bg-slate-900">{tx(`priorities.${k}`)}</option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="text-slate-400 text-xs mb-1 block">الموعد النهائي</label>
+                    <label className="text-slate-400 text-xs mb-1 block">{tx('dueDateLabel')}</label>
                     <input type="date" value={newTask.dueDate} onChange={e => setNewTask(p=>({...p,dueDate:e.target.value}))}
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none" />
                   </div>
@@ -285,21 +300,20 @@ export default function AdminDetailPage() {
                   <button onClick={createTask} disabled={saving || !newTask.title}
                     className="flex-1 py-2.5 rounded-xl text-sm font-medium text-white disabled:opacity-50 transition-all"
                     style={{background:'linear-gradient(135deg,#10b981,#0891b2)'}}>
-                    {saving ? 'جاري الحفظ...' : 'إسناد المهمة'}
+                    {saving ? tx('saving') : tx('assignTaskBtn')}
                   </button>
                   <button onClick={() => setShowTaskForm(false)}
                     className="flex-1 py-2.5 rounded-xl text-sm font-medium text-slate-300 border border-white/10 bg-white/5">
-                    إلغاء
+                    {tx('cancelBtn')}
                   </button>
                 </div>
               </div>
             )}
 
-            {/* قائمة المهام */}
             {tasks.length === 0 ? (
               <div className="text-center py-12 rounded-2xl" style={{background:'rgba(255,255,255,0.02)',border:'1px solid rgba(255,255,255,0.06)'}}>
                 <div className="text-3xl mb-2">📋</div>
-                <p className="text-slate-500 text-sm">لا توجد مهام مسندة</p>
+                <p className="text-slate-500 text-sm">{tx('noTasks')}</p>
               </div>
             ) : tasks.map(task => (
               <div key={task.id} className="rounded-2xl p-4"
@@ -309,7 +323,7 @@ export default function AdminDetailPage() {
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs px-2 py-0.5 rounded-full"
                         style={{background: PRIORITY_STYLES[task.priority]?.bg, color: PRIORITY_STYLES[task.priority]?.text}}>
-                        {PRIORITY_STYLES[task.priority]?.label}
+                        {PRIORITY_STYLES[task.priority] ? tx(`priorities.${task.priority}`) : task.priority}
                       </span>
                       <span className="text-slate-500 text-xs">{task.category}</span>
                     </div>
@@ -321,7 +335,7 @@ export default function AdminDetailPage() {
                       </p>
                     )}
                   </div>
-                  <span className="text-xs text-slate-400 flex-shrink-0">{TASK_STATUS[task.status]}</span>
+                  <span className="text-xs text-slate-400 flex-shrink-0">{TASK_STATUS_KEYS.has(task.status) ? tx(`taskStatus.${task.status}`) : task.status}</span>
                 </div>
                 {task.status !== 'COMPLETED' && task.status !== 'CANCELLED' && (
                   <div className="flex gap-2 mt-3 pt-3 border-t border-white/5">
@@ -329,18 +343,18 @@ export default function AdminDetailPage() {
                       <button onClick={() => updateTaskStatus(task.id,'IN_PROGRESS')}
                         className="text-xs px-3 py-1.5 rounded-lg border transition-all"
                         style={{background:'rgba(59,130,246,0.1)',border:'1px solid rgba(59,130,246,0.2)',color:'#60a5fa'}}>
-                        تحويل لـ جاري
+                        {tx('markInProgressBtn')}
                       </button>
                     )}
                     <button onClick={() => updateTaskStatus(task.id,'COMPLETED')}
                       className="text-xs px-3 py-1.5 rounded-lg border transition-all"
                       style={{background:'rgba(16,185,129,0.1)',border:'1px solid rgba(16,185,129,0.2)',color:'#34d399'}}>
-                      ✓ إكمال
+                      {tx('markCompleteBtn')}
                     </button>
                     <button onClick={() => updateTaskStatus(task.id,'CANCELLED')}
                       className="text-xs px-3 py-1.5 rounded-lg border transition-all"
                       style={{background:'rgba(239,68,68,0.1)',border:'1px solid rgba(239,68,68,0.2)',color:'#f87171'}}>
-                      إلغاء
+                      {tx('cancelBtn')}
                     </button>
                   </div>
                 )}

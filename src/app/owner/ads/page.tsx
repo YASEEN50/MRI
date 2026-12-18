@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
 
 interface AdSettings {
@@ -31,18 +32,12 @@ interface AdRow {
   rejectionReason?: string | null
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  PENDING_PAYMENT: 'بانتظار الدفع',
-  PENDING_REVIEW: 'قيد المراجعة',
-  ACTIVE: 'نشط',
-  PAUSED: 'موقوف',
-  EXPIRED: 'منتهي',
-  REJECTED: 'مرفوض',
-}
+const STATUS_KEYS = new Set(['PENDING_PAYMENT', 'PENDING_REVIEW', 'ACTIVE', 'PAUSED', 'EXPIRED', 'REJECTED'])
 
 export default function OwnerAdsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const t = useTranslations('ownerAds')
   const [settings, setSettings] = useState<AdSettings>({
     sidebarWeeklyPricePi: 10,
     sidebarMonthlyPricePi: 25,
@@ -90,9 +85,9 @@ export default function OwnerAdsPage() {
         body: JSON.stringify(settings),
       })
       const data = await res.json()
-      setMsg(data.data?.error ? '❌ فشل الحفظ' : '✅ تم حفظ أسعار الإعلانات')
+      setMsg(data.data?.error ? t('saveFailed') : t('saveSuccess'))
     } catch {
-      setMsg('❌ خطأ في الاتصال')
+      setMsg(t('connectionError'))
     } finally {
       setSaving(false)
     }
@@ -112,12 +107,12 @@ export default function OwnerAdsPage() {
     })
     const data = await res.json()
     if (data.data?.error) {
-      setMsg(`❌ ${data.data.message ?? 'فشلت العملية'}`)
+      setMsg(`❌ ${data.data.message ?? t('operationFailed')}`)
       return
     }
     setRejectId(null)
     setRejectReason('')
-    setMsg(action === 'approve' ? '✅ تم نشر الإعلان' : action === 'reject' ? '✅ تم رفض الإعلان' : '✅ تم إيقاف الإعلان')
+    setMsg(action === 'approve' ? t('approvedMsg') : action === 'reject' ? t('rejectedMsg') : t('pausedMsg'))
     void loadAll()
   }
 
@@ -135,8 +130,8 @@ export default function OwnerAdsPage() {
 
   return (
     <OwnerSubpageLayout
-      title="إدارة الإعلانات المدفوعة"
-      subtitle="تحديد الأسعار ومراجعة طلبات الإعلان قبل النشر"
+      title={t('title')}
+      subtitle={t('subtitle')}
       maxWidth="4xl"
     >
       {msg && (
@@ -147,10 +142,10 @@ export default function OwnerAdsPage() {
 
       {/* Pricing */}
       <div className="mpi-card p-6 mb-6 space-y-4">
-        <h2 className="text-lg font-bold text-white">💰 أسعار الإعلان (π)</h2>
+        <h2 className="text-lg font-bold text-white">{t('pricingTitle')}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <label className="block">
-            <span className="text-slate-400 text-sm mb-1 block">سعر أسبوع — الشريط الجانبي</span>
+            <span className="text-slate-400 text-sm mb-1 block">{t('weeklyPriceLabel')}</span>
             <input
               type="number"
               min={0}
@@ -161,7 +156,7 @@ export default function OwnerAdsPage() {
             />
           </label>
           <label className="block">
-            <span className="text-slate-400 text-sm mb-1 block">سعر شهر — الشريط الجانبي</span>
+            <span className="text-slate-400 text-sm mb-1 block">{t('monthlyPriceLabel')}</span>
             <input
               type="number"
               min={0}
@@ -172,7 +167,7 @@ export default function OwnerAdsPage() {
             />
           </label>
           <label className="block">
-            <span className="text-slate-400 text-sm mb-1 block">مدة العرض الافتراضية (يوم)</span>
+            <span className="text-slate-400 text-sm mb-1 block">{t('defaultDurationLabel')}</span>
             <input
               type="number"
               min={1}
@@ -189,7 +184,7 @@ export default function OwnerAdsPage() {
               onChange={(e) => setSettings((s) => ({ ...s, isAcceptingRequests: e.target.checked }))}
               className="w-4 h-4"
             />
-            <span className="text-slate-300 text-sm">قبول طلبات إعلانات جديدة</span>
+            <span className="text-slate-300 text-sm">{t('acceptingRequestsLabel')}</span>
           </label>
         </div>
         <button
@@ -198,17 +193,17 @@ export default function OwnerAdsPage() {
           disabled={saving}
           className="px-6 py-2.5 rounded-xl bg-primary text-white text-sm font-medium disabled:opacity-50"
         >
-          {saving ? 'جاري الحفظ...' : 'حفظ الأسعار'}
+          {saving ? t('saving') : t('savePricesBtn')}
         </button>
       </div>
 
       {/* Pending review */}
       <div className="mpi-card p-6 mb-6">
         <h2 className="text-lg font-bold text-white mb-4">
-          ⏳ بانتظار المراجعة ({pending.length})
+          {t('pendingTitle', { count: pending.length })}
         </h2>
         {pending.length === 0 ? (
-          <p className="text-slate-500 text-sm">لا توجد طلبات جديدة</p>
+          <p className="text-slate-500 text-sm">{t('noPending')}</p>
         ) : (
           <div className="space-y-4">
             {pending.map((ad) => (
@@ -220,14 +215,14 @@ export default function OwnerAdsPage() {
                     {ad.advertiserPhone && <p className="text-slate-500 text-xs">{ad.advertiserPhone}</p>}
                   </div>
                   <span className="text-amber-400 text-xs px-2 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
-                    {STATUS_LABELS[ad.status]}
+                    {STATUS_KEYS.has(ad.status) ? t(`status.${ad.status}`) : ad.status}
                   </span>
                 </div>
                 {ad.description && <p className="text-slate-400 text-sm mb-2">{ad.description}</p>}
                 <p className="text-slate-500 text-xs mb-3 break-all">🔗 {ad.linkUrl}</p>
                 <p className="text-slate-400 text-xs mb-3">
-                  {ad.adPlan === 'WEEKLY' ? 'خطة أسبوع' : 'خطة شهر'} · {ad.pricePi ?? '—'} π · {ad.durationDays ?? settings.defaultDurationDays} يوم
-                  {ad.paidAt && <span className="text-success mr-2"> · مدفوع ✓</span>}
+                  {ad.adPlan === 'WEEKLY' ? t('planWeekly') : t('planMonthly')} · {ad.pricePi ?? '—'} π · {t('daysLabel', { days: ad.durationDays ?? settings.defaultDurationDays })}
+                  {ad.paidAt && <span className="text-success ms-2"> {t('paidBadge')}</span>}
                 </p>
                 {rejectId === ad.id ? (
                   <div className="space-y-2 mt-3">
@@ -235,7 +230,7 @@ export default function OwnerAdsPage() {
                       value={rejectReason}
                       onChange={(e) => setRejectReason(e.target.value)}
                       rows={2}
-                      placeholder="سبب الرفض..."
+                      placeholder={t('rejectPlaceholder')}
                       className="w-full bg-white/5 border border-red-500/20 rounded-xl px-3 py-2 text-white text-sm"
                     />
                     <div className="flex gap-2">
@@ -245,10 +240,10 @@ export default function OwnerAdsPage() {
                         disabled={rejectReason.trim().length < 5}
                         className="px-4 py-2 rounded-lg text-xs bg-red-500/20 text-red-400 border border-red-500/30 disabled:opacity-50"
                       >
-                        تأكيد الرفض
+                        {t('confirmRejectBtn')}
                       </button>
                       <button type="button" onClick={() => setRejectId(null)} className="px-4 py-2 rounded-lg text-xs text-slate-400">
-                        إلغاء
+                        {t('cancelBtn')}
                       </button>
                     </div>
                   </div>
@@ -259,19 +254,19 @@ export default function OwnerAdsPage() {
                       onClick={() => void reviewAd(ad.id, 'approve')}
                       className="px-4 py-2 rounded-lg text-xs bg-success/20 text-success border border-success/30"
                     >
-                      ✅ موافقة ونشر
+                      {t('approveBtn')}
                     </button>
                     <button
                       type="button"
                       onClick={() => setRejectId(ad.id)}
                       className="px-4 py-2 rounded-lg text-xs bg-red-500/10 text-red-400 border border-red-500/20"
                     >
-                      ❌ رفض
+                      {t('rejectBtn')}
                     </button>
                     {ad.linkUrl && (
                       <a href={ad.linkUrl} target="_blank" rel="noopener noreferrer"
                         className="px-4 py-2 rounded-lg text-xs text-slate-300 border border-white/10">
-                        معاينة الرابط ↗
+                        {t('previewLinkBtn')}
                       </a>
                     )}
                   </div>
@@ -285,33 +280,33 @@ export default function OwnerAdsPage() {
       {unpaid.length > 0 && (
         <div className="mpi-card p-6 mb-6">
           <h2 className="text-lg font-bold text-white mb-2">
-            💳 بانتظار الدفع ({unpaid.length})
+            {t('unpaidTitle', { count: unpaid.length })}
           </h2>
           <p className="text-slate-500 text-sm">
-            هذه الطلبات لم تُكمل الدفع بعد ولا تظهر في قائمة المراجعة.
+            {t('unpaidDesc')}
           </p>
         </div>
       )}
 
       {/* Active ads */}
       <div className="mpi-card p-6">
-        <h2 className="text-lg font-bold text-white mb-4">📢 إعلانات نشطة ({active.length})</h2>
+        <h2 className="text-lg font-bold text-white mb-4">{t('activeTitle', { count: active.length })}</h2>
         {active.length === 0 ? (
-          <p className="text-slate-500 text-sm">لا توجد إعلانات منشورة</p>
+          <p className="text-slate-500 text-sm">{t('noActive')}</p>
         ) : (
           <div className="space-y-3">
             {active.map((ad) => (
               <div key={ad.id} className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
                 <div>
                   <p className="text-white text-sm font-medium">{ad.title}</p>
-                  <p className="text-slate-500 text-xs">👆 {ad.clickCount} نقرة</p>
+                  <p className="text-slate-500 text-xs">{t('clicksCount', { count: ad.clickCount })}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => void reviewAd(ad.id, 'pause')}
                   className="px-3 py-1.5 rounded-lg text-xs text-amber-400 border border-amber-500/30"
                 >
-                  إيقاف
+                  {t('pauseBtn')}
                 </button>
               </div>
             ))}

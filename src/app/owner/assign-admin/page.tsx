@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
 
 interface User { id: string; email: string | null; role: string; piUsername?: string | null; createdAt?: string }
@@ -13,6 +14,7 @@ type SearchType = 'email' | 'piUsername' | 'userId'
 export default function AssignAdminPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const tx = useTranslations('ownerAssignAdmin')
   const [searchType, setSearchType] = useState<SearchType>('email')
   const [searchValue, setSearchValue] = useState('')
   const [searchResults, setSearchResults] = useState<User[]>([])
@@ -48,7 +50,7 @@ export default function AssignAdminPage() {
       const data = await res.json()
       if (data.success) setSearchResults(data.data ?? [])
       if (data.success && data.data?.length === 0) {
-        setMessage({ type: 'error', text: 'لم يتم العثور على مستخدم' })
+        setMessage({ type: 'error', text: tx('userNotFound') })
       }
     } finally { setIsSearching(false) }
   }
@@ -65,18 +67,18 @@ export default function AssignAdminPage() {
       })
       const data = await res.json()
       if (data.success && !data.data?.error) {
-        setMessage({ type: 'success', text: data.data?.message || 'تم التعيين بنجاح ✅' })
+        setMessage({ type: 'success', text: data.data?.message || tx('assignSuccess') })
         setSelectedUser(null); setSearchValue(''); setSearchResults([]); setReason('')
         fetchAdmins()
       } else {
-        setMessage({ type: 'error', text: data.data?.message || 'حدث خطأ' })
+        setMessage({ type: 'error', text: data.data?.message || tx('errorGeneric') })
       }
-    } catch { setMessage({ type: 'error', text: 'حدث خطأ في الاتصال' }) }
+    } catch { setMessage({ type: 'error', text: tx('connectionError') }) }
     finally { setIsSaving(false) }
   }
 
   async function handleRemove(userId: string, email: string | null) {
-    if (!confirm(`هل تريد إزالة صلاحيات ${email ?? userId}؟`)) return
+    if (!confirm(tx('confirmRemove', { target: email ?? userId }))) return
     try {
       const res = await fetch('/api/owner/assign-admin', {
         method: 'DELETE',
@@ -85,28 +87,28 @@ export default function AssignAdminPage() {
       })
       const data = await res.json()
       if (data.success) {
-        setMessage({ type: 'success', text: data.data?.message || 'تم الإزالة ✅' })
+        setMessage({ type: 'success', text: data.data?.message || tx('removeSuccess') })
         fetchAdmins()
       } else {
-        setMessage({ type: 'error', text: data.data?.message || 'حدث خطأ' })
+        setMessage({ type: 'error', text: data.data?.message || tx('errorGeneric') })
       }
-    } catch { setMessage({ type: 'error', text: 'حدث خطأ في الاتصال' }) }
+    } catch { setMessage({ type: 'error', text: tx('connectionError') }) }
   }
 
   const roleLabel = (role: string) => ({
-    DOCTOR: '👨‍⚕️ طبيب', FACILITY: '🏥 منشأة', CLIENT: '👤 عميل', ADMIN: '🛡️ أدمن'
+    DOCTOR: tx('roles.DOCTOR'), FACILITY: tx('roles.FACILITY'), CLIENT: tx('roles.CLIENT'), ADMIN: tx('roles.ADMIN')
   }[role] ?? role)
 
   const searchTypes = [
-    { key: 'email' as SearchType, label: '📧 بريد إلكتروني', placeholder: 'أدخل البريد الإلكتروني...' },
-    { key: 'piUsername' as SearchType, label: '🟣 Pi Username', placeholder: 'أدخل Pi Username...' },
-    { key: 'userId' as SearchType, label: '🆔 User ID', placeholder: 'أدخل معرف المستخدم...' },
+    { key: 'email' as SearchType, label: tx('searchEmail'), placeholder: tx('searchEmailPlaceholder') },
+    { key: 'piUsername' as SearchType, label: '🟣 Pi Username', placeholder: tx('searchPiPlaceholder') },
+    { key: 'userId' as SearchType, label: '🆔 User ID', placeholder: tx('searchIdPlaceholder') },
   ]
 
   const currentSearchType = searchTypes.find(t => t.key === searchType)!
 
   return (
-    <OwnerSubpageLayout title="تعيين المديرين 🛡️" subtitle="تعيين وإدارة مديري المنصة">
+    <OwnerSubpageLayout title={tx('title')} subtitle={tx('subtitle')}>
 
         {message && (
           <div className={`mb-6 px-4 py-3 rounded-xl text-sm font-medium ${
@@ -120,9 +122,9 @@ export default function AssignAdminPage() {
 
         {/* Current Admins */}
         <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 mb-4">
-          <h3 className="text-white font-semibold mb-4">المديرون الحاليون ({admins.length})</h3>
+          <h3 className="text-white font-semibold mb-4">{tx('currentAdminsTitle', { count: admins.length })}</h3>
           {admins.length === 0 ? (
-            <p className="text-slate-500 text-sm text-center py-4">لا يوجد مديرون حالياً</p>
+            <p className="text-slate-500 text-sm text-center py-4">{tx('noAdmins')}</p>
           ) : (
             <div className="space-y-2">
               {admins.map(admin => (
@@ -132,18 +134,18 @@ export default function AssignAdminPage() {
                       {admin.email ?? admin.piUsername ?? admin.id.slice(0, 8)}
                     </p>
                     <p className="text-slate-400 text-xs mt-0.5">
-                      🛡️ مدير
-                      {admin.piUsername && <span className="mr-2 text-purple-400">🟣 {admin.piUsername}</span>}
+                      {tx('adminBadge')}
+                      {admin.piUsername && <span className="ms-2 text-purple-400">🟣 {admin.piUsername}</span>}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     <a href={`/owner/admins/${admin.id}`}
                       className="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-400 rounded-xl text-xs transition-all">
-                      ⚙️ إدارة
+                      {tx('manageBtn')}
                     </a>
                     <button onClick={() => handleRemove(admin.id, admin.email)}
                       className="px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 rounded-xl text-xs transition-all">
-                      إزالة
+                      {tx('removeBtn')}
                     </button>
                   </div>
                 </div>
@@ -154,7 +156,7 @@ export default function AssignAdminPage() {
 
         {/* Search */}
         <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 mb-4">
-          <h3 className="text-white font-semibold mb-4">🔍 تعيين مدير جديد</h3>
+          <h3 className="text-white font-semibold mb-4">{tx('assignNewTitle')}</h3>
 
           {/* Search Type Tabs */}
           <div className="flex gap-2 mb-4">
@@ -182,7 +184,7 @@ export default function AssignAdminPage() {
             />
             <button onClick={handleSearch} disabled={isSearching}
               className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-white rounded-xl text-sm font-medium transition-all">
-              {isSearching ? '...' : 'بحث'}
+              {isSearching ? '...' : tx('searchBtn')}
             </button>
           </div>
 
@@ -191,7 +193,7 @@ export default function AssignAdminPage() {
             <div className="mt-3 space-y-2">
               {searchResults.map(user => (
                 <button key={user.id} onClick={() => setSelectedUser(user)}
-                  className={`w-full text-right px-4 py-3 rounded-xl border transition-all ${
+                  className={`w-full text-start px-4 py-3 rounded-xl border transition-all ${
                     selectedUser?.id === user.id
                       ? 'bg-emerald-500/10 border-emerald-500/30'
                       : 'bg-white/5 border-white/10 hover:border-white/20'
@@ -214,34 +216,34 @@ export default function AssignAdminPage() {
         {selectedUser && (
           <>
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 mb-4">
-              <h3 className="text-white font-semibold mb-3">سبب التعيين (اختياري)</h3>
+              <h3 className="text-white font-semibold mb-3">{tx('reasonTitle')}</h3>
               <textarea value={reason} onChange={e => setReason(e.target.value)}
-                placeholder="سبب التعيين..." rows={3}
+                placeholder={tx('reasonPlaceholder')} rows={3}
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-500/50 resize-none" />
             </div>
 
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 mb-4">
-              <h3 className="text-white font-semibold mb-3">نطاق الصلاحيات الأولي</h3>
+              <h3 className="text-white font-semibold mb-3">{tx('presetTitle')}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button type="button" onClick={() => setPreset('OPERATIONAL')} className={`p-3 rounded-xl border text-right transition-all ${preset === 'OPERATIONAL' ? 'bg-emerald-500/15 border-emerald-500/40 text-white' : 'bg-white/5 border-white/10 text-slate-400'}`}>
-                  <p className="text-sm font-semibold">🛡️ صلاحيات تشغيلية آمنة (موصى به)</p>
-                  <p className="text-xs text-slate-400 mt-1">التحقق والمحتوى والدعم دون السحوبات أو الحظر</p>
+                <button type="button" onClick={() => setPreset('OPERATIONAL')} className={`p-3 rounded-xl border text-start transition-all ${preset === 'OPERATIONAL' ? 'bg-emerald-500/15 border-emerald-500/40 text-white' : 'bg-white/5 border-white/10 text-slate-400'}`}>
+                  <p className="text-sm font-semibold">{tx('presetOperationalTitle')}</p>
+                  <p className="text-xs text-slate-400 mt-1">{tx('presetOperationalDesc')}</p>
                 </button>
-                <button type="button" onClick={() => setPreset('FULL')} className={`p-3 rounded-xl border text-right transition-all ${preset === 'FULL' ? 'bg-amber-500/15 border-amber-500/40 text-white' : 'bg-white/5 border-white/10 text-slate-400'}`}>
-                  <p className="text-sm font-semibold">🔑 كافة صلاحيات المشرف (13 صلاحية)</p>
-                  <p className="text-xs text-slate-400 mt-1">تشمل السحوبات وحظر المستخدمين وإسناد المهام</p>
+                <button type="button" onClick={() => setPreset('FULL')} className={`p-3 rounded-xl border text-start transition-all ${preset === 'FULL' ? 'bg-amber-500/15 border-amber-500/40 text-white' : 'bg-white/5 border-white/10 text-slate-400'}`}>
+                  <p className="text-sm font-semibold">{tx('presetFullTitle')}</p>
+                  <p className="text-xs text-slate-400 mt-1">{tx('presetFullDesc')}</p>
                 </button>
               </div>
             </div>
             <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 mb-4">
               <p className="text-amber-400 text-sm">
-                سيتم تعيين <strong>{selectedUser.email ?? selectedUser.piUsername ?? selectedUser.id.slice(0, 8)}</strong> مديراً للمنصة
+                {tx.rich('confirmAssign', { target: selectedUser.email ?? selectedUser.piUsername ?? selectedUser.id.slice(0, 8), strong: (chunks) => <strong>{chunks}</strong> })}
               </p>
             </div>
 
             <button onClick={handleAssign} disabled={isSaving}
               className="w-full py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-white rounded-xl font-medium transition-all">
-              {isSaving ? 'جاري التعيين...' : '🛡️ تعيين كمدير'}
+              {isSaving ? tx('assigning') : tx('assignBtn')}
             </button>
           </>
         )}
