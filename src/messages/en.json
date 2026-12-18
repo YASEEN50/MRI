@@ -536,7 +536,9 @@
     "of": "of",
     "sar": "SAR",
     "pi": "π",
-    "stars": "stars"
+    "stars": "stars",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "premio": {
     "tiers_title": "Premio Tiers",
@@ -562,7 +564,10 @@
     "allowed_types": "PDF, JPG, PNG (max 10MB)",
     "uploading": "Uploading...",
     "success": "File uploaded successfully",
-    "error": "File upload failed"
+    "error": "File upload failed",
+    "max_size_error": "File size exceeds {max}MB",
+    "unsupported_type": "Unsupported file type",
+    "view_current": "View current file"
   },
   "notifications": {
     "push_enable_title": "Enable Pi notifications",
@@ -1407,5 +1412,211 @@
     "title": "Unauthorized",
     "description": "You do not have permission to access this page",
     "backHome": "Back to Home"
+  },
+  "accountLinking": {
+    "connectedTitle": "Pi account connected ✓",
+    "connectedSubtitle": "Signed in via Pi Network",
+    "linkTitle": "Link Pi Network 🔗",
+    "linkSubtitle": "Link your Pi Network account to sign in to MRI.",
+    "linking": "Linking to Pi...",
+    "linkButton": "π Link Pi Network account",
+    "linkSuccess": "Pi account linked successfully",
+    "linkError": "Failed to link Pi account"
+  },
+  "privacyData": {
+    "title": "Privacy & Data 🔒",
+    "subtitle": "Export a copy of your data (GDPR) or permanently delete your account.",
+    "exportTitle": "Export Data",
+    "exportDesc": "A JSON file containing your profile, appointments, notifications, transactions, and medical records (metadata).",
+    "exporting": "Exporting...",
+    "exportButton": "⬇️ Download my data",
+    "exportFailed": "Export failed",
+    "connectionError": "A connection error occurred",
+    "deleteTitle": "Delete Account",
+    "deleteWarning": "This action is irreversible. Your personal data will be anonymized and your sessions and notifications will be deleted. Download a backup before continuing.",
+    "wantDelete": "I want to delete my account",
+    "passwordPlaceholder": "Password",
+    "confirmPlaceholder": "Type DELETE to confirm",
+    "confirmRequired": "Type DELETE to confirm",
+    "deleting": "Deleting...",
+    "confirmDeleteButton": "Delete permanently",
+    "cancel": "Cancel",
+    "deleteFailed": "Deletion failed",
+    "ownerAdminNotice": "Owner and admin accounts cannot be self-deleted — please contact support."
+  },
+  "doctorDocs": {
+    "sidebarTitle": "Documents & Certificates",
+    "sidebarHint": "After creating your account, upload the five required documents for verification.",
+    "pageTitle": "Doctor Identity Verification",
+    "pageSubtitle": "5 required documents",
+    "stages": {
+      "degree": "University Degree",
+      "license": "Practice License",
+      "dataflow": "Dataflow Result",
+      "identity": "ID Document",
+      "selfie": "Selfie Photo",
+      "submitted": "Under Review"
+    },
+    "degreeTypes": {
+      "BACHELOR": "Bachelor",
+      "MASTER": "Master",
+      "FELLOWSHIP": "Fellowship / Board"
+    },
+    "dropzone": {
+      "selectedChange": "✅ File selected — click to change",
+      "limits": "PNG, JPG, PDF — max 10MB"
+    },
+    "errors": {
+      "generic": "An error occurred",
+      "connection": "Connection error",
+      "maxSize": "Maximum size is 10MB",
+      "degreeNameRequired": "Enter the name as shown on your certificate",
+      "degreeFileRequired": "Upload your degree certificate image",
+      "licenseFileRequired": "Please select your practice license image",
+      "processingTimeout": "Processing timed out. Please try again.",
+      "dataflowFileRequired": "Upload your Dataflow result",
+      "identityNameRequired": "Enter the name as shown on your ID",
+      "identityFileRequired": "Upload your ID image",
+      "selfieRequired": "Selfie photo is required"
+    },
+    "degree": {
+      "hint": "Upload your university degree. Your name must be clearly visible to match your ID.",
+      "namePlaceholder": "Name on certificate *",
+      "emptyLabel": "Certificate image",
+      "uploading": "Uploading...",
+      "submit": "Upload Certificate"
+    },
+    "license": {
+      "hint": "Practice license issued by the Saudi Commission for Health Specialties.",
+      "emptyLabel": "Practice license image",
+      "polling": "Extracting license details...",
+      "uploading": "Uploading...",
+      "processing": "Processing...",
+      "submit": "Upload License"
+    },
+    "dataflow": {
+      "emptyLabel": "Dataflow result",
+      "uploading": "Uploading...",
+      "submit": "Upload Dataflow"
+    },
+    "identity": {
+      "matchHint": "Name must match the certificate:",
+      "namePlaceholder": "Name on ID *",
+      "emptyLabel": "ID or passport image",
+      "uploading": "Uploading...",
+      "submit": "Upload ID"
+    },
+    "selfie": {
+      "emptyLabel": "Selfie photo",
+      "polling": "Comparing face...",
+      "uploading": "Uploading...",
+      "comparing": "Comparing...",
+      "submit": "✅ Submit for Review"
+    },
+    "submitted": {
+      "title": "Your application is under review",
+      "description": "All documents have been received. Human review usually takes 1–3 business days.",
+      "backHome": "Back to Home"
+    },
+    "approved": {
+      "title": "Verified Doctor",
+      "description": "All documents have been verified successfully."
+    },
+    "onboarding": {
+      "title": "⚠️ Complete doctor registration first",
+      "description": "You cannot upload certificates before entering your professional details (name, specialization, license number...).",
+      "cta": "Complete Doctor Registration"
+    }
+  },
+  "profile": {
+    "healthStatuses": {
+      "GOOD": "In good health",
+      "MONITORING": "Under medical monitoring",
+      "SICK": "Unwell",
+      "RECOVERING": "Recovering",
+      "CHRONIC": "Chronic condition",
+      "PREGNANT": "Pregnant",
+      "ELDERLY": "Elderly care",
+      "UNSPECIFIED": "Unspecified"
+    },
+    "roles": {
+      "CLIENT": "Client",
+      "DOCTOR": "Doctor",
+      "FACILITY": "Facility",
+      "ADMIN": "Admin",
+      "OWNER": "Platform Owner"
+    },
+    "messages": {
+      "invalidImage": "Only image files (JPEG or PNG) are accepted",
+      "imageTooLarge": "Image size exceeds 10MB",
+      "avatarUploadFailed": "Failed to upload image",
+      "avatarUploadFailedStatus": "Failed to upload image ({status})",
+      "avatarUpdated": "Profile photo updated ✅",
+      "avatarUploadError": "An error occurred while uploading the image",
+      "saveSuccess": "Profile saved successfully ✅",
+      "saveError": "An error occurred",
+      "connectionError": "A connection error occurred"
+    },
+    "header": {
+      "changeAvatarTitle": "Change photo",
+      "platformBalance": "Platform balance: {amount} π",
+      "platformBalanceNote": "Used automatically for instant consultations — not a Pi wallet",
+      "doctorBalance": "Your earnings: {amount} π",
+      "withdrawLink": "Withdraw to Pi wallet",
+      "cancel": "Cancel",
+      "edit": "✏️ Edit"
+    },
+    "tabs": {
+      "info": "Information",
+      "health": "Health",
+      "settings": "Settings"
+    },
+    "info": {
+      "title": "Basic Information",
+      "firstName": "First Name",
+      "lastName": "Last Name",
+      "phone": "Phone Number",
+      "location": "Location",
+      "gender": "Gender",
+      "selectPlaceholder": "Select...",
+      "male": "Male",
+      "female": "Female",
+      "bio": "Bio",
+      "yearsOfExperience": "Years of Experience",
+      "yearsValue": "{count} years",
+      "avatarSectionTitle": "Profile Photo",
+      "avatarSectionDesc": "Click the photo above or the 📷 button to choose an image from your gallery or device.",
+      "avatarUploading": "Uploading photo...",
+      "pickFromGallery": "📁 Choose photo from gallery",
+      "avatarLimits": "PNG or JPG — max 10MB"
+    },
+    "health": {
+      "statusTitle": "Health Status",
+      "medicalInfoTitle": "Medical Information",
+      "bloodType": "Blood Type",
+      "selectPlaceholder": "Select...",
+      "allergies": "Allergies (comma-separated)",
+      "allergiesPlaceholder": "e.g. Penicillin, Peanuts",
+      "chronicDiseases": "Chronic conditions (comma-separated)",
+      "chronicPlaceholder": "e.g. Diabetes, High blood pressure"
+    },
+    "settings": {
+      "accountInfoTitle": "Account Information",
+      "email": "Email",
+      "piAccount": "Pi Account",
+      "role": "Role",
+      "accountId": "Account ID",
+      "quickLinksTitle": "Quick Links",
+      "dashboard": "Dashboard",
+      "myAppointments": "My Appointments",
+      "doctors": "Doctors",
+      "paymentSettings": "Payment Settings",
+      "premio": "Premio",
+      "ownerPanel": "Owner Panel"
+    },
+    "save": {
+      "saving": "Saving...",
+      "submit": "Save Changes"
+    }
   }
 }

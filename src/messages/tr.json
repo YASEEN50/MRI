@@ -536,7 +536,9 @@
     "of": "/",
     "sar": "SAR",
     "pi": "π",
-    "stars": "yıldız"
+    "stars": "yıldız",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı"
   },
   "premio": {
     "tiers_title": "Premio Tiers",
@@ -562,7 +564,10 @@
     "allowed_types": "PDF, JPG, PNG (max 10MB)",
     "uploading": "Uploading...",
     "success": "File uploaded successfully",
-    "error": "File upload failed"
+    "error": "File upload failed",
+    "max_size_error": "Dosya boyutu {max}MB sınırını aşıyor",
+    "unsupported_type": "Desteklenmeyen dosya türü",
+    "view_current": "Mevcut dosyayı görüntüle"
   },
   "notifications": {
     "push_enable_title": "Enable Pi notifications",
@@ -1407,5 +1412,211 @@
     "title": "Yetkisiz Erişim",
     "description": "Bu sayfaya erişim izniniz bulunmuyor",
     "backHome": "Ana Sayfaya Dön"
+  },
+  "accountLinking": {
+    "connectedTitle": "Pi hesabı bağlı ✓",
+    "connectedSubtitle": "Pi Network ile giriş yapıldı",
+    "linkTitle": "Pi Network Bağla 🔗",
+    "linkSubtitle": "MRI'a giriş yapmak için Pi Network hesabınızı bağlayın.",
+    "linking": "Pi ile bağlanıyor...",
+    "linkButton": "π Pi Network hesabını bağla",
+    "linkSuccess": "Pi hesabı başarıyla bağlandı",
+    "linkError": "Pi hesabı bağlanamadı"
+  },
+  "privacyData": {
+    "title": "Gizlilik ve Veriler 🔒",
+    "subtitle": "Verilerinizin bir kopyasını dışa aktarın (GDPR) veya hesabınızı kalıcı olarak silin.",
+    "exportTitle": "Verileri Dışa Aktar",
+    "exportDesc": "Profil, randevular, bildirimler, işlemler ve tıbbi kayıtları (meta veriler) içeren JSON dosyası.",
+    "exporting": "Dışa aktarılıyor...",
+    "exportButton": "⬇️ Verilerimi indir",
+    "exportFailed": "Dışa aktarma başarısız oldu",
+    "connectionError": "Bağlantı hatası oluştu",
+    "deleteTitle": "Hesabı Sil",
+    "deleteWarning": "Bu işlem geri alınamaz. Kişisel verileriniz anonimleştirilir ve oturumlarınız ile bildirimleriniz silinir. Devam etmeden önce yedek indirin.",
+    "wantDelete": "Hesabımı silmek istiyorum",
+    "passwordPlaceholder": "Şifre",
+    "confirmPlaceholder": "Onaylamak için DELETE yazın",
+    "confirmRequired": "Onaylamak için DELETE yazın",
+    "deleting": "Siliniyor...",
+    "confirmDeleteButton": "Kalıcı olarak sil",
+    "cancel": "İptal",
+    "deleteFailed": "Silme başarısız oldu",
+    "ownerAdminNotice": "Sahip ve yönetici hesapları kendi kendine silinemez — lütfen destek ile iletişime geçin."
+  },
+  "doctorDocs": {
+    "sidebarTitle": "Belgeler ve Sertifikalar",
+    "sidebarHint": "Hesabınızı oluşturduktan sonra doğrulama için gerekli beş belgeyi yükleyin.",
+    "pageTitle": "Doktor Kimlik Doğrulama",
+    "pageSubtitle": "5 gerekli belge",
+    "stages": {
+      "degree": "Üniversite Diploması",
+      "license": "Çalışma Lisansı",
+      "dataflow": "Dataflow Sonucu",
+      "identity": "Kimlik",
+      "selfie": "Selfie Fotoğrafı",
+      "submitted": "İnceleniyor"
+    },
+    "degreeTypes": {
+      "BACHELOR": "Lisans (Bachelor)",
+      "MASTER": "Yüksek Lisans (Master)",
+      "FELLOWSHIP": "Uzmanlık / Board (Fellowship)"
+    },
+    "dropzone": {
+      "selectedChange": "✅ Dosya seçildi — değiştirmek için tıklayın",
+      "limits": "PNG, JPG, PDF — maks. 10MB"
+    },
+    "errors": {
+      "generic": "Bir hata oluştu",
+      "connection": "Bağlantı hatası",
+      "maxSize": "Maksimum boyut 10MB",
+      "degreeNameRequired": "Diplomada göründüğü şekilde adınızı girin",
+      "degreeFileRequired": "Diploma görselini yükleyin",
+      "licenseFileRequired": "Lütfen çalışma lisansı görselini seçin",
+      "processingTimeout": "İşlem zaman aşımına uğradı. Tekrar deneyin.",
+      "dataflowFileRequired": "Dataflow sonucunu yükleyin",
+      "identityNameRequired": "Kimlikte göründüğü şekilde adınızı girin",
+      "identityFileRequired": "Kimlik görselini yükleyin",
+      "selfieRequired": "Selfie fotoğrafı zorunludur"
+    },
+    "degree": {
+      "hint": "Üniversite diplomanızı yükleyin. Kimliğinizle eşleşmesi için adınız açıkça görünmelidir.",
+      "namePlaceholder": "Diplomadaki ad *",
+      "emptyLabel": "Diploma görseli",
+      "uploading": "Yükleniyor...",
+      "submit": "Diplomayı Yükle"
+    },
+    "license": {
+      "hint": "Suudi Sağlık Uzmanlıkları Komisyonu tarafından verilen çalışma lisansı.",
+      "emptyLabel": "Çalışma lisansı görseli",
+      "polling": "Lisans verileri çıkarılıyor...",
+      "uploading": "Yükleniyor...",
+      "processing": "İşleniyor...",
+      "submit": "Lisansı Yükle"
+    },
+    "dataflow": {
+      "emptyLabel": "Dataflow sonucu",
+      "uploading": "Yükleniyor...",
+      "submit": "Dataflow Yükle"
+    },
+    "identity": {
+      "matchHint": "Ad diplomayla eşleşmelidir:",
+      "namePlaceholder": "Kimlikteki ad *",
+      "emptyLabel": "Kimlik veya pasaport görseli",
+      "uploading": "Yükleniyor...",
+      "submit": "Kimliği Yükle"
+    },
+    "selfie": {
+      "emptyLabel": "Selfie fotoğrafı",
+      "polling": "Yüz karşılaştırılıyor...",
+      "uploading": "Yükleniyor...",
+      "comparing": "Karşılaştırılıyor...",
+      "submit": "✅ İncelemeye Gönder"
+    },
+    "submitted": {
+      "title": "Başvurunuz inceleniyor",
+      "description": "Tüm belgeler alındı. Manuel inceleme genellikle 1–3 iş günü sürer.",
+      "backHome": "Ana sayfaya dön"
+    },
+    "approved": {
+      "title": "Doğrulanmış Doktor",
+      "description": "Tüm belgeler başarıyla doğrulandı."
+    },
+    "onboarding": {
+      "title": "⚠️ Önce doktor kaydını tamamlayın",
+      "description": "Mesleki bilgilerinizi (ad, uzmanlık, lisans numarası...) girmeden sertifika yükleyemezsiniz.",
+      "cta": "Doktor Kaydını Tamamla"
+    }
+  },
+  "profile": {
+    "healthStatuses": {
+      "GOOD": "Sağlıklı",
+      "MONITORING": "Tıbbi takip altında",
+      "SICK": "Hasta",
+      "RECOVERING": "İyileşiyor",
+      "CHRONIC": "Kronik hastalık",
+      "PREGNANT": "Hamile",
+      "ELDERLY": "Yaşlı bakımı",
+      "UNSPECIFIED": "Belirtilmedi"
+    },
+    "roles": {
+      "CLIENT": "Danışan",
+      "DOCTOR": "Doktor",
+      "FACILITY": "Kurum",
+      "ADMIN": "Yönetici",
+      "OWNER": "Platform Sahibi"
+    },
+    "messages": {
+      "invalidImage": "Yalnızca görsel dosyaları (JPEG veya PNG) kabul edilir",
+      "imageTooLarge": "Görsel boyutu 10MB sınırını aşıyor",
+      "avatarUploadFailed": "Görsel yüklenemedi",
+      "avatarUploadFailedStatus": "Görsel yüklenemedi ({status})",
+      "avatarUpdated": "Profil fotoğrafı güncellendi ✅",
+      "avatarUploadError": "Görsel yüklenirken bir hata oluştu",
+      "saveSuccess": "Profil başarıyla kaydedildi ✅",
+      "saveError": "Bir hata oluştu",
+      "connectionError": "Bağlantı hatası oluştu"
+    },
+    "header": {
+      "changeAvatarTitle": "Fotoğrafı değiştir",
+      "platformBalance": "Platform bakiyesi: {amount} π",
+      "platformBalanceNote": "Anında danışmanlıklarda otomatik kullanılır — Pi cüzdanı değildir",
+      "doctorBalance": "Kazancınız: {amount} π",
+      "withdrawLink": "Pi cüzdanına çek",
+      "cancel": "İptal",
+      "edit": "✏️ Düzenle"
+    },
+    "tabs": {
+      "info": "Bilgiler",
+      "health": "Sağlık",
+      "settings": "Ayarlar"
+    },
+    "info": {
+      "title": "Temel Bilgiler",
+      "firstName": "Ad",
+      "lastName": "Soyad",
+      "phone": "Telefon Numarası",
+      "location": "Konum",
+      "gender": "Cinsiyet",
+      "selectPlaceholder": "Seçiniz...",
+      "male": "Erkek",
+      "female": "Kadın",
+      "bio": "Hakkında",
+      "yearsOfExperience": "Deneyim Yılı",
+      "yearsValue": "{count} yıl",
+      "avatarSectionTitle": "Profil Fotoğrafı",
+      "avatarSectionDesc": "Galerinizden veya cihazınızdan görsel seçmek için yukarıdaki fotoğrafa veya 📷 düğmesine tıklayın.",
+      "avatarUploading": "Fotoğraf yükleniyor...",
+      "pickFromGallery": "📁 Galeriden fotoğraf seç",
+      "avatarLimits": "PNG veya JPG — maks. 10MB"
+    },
+    "health": {
+      "statusTitle": "Sağlık Durumu",
+      "medicalInfoTitle": "Tıbbi Bilgiler",
+      "bloodType": "Kan Grubu",
+      "selectPlaceholder": "Seçiniz...",
+      "allergies": "Alerjiler (virgülle ayırın)",
+      "allergiesPlaceholder": "örn. Penisilin, Yer fıstığı",
+      "chronicDiseases": "Kronik hastalıklar (virgülle ayırın)",
+      "chronicPlaceholder": "örn. Diyabet, Tansiyon"
+    },
+    "settings": {
+      "accountInfoTitle": "Hesap Bilgileri",
+      "email": "E-posta",
+      "piAccount": "Pi Hesabı",
+      "role": "Rol",
+      "accountId": "Hesap ID",
+      "quickLinksTitle": "Hızlı Bağlantılar",
+      "dashboard": "Kontrol Paneli",
+      "myAppointments": "Randevularım",
+      "doctors": "Doktorlar",
+      "paymentSettings": "Ödeme Ayarları",
+      "premio": "Premio",
+      "ownerPanel": "Sahip Paneli"
+    },
+    "save": {
+      "saving": "Kaydediliyor...",
+      "submit": "Değişiklikleri Kaydet"
+    }
   }
 }

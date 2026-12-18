@@ -536,7 +536,9 @@
     "of": "из",
     "sar": "SAR",
     "pi": "π",
-    "stars": "звёзд"
+    "stars": "звёзд",
+    "copy": "Копировать",
+    "copied": "Скопировано"
   },
   "premio": {
     "tiers_title": "Premio Tiers",
@@ -562,7 +564,10 @@
     "allowed_types": "PDF, JPG, PNG (max 10MB)",
     "uploading": "Uploading...",
     "success": "File uploaded successfully",
-    "error": "File upload failed"
+    "error": "File upload failed",
+    "max_size_error": "Размер файла превышает {max} МБ",
+    "unsupported_type": "Неподдерживаемый тип файла",
+    "view_current": "Открыть текущий файл"
   },
   "notifications": {
     "push_enable_title": "Enable Pi notifications",
@@ -1407,5 +1412,211 @@
     "title": "Доступ запрещён",
     "description": "У вас нет прав для просмотра этой страницы",
     "backHome": "На главную"
+  },
+  "accountLinking": {
+    "connectedTitle": "Аккаунт Pi подключен ✓",
+    "connectedSubtitle": "Вход через Pi Network",
+    "linkTitle": "Привязать Pi Network 🔗",
+    "linkSubtitle": "Привяжите аккаунт Pi Network для входа в MRI.",
+    "linking": "Привязка к Pi...",
+    "linkButton": "π Привязать аккаунт Pi Network",
+    "linkSuccess": "Аккаунт Pi успешно привязан",
+    "linkError": "Не удалось привязать аккаунт Pi"
+  },
+  "privacyData": {
+    "title": "Конфиденциальность и данные 🔒",
+    "subtitle": "Экспортируйте копию своих данных (GDPR) или навсегда удалите аккаунт.",
+    "exportTitle": "Экспорт данных",
+    "exportDesc": "JSON-файл, содержащий профиль, записи, уведомления, транзакции и медицинские записи (метаданные).",
+    "exporting": "Экспорт...",
+    "exportButton": "⬇️ Скачать мои данные",
+    "exportFailed": "Ошибка экспорта",
+    "connectionError": "Ошибка подключения",
+    "deleteTitle": "Удалить аккаунт",
+    "deleteWarning": "Действие необратимо. Ваши личные данные будут обезличены, а сессии и уведомления удалены. Скачайте резервную копию перед продолжением.",
+    "wantDelete": "Я хочу удалить свой аккаунт",
+    "passwordPlaceholder": "Пароль",
+    "confirmPlaceholder": "Введите DELETE для подтверждения",
+    "confirmRequired": "Введите DELETE для подтверждения",
+    "deleting": "Удаление...",
+    "confirmDeleteButton": "Удалить навсегда",
+    "cancel": "Отмена",
+    "deleteFailed": "Ошибка удаления",
+    "ownerAdminNotice": "Аккаунты владельца и администратора нельзя удалить самостоятельно — обратитесь в поддержку."
+  },
+  "doctorDocs": {
+    "sidebarTitle": "Документы и сертификаты",
+    "sidebarHint": "После создания аккаунта загрузите пять обязательных документов для подтверждения.",
+    "pageTitle": "Проверка личности врача",
+    "pageSubtitle": "5 обязательных документов",
+    "stages": {
+      "degree": "Диплом",
+      "license": "Лицензия",
+      "dataflow": "Результат Dataflow",
+      "identity": "Удостоверение личности",
+      "selfie": "Селфи",
+      "submitted": "На проверке"
+    },
+    "degreeTypes": {
+      "BACHELOR": "Бакалавр (Bachelor)",
+      "MASTER": "Магистр (Master)",
+      "FELLOWSHIP": "Фелоушип / Борд (Fellowship)"
+    },
+    "dropzone": {
+      "selectedChange": "✅ Файл выбран — нажмите, чтобы изменить",
+      "limits": "PNG, JPG, PDF — макс. 10 МБ"
+    },
+    "errors": {
+      "generic": "Произошла ошибка",
+      "connection": "Ошибка подключения",
+      "maxSize": "Максимальный размер 10 МБ",
+      "degreeNameRequired": "Введите имя, как указано в дипломе",
+      "degreeFileRequired": "Загрузите изображение диплома",
+      "licenseFileRequired": "Пожалуйста, выберите изображение лицензии",
+      "processingTimeout": "Время обработки истекло. Попробуйте снова.",
+      "dataflowFileRequired": "Загрузите результат Dataflow",
+      "identityNameRequired": "Введите имя, как указано в документе",
+      "identityFileRequired": "Загрузите изображение удостоверения личности",
+      "selfieRequired": "Требуется селфи-фото"
+    },
+    "degree": {
+      "hint": "Загрузите диплом об образовании. Имя должно быть четко видно для сверки с удостоверением.",
+      "namePlaceholder": "Имя в дипломе *",
+      "emptyLabel": "Изображение диплома",
+      "uploading": "Загрузка...",
+      "submit": "Загрузить диплом"
+    },
+    "license": {
+      "hint": "Лицензия на медицинскую практику, выданная Саудовской комиссией по медицинским специальностям.",
+      "emptyLabel": "Изображение лицензии",
+      "polling": "Извлечение данных лицензии...",
+      "uploading": "Загрузка...",
+      "processing": "Обработка...",
+      "submit": "Загрузить лицензию"
+    },
+    "dataflow": {
+      "emptyLabel": "Результат Dataflow",
+      "uploading": "Загрузка...",
+      "submit": "Загрузить Dataflow"
+    },
+    "identity": {
+      "matchHint": "Имя должно совпадать с дипломом:",
+      "namePlaceholder": "Имя в документе *",
+      "emptyLabel": "Фото удостоверения или паспорта",
+      "uploading": "Загрузка...",
+      "submit": "Загрузить удостоверение"
+    },
+    "selfie": {
+      "emptyLabel": "Селфи-фото",
+      "polling": "Сравнение лица...",
+      "uploading": "Загрузка...",
+      "comparing": "Сравнение...",
+      "submit": "✅ Отправить на проверку"
+    },
+    "submitted": {
+      "title": "Ваша заявка на проверке",
+      "description": "Все документы получены. Ручная проверка обычно занимает 1–3 рабочих дня.",
+      "backHome": "На главную"
+    },
+    "approved": {
+      "title": "Подтверждённый врач",
+      "description": "Все документы успешно проверены."
+    },
+    "onboarding": {
+      "title": "⚠️ Сначала завершите регистрацию врача",
+      "description": "Нельзя загружать сертификаты до заполнения профессиональных данных (имя, специальность, номер лицензии...).",
+      "cta": "Завершить регистрацию врача"
+    }
+  },
+  "profile": {
+    "healthStatuses": {
+      "GOOD": "Здоров",
+      "MONITORING": "Под наблюдением врача",
+      "SICK": "Болен",
+      "RECOVERING": "Выздоравливает",
+      "CHRONIC": "Хроническое заболевание",
+      "PREGNANT": "Беременна",
+      "ELDERLY": "Уход за пожилыми",
+      "UNSPECIFIED": "Не указано"
+    },
+    "roles": {
+      "CLIENT": "Клиент",
+      "DOCTOR": "Врач",
+      "FACILITY": "Учреждение",
+      "ADMIN": "Администратор",
+      "OWNER": "Владелец платформы"
+    },
+    "messages": {
+      "invalidImage": "Допускаются только файлы изображений (JPEG или PNG)",
+      "imageTooLarge": "Размер изображения превышает 10 МБ",
+      "avatarUploadFailed": "Не удалось загрузить изображение",
+      "avatarUploadFailedStatus": "Не удалось загрузить изображение ({status})",
+      "avatarUpdated": "Фото профиля обновлено ✅",
+      "avatarUploadError": "Произошла ошибка при загрузке изображения",
+      "saveSuccess": "Профиль успешно сохранён ✅",
+      "saveError": "Произошла ошибка",
+      "connectionError": "Ошибка подключения"
+    },
+    "header": {
+      "changeAvatarTitle": "Изменить фото",
+      "platformBalance": "Баланс платформы: {amount} π",
+      "platformBalanceNote": "Используется автоматически для мгновенных консультаций — не кошелёк Pi",
+      "doctorBalance": "Ваш доход: {amount} π",
+      "withdrawLink": "Вывести на кошелёк Pi",
+      "cancel": "Отмена",
+      "edit": "✏️ Редактировать"
+    },
+    "tabs": {
+      "info": "Информация",
+      "health": "Здоровье",
+      "settings": "Настройки"
+    },
+    "info": {
+      "title": "Основная информация",
+      "firstName": "Имя",
+      "lastName": "Фамилия",
+      "phone": "Телефон",
+      "location": "Местоположение",
+      "gender": "Пол",
+      "selectPlaceholder": "Выберите...",
+      "male": "Мужской",
+      "female": "Женский",
+      "bio": "О себе",
+      "yearsOfExperience": "Стаж работы",
+      "yearsValue": "{count} лет",
+      "avatarSectionTitle": "Фото профиля",
+      "avatarSectionDesc": "Нажмите на фото выше или на кнопку 📷, чтобы выбрать изображение из галереи или устройства.",
+      "avatarUploading": "Загрузка фото...",
+      "pickFromGallery": "📁 Выбрать фото из галереи",
+      "avatarLimits": "PNG или JPG — макс. 10 МБ"
+    },
+    "health": {
+      "statusTitle": "Состояние здоровья",
+      "medicalInfoTitle": "Медицинская информация",
+      "bloodType": "Группа крови",
+      "selectPlaceholder": "Выберите...",
+      "allergies": "Аллергии (через запятую)",
+      "allergiesPlaceholder": "например: пенициллин, арахис",
+      "chronicDiseases": "Хронические заболевания (через запятую)",
+      "chronicPlaceholder": "например: диабет, гипертония"
+    },
+    "settings": {
+      "accountInfoTitle": "Данные аккаунта",
+      "email": "Электронная почта",
+      "piAccount": "Аккаунт Pi",
+      "role": "Роль",
+      "accountId": "ID аккаунта",
+      "quickLinksTitle": "Быстрые ссылки",
+      "dashboard": "Панель управления",
+      "myAppointments": "Мои записи",
+      "doctors": "Врачи",
+      "paymentSettings": "Настройки оплаты",
+      "premio": "Premio",
+      "ownerPanel": "Панель владельца"
+    },
+    "save": {
+      "saving": "Сохранение...",
+      "submit": "Сохранить изменения"
+    }
   }
 }

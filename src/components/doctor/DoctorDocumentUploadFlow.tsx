@@ -1,14 +1,14 @@
 'use client'
 // src/components/doctor/DoctorDocumentUploadFlow.tsx
-// رفع الوثائق الخمسة — يُستخدم في الملف الشخصي (شريط جانبي) وصفحة /doctor/verify
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import {
   UPLOAD_STAGES,
   DEGREE_TYPES,
-  DEGREE_TYPE_LABELS,
   DOC_TYPES,
   type UploadStageKey,
 } from '@/lib/verification/document-types'
@@ -48,6 +48,7 @@ function FileDropZone({
   preview: string; onPick: (f: File) => void; loading?: boolean
   icon: string; emptyLabel: string; compact?: boolean
 }) {
+  const t = useTranslations('doctorDocs.dropzone')
   const inputRef = useRef<HTMLInputElement>(null)
   return (
     <div onClick={() => !loading && inputRef.current?.click()}
@@ -58,12 +59,12 @@ function FileDropZone({
         ? <div>
             <Image src={preview} alt="" width={400} height={192} unoptimized
               className={`mx-auto rounded-lg object-contain mb-2 ${compact ? 'max-h-32' : 'max-h-48'}`} />
-            <p className="text-accent text-xs">✅ تم اختيار الملف — اضغط للتغيير</p>
+            <p className="text-accent text-xs">{t('selectedChange')}</p>
           </div>
         : <div>
             <div className={`mb-1 ${compact ? 'text-2xl' : 'text-4xl'}`}>{icon}</div>
             <p className="text-slate-300 text-sm font-medium">{emptyLabel}</p>
-            <p className="text-slate-500 text-xs mt-1">PNG, JPG, PDF — حد 10MB</p>
+            <p className="text-slate-500 text-xs mt-1">{t('limits')}</p>
           </div>
       }
       <input ref={inputRef} type="file" accept="image/*,.pdf" className="hidden"
@@ -74,7 +75,7 @@ function FileDropZone({
 
 function apiErrorMessage(
   data: { error?: { message?: string } | boolean; message?: string; data?: { message?: string } },
-  fallback = 'حدث خطأ',
+  fallback: string,
 ) {
   if (data.error && typeof data.error === 'object' && data.error.message) return data.error.message
   return data.message ?? data.data?.message ?? fallback
@@ -90,6 +91,7 @@ function ErrorBox({ msg }: { msg: string }) {
 }
 
 function StepBar({ stage, variant }: { stage: UploadStageKey; variant: 'horizontal' | 'vertical' }) {
+  const t = useTranslations('doctorDocs.stages')
   const idx = UPLOAD_STAGES.findIndex(s => s.key === stage)
   const uploadSteps = UPLOAD_STAGES.filter(s => s.key !== 'submitted')
 
@@ -112,7 +114,7 @@ function StepBar({ stage, variant }: { stage: UploadStageKey; variant: 'horizont
                 }}>
                 {done ? '✓' : s.icon}
               </span>
-              <span className="font-medium">{s.label}</span>
+              <span className="font-medium">{t(s.key)}</span>
             </li>
           )
         })}
@@ -133,7 +135,7 @@ function StepBar({ stage, variant }: { stage: UploadStageKey; variant: 'horizont
             </div>
             <span className={`text-[10px] sm:text-xs w-14 sm:w-16 text-center leading-tight ${
               i === idx ? 'text-accent' : i < idx ? 'text-primary-400' : 'text-slate-600'}`}>
-              {s.label}
+              {t(s.key)}
             </span>
           </div>
           {i < UPLOAD_STAGES.length - 1 && (
@@ -146,6 +148,8 @@ function StepBar({ stage, variant }: { stage: UploadStageKey; variant: 'horizont
 }
 
 function DegreeStage({ onDone, compact }: { onDone: () => void; compact?: boolean }) {
+  const t = useTranslations('doctorDocs')
+  const { dir } = useAppLocale()
   const [subType, setSubType] = useState<string>(DEGREE_TYPES.BACHELOR)
   const [legalName, setLegalName] = useState('')
   const [file, setFile] = useState<File | null>(null)
@@ -154,7 +158,7 @@ function DegreeStage({ onDone, compact }: { onDone: () => void; compact?: boolea
   const [error, setError] = useState('')
 
   async function pickFile(f: File) {
-    if (f.size > 10 * 1024 * 1024) { setError('الحجم الأقصى 10MB'); return }
+    if (f.size > 10 * 1024 * 1024) { setError(t('errors.maxSize')); return }
     setError('')
     setLoading(true)
     try {
@@ -167,8 +171,8 @@ function DegreeStage({ onDone, compact }: { onDone: () => void; compact?: boolea
   }
 
   async function submit() {
-    if (!legalName.trim()) { setError('أدخل الاسم كما يظهر في الشهادة'); return }
-    if (!file) { setError('ارفع صورة الشهادة'); return }
+    if (!legalName.trim()) { setError(t('errors.degreeNameRequired')); return }
+    if (!file) { setError(t('errors.degreeFileRequired')); return }
     setLoading(true); setError('')
     const fd = new FormData()
     fd.append('docType', DOC_TYPES.CREDENTIAL)
@@ -182,9 +186,9 @@ function DegreeStage({ onDone, compact }: { onDone: () => void; compact?: boolea
         body: fd,
       })
       const data = await res.json()
-      if (!res.ok || data.error || !data.success) { setError(apiErrorMessage(data)); return }
+      if (!res.ok || data.error || !data.success) { setError(apiErrorMessage(data, t('errors.generic'))); return }
       onDone()
-    } catch { setError('خطأ في الاتصال') }
+    } catch { setError(t('errors.connection')) }
     finally { setLoading(false) }
   }
 
@@ -192,30 +196,32 @@ function DegreeStage({ onDone, compact }: { onDone: () => void; compact?: boolea
     <div className="space-y-3">
       {!compact && (
         <p className="text-slate-400 text-xs leading-relaxed">
-          ارفع شهادتك الجامعية. يجب أن يظهر الاسم بوضوح للمطابقة مع الهوية.
+          {t('degree.hint')}
         </p>
       )}
       <select value={subType} onChange={e => setSubType(e.target.value)}
         className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-primary/50">
-        {Object.entries(DEGREE_TYPE_LABELS).map(([k, label]) => (
-          <option key={k} value={k} className="bg-slate-900">{label}</option>
+        {Object.values(DEGREE_TYPES).map(k => (
+          <option key={k} value={k} className="bg-slate-900">{t(`degreeTypes.${k}`)}</option>
         ))}
       </select>
       <input value={legalName} onChange={e => setLegalName(e.target.value)}
-        placeholder="الاسم في الشهادة *"
+        placeholder={t('degree.namePlaceholder')}
         className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-primary/50" />
       <FileDropZone preview={preview} onPick={pickFile} loading={loading} icon="🎓"
-        emptyLabel="صورة الشهادة" compact={compact} />
+        emptyLabel={t('degree.emptyLabel')} compact={compact} />
       <ErrorBox msg={error} />
       <button onClick={submit} disabled={loading || !file}
         className="w-full py-2.5 rounded-xl text-white font-semibold text-xs disabled:opacity-50 bg-primary hover:bg-primary-600 transition-all">
-        {loading ? 'جاري الرفع...' : 'رفع الشهادة →'}
+        {loading ? t('degree.uploading') : `${t('degree.submit')} ${dir === 'rtl' ? '←' : '→'}`}
       </button>
     </div>
   )
 }
 
 function LicenseStage({ onDone, compact }: { onDone: () => void; compact?: boolean }) {
+  const t = useTranslations('doctorDocs')
+  const { dir } = useAppLocale()
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   const [loading, setLoading] = useState(false)
@@ -224,7 +230,7 @@ function LicenseStage({ onDone, compact }: { onDone: () => void; compact?: boole
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   async function pickFile(f: File) {
-    if (f.size > 10 * 1024 * 1024) { setError('الحجم الأقصى 10MB'); return }
+    if (f.size > 10 * 1024 * 1024) { setError(t('errors.maxSize')); return }
     setError('')
     setLoading(true)
     try {
@@ -244,7 +250,7 @@ function LicenseStage({ onDone, compact }: { onDone: () => void; compact?: boole
       if (tries > 24) {
         clearInterval(pollRef.current!)
         setPolling(false)
-        setError('انتهت مهلة المعالجة. جرب مجدداً.')
+        setError(t('errors.processingTimeout'))
         return
       }
       try {
@@ -269,7 +275,7 @@ function LicenseStage({ onDone, compact }: { onDone: () => void; compact?: boole
   useEffect(() => () => { if (pollRef.current) clearInterval(pollRef.current) }, [])
 
   async function submit() {
-    if (!file) { setError('يرجى اختيار صورة شهادة المزاولة'); return }
+    if (!file) { setError(t('errors.licenseFileRequired')); return }
     setLoading(true); setError('')
     const formData = new FormData()
     formData.append('file', file)
@@ -281,46 +287,48 @@ function LicenseStage({ onDone, compact }: { onDone: () => void; compact?: boole
       })
       const data = await res.json()
       if (!res.ok || data.error || data.data?.error) {
-        setError(apiErrorMessage(data))
+        setError(apiErrorMessage(data, t('errors.generic')))
         return
       }
       const jId = data.jobId ?? data.data?.jobId
       if (jId) startPolling(jId)
       else onDone()
-    } catch { setError('خطأ في الاتصال') }
+    } catch { setError(t('errors.connection')) }
     finally { setLoading(false) }
   }
 
   return (
     <div className="space-y-3">
       {!compact && (
-        <p className="text-slate-400 text-xs">شهادة مزاولة المهنة من الهيئة السعودية للتخصصات الصحية.</p>
+        <p className="text-slate-400 text-xs">{t('license.hint')}</p>
       )}
       <FileDropZone preview={preview} onPick={pickFile} loading={loading} icon="📋"
-        emptyLabel="صورة شهادة المزاولة" compact={compact} />
+        emptyLabel={t('license.emptyLabel')} compact={compact} />
       {polling && (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-primary/10 border border-primary/20">
           <div className="animate-spin w-4 h-4 border-2 border-primary border-t-transparent rounded-full shrink-0" />
-          <p className="text-accent text-xs">جاري استخراج بيانات الرخصة...</p>
+          <p className="text-accent text-xs">{t('license.polling')}</p>
         </div>
       )}
       <ErrorBox msg={error} />
       <button onClick={submit} disabled={loading || polling || !file}
         className="w-full py-2.5 rounded-xl text-white font-semibold text-xs disabled:opacity-50 bg-primary hover:bg-primary-600 transition-all">
-        {loading ? 'جاري الرفع...' : polling ? 'جاري المعالجة...' : 'رفع الرخصة →'}
+        {loading ? t('license.uploading') : polling ? t('license.processing') : `${t('license.submit')} ${dir === 'rtl' ? '←' : '→'}`}
       </button>
     </div>
   )
 }
 
 function DataflowStage({ onDone, compact }: { onDone: () => void; compact?: boolean }) {
+  const t = useTranslations('doctorDocs')
+  const { dir } = useAppLocale()
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   async function pickFile(f: File) {
-    if (f.size > 10 * 1024 * 1024) { setError('الحجم الأقصى 10MB'); return }
+    if (f.size > 10 * 1024 * 1024) { setError(t('errors.maxSize')); return }
     setError('')
     setLoading(true)
     try {
@@ -333,7 +341,7 @@ function DataflowStage({ onDone, compact }: { onDone: () => void; compact?: bool
   }
 
   async function submit() {
-    if (!file) { setError('ارفع نتيجة Dataflow'); return }
+    if (!file) { setError(t('errors.dataflowFileRequired')); return }
     setLoading(true); setError('')
     const fd = new FormData()
     fd.append('docType', DOC_TYPES.DATAFLOW)
@@ -345,26 +353,28 @@ function DataflowStage({ onDone, compact }: { onDone: () => void; compact?: bool
         body: fd,
       })
       const data = await res.json()
-      if (!res.ok || data.error || !data.success) { setError(apiErrorMessage(data)); return }
+      if (!res.ok || data.error || !data.success) { setError(apiErrorMessage(data, t('errors.generic'))); return }
       onDone()
-    } catch { setError('خطأ في الاتصال') }
+    } catch { setError(t('errors.connection')) }
     finally { setLoading(false) }
   }
 
   return (
     <div className="space-y-3">
       <FileDropZone preview={preview} onPick={pickFile} loading={loading} icon="📊"
-        emptyLabel="نتيجة Dataflow" compact={compact} />
+        emptyLabel={t('dataflow.emptyLabel')} compact={compact} />
       <ErrorBox msg={error} />
       <button onClick={submit} disabled={loading || !file}
         className="w-full py-2.5 rounded-xl text-white font-semibold text-xs disabled:opacity-50 bg-primary hover:bg-primary-600 transition-all">
-        {loading ? 'جاري الرفع...' : 'رفع Dataflow →'}
+        {loading ? t('dataflow.uploading') : `${t('dataflow.submit')} ${dir === 'rtl' ? '←' : '→'}`}
       </button>
     </div>
   )
 }
 
 function IdentityStage({ certificateName, onDone, compact }: { certificateName: string; onDone: () => void; compact?: boolean }) {
+  const t = useTranslations('doctorDocs')
+  const { dir } = useAppLocale()
   const [legalName, setLegalName] = useState(certificateName)
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
@@ -372,7 +382,7 @@ function IdentityStage({ certificateName, onDone, compact }: { certificateName: 
   const [error, setError] = useState('')
 
   async function pickFile(f: File) {
-    if (f.size > 10 * 1024 * 1024) { setError('الحجم الأقصى 10MB'); return }
+    if (f.size > 10 * 1024 * 1024) { setError(t('errors.maxSize')); return }
     setError('')
     setLoading(true)
     try {
@@ -385,8 +395,8 @@ function IdentityStage({ certificateName, onDone, compact }: { certificateName: 
   }
 
   async function submit() {
-    if (!legalName.trim()) { setError('أدخل الاسم كما يظهر في الهوية'); return }
-    if (!file) { setError('ارفع صورة الهوية'); return }
+    if (!legalName.trim()) { setError(t('errors.identityNameRequired')); return }
+    if (!file) { setError(t('errors.identityFileRequired')); return }
     setLoading(true); setError('')
     const fd = new FormData()
     fd.append('docType', DOC_TYPES.ID_DOCUMENT)
@@ -399,32 +409,33 @@ function IdentityStage({ certificateName, onDone, compact }: { certificateName: 
         body: fd,
       })
       const data = await res.json()
-      if (!res.ok || data.error || !data.success) { setError(apiErrorMessage(data)); return }
+      if (!res.ok || data.error || !data.success) { setError(apiErrorMessage(data, t('errors.generic'))); return }
       onDone()
-    } catch { setError('خطأ في الاتصال') }
+    } catch { setError(t('errors.connection')) }
     finally { setLoading(false) }
   }
 
   return (
     <div className="space-y-3">
       {certificateName && (
-        <p className="text-slate-400 text-xs">يجب مطابقة الاسم مع الشهادة: <span className="text-accent">{certificateName}</span></p>
+        <p className="text-slate-400 text-xs">{t('identity.matchHint')} <span className="text-accent">{certificateName}</span></p>
       )}
       <input value={legalName} onChange={e => setLegalName(e.target.value)}
-        placeholder="الاسم في الهوية *"
+        placeholder={t('identity.namePlaceholder')}
         className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-xs focus:outline-none focus:border-primary/50" />
       <FileDropZone preview={preview} onPick={pickFile} loading={loading} icon="🪪"
-        emptyLabel="صورة الهوية أو الجواز" compact={compact} />
+        emptyLabel={t('identity.emptyLabel')} compact={compact} />
       <ErrorBox msg={error} />
       <button onClick={submit} disabled={loading || !file}
         className="w-full py-2.5 rounded-xl text-white font-semibold text-xs disabled:opacity-50 bg-primary hover:bg-primary-600 transition-all">
-        {loading ? 'جاري الرفع...' : 'رفع الهوية →'}
+        {loading ? t('identity.uploading') : `${t('identity.submit')} ${dir === 'rtl' ? '←' : '→'}`}
       </button>
     </div>
   )
 }
 
 function SelfieStage({ onDone, compact }: { onDone: () => void; compact?: boolean }) {
+  const t = useTranslations('doctorDocs')
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   const [loading, setLoading] = useState(false)
@@ -434,7 +445,7 @@ function SelfieStage({ onDone, compact }: { onDone: () => void; compact?: boolea
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   async function pickFile(f: File) {
-    if (f.size > 10 * 1024 * 1024) { setError('الحجم الأقصى 10MB'); return }
+    if (f.size > 10 * 1024 * 1024) { setError(t('errors.maxSize')); return }
     setError('')
     setLoading(true)
     try {
@@ -480,7 +491,7 @@ function SelfieStage({ onDone, compact }: { onDone: () => void; compact?: boolea
   useEffect(() => () => { if (pollRef.current) clearInterval(pollRef.current) }, [])
 
   async function submit() {
-    if (!file) { setError('الصورة الشخصية مطلوبة'); return }
+    if (!file) { setError(t('errors.selfieRequired')); return }
     setLoading(true); setError('')
     const fd = new FormData()
     fd.append('docType', DOC_TYPES.SELFIE)
@@ -492,9 +503,9 @@ function SelfieStage({ onDone, compact }: { onDone: () => void; compact?: boolea
         body: fd,
       })
       const data = await res.json()
-      if (!res.ok || data.error || !data.success) { setError(apiErrorMessage(data)); return }
+      if (!res.ok || data.error || !data.success) { setError(apiErrorMessage(data, t('errors.generic'))); return }
       startFacePolling()
-    } catch { setError('خطأ في الاتصال') }
+    } catch { setError(t('errors.connection')) }
     finally { setLoading(false) }
   }
 
@@ -504,7 +515,7 @@ function SelfieStage({ onDone, compact }: { onDone: () => void; compact?: boolea
         className={`relative aspect-square max-w-[200px] mx-auto border-2 border-dashed rounded-xl overflow-hidden cursor-pointer flex items-center justify-center ${preview ? 'border-accent/50' : 'border-white/15'}`}>
         {preview
           ? <Image src={preview} alt="" fill unoptimized className="object-cover" sizes="200px" />
-          : <div className="text-center p-3"><div className="text-3xl mb-1">🤳</div><p className="text-slate-500 text-xs">صورة سيلفي</p></div>
+          : <div className="text-center p-3"><div className="text-3xl mb-1">🤳</div><p className="text-slate-500 text-xs">{t('selfie.emptyLabel')}</p></div>
         }
       </div>
       <input ref={inputRef} type="file" accept="image/*" capture="user" className="hidden"
@@ -512,29 +523,30 @@ function SelfieStage({ onDone, compact }: { onDone: () => void; compact?: boolea
       {polling && (
         <div className="flex items-center gap-2 p-3 rounded-lg bg-success/10 border border-success/20">
           <div className="animate-spin w-4 h-4 border-2 border-primary border-t-transparent rounded-full shrink-0" />
-          <p className="text-accent text-xs">جاري مقارنة الوجه...</p>
+          <p className="text-accent text-xs">{t('selfie.polling')}</p>
         </div>
       )}
       <ErrorBox msg={error} />
       <button onClick={submit} disabled={loading || polling || !file}
         className="w-full py-2.5 rounded-xl text-white font-semibold text-xs disabled:opacity-50 bg-primary hover:bg-primary-600 transition-all">
-        {loading ? 'جاري الرفع...' : polling ? 'جاري المقارنة...' : '✅ إرسال للمراجعة'}
+        {loading ? t('selfie.uploading') : polling ? t('selfie.comparing') : t('selfie.submit')}
       </button>
     </div>
   )
 }
 
 function SubmittedView({ compact }: { compact?: boolean }) {
+  const t = useTranslations('doctorDocs.submitted')
   return (
     <div className={`text-center space-y-3 ${compact ? 'py-2' : 'py-6'}`}>
       <div className={compact ? 'text-3xl' : 'text-5xl'}>⏳</div>
-      <h2 className={`font-bold text-white ${compact ? 'text-sm' : 'text-xl'}`}>طلبك قيد المراجعة</h2>
+      <h2 className={`font-bold text-white ${compact ? 'text-sm' : 'text-xl'}`}>{t('title')}</h2>
       <p className="text-slate-400 text-xs leading-relaxed">
-        تم استلام جميع المستندات. المراجعة البشرية تستغرق عادةً 1–3 أيام عمل.
+        {t('description')}
       </p>
       {!compact && (
         <Link href="/" className="inline-block mt-2 px-5 py-2 rounded-xl text-xs bg-white/5 border border-white/10 text-slate-400 hover:text-white">
-          العودة للرئيسية
+          {t('backHome')}
         </Link>
       )}
     </div>
@@ -542,11 +554,12 @@ function SubmittedView({ compact }: { compact?: boolean }) {
 }
 
 function ApprovedView({ compact }: { compact?: boolean }) {
+  const t = useTranslations('doctorDocs.approved')
   return (
     <div className={`text-center rounded-xl bg-success/10 border border-success/25 ${compact ? 'p-4' : 'p-8'}`}>
       <div className={compact ? 'text-2xl mb-1' : 'text-5xl mb-3'}>✅</div>
-      <h3 className={`text-success font-bold ${compact ? 'text-sm' : 'text-xl'}`}>طبيب موثق</h3>
-      <p className="text-slate-400 text-xs mt-1">تم التحقق من جميع الوثائق بنجاح.</p>
+      <h3 className={`text-success font-bold ${compact ? 'text-sm' : 'text-xl'}`}>{t('title')}</h3>
+      <p className="text-slate-400 text-xs mt-1">{t('description')}</p>
     </div>
   )
 }
@@ -560,6 +573,8 @@ export default function DoctorDocumentUploadFlow({
   variant?: DoctorDocumentUploadVariant
   approvalStatus?: string
 }) {
+  const t = useTranslations('doctorDocs')
+  const { dir } = useAppLocale()
   const compact = variant === 'sidebar'
   const [stage, setStage] = useState<UploadStageKey>('degree')
   const [certificateName, setCertificateName] = useState('')
@@ -605,13 +620,13 @@ export default function DoctorDocumentUploadFlow({
   if (needsOnboarding) {
     return (
       <div className={`rounded-xl bg-amber-500/10 border border-amber-500/20 ${compact ? 'p-4' : 'p-6'}`}>
-        <p className="text-amber-300 font-medium text-sm mb-2">⚠️ أكمل تسجيل الطبيب أولاً</p>
+        <p className="text-amber-300 font-medium text-sm mb-2">{t('onboarding.title')}</p>
         <p className="text-slate-400 text-xs mb-4 leading-relaxed">
-          لا يمكن رفع الشهادات قبل إدخال بياناتك المهنية (الاسم، التخصص، رقم الرخصة...).
+          {t('onboarding.description')}
         </p>
         <Link href="/onboarding/doctor"
           className="inline-block w-full text-center py-2.5 rounded-xl text-white text-xs font-semibold bg-primary hover:bg-primary-600 transition-all">
-          إكمال التسجيل كطبيب →
+          {t('onboarding.cta')} {dir === 'rtl' ? '←' : '→'}
         </Link>
       </div>
     )
@@ -627,15 +642,13 @@ export default function DoctorDocumentUploadFlow({
     <div>
       {variant === 'page' && (
         <div className="text-center mb-4">
-          <h2 className="text-xl font-bold text-white">التحقق من هوية الطبيب</h2>
-          <p className="text-slate-400 text-sm mt-1">5 مستندات مطلوبة</p>
+          <h2 className="text-xl font-bold text-white">{t('pageTitle')}</h2>
+          <p className="text-slate-400 text-sm mt-1">{t('pageSubtitle')}</p>
         </div>
       )}
-
       {stage !== 'submitted' && (
         <StepBar stage={stage} variant={stepBarVariant} />
       )}
-
       <div className={compact ? '' : 'mpi-card rounded-2xl p-6'}>
         {stage === 'degree' && <DegreeStage onDone={() => handleDone()} compact={compact} />}
         {stage === 'license' && <LicenseStage onDone={() => handleDone()} compact={compact} />}

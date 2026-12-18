@@ -28,16 +28,16 @@ export default function FileUpload({
   const validate = useCallback((file: File): boolean => {
     setError('')
     if (file.size > maxSizeMB * 1024 * 1024) {
-      setError(`حجم الملف يتجاوز ${maxSizeMB}MB`)
+      setError(t('max_size_error', { max: maxSizeMB }))
       return false
     }
     const allowed = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf']
     if (!allowed.includes(file.type)) {
-      setError('نوع الملف غير مدعوم')
+      setError(t('unsupported_type'))
       return false
     }
     return true
-  }, [maxSizeMB])
+  }, [maxSizeMB, t])
 
   const handleFile = useCallback(async (file: File) => {
     if (!validate(file)) return
@@ -126,7 +126,7 @@ export default function FileUpload({
           <a href={currentUrl} target="_blank" rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
             className="text-xs text-teal-400 hover:underline">
-            عرض الملف الحالي
+            {t('view_current')}
           </a>
         )}
       </div>

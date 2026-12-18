@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { authenticateWithPi } from '@/lib/pi/pi-auth-client'
 
 export default function AccountLinkingCard({
@@ -13,6 +14,7 @@ export default function AccountLinkingCard({
   piUid?: string | null
 }) {
   const { update } = useSession()
+  const t = useTranslations('accountLinking')
   const [linking, setLinking] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
@@ -31,14 +33,14 @@ export default function AccountLinkingCard({
       })
       const data = await res.json()
       if (!data.success || data.data?.error) {
-        throw new Error(data.data?.message || 'فشل ربط حساب Pi')
+        throw new Error(data.data?.message || t('linkError'))
       }
       await update({ refreshProfile: true })
-      setMessage({ type: 'success', text: data.data?.message ?? 'تم ربط Pi بنجاح' })
+      setMessage({ type: 'success', text: data.data?.message ?? t('linkSuccess') })
     } catch (err) {
       setMessage({
         type: 'error',
-        text: err instanceof Error ? err.message : 'فشل ربط حساب Pi',
+        text: err instanceof Error ? err.message : t('linkError'),
       })
     } finally {
       setLinking(false)
@@ -48,10 +50,10 @@ export default function AccountLinkingCard({
   if (hasPi) {
     return (
       <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-5">
-        <h3 className="text-emerald-400 font-semibold mb-1">حساب Pi متصل ✓</h3>
+        <h3 className="text-emerald-400 font-semibold mb-1">{t('connectedTitle')}</h3>
         <p className="text-slate-400 text-sm">
-          تسجيل الدخول عبر Pi Network{' '}
-          <strong className="text-purple-400">@{piUsername}</strong>
+          {t('connectedSubtitle')}{' '}
+          <strong className="text-purple-400" dir="ltr">@{piUsername}</strong>
         </p>
       </div>
     )
@@ -59,9 +61,9 @@ export default function AccountLinkingCard({
 
   return (
     <div className="bg-purple-500/5 border border-purple-500/20 rounded-2xl p-5">
-      <h3 className="text-white font-semibold mb-1">ربط Pi Network 🔗</h3>
+      <h3 className="text-white font-semibold mb-1">{t('linkTitle')}</h3>
       <p className="text-slate-400 text-sm mb-4">
-        اربط حساب Pi Network لتسجيل الدخول في MRI.
+        {t('linkSubtitle')}
       </p>
 
       {message && (
@@ -82,7 +84,7 @@ export default function AccountLinkingCard({
         disabled={linking}
         className="w-full py-2.5 bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white rounded-xl text-sm font-medium transition-all"
       >
-        {linking ? 'جاري الربط بـ Pi...' : 'π ربط حساب Pi Network'}
+        {linking ? t('linking') : t('linkButton')}
       </button>
     </div>
   )

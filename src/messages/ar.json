@@ -536,7 +536,9 @@
     "of": "من",
     "sar": "ر.س",
     "pi": "π",
-    "stars": "نجوم"
+    "stars": "نجوم",
+    "copy": "نسخ",
+    "copied": "تم النسخ"
   },
   "premio": {
     "tiers_title": "مستويات البريميو",
@@ -562,7 +564,10 @@
     "allowed_types": "PDF، JPG، PNG (حد أقصى 10MB)",
     "uploading": "جاري الرفع...",
     "success": "تم رفع الملف بنجاح",
-    "error": "فشل رفع الملف"
+    "error": "فشل رفع الملف",
+    "max_size_error": "حجم الملف يتجاوز {max}MB",
+    "unsupported_type": "نوع الملف غير مدعوم",
+    "view_current": "عرض الملف الحالي"
   },
   "notifications": {
     "push_enable_title": "تفعيل إشعارات Pi",
@@ -1407,5 +1412,211 @@
     "title": "غير مصرح",
     "description": "ليس لديك صلاحية للوصول لهذه الصفحة",
     "backHome": "العودة للرئيسية"
+  },
+  "accountLinking": {
+    "connectedTitle": "حساب Pi متصل ✓",
+    "connectedSubtitle": "تسجيل الدخول عبر Pi Network",
+    "linkTitle": "ربط Pi Network 🔗",
+    "linkSubtitle": "اربط حساب Pi Network لتسجيل الدخول في MRI.",
+    "linking": "جاري الربط بـ Pi...",
+    "linkButton": "π ربط حساب Pi Network",
+    "linkSuccess": "تم ربط Pi بنجاح",
+    "linkError": "فشل ربط حساب Pi"
+  },
+  "privacyData": {
+    "title": "الخصوصية والبيانات 🔒",
+    "subtitle": "تصدير نسخة من بياناتك (GDPR) أو حذف حسابك نهائياً.",
+    "exportTitle": "تصدير البيانات",
+    "exportDesc": "ملف JSON يتضمن الملف الشخصي، المواعيد، الإشعارات، المعاملات، والسجلات الطبية (بيانات وصفية).",
+    "exporting": "جاري التصدير...",
+    "exportButton": "⬇️ تنزيل بياناتي",
+    "exportFailed": "فشل التصدير",
+    "connectionError": "حدث خطأ في الاتصال",
+    "deleteTitle": "حذف الحساب",
+    "deleteWarning": "إجراء لا رجعة فيه. تُخفى بياناتك الشخصية وتُحذف الجلسات والإشعارات. نزّل نسخة احتياطية قبل المتابعة.",
+    "wantDelete": "أريد حذف حسابي",
+    "passwordPlaceholder": "كلمة المرور",
+    "confirmPlaceholder": "اكتب DELETE للتأكيد",
+    "confirmRequired": "اكتب DELETE للتأكيد",
+    "deleting": "جاري الحذف...",
+    "confirmDeleteButton": "حذف نهائي",
+    "cancel": "إلغاء",
+    "deleteFailed": "فشل الحذف",
+    "ownerAdminNotice": "حسابات المالك والأدمن لا يمكن حذفها ذاتياً — تواصل مع الدعم."
+  },
+  "doctorDocs": {
+    "sidebarTitle": "الوثائق والشهادات",
+    "sidebarHint": "بعد إنشاء الحساب، ارفع المستندات الخمسة المطلوبة للاعتماد.",
+    "pageTitle": "التحقق من هوية الطبيب",
+    "pageSubtitle": "5 مستندات مطلوبة",
+    "stages": {
+      "degree": "الشهادة الجامعية",
+      "license": "مزاولة المهنة",
+      "dataflow": "نتيجة Dataflow",
+      "identity": "الهوية",
+      "selfie": "صورة سيلفي",
+      "submitted": "قيد المراجعة"
+    },
+    "degreeTypes": {
+      "BACHELOR": "بكالوريوس (Bachelor)",
+      "MASTER": "ماجستير (Master)",
+      "FELLOWSHIP": "زمالة / البورد (Fellowship)"
+    },
+    "dropzone": {
+      "selectedChange": "✅ تم اختيار الملف — اضغط للتغيير",
+      "limits": "PNG, JPG, PDF — حد 10MB"
+    },
+    "errors": {
+      "generic": "حدث خطأ",
+      "connection": "خطأ في الاتصال",
+      "maxSize": "الحجم الأقصى 10MB",
+      "degreeNameRequired": "أدخل الاسم كما يظهر في الشهادة",
+      "degreeFileRequired": "ارفع صورة الشهادة",
+      "licenseFileRequired": "يرجى اختيار صورة شهادة المزاولة",
+      "processingTimeout": "انتهت مهلة المعالجة. جرب مجدداً.",
+      "dataflowFileRequired": "ارفع نتيجة Dataflow",
+      "identityNameRequired": "أدخل الاسم كما يظهر في الهوية",
+      "identityFileRequired": "ارفع صورة الهوية",
+      "selfieRequired": "الصورة الشخصية مطلوبة"
+    },
+    "degree": {
+      "hint": "ارفع شهادتك الجامعية. يجب أن يظهر الاسم بوضوح للمطابقة مع الهوية.",
+      "namePlaceholder": "الاسم في الشهادة *",
+      "emptyLabel": "صورة الشهادة",
+      "uploading": "جاري الرفع...",
+      "submit": "رفع الشهادة"
+    },
+    "license": {
+      "hint": "شهادة مزاولة المهنة من الهيئة السعودية للتخصصات الصحية.",
+      "emptyLabel": "صورة شهادة المزاولة",
+      "polling": "جاري استخراج بيانات الرخصة...",
+      "uploading": "جاري الرفع...",
+      "processing": "جاري المعالجة...",
+      "submit": "رفع الرخصة"
+    },
+    "dataflow": {
+      "emptyLabel": "نتيجة Dataflow",
+      "uploading": "جاري الرفع...",
+      "submit": "رفع Dataflow"
+    },
+    "identity": {
+      "matchHint": "يجب مطابقة الاسم مع الشهادة:",
+      "namePlaceholder": "الاسم في الهوية *",
+      "emptyLabel": "صورة الهوية أو الجواز",
+      "uploading": "جاري الرفع...",
+      "submit": "رفع الهوية"
+    },
+    "selfie": {
+      "emptyLabel": "صورة سيلفي",
+      "polling": "جاري مقارنة الوجه...",
+      "uploading": "جاري الرفع...",
+      "comparing": "جاري المقارنة...",
+      "submit": "✅ إرسال للمراجعة"
+    },
+    "submitted": {
+      "title": "طلبك قيد المراجعة",
+      "description": "تم استلام جميع المستندات. المراجعة البشرية تستغرق عادةً 1–3 أيام عمل.",
+      "backHome": "العودة للرئيسية"
+    },
+    "approved": {
+      "title": "طبيب موثق",
+      "description": "تم التحقق من جميع الوثائق بنجاح."
+    },
+    "onboarding": {
+      "title": "⚠️ أكمل تسجيل الطبيب أولاً",
+      "description": "لا يمكن رفع الشهادات قبل إدخال بياناتك المهنية (الاسم، التخصص، رقم الرخصة...).",
+      "cta": "إكمال التسجيل كطبيب"
+    }
+  },
+  "profile": {
+    "healthStatuses": {
+      "GOOD": "بصحة جيدة",
+      "MONITORING": "تحت المتابعة الطبية",
+      "SICK": "مريض",
+      "RECOVERING": "في تعافٍ",
+      "CHRONIC": "مرض مزمن",
+      "PREGNANT": "حامل",
+      "ELDERLY": "رعاية مسنين",
+      "UNSPECIFIED": "غير محدد"
+    },
+    "roles": {
+      "CLIENT": "عميل",
+      "DOCTOR": "طبيب",
+      "FACILITY": "منشأة",
+      "ADMIN": "مشرف",
+      "OWNER": "مالك المنصة"
+    },
+    "messages": {
+      "invalidImage": "يُقبل فقط ملفات الصور (JPEG أو PNG)",
+      "imageTooLarge": "حجم الصورة يتجاوز 10MB",
+      "avatarUploadFailed": "فشل رفع الصورة",
+      "avatarUploadFailedStatus": "فشل رفع الصورة ({status})",
+      "avatarUpdated": "تم تحديث الصورة الشخصية ✅",
+      "avatarUploadError": "حدث خطأ أثناء رفع الصورة",
+      "saveSuccess": "تم حفظ الملف الشخصي بنجاح ✅",
+      "saveError": "حدث خطأ",
+      "connectionError": "حدث خطأ في الاتصال"
+    },
+    "header": {
+      "changeAvatarTitle": "تغيير الصورة",
+      "platformBalance": "رصيد المنصة: {amount} π",
+      "platformBalanceNote": "يُستخدم تلقائياً في الاستشارة الفورية — ليس محفظة Pi",
+      "doctorBalance": "مستحقاتك: {amount} π",
+      "withdrawLink": "سحب إلى محفظة Pi",
+      "cancel": "إلغاء",
+      "edit": "✏️ تعديل"
+    },
+    "tabs": {
+      "info": "المعلومات",
+      "health": "الصحة",
+      "settings": "الإعدادات"
+    },
+    "info": {
+      "title": "المعلومات الأساسية",
+      "firstName": "الاسم الأول",
+      "lastName": "الاسم الأخير",
+      "phone": "رقم الجوال",
+      "location": "الموقع",
+      "gender": "الجنس",
+      "selectPlaceholder": "اختر...",
+      "male": "ذكر",
+      "female": "أنثى",
+      "bio": "نبذة شخصية",
+      "yearsOfExperience": "سنوات الخبرة",
+      "yearsValue": "{count} سنة",
+      "avatarSectionTitle": "الصورة الشخصية",
+      "avatarSectionDesc": "اضغط على الصورة أعلاه أو الزر 📷 لاختيار صورة من معرض الهاتف أو الجهاز.",
+      "avatarUploading": "جاري رفع الصورة...",
+      "pickFromGallery": "📁 اختيار صورة من المعرض",
+      "avatarLimits": "PNG أو JPG — حد أقصى 10MB"
+    },
+    "health": {
+      "statusTitle": "الحالة الصحية",
+      "medicalInfoTitle": "المعلومات الطبية",
+      "bloodType": "فصيلة الدم",
+      "selectPlaceholder": "اختر...",
+      "allergies": "الحساسية (افصل بفاصلة)",
+      "allergiesPlaceholder": "مثال: البنسلين، الفول السوداني",
+      "chronicDiseases": "الأمراض المزمنة (افصل بفاصلة)",
+      "chronicPlaceholder": "مثال: السكري، ضغط الدم"
+    },
+    "settings": {
+      "accountInfoTitle": "معلومات الحساب",
+      "email": "البريد الإلكتروني",
+      "piAccount": "حساب Pi",
+      "role": "الدور",
+      "accountId": "معرف الحساب",
+      "quickLinksTitle": "روابط سريعة",
+      "dashboard": "لوحة التحكم",
+      "myAppointments": "مواعيدي",
+      "doctors": "الأطباء",
+      "paymentSettings": "إعدادات الدفع",
+      "premio": "البريميو",
+      "ownerPanel": "لوحة المالك"
+    },
+    "save": {
+      "saving": "جاري الحفظ...",
+      "submit": "حفظ التغييرات"
+    }
   }
 }

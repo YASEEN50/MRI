@@ -536,7 +536,9 @@
     "of": "von",
     "sar": "SAR",
     "pi": "π",
-    "stars": "Sterne"
+    "stars": "Sterne",
+    "copy": "Kopieren",
+    "copied": "Kopiert"
   },
   "premio": {
     "tiers_title": "Premio Tiers",
@@ -562,7 +564,10 @@
     "allowed_types": "PDF, JPG, PNG (max 10MB)",
     "uploading": "Uploading...",
     "success": "File uploaded successfully",
-    "error": "File upload failed"
+    "error": "File upload failed",
+    "max_size_error": "Dateigröße überschreitet {max} MB",
+    "unsupported_type": "Nicht unterstützter Dateityp",
+    "view_current": "Aktuelle Datei ansehen"
   },
   "notifications": {
     "push_enable_title": "Enable Pi notifications",
@@ -1407,5 +1412,211 @@
     "title": "Nicht autorisiert",
     "description": "Sie haben keine Berechtigung für diese Seite",
     "backHome": "Zur Startseite"
+  },
+  "accountLinking": {
+    "connectedTitle": "Pi-Konto verbunden ✓",
+    "connectedSubtitle": "Angemeldet über Pi Network",
+    "linkTitle": "Pi Network verknüpfen 🔗",
+    "linkSubtitle": "Verknüpfen Sie Ihr Pi Network-Konto, um sich bei MRI anzumelden.",
+    "linking": "Verknüpfung mit Pi...",
+    "linkButton": "π Pi Network-Konto verknüpfen",
+    "linkSuccess": "Pi-Konto erfolgreich verknüpft",
+    "linkError": "Verknüpfung des Pi-Kontos fehlgeschlagen"
+  },
+  "privacyData": {
+    "title": "Datenschutz & Daten 🔒",
+    "subtitle": "Exportieren Sie eine Kopie Ihrer Daten (DSGVO) oder löschen Sie Ihr Konto dauerhaft.",
+    "exportTitle": "Daten exportieren",
+    "exportDesc": "JSON-Datei mit Profil, Terminen, Benachrichtigungen, Transaktionen und medizinischen Unterlagen (Metadaten).",
+    "exporting": "Wird exportiert...",
+    "exportButton": "⬇️ Meine Daten herunterladen",
+    "exportFailed": "Export fehlgeschlagen",
+    "connectionError": "Verbindungsfehler aufgetreten",
+    "deleteTitle": "Konto löschen",
+    "deleteWarning": "Unwiderrufliche Aktion. Ihre persönlichen Daten werden anonymisiert und Sitzungen sowie Benachrichtigungen gelöscht. Laden Sie vorher eine Sicherung herunter.",
+    "wantDelete": "Ich möchte mein Konto löschen",
+    "passwordPlaceholder": "Passwort",
+    "confirmPlaceholder": "DELETE zur Bestätigung eingeben",
+    "confirmRequired": "DELETE zur Bestätigung eingeben",
+    "deleting": "Wird gelöscht...",
+    "confirmDeleteButton": "Dauerhaft löschen",
+    "cancel": "Abbrechen",
+    "deleteFailed": "Löschen fehlgeschlagen",
+    "ownerAdminNotice": "Eigentümer- und Admin-Konten können nicht selbst gelöscht werden — bitte kontaktieren Sie den Support."
+  },
+  "doctorDocs": {
+    "sidebarTitle": "Dokumente & Zertifikate",
+    "sidebarHint": "Laden Sie nach der Kontoerstellung die fünf erforderlichen Dokumente zur Verifizierung hoch.",
+    "pageTitle": "Identitätsprüfung für Ärzte",
+    "pageSubtitle": "5 erforderliche Dokumente",
+    "stages": {
+      "degree": "Hochschulabschluss",
+      "license": "Berufszulassung",
+      "dataflow": "Dataflow-Ergebnis",
+      "identity": "Ausweis",
+      "selfie": "Selfie-Foto",
+      "submitted": "In Prüfung"
+    },
+    "degreeTypes": {
+      "BACHELOR": "Bachelor",
+      "MASTER": "Master",
+      "FELLOWSHIP": "Fellowship / Facharzt"
+    },
+    "dropzone": {
+      "selectedChange": "✅ Datei ausgewählt — klicken zum Ändern",
+      "limits": "PNG, JPG, PDF — max. 10 MB"
+    },
+    "errors": {
+      "generic": "Ein Fehler ist aufgetreten",
+      "connection": "Verbindungsfehler",
+      "maxSize": "Maximale Größe: 10 MB",
+      "degreeNameRequired": "Geben Sie den Namen wie auf dem Zeugnis ein",
+      "degreeFileRequired": "Laden Sie das Bild Ihres Zeugnisses hoch",
+      "licenseFileRequired": "Bitte wählen Sie das Bild der Berufszulassung",
+      "processingTimeout": "Zeitüberschreitung bei der Verarbeitung. Bitte erneut versuchen.",
+      "dataflowFileRequired": "Laden Sie das Dataflow-Ergebnis hoch",
+      "identityNameRequired": "Geben Sie den Namen wie auf dem Ausweis ein",
+      "identityFileRequired": "Laden Sie das Bild Ihres Ausweises hoch",
+      "selfieRequired": "Ein Selfie-Foto ist erforderlich"
+    },
+    "degree": {
+      "hint": "Laden Sie Ihren Hochschulabschluss hoch. Der Name muss deutlich lesbar sein, um mit dem Ausweis übereinzustimmen.",
+      "namePlaceholder": "Name auf dem Zeugnis *",
+      "emptyLabel": "Zeugnisbild",
+      "uploading": "Wird hochgeladen...",
+      "submit": "Zeugnis hochladen"
+    },
+    "license": {
+      "hint": "Berufszulassung der Saudi Commission for Health Specialties.",
+      "emptyLabel": "Bild der Berufszulassung",
+      "polling": "Lizenzdaten werden ausgelesen...",
+      "uploading": "Wird hochgeladen...",
+      "processing": "Wird verarbeitet...",
+      "submit": "Lizenz hochladen"
+    },
+    "dataflow": {
+      "emptyLabel": "Dataflow-Ergebnis",
+      "uploading": "Wird hochgeladen...",
+      "submit": "Dataflow hochladen"
+    },
+    "identity": {
+      "matchHint": "Der Name muss mit dem Zeugnis übereinstimmen:",
+      "namePlaceholder": "Name auf dem Ausweis *",
+      "emptyLabel": "Ausweis- oder Reisepassbild",
+      "uploading": "Wird hochgeladen...",
+      "submit": "Ausweis hochladen"
+    },
+    "selfie": {
+      "emptyLabel": "Selfie-Foto",
+      "polling": "Gesichtsvergleich läuft...",
+      "uploading": "Wird hochgeladen...",
+      "comparing": "Wird verglichen...",
+      "submit": "✅ Zur Prüfung einreichen"
+    },
+    "submitted": {
+      "title": "Ihr Antrag wird geprüft",
+      "description": "Alle Dokumente wurden empfangen. Die manuelle Prüfung dauert in der Regel 1–3 Werktage.",
+      "backHome": "Zur Startseite"
+    },
+    "approved": {
+      "title": "Verifizierter Arzt",
+      "description": "Alle Dokumente wurden erfolgreich verifiziert."
+    },
+    "onboarding": {
+      "title": "⚠️ Schließen Sie zuerst die Arztregistrierung ab",
+      "description": "Zertifikate können erst hochgeladen werden, nachdem Ihre beruflichen Angaben (Name, Fachgebiet, Lizenznummer...) eingegeben wurden.",
+      "cta": "Arztregistrierung abschließen"
+    }
+  },
+  "profile": {
+    "healthStatuses": {
+      "GOOD": "Bei guter Gesundheit",
+      "MONITORING": "Unter ärztlicher Beobachtung",
+      "SICK": "Krank",
+      "RECOVERING": "In Genesung",
+      "CHRONIC": "Chronische Erkrankung",
+      "PREGNANT": "Schwanger",
+      "ELDERLY": "Altenpflege",
+      "UNSPECIFIED": "Nicht angegeben"
+    },
+    "roles": {
+      "CLIENT": "Kunde",
+      "DOCTOR": "Arzt",
+      "FACILITY": "Einrichtung",
+      "ADMIN": "Admin",
+      "OWNER": "Plattform-Eigentümer"
+    },
+    "messages": {
+      "invalidImage": "Es werden nur Bilddateien (JPEG oder PNG) akzeptiert",
+      "imageTooLarge": "Bildgröße überschreitet 10 MB",
+      "avatarUploadFailed": "Bild-Upload fehlgeschlagen",
+      "avatarUploadFailedStatus": "Bild-Upload fehlgeschlagen ({status})",
+      "avatarUpdated": "Profilbild aktualisiert ✅",
+      "avatarUploadError": "Beim Hochladen des Bildes ist ein Fehler aufgetreten",
+      "saveSuccess": "Profil erfolgreich gespeichert ✅",
+      "saveError": "Ein Fehler ist aufgetreten",
+      "connectionError": "Verbindungsfehler aufgetreten"
+    },
+    "header": {
+      "changeAvatarTitle": "Foto ändern",
+      "platformBalance": "Plattformguthaben: {amount} π",
+      "platformBalanceNote": "Wird automatisch für Sofortkonsultationen verwendet — keine Pi-Wallet",
+      "doctorBalance": "Ihre Einnahmen: {amount} π",
+      "withdrawLink": "Auf Pi-Wallet auszahlen",
+      "cancel": "Abbrechen",
+      "edit": "✏️ Bearbeiten"
+    },
+    "tabs": {
+      "info": "Informationen",
+      "health": "Gesundheit",
+      "settings": "Einstellungen"
+    },
+    "info": {
+      "title": "Basisinformationen",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "phone": "Telefonnummer",
+      "location": "Standort",
+      "gender": "Geschlecht",
+      "selectPlaceholder": "Auswählen...",
+      "male": "Männlich",
+      "female": "Weiblich",
+      "bio": "Kurzbiografie",
+      "yearsOfExperience": "Jahre Erfahrung",
+      "yearsValue": "{count} Jahre",
+      "avatarSectionTitle": "Profilbild",
+      "avatarSectionDesc": "Klicken Sie auf das Foto oben oder die Schaltfläche 📷, um ein Bild aus Ihrer Galerie oder vom Gerät auszuwählen.",
+      "avatarUploading": "Foto wird hochgeladen...",
+      "pickFromGallery": "📁 Foto aus der Galerie wählen",
+      "avatarLimits": "PNG oder JPG — max. 10 MB"
+    },
+    "health": {
+      "statusTitle": "Gesundheitszustand",
+      "medicalInfoTitle": "Medizinische Informationen",
+      "bloodType": "Blutgruppe",
+      "selectPlaceholder": "Auswählen...",
+      "allergies": "Allergien (durch Komma trennen)",
+      "allergiesPlaceholder": "z. B. Penicillin, Erdnüsse",
+      "chronicDiseases": "Chronische Erkrankungen (durch Komma trennen)",
+      "chronicPlaceholder": "z. B. Diabetes, Bluthochdruck"
+    },
+    "settings": {
+      "accountInfoTitle": "Kontoinformationen",
+      "email": "E-Mail",
+      "piAccount": "Pi-Konto",
+      "role": "Rolle",
+      "accountId": "Konto-ID",
+      "quickLinksTitle": "Schnelllinks",
+      "dashboard": "Dashboard",
+      "myAppointments": "Meine Termine",
+      "doctors": "Ärzte",
+      "paymentSettings": "Zahlungseinstellungen",
+      "premio": "Premio",
+      "ownerPanel": "Eigentümerbereich"
+    },
+    "save": {
+      "saving": "Wird gespeichert...",
+      "submit": "Änderungen speichern"
+    }
   }
 }

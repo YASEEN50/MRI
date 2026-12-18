@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTranslations } from 'next-intl'
 
 interface CopyableTextProps {
   value: string
@@ -9,6 +10,7 @@ interface CopyableTextProps {
 }
 
 export default function CopyableText({ value, className = '', mono = true }: CopyableTextProps) {
+  const t = useTranslations('common')
   const [copied, setCopied] = useState(false)
 
   async function copy() {
@@ -43,11 +45,11 @@ export default function CopyableText({ value, className = '', mono = true }: Cop
       <button
         type="button"
         onClick={() => void copy()}
-        aria-label={copied ? 'تم النسخ' : 'نسخ'}
-        title={copied ? 'تم النسخ' : 'نسخ'}
+        aria-label={copied ? t('copied') : t('copy')}
+        title={copied ? t('copied') : t('copy')}
         className="shrink-0 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-300 hover:border-emerald-500/30 hover:bg-emerald-500/10 hover:text-emerald-300 transition-all"
       >
-        {copied ? '✓' : 'نسخ'}
+        {copied ? '✓' : t('copy')}
       </button>
     </div>
   )

@@ -5,7 +5,8 @@ import SettingsTab from '@/components/profile/SettingsTab'
 import DoctorDocumentsSidebar from '@/components/profile/DoctorDocumentsSidebar'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import CopyableText from '@/components/common/CopyableText'
 import Link from 'next/link'
@@ -13,19 +14,42 @@ import Image from 'next/image'
 import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
-// =====================================================================
-// الحالات الصحية
-// =====================================================================
-const healthStatuses = [
-  { key: 'GOOD',        label: 'بصحة جيدة',           icon: '💚', color: 'text-emerald-400',  bg: 'bg-emerald-500/10 border-emerald-500/20' },
-  { key: 'MONITORING',  label: 'تحت المتابعة الطبية',  icon: '🟡', color: 'text-amber-400',    bg: 'bg-amber-500/10 border-amber-500/20' },
-  { key: 'SICK',        label: 'مريض',                 icon: '🔴', color: 'text-red-400',      bg: 'bg-red-500/10 border-red-500/20' },
-  { key: 'RECOVERING',  label: 'في تعافٍ',             icon: '🔵', color: 'text-blue-400',     bg: 'bg-blue-500/10 border-blue-500/20' },
-  { key: 'CHRONIC',     label: 'مرض مزمن',             icon: '🟠', color: 'text-orange-400',   bg: 'bg-orange-500/10 border-orange-500/20' },
-  { key: 'PREGNANT',    label: 'حامل',                 icon: '🤱', color: 'text-pink-400',     bg: 'bg-pink-500/10 border-pink-500/20' },
-  { key: 'ELDERLY',     label: 'رعاية مسنين',          icon: '👴', color: 'text-purple-400',   bg: 'bg-purple-500/10 border-purple-500/20' },
-  { key: 'UNSPECIFIED', label: 'غير محدد',             icon: '⚪', color: 'text-slate-400',    bg: 'bg-slate-500/10 border-slate-500/20' },
-]
+const HEALTH_STATUS_META = [
+  { key: 'GOOD',        icon: '💚', color: 'text-emerald-400',  bg: 'bg-emerald-500/10 border-emerald-500/20' },
+  { key: 'MONITORING',  icon: '🟡', color: 'text-amber-400',    bg: 'bg-amber-500/10 border-amber-500/20' },
+  { key: 'SICK',        icon: '🔴', color: 'text-red-400',      bg: 'bg-red-500/10 border-red-500/20' },
+  { key: 'RECOVERING',  icon: '🔵', color: 'text-blue-400',     bg: 'bg-blue-500/10 border-blue-500/20' },
+  { key: 'CHRONIC',     icon: '🟠', color: 'text-orange-400',   bg: 'bg-orange-500/10 border-orange-500/20' },
+  { key: 'PREGNANT',    icon: '🤱', color: 'text-pink-400',     bg: 'bg-pink-500/10 border-pink-500/20' },
+  { key: 'ELDERLY',     icon: '👴', color: 'text-purple-400',   bg: 'bg-purple-500/10 border-purple-500/20' },
+  { key: 'UNSPECIFIED', icon: '⚪', color: 'text-slate-400',    bg: 'bg-slate-500/10 border-slate-500/20' },
+] as const
+
+const SPEC_KEY_MAP: Record<string, string> = {
+  'طب القلب والأوعية الدموية': 'cardiology',
+  'طب الأطفال': 'pediatrics',
+  'طب العيون': 'ophthalmology',
+  'طب الأسنان': 'dentistry',
+  'الجراحة العامة': 'generalSurgery',
+  'طب النساء والتوليد': 'obgyn',
+  'طب الأعصاب': 'neurology',
+  'الطب الباطني': 'internalMedicine',
+  'طب العظام والمفاصل': 'orthopedics',
+  'طب الجلدية': 'dermatology',
+  'طب الأنف والأذن والحنجرة': 'ent',
+  'طب المسالك البولية': 'urology',
+  'طب الأورام': 'oncology',
+  'طب الطوارئ': 'emergency',
+  'الطب النفسي': 'psychiatry',
+  'طب الغدد الصماء': 'endocrinology',
+  'طب الكلى': 'nephrology',
+  'طب الجهاز الهضمي': 'gastroenterology',
+  'طب الرئة والصدر': 'pulmonology',
+  'الطب العام': 'generalMedicine',
+  'طب الأسرة': 'familyMedicine',
+  'التخدير والإنعاش': 'anesthesiology',
+  'طب الأشعة': 'radiology',
+}
 
 interface ProfileData {
   firstName?: string
@@ -50,6 +74,8 @@ interface ProfileData {
 export default function ProfilePage() {
   const { data: session, status } = useSession()
   const { locale, dir } = useAppLocale()
+  const t = useTranslations('profile')
+  const tSpecs = useTranslations('onboarding.doctor.specializations')
   const router = useRouter()
 
   const [profile, setProfile] = useState<ProfileData>({})
@@ -72,11 +98,7 @@ export default function ProfilePage() {
     if (status === 'unauthenticated') router.push('/login')
   }, [status, router])
 
-  useEffect(() => {
-    if (session) fetchProfile()
-  }, [session])
-
-  async function fetchProfile() {
+  const fetchProfile = useCallback(async () => {
     try {
       const res = await fetch('/api/profile')
       const data = await res.json()
@@ -86,7 +108,11 @@ export default function ProfilePage() {
       }
       if (data.success && data.data) setProfile(data.data)
     } finally { setIsLoading(false) }
-  }
+  }, [session?.user?.role, router])
+
+  useEffect(() => {
+    if (session) void fetchProfile()
+  }, [session, fetchProfile])
 
   async function handleAvatarPick(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -98,11 +124,11 @@ export default function ProfilePage() {
       file.type === '' ||
       /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name)
     if (!isImage) {
-      setMessage({ type: 'error', text: 'يُقبل فقط ملفات الصور (JPEG أو PNG)' })
+      setMessage({ type: 'error', text: t('messages.invalidImage') })
       return
     }
     if (file.size > 10 * 1024 * 1024) {
-      setMessage({ type: 'error', text: 'حجم الصورة يتجاوز 10MB' })
+      setMessage({ type: 'error', text: t('messages.imageTooLarge') })
       return
     }
 
@@ -133,16 +159,18 @@ export default function ProfilePage() {
             data.message ??
             data.error?.message ??
             data.data?.message ??
-            (res.ok ? 'فشل رفع الصورة' : `فشل رفع الصورة (${res.status})`),
+            (res.ok
+              ? t('messages.avatarUploadFailed')
+              : t('messages.avatarUploadFailedStatus', { status: res.status })),
         })
         return
       }
 
       setProfile(p => ({ ...p, avatarUrl: data.data.avatarUrl }))
-      setMessage({ type: 'success', text: 'تم تحديث الصورة الشخصية ✅' })
+      setMessage({ type: 'success', text: t('messages.avatarUpdated') })
     } catch {
       setAvatarPreview(null)
-      setMessage({ type: 'error', text: 'حدث خطأ أثناء رفع الصورة' })
+      setMessage({ type: 'error', text: t('messages.avatarUploadError') })
     } finally {
       setAvatarUploading(false)
       URL.revokeObjectURL(localPreview)
@@ -161,15 +189,15 @@ export default function ProfilePage() {
       })
       const data = await res.json()
       if (data.success) {
-        setMessage({ type: 'success', text: 'تم حفظ الملف الشخصي بنجاح ✅' })
+        setMessage({ type: 'success', text: t('messages.saveSuccess') })
         setIsEditing(false)
       } else {
         setMessage({
           type: 'error',
-          text: data.error?.message ?? data.message ?? data.data?.message ?? 'حدث خطأ',
+          text: data.error?.message ?? data.message ?? data.data?.message ?? t('messages.saveError'),
         })
       }
-    } catch { setMessage({ type: 'error', text: 'حدث خطأ في الاتصال' }) }
+    } catch { setMessage({ type: 'error', text: t('messages.connectionError') }) }
     finally { setIsSaving(false) }
   }
 
@@ -182,14 +210,29 @@ export default function ProfilePage() {
   const role = session.user.role
   const isClient = role === 'CLIENT'
   const isDoctor = role === 'DOCTOR'
+  const listSep = locale === 'ar' ? '، ' : ', '
+  const arrow = dir === 'rtl' ? '←' : '→'
 
   const roleLabel: Record<string, string> = {
-    CLIENT: 'عميل', DOCTOR: 'طبيب', FACILITY: 'منشأة',
-    ADMIN: 'مشرف', OWNER: 'مالك المنصة'
+    CLIENT: t('roles.CLIENT'),
+    DOCTOR: t('roles.DOCTOR'),
+    FACILITY: t('roles.FACILITY'),
+    ADMIN: t('roles.ADMIN'),
+    OWNER: t('roles.OWNER'),
   }
+
+  const healthStatuses = HEALTH_STATUS_META.map(h => ({
+    ...h,
+    label: t(`healthStatuses.${h.key}`),
+  }))
 
   const currentHealthStatus = healthStatuses.find(h => h.key === (profile.healthStatus ?? 'UNSPECIFIED'))
     ?? healthStatuses[7]
+
+  const localizeSpec = (spec: string) => {
+    const key = SPEC_KEY_MAP[spec]
+    return key ? tSpecs(key) : spec
+  }
 
   const displayName = profile.firstName
     ? `${profile.firstName} ${profile.lastName ?? ''}`
@@ -241,15 +284,15 @@ export default function ProfilePage() {
                     type="button"
                     disabled={avatarUploading}
                     onClick={() => avatarInputRef.current?.click()}
-                    className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary border-2 border-slate-950 flex items-center justify-center text-xs hover:bg-primary-400 transition-colors disabled:opacity-50"
-                    title="تغيير الصورة"
+                    className="absolute -bottom-1 -end-1 w-7 h-7 rounded-full bg-primary border-2 border-slate-950 flex items-center justify-center text-xs hover:bg-primary-400 transition-colors disabled:opacity-50"
+                    title={t('header.changeAvatarTitle')}
                   >
                     📷
                   </button>
                 </>
               )}
               {isClient && (
-                <div className={`absolute -bottom-1 -left-1 w-6 h-6 rounded-full border-2 border-slate-950 flex items-center justify-center text-xs ${currentHealthStatus.bg} border`}>
+                <div className={`absolute -bottom-1 -start-1 w-6 h-6 rounded-full border-2 border-slate-950 flex items-center justify-center text-xs ${currentHealthStatus.bg} border`}>
                   {currentHealthStatus.icon}
                 </div>
               )}
@@ -269,24 +312,24 @@ export default function ProfilePage() {
                 )}
                 {isDoctor && profile.specialization && (
                   <span className="px-2.5 py-0.5 text-xs bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-full">
-                    {profile.specialization}
+                    {localizeSpec(profile.specialization)}
                   </span>
                 )}
               </div>
               {session.user.piUsername && (
-                <p className="text-purple-400 text-xs mt-1">🟣 @{session.user.piUsername}</p>
+                <p className="text-purple-400 text-xs mt-1" dir="ltr">🟣 @{session.user.piUsername}</p>
               )}
               {isClient && (
                 <p className="text-emerald-400 text-xs mt-1">
-                  💰 رصيد المنصة: {Number(profile.piCreditBalance ?? 0).toFixed(4)} π
-                  <span className="text-slate-500 block">يُستخدم تلقائياً في الاستشارة الفورية — ليس محفظة Pi</span>
+                  💰 {t('header.platformBalance', { amount: Number(profile.piCreditBalance ?? 0).toFixed(4) })}
+                  <span className="text-slate-500 block">{t('header.platformBalanceNote')}</span>
                 </p>
               )}
               {isDoctor && (
                 <p className="text-purple-400 text-xs mt-1">
-                  💰 مستحقاتك: {Number(profile.piBalance ?? 0).toFixed(4)} π
+                  💰 {t('header.doctorBalance', { amount: Number(profile.piBalance ?? 0).toFixed(4) })}
                   <Link href="/dashboard/doctor/withdrawals" className="text-emerald-400 block underline mt-0.5">
-                    سحب إلى محفظة Pi ←
+                    {t('header.withdrawLink')} {arrow}
                   </Link>
                 </p>
               )}
@@ -299,7 +342,7 @@ export default function ProfilePage() {
                   ? 'bg-red-500/10 border border-red-500/20 text-red-400'
                   : 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20'
               }`}>
-              {isEditing ? 'إلغاء' : '✏️ تعديل'}
+              {isEditing ? t('header.cancel') : t('header.edit')}
             </button>
           </div>
         </div>
@@ -326,9 +369,9 @@ export default function ProfilePage() {
         {/* Tabs */}
         <div className="flex gap-2 mb-6">
           {[
-            { key: 'info' as const, label: 'المعلومات', icon: '👤' },
-            ...(isClient ? [{ key: 'health' as const, label: 'الصحة', icon: '🏥' }] : []),
-            { key: 'settings' as const, label: 'الإعدادات', icon: '⚙️' },
+            { key: 'info' as const, label: t('tabs.info'), icon: '👤' },
+            ...(isClient ? [{ key: 'health' as const, label: t('tabs.health'), icon: '🏥' }] : []),
+            { key: 'settings' as const, label: t('tabs.settings'), icon: '⚙️' },
           ].map(tab => (
             <button key={tab.key} onClick={() => setActiveTab(tab.key)}
               className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
@@ -341,16 +384,16 @@ export default function ProfilePage() {
           ))}
         </div>
 
-        {/* Tab: المعلومات */}
+        {/* Tab: Info */}
         {activeTab === 'info' && (
           <div className="space-y-4">
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
-              <h3 className="text-white font-semibold mb-4">المعلومات الأساسية</h3>
+              <h3 className="text-white font-semibold mb-4">{t('info.title')}</h3>
               <div className="space-y-3">
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-slate-400 text-xs mb-1 block">الاسم الأول</label>
+                    <label className="text-slate-400 text-xs mb-1 block">{t('info.firstName')}</label>
                     {isEditing
                       ? <input value={profile.firstName ?? ''} onChange={e => setProfile(p => ({ ...p, firstName: e.target.value }))}
                           className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50" />
@@ -358,7 +401,7 @@ export default function ProfilePage() {
                     }
                   </div>
                   <div>
-                    <label className="text-slate-400 text-xs mb-1 block">الاسم الأخير</label>
+                    <label className="text-slate-400 text-xs mb-1 block">{t('info.lastName')}</label>
                     {isEditing
                       ? <input value={profile.lastName ?? ''} onChange={e => setProfile(p => ({ ...p, lastName: e.target.value }))}
                           className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50" />
@@ -368,18 +411,18 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="text-slate-400 text-xs mb-1 block">رقم الجوال</label>
+                  <label className="text-slate-400 text-xs mb-1 block">{t('info.phone')}</label>
                   {isEditing
-                    ? <input value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))}
+                    ? <input dir="ltr" value={profile.phone ?? ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))}
                         placeholder="+966xxxxxxxxx"
-                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50" />
-                    : <p className="text-white text-sm">{profile.phone ?? '-'}</p>
+                        className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50 text-start" />
+                    : <p className="text-white text-sm" dir="ltr">{profile.phone ?? '-'}</p>
                   }
                 </div>
 
                 <div>
                   {!isEditing && (
-                    <label className="text-slate-400 text-xs mb-1 block">الموقع</label>
+                    <label className="text-slate-400 text-xs mb-1 block">{t('info.location')}</label>
                   )}
                 {isEditing ? (
                   <CountryCitySelect
@@ -392,19 +435,19 @@ export default function ProfilePage() {
                   />
                 ) : (
                   <p className="text-white text-sm">
-                    {[profile.city, profile.country].filter(Boolean).join('، ') || '-'}
+                    {[profile.city, profile.country].filter(Boolean).join(listSep) || '-'}
                   </p>
                 )}
                 </div>
 
                 {isEditing && (
                   <div>
-                    <label className="text-slate-400 text-xs mb-1 block">الجنس</label>
+                    <label className="text-slate-400 text-xs mb-1 block">{t('info.gender')}</label>
                     <select value={profile.gender ?? ''} onChange={e => setProfile(p => ({ ...p, gender: e.target.value }))}
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50">
-                      <option value="">اختر...</option>
-                      <option value="MALE">ذكر</option>
-                      <option value="FEMALE">أنثى</option>
+                      <option value="">{t('info.selectPlaceholder')}</option>
+                      <option value="MALE">{t('info.male')}</option>
+                      <option value="FEMALE">{t('info.female')}</option>
                     </select>
                   </div>
                 )}
@@ -412,7 +455,7 @@ export default function ProfilePage() {
                 {isDoctor && (
                   <>
                     <div>
-                      <label className="text-slate-400 text-xs mb-1 block">نبذة شخصية</label>
+                      <label className="text-slate-400 text-xs mb-1 block">{t('info.bio')}</label>
                       {isEditing
                         ? <textarea value={profile.bio ?? ''} onChange={e => setProfile(p => ({ ...p, bio: e.target.value }))}
                             rows={3} className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50 resize-none" />
@@ -420,11 +463,11 @@ export default function ProfilePage() {
                       }
                     </div>
                     <div>
-                      <label className="text-slate-400 text-xs mb-1 block">سنوات الخبرة</label>
+                      <label className="text-slate-400 text-xs mb-1 block">{t('info.yearsOfExperience')}</label>
                       {isEditing
                         ? <input type="number" value={profile.yearsOfExperience ?? 0} onChange={e => setProfile(p => ({ ...p, yearsOfExperience: parseInt(e.target.value) }))}
                             className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50" />
-                        : <p className="text-white text-sm">{profile.yearsOfExperience ?? 0} سنة</p>
+                        : <p className="text-white text-sm">{t('info.yearsValue', { count: profile.yearsOfExperience ?? 0 })}</p>
                       }
                     </div>
                   </>
@@ -435,9 +478,9 @@ export default function ProfilePage() {
 
             {isEditing && canUploadAvatar && (
               <div className="mpi-card rounded-2xl p-5">
-                <h3 className="text-white font-semibold mb-2">الصورة الشخصية</h3>
+                <h3 className="text-white font-semibold mb-2">{t('info.avatarSectionTitle')}</h3>
                 <p className="text-slate-400 text-sm mb-3">
-                  اضغط على الصورة أعلاه أو الزر 📷 لاختيار صورة من معرض الهاتف أو الجهاز.
+                  {t('info.avatarSectionDesc')}
                 </p>
                 <button
                   type="button"
@@ -445,21 +488,20 @@ export default function ProfilePage() {
                   onClick={() => avatarInputRef.current?.click()}
                   className="w-full py-3 rounded-xl border border-dashed border-white/20 text-slate-300 hover:border-accent/40 hover:text-accent transition-all text-sm disabled:opacity-50"
                 >
-                  {avatarUploading ? 'جاري رفع الصورة...' : '📁 اختيار صورة من المعرض'}
+                  {avatarUploading ? t('info.avatarUploading') : t('info.pickFromGallery')}
                 </button>
-                <p className="text-slate-500 text-xs mt-2">PNG أو JPG — حد أقصى 10MB</p>
+                <p className="text-slate-500 text-xs mt-2">{t('info.avatarLimits')}</p>
               </div>
             )}
           </div>
         )}
 
-        {/* Tab: الصحة (للعملاء فقط) */}
+        {/* Tab: Health (clients only) */}
         {activeTab === 'health' && isClient && (
           <div className="space-y-4">
 
-            {/* الحالة الصحية */}
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
-              <h3 className="text-white font-semibold mb-4">الحالة الصحية</h3>
+              <h3 className="text-white font-semibold mb-4">{t('health.statusTitle')}</h3>
               <div className="grid grid-cols-2 gap-2">
                 {healthStatuses.map(hs => (
                   <button key={hs.key}
@@ -477,17 +519,16 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            {/* المعلومات الطبية */}
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
-              <h3 className="text-white font-semibold mb-4">المعلومات الطبية</h3>
+              <h3 className="text-white font-semibold mb-4">{t('health.medicalInfoTitle')}</h3>
               <div className="space-y-3">
 
                 <div>
-                  <label className="text-slate-400 text-xs mb-1 block">فصيلة الدم</label>
+                  <label className="text-slate-400 text-xs mb-1 block">{t('health.bloodType')}</label>
                   {isEditing
                     ? <select value={profile.bloodType ?? ''} onChange={e => setProfile(p => ({ ...p, bloodType: e.target.value }))}
                         className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50">
-                        <option value="">اختر...</option>
+                        <option value="">{t('health.selectPlaceholder')}</option>
                         {['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'].map(bt => (
                           <option key={bt} value={bt}>{bt}</option>
                         ))}
@@ -497,22 +538,22 @@ export default function ProfilePage() {
                 </div>
 
                 <div>
-                  <label className="text-slate-400 text-xs mb-1 block">الحساسية (افصل بفاصلة)</label>
+                  <label className="text-slate-400 text-xs mb-1 block">{t('health.allergies')}</label>
                   {isEditing
                     ? <input value={profile.allergies?.join(', ') ?? ''} onChange={e => setProfile(p => ({ ...p, allergies: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }))}
-                        placeholder="مثال: البنسلين، الفول السوداني"
+                        placeholder={t('health.allergiesPlaceholder')}
                         className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50" />
-                    : <p className="text-white text-sm">{profile.allergies?.join('، ') ?? '-'}</p>
+                    : <p className="text-white text-sm">{profile.allergies?.join(listSep) ?? '-'}</p>
                   }
                 </div>
 
                 <div>
-                  <label className="text-slate-400 text-xs mb-1 block">الأمراض المزمنة (افصل بفاصلة)</label>
+                  <label className="text-slate-400 text-xs mb-1 block">{t('health.chronicDiseases')}</label>
                   {isEditing
                     ? <input value={profile.chronicDiseases?.join(', ') ?? ''} onChange={e => setProfile(p => ({ ...p, chronicDiseases: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }))}
-                        placeholder="مثال: السكري، ضغط الدم"
+                        placeholder={t('health.chronicPlaceholder')}
                         className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-emerald-500/50" />
-                    : <p className="text-white text-sm">{profile.chronicDiseases?.join('، ') ?? '-'}</p>
+                    : <p className="text-white text-sm">{profile.chronicDiseases?.join(listSep) ?? '-'}</p>
                   }
                 </div>
 
@@ -521,30 +562,30 @@ export default function ProfilePage() {
           </div>
         )}
 
-        {/* Tab: الإعدادات */}
+        {/* Tab: Settings */}
         {activeTab === 'settings' && (
           <div className="space-y-4">
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
-              <h3 className="text-white font-semibold mb-4">معلومات الحساب</h3>
+              <h3 className="text-white font-semibold mb-4">{t('settings.accountInfoTitle')}</h3>
               <div className="space-y-3 text-sm">
                 {session.user.email && (
                   <div className="flex justify-between py-2 border-b border-white/5">
-                    <span className="text-slate-400">البريد الإلكتروني</span>
-                    <span className="text-white">{session.user.email}</span>
+                    <span className="text-slate-400">{t('settings.email')}</span>
+                    <span className="text-white" dir="ltr">{session.user.email}</span>
                   </div>
                 )}
                 {session.user.piUsername && (
                   <div className="flex justify-between py-2 border-b border-white/5">
-                    <span className="text-slate-400">حساب Pi</span>
-                    <span className="text-purple-400">@{session.user.piUsername}</span>
+                    <span className="text-slate-400">{t('settings.piAccount')}</span>
+                    <span className="text-purple-400" dir="ltr">@{session.user.piUsername}</span>
                   </div>
                 )}
                 <div className="flex justify-between py-2 border-b border-white/5">
-                  <span className="text-slate-400">الدور</span>
+                  <span className="text-slate-400">{t('settings.role')}</span>
                   <span className="text-emerald-400">{roleLabel[role] ?? role}</span>
                 </div>
                 <div className="flex justify-between items-start gap-3 py-2">
-                  <span className="text-slate-400 shrink-0">معرف الحساب</span>
+                  <span className="text-slate-400 shrink-0">{t('settings.accountId')}</span>
                   <CopyableText value={session.user.id} />
                 </div>
               </div>
@@ -555,25 +596,25 @@ export default function ProfilePage() {
              piUsername={session.user.piUsername}
              piUid={session.user.piUid}
            />
-            {/* روابط سريعة */}
+
             <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
-              <h3 className="text-white font-semibold mb-4">روابط سريعة</h3>
+              <h3 className="text-white font-semibold mb-4">{t('settings.quickLinksTitle')}</h3>
               <div className="space-y-2">
                 {[
-                  { label: 'لوحة التحكم', href: role === 'DOCTOR' ? '/dashboard/doctor/schedule' : role === 'ADMIN' || role === 'OWNER' ? '/admin' : '/dashboard/client/appointments', icon: '🏠' },
-                  { label: 'مواعيدي', href: '/dashboard/client/appointments', icon: '📅' },
-                  { label: 'الأطباء', href: '/doctors', icon: '👨‍⚕️' },
+                  { label: t('settings.dashboard'), href: role === 'DOCTOR' ? '/dashboard/doctor/schedule' : role === 'ADMIN' || role === 'OWNER' ? '/admin' : '/dashboard/client/appointments', icon: '🏠' },
+                  { label: t('settings.myAppointments'), href: '/dashboard/client/appointments', icon: '📅' },
+                  { label: t('settings.doctors'), href: '/doctors', icon: '👨‍⚕️' },
                   ...(role === 'DOCTOR' ? [
-                    { label: 'إعدادات الدفع', href: '/dashboard/doctor/payment-settings', icon: '💳' },
-                    { label: 'البريميو', href: '/dashboard/doctor/premio', icon: '💎' },
+                    { label: t('settings.paymentSettings'), href: '/dashboard/doctor/payment-settings', icon: '💳' },
+                    { label: t('settings.premio'), href: '/dashboard/doctor/premio', icon: '💎' },
                   ] : []),
-                  ...(role === 'OWNER' ? [{ label: 'لوحة المالك', href: '/owner', icon: '👑' }] : []),
+                  ...(role === 'OWNER' ? [{ label: t('settings.ownerPanel'), href: '/owner', icon: '👑' }] : []),
                 ].map(link => (
                   <Link key={link.href} href={link.href}
                     className="flex items-center gap-3 p-3 bg-white/[0.02] hover:bg-white/[0.05] border border-white/5 hover:border-white/10 rounded-xl transition-all">
                     <span>{link.icon}</span>
                     <span className="text-sm text-slate-300">{link.label}</span>
-                    <span className="mr-auto text-slate-600 text-xs">←</span>
+                    <span className="ms-auto text-slate-600 text-xs">{arrow}</span>
                   </Link>
                 ))}
               </div>
@@ -585,7 +626,7 @@ export default function ProfilePage() {
         {isEditing && (
           <button onClick={handleSave} disabled={isSaving}
             className="w-full mt-6 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition-all">
-            {isSaving ? 'جاري الحفظ...' : 'حفظ التغييرات'}
+            {isSaving ? t('save.saving') : t('save.submit')}
           </button>
         )}
 

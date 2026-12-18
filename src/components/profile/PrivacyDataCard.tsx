@@ -2,10 +2,12 @@
 
 import { useState } from 'react'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { performLogout } from '@/lib/auth-logout'
 
 export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean }) {
   const { data: session } = useSession()
+  const t = useTranslations('privacyData')
   const [exporting, setExporting] = useState(false)
   const [exportError, setExportError] = useState('')
 
@@ -24,7 +26,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
       const res = await fetch('/api/account/export', { cache: 'no-store' })
       if (!res.ok) {
         const json = await res.json().catch(() => ({}))
-        setExportError(json.error?.message ?? 'فشل التصدير')
+        setExportError(json.error?.message ?? t('exportFailed'))
         return
       }
       const blob = await res.blob()
@@ -38,7 +40,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
       a.click()
       URL.revokeObjectURL(url)
     } catch {
-      setExportError('حدث خطأ في الاتصال')
+      setExportError(t('connectionError'))
     } finally {
       setExporting(false)
     }
@@ -46,7 +48,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
 
   async function handleDelete() {
     if (confirmPhrase !== 'DELETE') {
-      setDeleteError('اكتب DELETE للتأكيد')
+      setDeleteError(t('confirmRequired'))
       return
     }
     setDeleting(true)
@@ -62,12 +64,12 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
       })
       const data = await res.json()
       if (!data.success) {
-        setDeleteError(data.error?.message ?? 'فشل الحذف')
+        setDeleteError(data.error?.message ?? t('deleteFailed'))
         return
       }
       await performLogout(data.data?.redirectTo ?? '/')
     } catch {
-      setDeleteError('حدث خطأ في الاتصال')
+      setDeleteError(t('connectionError'))
     } finally {
       setDeleting(false)
     }
@@ -76,16 +78,16 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
   return (
     <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 space-y-4">
       <div>
-        <h3 className="text-white font-semibold mb-1">الخصوصية والبيانات 🔒</h3>
+        <h3 className="text-white font-semibold mb-1">{t('title')}</h3>
         <p className="text-slate-400 text-xs">
-          تصدير نسخة من بياناتك (GDPR) أو حذف حسابك نهائياً.
+          {t('subtitle')}
         </p>
       </div>
 
       <div className="rounded-xl border border-white/10 p-4 space-y-3">
-        <p className="text-sm text-slate-300">تصدير البيانات</p>
+        <p className="text-sm text-slate-300">{t('exportTitle')}</p>
         <p className="text-xs text-slate-500">
-          ملف JSON يتضمن الملف الشخصي، المواعيد، الإشعارات، المعاملات، والسجلات الطبية (بيانات وصفية).
+          {t('exportDesc')}
         </p>
         {exportError && (
           <p className="text-xs text-red-400">{exportError}</p>
@@ -96,16 +98,15 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
           disabled={exporting}
           className="px-4 py-2 rounded-xl bg-primary/20 border border-primary/30 text-accent text-sm font-medium hover:bg-primary/30 disabled:opacity-50 transition-all"
         >
-          {exporting ? 'جاري التصدير...' : '⬇️ تنزيل بياناتي'}
+          {exporting ? t('exporting') : t('exportButton')}
         </button>
       </div>
 
       {!isOwnerOrAdmin && (
         <div className="rounded-xl border border-red-500/20 bg-red-500/5 p-4 space-y-3">
-          <p className="text-sm text-red-300 font-medium">حذف الحساب</p>
+          <p className="text-sm text-red-300 font-medium">{t('deleteTitle')}</p>
           <p className="text-xs text-slate-500">
-            إجراء لا رجعة فيه. تُخفى بياناتك الشخصية وتُحذف الجلسات والإشعارات.
-            نزّل نسخة احتياطية قبل المتابعة.
+            {t('deleteWarning')}
           </p>
 
           {!showDelete ? (
@@ -114,7 +115,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
               onClick={() => setShowDelete(true)}
               className="text-xs text-red-400 hover:text-red-300 underline"
             >
-              أريد حذف حسابي
+              {t('wantDelete')}
             </button>
           ) : (
             <div className="space-y-3">
@@ -126,7 +127,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
                   type="password"
                   value={password}
                   onChange={e => setPassword(e.target.value)}
-                  placeholder="كلمة المرور"
+                  placeholder={t('passwordPlaceholder')}
                   className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-red-500/50"
                 />
               )}
@@ -134,7 +135,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
                 type="text"
                 value={confirmPhrase}
                 onChange={e => setConfirmPhrase(e.target.value)}
-                placeholder='اكتب DELETE للتأكيد'
+                placeholder={t('confirmPlaceholder')}
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm focus:outline-none focus:border-red-500/50"
               />
               <div className="flex gap-2">
@@ -144,7 +145,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
                   disabled={deleting || confirmPhrase !== 'DELETE' || (hasPassword && !password)}
                   className="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-sm font-medium transition-all"
                 >
-                  {deleting ? 'جاري الحذف...' : 'حذف نهائي'}
+                  {deleting ? t('deleting') : t('confirmDeleteButton')}
                 </button>
                 <button
                   type="button"
@@ -156,7 +157,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
                   }}
                   className="px-4 py-2.5 rounded-xl text-slate-400 text-sm hover:text-white"
                 >
-                  إلغاء
+                  {t('cancel')}
                 </button>
               </div>
             </div>
@@ -166,7 +167,7 @@ export default function PrivacyDataCard({ hasPassword }: { hasPassword: boolean 
 
       {isOwnerOrAdmin && (
         <p className="text-xs text-amber-400/80">
-          حسابات المالك والأدمن لا يمكن حذفها ذاتياً — تواصل مع الدعم.
+          {t('ownerAdminNotice')}
         </p>
       )}
     </div>
