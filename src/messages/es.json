@@ -1977,5 +1977,196 @@
       "footerNotice": "Emitida electrónicamente en MRI — presentar al farmacéutico únicamente para dispensar los medicamentos recetados.",
       "refLabel": "Referencia: {value}"
     }
+  },
+  "doctorPaymentSettings": {
+    "title": "Configuración de pagos 💳",
+    "subtitle": "Política de pago — solo Pi",
+    "piOnlyPrefix": "🟣 La plataforma acepta",
+    "piOnlyHighlight": "solo la criptomoneda Pi",
+    "piOnlySuffix": "Las tarifas se muestran en Pi y se pagan mediante Pi Browser.",
+    "commissionPrefix": "Se descuenta automáticamente una comisión del",
+    "commissionSuffix": "de cada pago — el 95% restante se abona a tu saldo.",
+    "withdrawLink": "Retirar ganancias → billetera Pi",
+    "feeTitle": "Tarifa de consulta (π Pi)",
+    "feeDesc": "Importe que ve el paciente al reservar — solo en Pi",
+    "feePlaceholder": "Ejemplo: 10",
+    "policies": {
+      "PAY_BEFORE_BOOKING": {
+        "label": "Pago completo antes de reservar",
+        "description": "El paciente paga el total en Pi al reservar"
+      },
+      "DEPOSIT_AND_PAY_LATER": {
+        "label": "Depósito + pago posterior",
+        "description": "Depósito en Pi al reservar y el resto tras la cita"
+      },
+      "PAY_ON_SERVICE": {
+        "label": "Pago tras el servicio",
+        "description": "El paciente paga en Pi al finalizar la cita (predeterminado)"
+      }
+    },
+    "depositTitle": "Porcentaje de depósito inicial",
+    "depositAmountLabel": "Importe al reservar ({pct}%)",
+    "payOnServiceNote": "🤝 El paciente paga la tarifa ({fee} π) tras la visita — sin plazo previo",
+    "deadlineTitle": "Plazo de pago antes de la cita",
+    "hoursUnit": "horas",
+    "pendingRuleNote": "ℹ️ No puedes cambiar la política mientras tengas citas pendientes",
+    "saveBtn": "Guardar configuración de pagos",
+    "saving": "Guardando...",
+    "saveSuccess": "Configuración de pagos guardada ✅",
+    "saveError": "Ocurrió un error",
+    "connectionError": "Error de conexión",
+    "backToSchedule": "Volver a la agenda",
+    "continueToSchedule": "Continuar a la agenda"
+  },
+  "doctorPremio": {
+    "title": "Premio 💎",
+    "subtitle": "Pago exclusivo en Pi",
+    "piOnlyPrefix": "🟣 Todos los pagos de la plataforma — incluido Premio — se realizan",
+    "piOnlyOnly": "solo",
+    "piOnlySuffix": "en",
+    "piOnlyEnd": "dentro de Pi Browser.",
+    "consentRequired": "Por favor acepta los términos de pago con Pi",
+    "subscribeSuccess": "💎 ¡Pago completado y Premio activado!",
+    "types": {
+      "MONTHLY": "Mensual",
+      "YEARLY": "Anual",
+      "LIFETIME": "Vitalicio",
+      "FREE_GIFT": "Regalo gratis 🎁"
+    },
+    "activeTitle": "Suscripción {type} activa",
+    "expiresOn": "Vence: {date}",
+    "neverExpires": "No vence nunca ♾️",
+    "choosePlan": "Elige tu plan",
+    "serviceLabel": "Suscripción Premio",
+    "paying": "Pagando con Pi...",
+    "payBtn": "Pagar {price} π — {label}",
+    "selectToContinue": "Selecciona un plan para continuar",
+    "noPlans": "El propietario aún no ha activado los planes Premio."
+  },
+  "doctorPublications": {
+    "title": "Mis publicaciones médicas",
+    "subtitle": "{count} publicaciones",
+    "newBtn": "+ Nueva publicación",
+    "reviewNotice": "ℹ️ Todas las publicaciones pasan por revisión administrativa antes de mostrarse.",
+    "emptyText": "Aún no has publicado ningún artículo",
+    "startWriting": "Empezar a escribir",
+    "types": {
+      "ARTICLE": "Artículo médico",
+      "RESEARCH": "Investigación",
+      "CASE_STUDY": "Estudio de caso",
+      "TIP": "Consejo médico",
+      "ANNOUNCEMENT": "Anuncio"
+    },
+    "statuses": {
+      "DRAFT": "Borrador",
+      "PENDING_REVIEW": "En revisión",
+      "PUBLISHED": "Publicado",
+      "REJECTED": "Rechazado",
+      "ARCHIVED": "Archivado"
+    },
+    "actions": {
+      "hide": "Ocultar",
+      "pending": "En revisión",
+      "resubmit": "Reenviar",
+      "submit": "Enviar a revisión"
+    },
+    "sentForReview": "✅ Publicación enviada a revisión — te avisaremos al aprobarse",
+    "draftSaved": "✅ Borrador guardado",
+    "confirmDelete": "¿Eliminar esta publicación?",
+    "modalTitle": "Nueva publicación",
+    "fieldType": "Tipo",
+    "fieldTitle": "Título *",
+    "titlePlaceholder": "Título del artículo médico",
+    "fieldSummary": "Resumen breve",
+    "summaryPlaceholder": "Resumen visible en la tarjeta...",
+    "fieldContent": "Contenido * (mínimo 50 caracteres)",
+    "contentPlaceholder": "Escribe el contenido del artículo aquí...",
+    "fieldTags": "Etiquetas (separadas por comas)",
+    "tagsPlaceholder": "corazón, presión arterial, diabetes",
+    "submitToggleLabel": "Enviar a revisión (recomendado)",
+    "saving": "Guardando...",
+    "saveSubmit": "Enviar a revisión",
+    "saveDraft": "Guardar borrador",
+    "cancel": "Cancelar"
+  },
+  "doctorSettings": {
+    "title": "Configuración de clínica y ubicación 🏥",
+    "subtitleWithName": "{name} — Visible en el mapa y encabezado de recetas",
+    "loadError": "No se pudo cargar la configuración",
+    "selectLocationError": "Selecciona país y ciudad",
+    "saveSuccess": "Configuración de clínica guardada ✅",
+    "saveError": "No se pudieron guardar los cambios",
+    "connectionError": "Error de conexión",
+    "sectionSpecialty": "Especialidad y datos profesionales",
+    "primarySpecialty": "Especialidad principal",
+    "subSpecialty": "Subespecialidad",
+    "yearsOfExperience": "Años de experiencia",
+    "clinicPhone": "Teléfono de la clínica",
+    "doctorBio": "Biografía del médico",
+    "bioPlaceholder": "Describe brevemente tu experiencia clínica...",
+    "consultationLanguages": "Idiomas de consulta",
+    "lang": {
+      "ar": "Árabe",
+      "en": "Inglés",
+      "fr": "Francés",
+      "de": "Alemán",
+      "tr": "Turco"
+    },
+    "sectionLocation": "Ubicación y dirección de la clínica 📍",
+    "sectionLocationDesc": "Define tu punto en el mapa de médicos y el encabezado de las recetas.",
+    "viewMapBtn": "Ver mapa de médicos",
+    "streetAddress": "Dirección detallada de la clínica",
+    "addressPlaceholder": "Ej. Distrito Centro — Av. Principal — Edif. 12",
+    "defaultFee": "Tarifa de consulta predeterminada (π Pi)",
+    "saving": "Guardando...",
+    "saveBtn": "Guardar configuración",
+    "paymentPolicyLink": "Política de pago",
+    "doctorHubLink": "Panel médico"
+  },
+  "doctorTransactions": {
+    "title": "📒 Historial de transacciones",
+    "subtitle": "Todos los pagos, retiros y ganancias",
+    "currentBalance": "Saldo actual",
+    "withdrawBtn": "💸 Retirar ganancias",
+    "empty": "Aún no hay transacciones",
+    "colDate": "Fecha",
+    "colType": "Tipo",
+    "colNet": "Neto",
+    "colStatus": "Estado",
+    "fee": "Comisión {amount}",
+    "backToSchedule": "Volver a la agenda",
+    "statuses": {
+      "PENDING": "⏳ Pendiente",
+      "COMPLETED": "✅ Completado",
+      "FAILED": "❌ Fallido",
+      "REFUNDED": "↩️ Reembolsado"
+    }
+  },
+  "doctorWithdrawals": {
+    "title": "💸 Retirar ganancias",
+    "subtitle": "Transfiere tu saldo a tu billetera Pi",
+    "introLine1": "Tu saldo interno se acumula con citas y consultas inmediatas (después del 5% de comisión). Al aprobarse, se envía π a la cuenta Pi vinculada a tu perfil.",
+    "introLine2Prefix": "Inicia sesión con Pi Browser y vincula @piUsername en tu",
+    "profileLink": "Perfil",
+    "availableBalance": "Saldo disponible",
+    "newRequestTitle": "Nueva solicitud de retiro",
+    "amountLabel": "Importe (π)",
+    "amountPlaceholder": "Mínimo {min} π",
+    "submitBtn": "Solicitar retiro",
+    "openRequestWarning": "Tienes una solicitud en proceso — espera a que finalice.",
+    "withdrawAllBtn": "Retirar todo el saldo",
+    "invalidAmount": "⚠️ Introduce un importe válido",
+    "requestFailed": "Solicitud fallida",
+    "requestSent": "Solicitud enviada",
+    "historyTitle": "Historial de solicitudes",
+    "empty": "No hay solicitudes de retiro",
+    "backToAnalytics": "Volver a analíticas",
+    "statuses": {
+      "PENDING": "⏳ Pendiente admin",
+      "PROCESSING": "🔄 Procesando",
+      "COMPLETED": "✅ Completado",
+      "REJECTED": "❌ Rechazado",
+      "FAILED": "⚠️ Fallido"
+    }
   }
 }

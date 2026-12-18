@@ -1977,5 +1977,196 @@
       "footerNotice": "Выдано электронно через MRI — предъявить фармацевту только для отпуска назначенных препаратов.",
       "refLabel": "Номер ссылки: {value}"
     }
+  },
+  "doctorPaymentSettings": {
+    "title": "Настройки оплаты 💳",
+    "subtitle": "Политика оплаты — только Pi",
+    "piOnlyPrefix": "🟣 Платформа принимает",
+    "piOnlyHighlight": "только криптовалюту Pi",
+    "piOnlySuffix": "Стоимость консультации указывается в Pi и оплачивается через Pi Browser.",
+    "commissionPrefix": "Комиссия платформы",
+    "commissionSuffix": "автоматически удерживается с каждого платежа — оставшиеся 95% зачисляются на ваш баланс.",
+    "withdrawLink": "Вывести средства → кошелёк Pi",
+    "feeTitle": "Стоимость консультации (π Pi)",
+    "feeDesc": "Сумма, которую видит пациент при записи — только в Pi",
+    "feePlaceholder": "Например: 10",
+    "policies": {
+      "PAY_BEFORE_BOOKING": {
+        "label": "Полная оплата до записи",
+        "description": "Пациент оплачивает всю сумму в Pi при бронировании"
+      },
+      "DEPOSIT_AND_PAY_LATER": {
+        "label": "Депозит + доплата позже",
+        "description": "Депозит в Pi при записи, остаток после приёма"
+      },
+      "PAY_ON_SERVICE": {
+        "label": "Оплата после приёма",
+        "description": "Пациент платит в Pi после завершения визита (по умолчанию)"
+      }
+    },
+    "depositTitle": "Размер предоплаты",
+    "depositAmountLabel": "Сумма при записи ({pct}%)",
+    "payOnServiceNote": "🤝 Пациент оплачивает приём ({fee} π) после визита — предварительный срок не требуется",
+    "deadlineTitle": "Срок оплаты до приёма",
+    "hoursUnit": "часов",
+    "pendingRuleNote": "ℹ️ Нельзя изменить политику оплаты, пока есть ожидающие записи",
+    "saveBtn": "Сохранить настройки оплаты",
+    "saving": "Сохранение...",
+    "saveSuccess": "Настройки оплаты сохранены ✅",
+    "saveError": "Произошла ошибка",
+    "connectionError": "Ошибка соединения",
+    "backToSchedule": "К расписанию",
+    "continueToSchedule": "Перейти к расписанию"
+  },
+  "doctorPremio": {
+    "title": "Premio 💎",
+    "subtitle": "Оплата только в Pi",
+    "piOnlyPrefix": "🟣 Все платежи на платформе — включая Premio — проходят",
+    "piOnlyOnly": "только",
+    "piOnlySuffix": "в",
+    "piOnlyEnd": "внутри Pi Browser.",
+    "consentRequired": "Примите условия оплаты через Pi",
+    "subscribeSuccess": "💎 Оплата выполнена, Premio активирован!",
+    "types": {
+      "MONTHLY": "Месячный",
+      "YEARLY": "Годовой",
+      "LIFETIME": "Навсегда",
+      "FREE_GIFT": "Подарок 🎁"
+    },
+    "activeTitle": "Активная подписка: {type}",
+    "expiresOn": "Действует до: {date}",
+    "neverExpires": "Бессрочно ♾️",
+    "choosePlan": "Выберите тариф",
+    "serviceLabel": "Подписка Premio",
+    "paying": "Оплата через Pi...",
+    "payBtn": "Оплатить {price} π — {label}",
+    "selectToContinue": "Выберите тариф для продолжения",
+    "noPlans": "Владелец ещё не включил тарифы Premio."
+  },
+  "doctorPublications": {
+    "title": "Мои медицинские публикации",
+    "subtitle": "{count} публикаций",
+    "newBtn": "+ Новая публикация",
+    "reviewNotice": "ℹ️ Все публикации проходят проверку администратора перед показом.",
+    "emptyText": "Вы ещё не опубликовали ни одной статьи",
+    "startWriting": "Начать писать",
+    "types": {
+      "ARTICLE": "Медицинская статья",
+      "RESEARCH": "Исследование",
+      "CASE_STUDY": "Клинический случай",
+      "TIP": "Совет врача",
+      "ANNOUNCEMENT": "Объявление"
+    },
+    "statuses": {
+      "DRAFT": "Черновик",
+      "PENDING_REVIEW": "На проверке",
+      "PUBLISHED": "Опубликовано",
+      "REJECTED": "Отклонено",
+      "ARCHIVED": "В архиве"
+    },
+    "actions": {
+      "hide": "Скрыть",
+      "pending": "На проверке",
+      "resubmit": "Отправить снова",
+      "submit": "На проверку"
+    },
+    "sentForReview": "✅ Публикация отправлена на проверку — вы получите уведомление",
+    "draftSaved": "✅ Черновик сохранён",
+    "confirmDelete": "Удалить эту публикацию?",
+    "modalTitle": "Новая публикация",
+    "fieldType": "Тип",
+    "fieldTitle": "Заголовок *",
+    "titlePlaceholder": "Название медицинской статьи",
+    "fieldSummary": "Краткое описание",
+    "summaryPlaceholder": "Описание для карточки публикации...",
+    "fieldContent": "Текст * (минимум 50 символов)",
+    "contentPlaceholder": "Напишите текст статьи здесь...",
+    "fieldTags": "Теги (через запятую)",
+    "tagsPlaceholder": "сердце, давление, диабет",
+    "submitToggleLabel": "Отправить на проверку (рекомендуется)",
+    "saving": "Сохранение...",
+    "saveSubmit": "Отправить на проверку",
+    "saveDraft": "Сохранить черновик",
+    "cancel": "Отмена"
+  },
+  "doctorSettings": {
+    "title": "Настройки клиники и адреса 🏥",
+    "subtitleWithName": "{name} — Отображается на карте врачей и в шапке рецептов",
+    "loadError": "Не удалось загрузить настройки",
+    "selectLocationError": "Выберите страну и город",
+    "saveSuccess": "Настройки клиники сохранены ✅",
+    "saveError": "Не удалось сохранить изменения",
+    "connectionError": "Ошибка соединения",
+    "sectionSpecialty": "Специальность и профиль",
+    "primarySpecialty": "Основная специальность",
+    "subSpecialty": "Дополнительная специализация",
+    "yearsOfExperience": "Стаж (лет)",
+    "clinicPhone": "Телефон клиники",
+    "doctorBio": "О враче",
+    "bioPlaceholder": "Кратко об опыте и подходе к лечению...",
+    "consultationLanguages": "Языки консультаций",
+    "lang": {
+      "ar": "Арабский",
+      "en": "Английский",
+      "fr": "Французский",
+      "de": "Немецкий",
+      "tr": "Турецкий"
+    },
+    "sectionLocation": "Местоположение и адрес клиники 📍",
+    "sectionLocationDesc": "Определяет метку на карте врачей и шапку медицинских рецептов.",
+    "viewMapBtn": "Открыть карту врачей",
+    "streetAddress": "Адрес клиники (улица / дом)",
+    "addressPlaceholder": "Напр.: ул. Центральная, д. 12",
+    "defaultFee": "Базовая стоимость приёма (π Pi)",
+    "saving": "Сохранение...",
+    "saveBtn": "Сохранить настройки",
+    "paymentPolicyLink": "Политика оплаты",
+    "doctorHubLink": "Кабинет врача"
+  },
+  "doctorTransactions": {
+    "title": "📒 История операций",
+    "subtitle": "Все платежи, выводы и начисления",
+    "currentBalance": "Текущий баланс",
+    "withdrawBtn": "💸 Вывести средства",
+    "empty": "Операций пока нет",
+    "colDate": "Дата",
+    "colType": "Тип",
+    "colNet": "Чистыми",
+    "colStatus": "Статус",
+    "fee": "Комиссия {amount}",
+    "backToSchedule": "К расписанию",
+    "statuses": {
+      "PENDING": "⏳ Ожидание",
+      "COMPLETED": "✅ Выполнено",
+      "FAILED": "❌ Ошибка",
+      "REFUNDED": "↩️ Возврат"
+    }
+  },
+  "doctorWithdrawals": {
+    "title": "💸 Вывод средств",
+    "subtitle": "Перевод баланса на кошелёк Pi",
+    "introLine1": "Внутренний баланс формируется из записей и срочных консультаций (после комиссии 5%). После одобрения π отправляется на привязанный аккаунт Pi.",
+    "introLine2Prefix": "Войдите через Pi Browser и привяжите @piUsername в разделе",
+    "profileLink": "Профиль",
+    "availableBalance": "Доступный баланс",
+    "newRequestTitle": "Новая заявка на вывод",
+    "amountLabel": "Сумма (π)",
+    "amountPlaceholder": "Минимум {min} π",
+    "submitBtn": "Запросить вывод",
+    "openRequestWarning": "У вас есть активная заявка — дождитесь её завершения.",
+    "withdrawAllBtn": "Вывести весь баланс",
+    "invalidAmount": "⚠️ Введите корректную сумму",
+    "requestFailed": "Ошибка заявки",
+    "requestSent": "Заявка отправлена",
+    "historyTitle": "История заявок",
+    "empty": "Заявок на вывод нет",
+    "backToAnalytics": "К аналитике",
+    "statuses": {
+      "PENDING": "⏳ Ожидает админа",
+      "PROCESSING": "🔄 В обработке",
+      "COMPLETED": "✅ Выполнено",
+      "REJECTED": "❌ Отклонено",
+      "FAILED": "⚠️ Ошибка"
+    }
   }
 }

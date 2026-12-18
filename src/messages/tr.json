@@ -1977,5 +1977,196 @@
       "footerNotice": "MRI üzerinden elektronik olarak düzenlenmiştir — yalnızca reçete edilen ilaçların temini için eczacıya gösterin.",
       "refLabel": "Referans No: {value}"
     }
+  },
+  "doctorPaymentSettings": {
+    "title": "Ödeme Ayarları 💳",
+    "subtitle": "Ödeme politikası — yalnızca Pi",
+    "piOnlyPrefix": "🟣 Platform",
+    "piOnlyHighlight": "yalnızca Pi kripto parasını",
+    "piOnlySuffix": "kabul eder. Danışmanlık ücretleri Pi cinsinden gösterilir ve Pi Browser ile ödenir.",
+    "commissionPrefix": "Her ödemeden otomatik olarak",
+    "commissionSuffix": "platform komisyonu kesilir — kalan %95 bakiyenize eklenir.",
+    "withdrawLink": "Kazançları çek → Pi cüzdanı",
+    "feeTitle": "Danışmanlık Ücreti (π Pi)",
+    "feeDesc": "Hastanın randevu alırken gördüğü tutar — yalnızca Pi",
+    "feePlaceholder": "Örnek: 10",
+    "policies": {
+      "PAY_BEFORE_BOOKING": {
+        "label": "Randevudan Önce Tam Ödeme",
+        "description": "Hasta randevu sırasında tutarın tamamını Pi ile öder"
+      },
+      "DEPOSIT_AND_PAY_LATER": {
+        "label": "Kapora + Sonradan Ödeme",
+        "description": "Randevuda Pi kapora, kalan tutar hizmet sonrası"
+      },
+      "PAY_ON_SERVICE": {
+        "label": "Hizmet Sonrası Ödeme",
+        "description": "Hasta randevu tamamlandıktan sonra Pi ile öder (varsayılan)"
+      }
+    },
+    "depositTitle": "Ön Kapora Oranı",
+    "depositAmountLabel": "Randevu anındaki tutar (%{pct})",
+    "payOnServiceNote": "🤝 Hasta ücreti ({fee} π) görüşmeden sonra öder — ön ödeme süresi gerekmez",
+    "deadlineTitle": "Randevudan Önce Ödeme Süresi",
+    "hoursUnit": "saat",
+    "pendingRuleNote": "ℹ️ Bekleyen randevularınız varken ödeme politikasını değiştiremezsiniz",
+    "saveBtn": "Ödeme Ayarlarını Kaydet",
+    "saving": "Kaydediliyor...",
+    "saveSuccess": "Ödeme ayarları kaydedildi ✅",
+    "saveError": "Bir hata oluştu",
+    "connectionError": "Bağlantı hatası",
+    "backToSchedule": "Takvime Dön",
+    "continueToSchedule": "Takvime Devam Et"
+  },
+  "doctorPremio": {
+    "title": "Premio 💎",
+    "subtitle": "Yalnızca Pi ile ödeme",
+    "piOnlyPrefix": "🟣 Platformdaki tüm ödemeler — Premio dahil —",
+    "piOnlyOnly": "yalnızca",
+    "piOnlySuffix": "ile",
+    "piOnlyEnd": "Pi Browser içinde yapılır.",
+    "consentRequired": "Lütfen Pi ödeme koşullarını onaylayın",
+    "subscribeSuccess": "💎 Ödeme tamamlandı ve Premio etkinleştirildi!",
+    "types": {
+      "MONTHLY": "Aylık",
+      "YEARLY": "Yıllık",
+      "LIFETIME": "Ömür Boyu",
+      "FREE_GIFT": "Ücretsiz Hediye 🎁"
+    },
+    "activeTitle": "Aktif {type} Aboneliği",
+    "expiresOn": "Bitiş: {date}",
+    "neverExpires": "Süresiz ♾️",
+    "choosePlan": "Planınızı seçin",
+    "serviceLabel": "Premio aboneliği",
+    "paying": "Pi ile ödeniyor...",
+    "payBtn": "{price} π Öde — {label}",
+    "selectToContinue": "Devam etmek için plan seçin",
+    "noPlans": "Premio planları henüz sahip tarafından etkinleştirilmedi."
+  },
+  "doctorPublications": {
+    "title": "Tıbbi Yayınlarım",
+    "subtitle": "{count} yayın",
+    "newBtn": "+ Yeni Yayın",
+    "reviewNotice": "ℹ️ Tüm yayınlar herkese açılmadan önce yönetici onayından geçer.",
+    "emptyText": "Henüz makale yayınlamadınız",
+    "startWriting": "Yazmaya Başla",
+    "types": {
+      "ARTICLE": "Tıbbi Makale",
+      "RESEARCH": "Bilimsel Araştırma",
+      "CASE_STUDY": "Vaka Analizi",
+      "TIP": "Tıbbi İpucu",
+      "ANNOUNCEMENT": "Duyuru"
+    },
+    "statuses": {
+      "DRAFT": "Taslak",
+      "PENDING_REVIEW": "İncelemede",
+      "PUBLISHED": "Yayınlandı",
+      "REJECTED": "Reddedildi",
+      "ARCHIVED": "Arşivlendi"
+    },
+    "actions": {
+      "hide": "Gizle",
+      "pending": "İncelemede",
+      "resubmit": "Yeniden Gönder",
+      "submit": "İncelemeye Gönder"
+    },
+    "sentForReview": "✅ Yayın incelemeye gönderildi — onaylandığında bildirim alacaksınız",
+    "draftSaved": "✅ Taslak kaydedildi",
+    "confirmDelete": "Bu yayın silinsin mi?",
+    "modalTitle": "Yeni Yayın",
+    "fieldType": "Tür",
+    "fieldTitle": "Başlık *",
+    "titlePlaceholder": "Tıbbi makale başlığı",
+    "fieldSummary": "Kısa Özet",
+    "summaryPlaceholder": "Yayın kartında görünen özet...",
+    "fieldContent": "İçerik * (en az 50 karakter)",
+    "contentPlaceholder": "Makale içeriğini buraya yazın...",
+    "fieldTags": "Etiketler (virgülle ayrılmış)",
+    "tagsPlaceholder": "kalp, tansiyon, diyabet",
+    "submitToggleLabel": "İncelemeye gönder (önerilir)",
+    "saving": "Kaydediliyor...",
+    "saveSubmit": "İncelemeye Gönder",
+    "saveDraft": "Taslak Olarak Kaydet",
+    "cancel": "İptal"
+  },
+  "doctorSettings": {
+    "title": "Klinik ve Konum Ayarları 🏥",
+    "subtitleWithName": "{name} — Doktorlar haritasında ve reçete başlığında görünür",
+    "loadError": "Ayarlar yüklenemedi",
+    "selectLocationError": "Lütfen ülke ve şehir seçin",
+    "saveSuccess": "Klinik ve konum ayarları kaydedildi ✅",
+    "saveError": "Değişiklikler kaydedilemedi",
+    "connectionError": "Bağlantı hatası",
+    "sectionSpecialty": "Uzmanlık ve Mesleki Bilgiler",
+    "primarySpecialty": "Ana Uzmanlık",
+    "subSpecialty": "Yan Dal",
+    "yearsOfExperience": "Deneyim Yılı",
+    "clinicPhone": "Klinik Telefonu",
+    "doctorBio": "Doktor Biyografisi",
+    "bioPlaceholder": "Deneyiminiz ve hasta takip yaklaşımınız hakkında kısa bilgi...",
+    "consultationLanguages": "Danışmanlık Dilleri",
+    "lang": {
+      "ar": "Arapça",
+      "en": "İngilizce",
+      "fr": "Fransızca",
+      "de": "Almanca",
+      "tr": "Türkçe"
+    },
+    "sectionLocation": "Klinik Konumu ve Adresi 📍",
+    "sectionLocationDesc": "Haritadaki konumunuzu ve reçete başlığını belirler.",
+    "viewMapBtn": "Doktorlar Haritasını Gör",
+    "streetAddress": "Açık Klinik Adresi",
+    "addressPlaceholder": "Örn. Merkez Mah. Ana Cad. No: 12",
+    "defaultFee": "Varsayılan Muayene Ücreti (π Pi)",
+    "saving": "Kaydediliyor...",
+    "saveBtn": "Klinik Ayarlarını Kaydet",
+    "paymentPolicyLink": "Ödeme Politikası",
+    "doctorHubLink": "Doktor Paneli"
+  },
+  "doctorTransactions": {
+    "title": "📒 İşlem Geçmişi",
+    "subtitle": "Tüm ödemeler, çekimler ve kazançlar",
+    "currentBalance": "Mevcut Bakiye",
+    "withdrawBtn": "💸 Kazançları Çek",
+    "empty": "Henüz işlem yok",
+    "colDate": "Tarih",
+    "colType": "Tür",
+    "colNet": "Net",
+    "colStatus": "Durum",
+    "fee": "Komisyon {amount}",
+    "backToSchedule": "Takvime Dön",
+    "statuses": {
+      "PENDING": "⏳ Bekliyor",
+      "COMPLETED": "✅ Tamamlandı",
+      "FAILED": "❌ Başarısız",
+      "REFUNDED": "↩️ İade Edildi"
+    }
+  },
+  "doctorWithdrawals": {
+    "title": "💸 Kazançları Çek",
+    "subtitle": "Bakiyenizi Pi cüzdanınıza aktarın",
+    "introLine1": "İç bakiyeniz randevular ve anlık danışmalardan birikir (%5 komisyon sonrası). Onaylandığında π profilinize bağlı Pi hesabına gönderilir.",
+    "introLine2Prefix": "Pi Browser ile giriş yapıp @piUsername hesabınızı şu bölümden bağlayın:",
+    "profileLink": "Profil",
+    "availableBalance": "Çekilebilir Bakiye",
+    "newRequestTitle": "Yeni Çekim Talebi",
+    "amountLabel": "Tutar (π)",
+    "amountPlaceholder": "Minimum {min} π",
+    "submitBtn": "Çekim Talep Et",
+    "openRequestWarning": "İşlemde olan bir talebiniz var — tamamlanmasını bekleyin.",
+    "withdrawAllBtn": "Tüm bakiyeyi çek",
+    "invalidAmount": "⚠️ Geçerli bir tutar girin",
+    "requestFailed": "Talep başarısız",
+    "requestSent": "Talep gönderildi",
+    "historyTitle": "Talep Geçmişi",
+    "empty": "Çekim talebi yok",
+    "backToAnalytics": "Analizlere Dön",
+    "statuses": {
+      "PENDING": "⏳ Yönetici Onayı Bekliyor",
+      "PROCESSING": "🔄 İşleniyor",
+      "COMPLETED": "✅ Tamamlandı",
+      "REJECTED": "❌ Reddedildi",
+      "FAILED": "⚠️ Başarısız"
+    }
   }
 }

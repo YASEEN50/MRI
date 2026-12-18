@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
@@ -19,16 +20,12 @@ interface TxRow {
   createdAt: string
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  PENDING: '⏳ معلق',
-  COMPLETED: '✅ مكتمل',
-  FAILED: '❌ فشل',
-  REFUNDED: '↩️ مسترد',
-}
+const KNOWN_STATUSES = ['PENDING', 'COMPLETED', 'FAILED', 'REFUNDED'] as const
 
 export default function DoctorTransactionsPage() {
   const { status } = useSession()
-  const { dateLocale } = useAppLocale()
+  const { dateLocale, dir } = useAppLocale()
+  const t = useTranslations('doctorTransactions')
   const router = useRouter()
   const [balance, setBalance] = useState(0)
   const [items, setItems] = useState<TxRow[]>([])
@@ -55,6 +52,9 @@ export default function DoctorTransactionsPage() {
     void load()
   }, [load])
 
+  const statusLabel = (s: string) =>
+    KNOWN_STATUSES.includes(s as (typeof KNOWN_STATUSES)[number]) ? t(`statuses.${s}`) : s
+
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-950 flex items-center justify-center">
@@ -63,11 +63,13 @@ export default function DoctorTransactionsPage() {
     )
   }
 
+  const backArrow = dir === 'rtl' ? '→' : '←'
+
   return (
-    <DoctorSubpageLayout title="📒 سجل المعاملات" subtitle="كل الدفعات والسحوبات والمستحقات" maxWidth="4xl">
+    <DoctorSubpageLayout title={t('title')} subtitle={t('subtitle')} maxWidth="4xl">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-purple-500/10 border border-purple-500/25">
         <div>
-          <p className="text-slate-400 text-xs">الرصيد الحالي</p>
+          <p className="text-slate-400 text-xs">{t('currentBalance')}</p>
           <p className="text-2xl font-bold text-purple-300" dir="ltr">
             {balance.toFixed(4)} π
           </p>
@@ -76,21 +78,21 @@ export default function DoctorTransactionsPage() {
           href="/dashboard/doctor/withdrawals"
           className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium"
         >
-          💸 سحب المستحقات
+          {t('withdrawBtn')}
         </Link>
       </div>
 
       {items.length === 0 ? (
-        <p className="text-slate-500 text-sm text-center py-12">لا توجد معاملات بعد</p>
+        <p className="text-slate-500 text-sm text-center py-12">{t('empty')}</p>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-white/[0.08]">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-white/[0.03] text-slate-400 text-xs">
-                <th className="text-right p-3 font-medium">التاريخ</th>
-                <th className="text-right p-3 font-medium">النوع</th>
-                <th className="text-right p-3 font-medium">صافي</th>
-                <th className="text-right p-3 font-medium">الحالة</th>
+                <th className="text-start p-3 font-medium">{t('colDate')}</th>
+                <th className="text-start p-3 font-medium">{t('colType')}</th>
+                <th className="text-start p-3 font-medium">{t('colNet')}</th>
+                <th className="text-start p-3 font-medium">{t('colStatus')}</th>
               </tr>
             </thead>
             <tbody>
@@ -104,11 +106,11 @@ export default function DoctorTransactionsPage() {
                     {tx.receiverAmount.toFixed(4)} π
                     {tx.platformFee > 0 && (
                       <span className="block text-slate-500 text-[10px]">
-                        عمولة {tx.platformFee.toFixed(4)}
+                        {t('fee', { amount: tx.platformFee.toFixed(4) })}
                       </span>
                     )}
                   </td>
-                  <td className="p-3 text-xs">{STATUS_LABELS[tx.status] ?? tx.status}</td>
+                  <td className="p-3 text-xs">{statusLabel(tx.status)}</td>
                 </tr>
               ))}
             </tbody>
@@ -120,7 +122,7 @@ export default function DoctorTransactionsPage() {
         href="/dashboard/doctor/schedule"
         className="inline-block mt-8 text-slate-400 text-sm hover:text-white"
       >
-        ← العودة للمواعيد
+        {backArrow} {t('backToSchedule')}
       </Link>
     </DoctorSubpageLayout>
   )

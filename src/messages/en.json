@@ -1977,5 +1977,196 @@
       "footerNotice": "Issued electronically via MRI Platform — present to pharmacist to dispense prescribed medications only.",
       "refLabel": "Reference No.: {value}"
     }
+  },
+  "doctorPaymentSettings": {
+    "title": "Payment Settings 💳",
+    "subtitle": "Payment policy — Pi currency only",
+    "piOnlyPrefix": "🟣 The platform accepts",
+    "piOnlyHighlight": "Pi cryptocurrency only",
+    "piOnlySuffix": "Consultation fees are shown in Pi and paid via Pi Browser.",
+    "commissionPrefix": "A",
+    "commissionSuffix": "platform commission is automatically deducted from each payment — the remaining 95% is credited to your balance.",
+    "withdrawLink": "Withdraw earnings → Pi wallet",
+    "feeTitle": "Consultation Fee (π Pi)",
+    "feeDesc": "The amount shown to patients at booking — in Pi only",
+    "feePlaceholder": "Example: 10",
+    "policies": {
+      "PAY_BEFORE_BOOKING": {
+        "label": "Full Payment Before Booking",
+        "description": "Patient pays the full amount in Pi when booking"
+      },
+      "DEPOSIT_AND_PAY_LATER": {
+        "label": "Deposit + Pay Later",
+        "description": "Pi deposit at booking, remainder after the visit"
+      },
+      "PAY_ON_SERVICE": {
+        "label": "Pay After Service",
+        "description": "Patient pays in Pi after the appointment (default)"
+      }
+    },
+    "depositTitle": "Advance Deposit Percentage",
+    "depositAmountLabel": "Amount due at booking ({pct}%)",
+    "payOnServiceNote": "🤝 Patient pays the fee ({fee} π) after the visit — no advance payment deadline needed",
+    "deadlineTitle": "Payment Deadline Before Appointment",
+    "hoursUnit": "hours",
+    "pendingRuleNote": "ℹ️ You cannot change your payment policy while you have pending appointments",
+    "saveBtn": "Save Payment Settings",
+    "saving": "Saving...",
+    "saveSuccess": "Payment settings saved successfully ✅",
+    "saveError": "An error occurred",
+    "connectionError": "Connection error",
+    "backToSchedule": "Back to Schedule",
+    "continueToSchedule": "Continue to Schedule"
+  },
+  "doctorPremio": {
+    "title": "Premio 💎",
+    "subtitle": "Paid exclusively in Pi",
+    "piOnlyPrefix": "🟣 All payments on the platform — including Premio — are processed",
+    "piOnlyOnly": "only",
+    "piOnlySuffix": "in",
+    "piOnlyEnd": "inside Pi Browser.",
+    "consentRequired": "Please accept the Pi payment terms",
+    "subscribeSuccess": "💎 Payment complete and Premio activated!",
+    "types": {
+      "MONTHLY": "Monthly",
+      "YEARLY": "Yearly",
+      "LIFETIME": "Lifetime",
+      "FREE_GIFT": "Free Gift 🎁"
+    },
+    "activeTitle": "Active {type} Subscription",
+    "expiresOn": "Expires: {date}",
+    "neverExpires": "Never expires ♾️",
+    "choosePlan": "Choose your plan",
+    "serviceLabel": "Premio subscription",
+    "paying": "Paying via Pi...",
+    "payBtn": "Pay {price} π — {label}",
+    "selectToContinue": "Select a plan to continue",
+    "noPlans": "Premio plans have not been enabled by the owner yet."
+  },
+  "doctorPublications": {
+    "title": "My Medical Publications",
+    "subtitle": "{count} publications",
+    "newBtn": "+ New Publication",
+    "reviewNotice": "ℹ️ All publications go through admin review before appearing publicly.",
+    "emptyText": "You have not published any articles yet",
+    "startWriting": "Start Writing",
+    "types": {
+      "ARTICLE": "Medical Article",
+      "RESEARCH": "Research Paper",
+      "CASE_STUDY": "Case Study",
+      "TIP": "Medical Tip",
+      "ANNOUNCEMENT": "Announcement"
+    },
+    "statuses": {
+      "DRAFT": "Draft",
+      "PENDING_REVIEW": "Pending Review",
+      "PUBLISHED": "Published",
+      "REJECTED": "Rejected",
+      "ARCHIVED": "Archived"
+    },
+    "actions": {
+      "hide": "Hide",
+      "pending": "Pending Review",
+      "resubmit": "Resubmit",
+      "submit": "Submit for Review"
+    },
+    "sentForReview": "✅ Publication submitted for review — you will be notified once approved",
+    "draftSaved": "✅ Draft saved",
+    "confirmDelete": "Delete this publication?",
+    "modalTitle": "New Publication",
+    "fieldType": "Type",
+    "fieldTitle": "Title *",
+    "titlePlaceholder": "Medical article title",
+    "fieldSummary": "Short Summary",
+    "summaryPlaceholder": "Summary displayed on the publication card...",
+    "fieldContent": "Content * (at least 50 characters)",
+    "contentPlaceholder": "Write your article content here...",
+    "fieldTags": "Tags (comma-separated)",
+    "tagsPlaceholder": "heart, blood pressure, diabetes",
+    "submitToggleLabel": "Submit for review (recommended)",
+    "saving": "Saving...",
+    "saveSubmit": "Submit for Review",
+    "saveDraft": "Save as Draft",
+    "cancel": "Cancel"
+  },
+  "doctorSettings": {
+    "title": "Clinic & Location Settings 🏥",
+    "subtitleWithName": "{name} — Shown on Doctors Map and prescription headers",
+    "loadError": "Failed to load settings",
+    "selectLocationError": "Please select country and city",
+    "saveSuccess": "Clinic & location settings saved successfully ✅",
+    "saveError": "Failed to save changes",
+    "connectionError": "Connection error",
+    "sectionSpecialty": "Specialty & Professional Info",
+    "primarySpecialty": "Primary Specialty",
+    "subSpecialty": "Sub-specialty",
+    "yearsOfExperience": "Years of Experience",
+    "clinicPhone": "Clinic Phone",
+    "doctorBio": "Doctor Bio",
+    "bioPlaceholder": "Brief clinical background and patient care approach...",
+    "consultationLanguages": "Consultation Languages",
+    "lang": {
+      "ar": "Arabic",
+      "en": "English",
+      "fr": "French",
+      "de": "German",
+      "tr": "Turkish"
+    },
+    "sectionLocation": "Clinic Location & Address 📍",
+    "sectionLocationDesc": "Determines your pin on Doctors Map and prints automatically on prescriptions and reports.",
+    "viewMapBtn": "View Doctors Map",
+    "streetAddress": "Street / Clinic Address",
+    "addressPlaceholder": "e.g. Olaya District — King Fahd Rd — Building 12",
+    "defaultFee": "Default Consultation Fee (π Pi)",
+    "saving": "Saving...",
+    "saveBtn": "Save Clinic Settings",
+    "paymentPolicyLink": "Payment Policy",
+    "doctorHubLink": "Doctor Hub"
+  },
+  "doctorTransactions": {
+    "title": "📒 Transaction History",
+    "subtitle": "All payments, withdrawals, and earnings",
+    "currentBalance": "Current Balance",
+    "withdrawBtn": "💸 Withdraw Earnings",
+    "empty": "No transactions yet",
+    "colDate": "Date",
+    "colType": "Type",
+    "colNet": "Net",
+    "colStatus": "Status",
+    "fee": "Fee {amount}",
+    "backToSchedule": "Back to Schedule",
+    "statuses": {
+      "PENDING": "⏳ Pending",
+      "COMPLETED": "✅ Completed",
+      "FAILED": "❌ Failed",
+      "REFUNDED": "↩️ Refunded"
+    }
+  },
+  "doctorWithdrawals": {
+    "title": "💸 Withdraw Earnings",
+    "subtitle": "Transfer your balance to your Pi wallet",
+    "introLine1": "Your internal balance accumulates from appointments and instant consultations (after the 5% commission). Once approved, π is sent to the Pi account linked to your profile.",
+    "introLine2Prefix": "You must sign in via Pi Browser and link @piUsername in your",
+    "profileLink": "Profile",
+    "availableBalance": "Available Balance",
+    "newRequestTitle": "New Withdrawal Request",
+    "amountLabel": "Amount (π)",
+    "amountPlaceholder": "Minimum {min} π",
+    "submitBtn": "Request Withdrawal",
+    "openRequestWarning": "You have a pending request — wait for it to finish before submitting another.",
+    "withdrawAllBtn": "Withdraw full balance",
+    "invalidAmount": "⚠️ Enter a valid amount",
+    "requestFailed": "Request failed",
+    "requestSent": "Request submitted",
+    "historyTitle": "Request History",
+    "empty": "No withdrawal requests",
+    "backToAnalytics": "Back to Analytics",
+    "statuses": {
+      "PENDING": "⏳ Pending Admin",
+      "PROCESSING": "🔄 Processing",
+      "COMPLETED": "✅ Completed",
+      "REJECTED": "❌ Rejected",
+      "FAILED": "⚠️ Failed"
+    }
   }
 }

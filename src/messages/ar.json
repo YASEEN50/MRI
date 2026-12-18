@@ -1977,5 +1977,196 @@
       "footerNotice": "تم إصدار هذه الوصفة إلكترونياً عبر منصة MRI — تُعرض للصيدلاني لصرف الأدوية الموصوفة فقط.",
       "refLabel": "رقم المرجع: {value}"
     }
+  },
+  "doctorPaymentSettings": {
+    "title": "إعدادات الدفع 💳",
+    "subtitle": "سياسة الدفع — عملة Pi فقط",
+    "piOnlyPrefix": "🟣 المنصة تقبل",
+    "piOnlyHighlight": "عملة Pi الرقمية فقط",
+    "piOnlySuffix": "رسوم الاستشارة تُعرض بالـ Pi ويُدفع عبر Pi Browser.",
+    "commissionPrefix": "يُخصم",
+    "commissionSuffix": "عمولة المنصة تلقائياً من كل مبلغ يتقاضاه الطبيب — يُضاف الباقي (95%) لرصيدك.",
+    "withdrawLink": "سحب المستحقات ← محفظة Pi",
+    "feeTitle": "رسوم الاستشارة (π Pi)",
+    "feeDesc": "المبلغ الذي يراه المريض عند الحجز — بالعملة الرقمية Pi فقط",
+    "feePlaceholder": "مثال: 10",
+    "policies": {
+      "PAY_BEFORE_BOOKING": {
+        "label": "دفع كامل قبل الحجز",
+        "description": "يدفع المريض المبلغ كاملاً بـ Pi عند الحجز"
+      },
+      "DEPOSIT_AND_PAY_LATER": {
+        "label": "إيداع مسبق + دفع لاحق",
+        "description": "إيداع Pi عند الحجز والباقي بعد الخدمة"
+      },
+      "PAY_ON_SERVICE": {
+        "label": "دفع بعد الخدمة",
+        "description": "يدفع المريض بـ Pi بعد انتهاء الموعد (افتراضي)"
+      }
+    },
+    "depositTitle": "نسبة الإيداع المسبق",
+    "depositAmountLabel": "المبلغ عند الحجز ({pct}%)",
+    "payOnServiceNote": "🤝 المريض يدفع رسوم الموعد ({fee} π) بعد إتمام الزيارة — لا حاجة لمهلة دفع مسبقة",
+    "deadlineTitle": "مهلة الدفع قبل الموعد",
+    "hoursUnit": "ساعة",
+    "pendingRuleNote": "ℹ️ لا يمكن تغيير سياسة الدفع إذا كان لديك مواعيد قيد الانتظار",
+    "saveBtn": "حفظ إعدادات الدفع",
+    "saving": "جاري الحفظ...",
+    "saveSuccess": "تم حفظ إعدادات الدفع بنجاح ✅",
+    "saveError": "حدث خطأ",
+    "connectionError": "حدث خطأ في الاتصال",
+    "backToSchedule": "العودة إلى جدول المواعيد",
+    "continueToSchedule": "متابعة إلى جدول المواعيد"
+  },
+  "doctorPremio": {
+    "title": "البريميو 💎",
+    "subtitle": "الدفع حصرياً بعملة Pi",
+    "piOnlyPrefix": "🟣 جميع المدفوعات على المنصة — بما فيها البريميو — تتم",
+    "piOnlyOnly": "فقط",
+    "piOnlySuffix": "بعملة",
+    "piOnlyEnd": "داخل Pi Browser.",
+    "consentRequired": "يرجى الموافقة على شروط الدفع عبر Pi",
+    "subscribeSuccess": "💎 تم الدفع وتفعيل البريميو بنجاح!",
+    "types": {
+      "MONTHLY": "شهري",
+      "YEARLY": "سنوي",
+      "LIFETIME": "مدى الحياة",
+      "FREE_GIFT": "هدية مجانية 🎁"
+    },
+    "activeTitle": "اشتراك {type} نشط",
+    "expiresOn": "ينتهي: {date}",
+    "neverExpires": "لا ينتهي أبداً ♾️",
+    "choosePlan": "اختر خطتك",
+    "serviceLabel": "اشتراك البريميو",
+    "paying": "جاري الدفع عبر Pi...",
+    "payBtn": "ادفع {price} π — {label}",
+    "selectToContinue": "اختر خطة للمتابعة",
+    "noPlans": "لم يفعّل المالك خطط البريميو بعد."
+  },
+  "doctorPublications": {
+    "title": "منشوراتي الطبية",
+    "subtitle": "{count} منشور",
+    "newBtn": "+ منشور جديد",
+    "reviewNotice": "ℹ️ جميع المنشورات تمر بمراجعة الإدارة قبل الظهور للجمهور.",
+    "emptyText": "لم تنشر أي مقال بعد",
+    "startWriting": "ابدأ الكتابة",
+    "types": {
+      "ARTICLE": "مقال طبي",
+      "RESEARCH": "بحث علمي",
+      "CASE_STUDY": "دراسة حالة",
+      "TIP": "نصيحة طبية",
+      "ANNOUNCEMENT": "إعلان"
+    },
+    "statuses": {
+      "DRAFT": "مسودة",
+      "PENDING_REVIEW": "قيد المراجعة",
+      "PUBLISHED": "منشور",
+      "REJECTED": "مرفوض",
+      "ARCHIVED": "مؤرشف"
+    },
+    "actions": {
+      "hide": "إخفاء",
+      "pending": "قيد المراجعة",
+      "resubmit": "إعادة الإرسال",
+      "submit": "إرسال للمراجعة"
+    },
+    "sentForReview": "✅ تم إرسال المنشور للمراجعة — سيصلك إشعار بعد موافقة الإدارة",
+    "draftSaved": "✅ تم حفظ المسودة",
+    "confirmDelete": "حذف هذا المنشور؟",
+    "modalTitle": "منشور جديد",
+    "fieldType": "النوع",
+    "fieldTitle": "العنوان *",
+    "titlePlaceholder": "عنوان المقال الطبي",
+    "fieldSummary": "ملخص قصير",
+    "summaryPlaceholder": "ملخص يظهر في بطاقة المنشور...",
+    "fieldContent": "المحتوى * (50 حرف على الأقل)",
+    "contentPlaceholder": "اكتب محتوى المقال هنا...",
+    "fieldTags": "الوسوم (مفصولة بفاصلة)",
+    "tagsPlaceholder": "قلب، ضغط الدم، السكري",
+    "submitToggleLabel": "إرسال للمراجعة (موصى به)",
+    "saving": "جاري الحفظ...",
+    "saveSubmit": "إرسال للمراجعة",
+    "saveDraft": "حفظ كمسودة",
+    "cancel": "إلغاء"
+  },
+  "doctorSettings": {
+    "title": "إعدادات العيادة والموقع 🏥",
+    "subtitleWithName": "{name} — البيانات تظهر في خريطة الأطباء وترويسة الوصفة الطبية",
+    "loadError": "تعذر تحميل البيانات",
+    "selectLocationError": "يرجى اختيار الدولة والمدينة",
+    "saveSuccess": "تم حفظ إعدادات العيادة والموقع — ستظهر مباشرة على الخريطة والوصفات ✅",
+    "saveError": "فشل حفظ التغييرات",
+    "connectionError": "حدث خطأ في الاتصال",
+    "sectionSpecialty": "التخصص والبيانات المهنية",
+    "primarySpecialty": "التخصص الرئيسي",
+    "subSpecialty": "التخصص الفرعي",
+    "yearsOfExperience": "سنوات الخبرة",
+    "clinicPhone": "رقم هاتف العيادة",
+    "doctorBio": "نبذة تعريفية للطبيب",
+    "bioPlaceholder": "اكتب نبذة مختصرة عن خبرتك وطريقة متابعة المرضى...",
+    "consultationLanguages": "لغات الاستشارة",
+    "lang": {
+      "ar": "العربية",
+      "en": "الإنجليزية",
+      "fr": "الفرنسية",
+      "de": "الألمانية",
+      "tr": "التركية"
+    },
+    "sectionLocation": "الموقع الجغرافي وعنوان العيادة 📍",
+    "sectionLocationDesc": "يحدد موقعك على خريطة الأطباء ويُطبع تلقائياً على الوصفات والتقارير الطبية.",
+    "viewMapBtn": "معاينة خريطة الأطباء",
+    "streetAddress": "العنوان التفصيلي للعيادة (الحي / الشارع / المبنى)",
+    "addressPlaceholder": "مثال: حي العليا — طريق الملك فهد — مبنى 12",
+    "defaultFee": "رسوم الكشف الافتراضية (π Pi)",
+    "saving": "جاري الحفظ...",
+    "saveBtn": "حفظ إعدادات العيادة والموقع",
+    "paymentPolicyLink": "سياسة الدفع",
+    "doctorHubLink": "لوحة الطبيب"
+  },
+  "doctorTransactions": {
+    "title": "📒 سجل المعاملات",
+    "subtitle": "كل الدفعات والسحوبات والمستحقات",
+    "currentBalance": "الرصيد الحالي",
+    "withdrawBtn": "💸 سحب المستحقات",
+    "empty": "لا توجد معاملات بعد",
+    "colDate": "التاريخ",
+    "colType": "النوع",
+    "colNet": "صافي",
+    "colStatus": "الحالة",
+    "fee": "عمولة {amount}",
+    "backToSchedule": "العودة للمواعيد",
+    "statuses": {
+      "PENDING": "⏳ معلق",
+      "COMPLETED": "✅ مكتمل",
+      "FAILED": "❌ فشل",
+      "REFUNDED": "↩️ مسترد"
+    }
+  },
+  "doctorWithdrawals": {
+    "title": "💸 سحب المستحقات",
+    "subtitle": "تحويل رصيدك إلى محفظة Pi",
+    "introLine1": "رصيدك الداخلي يُجمَّع من المواعيد والاستشارات الفورية (بعد خصم 5% عمولة). عند الموافقة، تُرسل π إلى حساب Pi المربوط بملفك.",
+    "introLine2Prefix": "يجب تسجيل الدخول عبر Pi Browser وربط @piUsername من",
+    "profileLink": "الملف الشخصي",
+    "availableBalance": "الرصيد المتاح للسحب",
+    "newRequestTitle": "طلب سحب جديد",
+    "amountLabel": "المبلغ (π)",
+    "amountPlaceholder": "الحد الأدنى {min} π",
+    "submitBtn": "طلب سحب",
+    "openRequestWarning": "لديك طلب قيد المعالجة — انتظر اكتماله قبل طلب جديد.",
+    "withdrawAllBtn": "سحب كامل الرصيد",
+    "invalidAmount": "⚠️ أدخل مبلغاً صحيحاً",
+    "requestFailed": "فشل الطلب",
+    "requestSent": "تم إرسال الطلب",
+    "historyTitle": "سجل الطلبات",
+    "empty": "لا توجد طلبات سحب",
+    "backToAnalytics": "العودة للتحليلات",
+    "statuses": {
+      "PENDING": "⏳ بانتظار الإدارة",
+      "PROCESSING": "🔄 جاري التحويل",
+      "COMPLETED": "✅ مكتمل",
+      "REJECTED": "❌ مرفوض",
+      "FAILED": "⚠️ فشل"
+    }
   }
 }

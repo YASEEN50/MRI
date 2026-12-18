@@ -1977,5 +1977,196 @@
       "footerNotice": "本处方由 MRI 平台电子签发 — 仅限药师按处方调配药物使用。",
       "refLabel": "参考编号：{value}"
     }
+  },
+  "doctorPaymentSettings": {
+    "title": "收款设置 💳",
+    "subtitle": "付款政策 — 仅限 Pi 货币",
+    "piOnlyPrefix": "🟣 平台仅接受",
+    "piOnlyHighlight": "Pi 数字货币",
+    "piOnlySuffix": "问诊费用以 Pi 显示，并通过 Pi Browser 支付。",
+    "commissionPrefix": "每笔付款自动扣除",
+    "commissionSuffix": "平台手续费，其余 95% 计入您的余额。",
+    "withdrawLink": "提现收益 → Pi 钱包",
+    "feeTitle": "问诊费用 (π Pi)",
+    "feeDesc": "患者预约时看到的金额 — 仅限 Pi",
+    "feePlaceholder": "例如：10",
+    "policies": {
+      "PAY_BEFORE_BOOKING": {
+        "label": "预约前全额付款",
+        "description": "患者预约时通过 Pi 支付全额费用"
+      },
+      "DEPOSIT_AND_PAY_LATER": {
+        "label": "定金 + 服务后付尾款",
+        "description": "预约时支付 Pi 定金，完成后支付尾款"
+      },
+      "PAY_ON_SERVICE": {
+        "label": "服务后付款",
+        "description": "患者在问诊完成后用 Pi 付款（默认）"
+      }
+    },
+    "depositTitle": "预付定金比例",
+    "depositAmountLabel": "预约时应付 ({pct}%)",
+    "payOnServiceNote": "🤝 患者在问诊完成后支付 ({fee} π) — 无需提前付款期限",
+    "deadlineTitle": "预约前付款期限",
+    "hoursUnit": "小时",
+    "pendingRuleNote": "ℹ️ 存在待处理预约时无法更改付款政策",
+    "saveBtn": "保存收款设置",
+    "saving": "正在保存...",
+    "saveSuccess": "收款设置已保存 ✅",
+    "saveError": "发生错误",
+    "connectionError": "连接错误",
+    "backToSchedule": "返回日程",
+    "continueToSchedule": "前往日程"
+  },
+  "doctorPremio": {
+    "title": "Premio 💎",
+    "subtitle": "仅限 Pi 支付",
+    "piOnlyPrefix": "🟣 平台上的所有付款（含 Premio）",
+    "piOnlyOnly": "仅",
+    "piOnlySuffix": "支持在 Pi Browser 中使用",
+    "piOnlyEnd": "支付。",
+    "consentRequired": "请同意 Pi 付款条款",
+    "subscribeSuccess": "💎 支付完成，Premio 已激活！",
+    "types": {
+      "MONTHLY": "月付",
+      "YEARLY": "年付",
+      "LIFETIME": "终身",
+      "FREE_GIFT": "免费赠送 🎁"
+    },
+    "activeTitle": "当前生效：{type} 订阅",
+    "expiresOn": "到期时间：{date}",
+    "neverExpires": "永久有效 ♾️",
+    "choosePlan": "选择套餐",
+    "serviceLabel": "Premio 订阅",
+    "paying": "正在通过 Pi 支付...",
+    "payBtn": "支付 {price} π — {label}",
+    "selectToContinue": "请选择套餐以继续",
+    "noPlans": "平台尚未启用 Premio 套餐。"
+  },
+  "doctorPublications": {
+    "title": "我的医学文章",
+    "subtitle": "{count} 篇文章",
+    "newBtn": "+ 新建文章",
+    "reviewNotice": "ℹ️ 所有文章在公开展示前均需管理员审核。",
+    "emptyText": "您尚未发布任何文章",
+    "startWriting": "开始写作",
+    "types": {
+      "ARTICLE": "医学文章",
+      "RESEARCH": "学术研究",
+      "CASE_STUDY": "病例分析",
+      "TIP": "健康贴士",
+      "ANNOUNCEMENT": "公告"
+    },
+    "statuses": {
+      "DRAFT": "草稿",
+      "PENDING_REVIEW": "审核中",
+      "PUBLISHED": "已发布",
+      "REJECTED": "已拒绝",
+      "ARCHIVED": "已归档"
+    },
+    "actions": {
+      "hide": "隐藏",
+      "pending": "审核中",
+      "resubmit": "重新提交",
+      "submit": "提交审核"
+    },
+    "sentForReview": "✅ 文章已提交审核，通过后将通知您",
+    "draftSaved": "✅ 草稿已保存",
+    "confirmDelete": "确定删除此文章吗？",
+    "modalTitle": "新建文章",
+    "fieldType": "类型",
+    "fieldTitle": "标题 *",
+    "titlePlaceholder": "医学文章标题",
+    "fieldSummary": "简短摘要",
+    "summaryPlaceholder": "显示在卡片上的摘要...",
+    "fieldContent": "正文 *（至少 50 个字符）",
+    "contentPlaceholder": "在此撰写文章内容...",
+    "fieldTags": "标签（以逗号分隔）",
+    "tagsPlaceholder": "心脏, 血压, 糖尿病",
+    "submitToggleLabel": "提交审核（推荐）",
+    "saving": "正在保存...",
+    "saveSubmit": "提交审核",
+    "saveDraft": "存为草稿",
+    "cancel": "取消"
+  },
+  "doctorSettings": {
+    "title": "诊所与位置设置 🏥",
+    "subtitleWithName": "{name} — 显示在医生地图和处方抬头",
+    "loadError": "加载设置失败",
+    "selectLocationError": "请选择国家和城市",
+    "saveSuccess": "诊所与位置设置已保存 ✅",
+    "saveError": "保存失败",
+    "connectionError": "连接错误",
+    "sectionSpecialty": "专业与执业信息",
+    "primarySpecialty": "主专业",
+    "subSpecialty": "亚专业",
+    "yearsOfExperience": "从业年限",
+    "clinicPhone": "诊所电话",
+    "doctorBio": "医生简介",
+    "bioPlaceholder": "简要介绍您的临床经验与接诊方式...",
+    "consultationLanguages": "问诊语言",
+    "lang": {
+      "ar": "阿拉伯语",
+      "en": "英语",
+      "fr": "法语",
+      "de": "德语",
+      "tr": "土耳其语"
+    },
+    "sectionLocation": "诊所位置与地址 📍",
+    "sectionLocationDesc": "用于在医生地图上标记位置，并自动印在处方抬头。",
+    "viewMapBtn": "查看医生地图",
+    "streetAddress": "详细地址",
+    "addressPlaceholder": "例：中心区主干道 12 号楼",
+    "defaultFee": "默认问诊费 (π Pi)",
+    "saving": "正在保存...",
+    "saveBtn": "保存诊所设置",
+    "paymentPolicyLink": "付款政策",
+    "doctorHubLink": "医生工作台"
+  },
+  "doctorTransactions": {
+    "title": "📒 交易记录",
+    "subtitle": "所有收款、提现与收益",
+    "currentBalance": "当前余额",
+    "withdrawBtn": "💸 提现收益",
+    "empty": "暂无交易记录",
+    "colDate": "日期",
+    "colType": "类型",
+    "colNet": "净额",
+    "colStatus": "状态",
+    "fee": "手续费 {amount}",
+    "backToSchedule": "返回日程",
+    "statuses": {
+      "PENDING": "⏳ 待处理",
+      "COMPLETED": "✅ 已完成",
+      "FAILED": "❌ 失败",
+      "REFUNDED": "↩️ 已退款"
+    }
+  },
+  "doctorWithdrawals": {
+    "title": "💸 提现收益",
+    "subtitle": "将余额转入您的 Pi 钱包",
+    "introLine1": "您的内部余额来自预约和即时问诊（扣除 5% 手续费）。审核通过后，π 将发送至您绑定的 Pi 账户。",
+    "introLine2Prefix": "请通过 Pi Browser 登录并在以下页面绑定 @piUsername：",
+    "profileLink": "个人资料",
+    "availableBalance": "可提现余额",
+    "newRequestTitle": "发起提现申请",
+    "amountLabel": "金额 (π)",
+    "amountPlaceholder": "最低 {min} π",
+    "submitBtn": "申请提现",
+    "openRequestWarning": "您有一笔处理中的申请，请等待完成后再提交。",
+    "withdrawAllBtn": "提取全部余额",
+    "invalidAmount": "⚠️ 请输入有效金额",
+    "requestFailed": "申请失败",
+    "requestSent": "申请已提交",
+    "historyTitle": "申请记录",
+    "empty": "暂无提现申请",
+    "backToAnalytics": "返回分析",
+    "statuses": {
+      "PENDING": "⏳ 待管理员审核",
+      "PROCESSING": "🔄 处理中",
+      "COMPLETED": "✅ 已完成",
+      "REJECTED": "❌ 已拒绝",
+      "FAILED": "⚠️ 失败"
+    }
   }
 }

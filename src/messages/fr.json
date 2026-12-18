@@ -1977,5 +1977,196 @@
       "footerNotice": "Ordonnance émise électroniquement via MRI — à présenter au pharmacien uniquement pour les médicaments prescrits.",
       "refLabel": "Référence : {value}"
     }
+  },
+  "doctorPaymentSettings": {
+    "title": "Paramètres de paiement 💳",
+    "subtitle": "Politique de paiement — Pi uniquement",
+    "piOnlyPrefix": "🟣 La plateforme accepte",
+    "piOnlyHighlight": "uniquement la cryptomonnaie Pi",
+    "piOnlySuffix": "Les honoraires sont affichés en Pi et payés via Pi Browser.",
+    "commissionPrefix": "Une commission de",
+    "commissionSuffix": "est déduite automatiquement de chaque paiement — les 95 % restants sont ajoutés à votre solde.",
+    "withdrawLink": "Retirer mes gains → portefeuille Pi",
+    "feeTitle": "Tarif de consultation (π Pi)",
+    "feeDesc": "Montant visible par le patient lors de la réservation — en Pi uniquement",
+    "feePlaceholder": "Exemple : 10",
+    "policies": {
+      "PAY_BEFORE_BOOKING": {
+        "label": "Paiement intégral avant réservation",
+        "description": "Le patient paie la totalité en Pi lors de la réservation"
+      },
+      "DEPOSIT_AND_PAY_LATER": {
+        "label": "Acompte + paiement ultérieur",
+        "description": "Acompte en Pi à la réservation, solde après la consultation"
+      },
+      "PAY_ON_SERVICE": {
+        "label": "Paiement après consultation",
+        "description": "Le patient paie en Pi après le rendez-vous (par défaut)"
+      }
+    },
+    "depositTitle": "Pourcentage d’acompte",
+    "depositAmountLabel": "Montant à la réservation ({pct}%)",
+    "payOnServiceNote": "🤝 Le patient règle les honoraires ({fee} π) après la visite — aucun délai préalable requis",
+    "deadlineTitle": "Délai de paiement avant le rendez-vous",
+    "hoursUnit": "heures",
+    "pendingRuleNote": "ℹ️ Impossible de modifier la politique de paiement tant que vous avez des rendez-vous en attente",
+    "saveBtn": "Enregistrer les paramètres",
+    "saving": "Enregistrement...",
+    "saveSuccess": "Paramètres de paiement enregistrés ✅",
+    "saveError": "Une erreur est survenue",
+    "connectionError": "Erreur de connexion",
+    "backToSchedule": "Retour à l’agenda",
+    "continueToSchedule": "Aller à l’agenda"
+  },
+  "doctorPremio": {
+    "title": "Premio 💎",
+    "subtitle": "Paiement exclusivement en Pi",
+    "piOnlyPrefix": "🟣 Tous les paiements sur la plateforme — y compris Premio — sont effectués",
+    "piOnlyOnly": "uniquement",
+    "piOnlySuffix": "en",
+    "piOnlyEnd": "dans Pi Browser.",
+    "consentRequired": "Veuillez accepter les conditions de paiement Pi",
+    "subscribeSuccess": "💎 Paiement effectué et Premio activé !",
+    "types": {
+      "MONTHLY": "Mensuel",
+      "YEARLY": "Annuel",
+      "LIFETIME": "À vie",
+      "FREE_GIFT": "Cadeau gratuit 🎁"
+    },
+    "activeTitle": "Abonnement {type} actif",
+    "expiresOn": "Expire le : {date}",
+    "neverExpires": "N’expire jamais ♾️",
+    "choosePlan": "Choisissez votre formule",
+    "serviceLabel": "Abonnement Premio",
+    "paying": "Paiement via Pi...",
+    "payBtn": "Payer {price} π — {label}",
+    "selectToContinue": "Sélectionnez une formule",
+    "noPlans": "Les formules Premio ne sont pas encore activées."
+  },
+  "doctorPublications": {
+    "title": "Mes publications médicales",
+    "subtitle": "{count} publications",
+    "newBtn": "+ Nouvelle publication",
+    "reviewNotice": "ℹ️ Toutes les publications sont vérifiées par l’administration avant publication.",
+    "emptyText": "Vous n’avez encore publié aucun article",
+    "startWriting": "Commencer à écrire",
+    "types": {
+      "ARTICLE": "Article médical",
+      "RESEARCH": "Recherche scientifique",
+      "CASE_STUDY": "Étude de cas",
+      "TIP": "Conseil médical",
+      "ANNOUNCEMENT": "Annonce"
+    },
+    "statuses": {
+      "DRAFT": "Brouillon",
+      "PENDING_REVIEW": "En révision",
+      "PUBLISHED": "Publié",
+      "REJECTED": "Refusé",
+      "ARCHIVED": "Archivé"
+    },
+    "actions": {
+      "hide": "Masquer",
+      "pending": "En révision",
+      "resubmit": "Renvoyer",
+      "submit": "Soumettre"
+    },
+    "sentForReview": "✅ Publication soumise pour révision — vous serez notifié après validation",
+    "draftSaved": "✅ Brouillon enregistré",
+    "confirmDelete": "Supprimer cette publication ?",
+    "modalTitle": "Nouvelle publication",
+    "fieldType": "Type",
+    "fieldTitle": "Titre *",
+    "titlePlaceholder": "Titre de l’article médical",
+    "fieldSummary": "Résumé court",
+    "summaryPlaceholder": "Résumé affiché sur la carte...",
+    "fieldContent": "Contenu * (50 caractères minimum)",
+    "contentPlaceholder": "Rédigez le contenu de votre article...",
+    "fieldTags": "Mots-clés (séparés par des virgules)",
+    "tagsPlaceholder": "cœur, tension, diabète",
+    "submitToggleLabel": "Soumettre pour révision (recommandé)",
+    "saving": "Enregistrement...",
+    "saveSubmit": "Soumettre pour révision",
+    "saveDraft": "Enregistrer en brouillon",
+    "cancel": "Annuler"
+  },
+  "doctorSettings": {
+    "title": "Paramètres du cabinet et adresse 🏥",
+    "subtitleWithName": "{name} — Affiché sur la carte et l’en-tête des ordonnances",
+    "loadError": "Impossible de charger les paramètres",
+    "selectLocationError": "Veuillez choisir le pays et la ville",
+    "saveSuccess": "Paramètres du cabinet enregistrés ✅",
+    "saveError": "Échec de l’enregistrement",
+    "connectionError": "Erreur de connexion",
+    "sectionSpecialty": "Spécialité et profil professionnel",
+    "primarySpecialty": "Spécialité principale",
+    "subSpecialty": "Sous-spécialité",
+    "yearsOfExperience": "Années d’expérience",
+    "clinicPhone": "Téléphone du cabinet",
+    "doctorBio": "Biographie du médecin",
+    "bioPlaceholder": "Présentez brièvement votre parcours et votre suivi patient...",
+    "consultationLanguages": "Langues de consultation",
+    "lang": {
+      "ar": "Arabe",
+      "en": "Anglais",
+      "fr": "Français",
+      "de": "Allemand",
+      "tr": "Turc"
+    },
+    "sectionLocation": "Localisation et adresse du cabinet 📍",
+    "sectionLocationDesc": "Définit votre position sur la carte et apparaît sur les ordonnances.",
+    "viewMapBtn": "Voir la carte",
+    "streetAddress": "Adresse complète du cabinet",
+    "addressPlaceholder": "Ex. Quartier Centre — Rue principale — Imm. 12",
+    "defaultFee": "Tarif de consultation par défaut (π Pi)",
+    "saving": "Enregistrement...",
+    "saveBtn": "Enregistrer le cabinet",
+    "paymentPolicyLink": "Politique de paiement",
+    "doctorHubLink": "Espace médecin"
+  },
+  "doctorTransactions": {
+    "title": "📒 Historique des transactions",
+    "subtitle": "Tous les paiements, retraits et gains",
+    "currentBalance": "Solde actuel",
+    "withdrawBtn": "💸 Retirer mes gains",
+    "empty": "Aucune transaction pour le moment",
+    "colDate": "Date",
+    "colType": "Type",
+    "colNet": "Net",
+    "colStatus": "Statut",
+    "fee": "Commission {amount}",
+    "backToSchedule": "Retour à l’agenda",
+    "statuses": {
+      "PENDING": "⏳ En attente",
+      "COMPLETED": "✅ Terminé",
+      "FAILED": "❌ Échec",
+      "REFUNDED": "↩️ Remboursé"
+    }
+  },
+  "doctorWithdrawals": {
+    "title": "💸 Retirer mes gains",
+    "subtitle": "Transférez votre solde vers votre portefeuille Pi",
+    "introLine1": "Votre solde provient des consultations et téléconsultations (après 5 % de commission). Une fois approuvé, π est envoyé vers le compte Pi lié à votre profil.",
+    "introLine2Prefix": "Connectez-vous via Pi Browser et associez @piUsername depuis votre",
+    "profileLink": "Profil",
+    "availableBalance": "Solde disponible",
+    "newRequestTitle": "Nouvelle demande de retrait",
+    "amountLabel": "Montant (π)",
+    "amountPlaceholder": "Minimum {min} π",
+    "submitBtn": "Demander un retrait",
+    "openRequestWarning": "Une demande est déjà en cours — attendez qu’elle soit terminée.",
+    "withdrawAllBtn": "Retirer tout le solde",
+    "invalidAmount": "⚠️ Saisissez un montant valide",
+    "requestFailed": "Échec de la demande",
+    "requestSent": "Demande envoyée",
+    "historyTitle": "Historique des demandes",
+    "empty": "Aucune demande de retrait",
+    "backToAnalytics": "Retour aux analyses",
+    "statuses": {
+      "PENDING": "⏳ En attente admin",
+      "PROCESSING": "🔄 En cours",
+      "COMPLETED": "✅ Terminé",
+      "REJECTED": "❌ Refusé",
+      "FAILED": "⚠️ Échec"
+    }
   }
 }

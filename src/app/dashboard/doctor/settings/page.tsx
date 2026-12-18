@@ -3,28 +3,21 @@
 import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Role } from '@prisma/client'
+import { useTranslations } from 'next-intl'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
 import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
-const LANGUAGE_OPTIONS = [
-  { code: 'ar', labelAr: 'العربية', labelEn: 'Arabic' },
-  { code: 'en', labelAr: 'الإنجليزية', labelEn: 'English' },
-  { code: 'fr', labelAr: 'الفرنسية', labelEn: 'French' },
-  { code: 'de', labelAr: 'الألمانية', labelEn: 'German' },
-  { code: 'tr', labelAr: 'التركية', labelEn: 'Turkish' },
-]
+const LANGUAGE_CODES = ['ar', 'en', 'fr', 'de', 'tr'] as const
 
 export default function DoctorSettingsPage() {
   const { isLoading: authLoading } = useRequireAuth({ roles: [Role.DOCTOR] })
-  const { locale } = useAppLocale()
-  const isAr = locale === 'ar'
-
+  const t = useTranslations('doctorSettings')
+  const { dir } = useAppLocale()
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-
   const [fullName, setFullName] = useState('')
   const [specialization, setSpecialization] = useState('')
   const [subSpecialization, setSubSpecialization] = useState('')
@@ -61,7 +54,7 @@ export default function DoctorSettingsPage() {
         }
       } catch {
         if (active) {
-          setNotice({ type: 'error', text: isAr ? 'تعذر تحميل البيانات' : 'Failed to load settings' })
+          setNotice({ type: 'error', text: t('loadError') })
         }
       } finally {
         if (active) setLoading(false)
@@ -70,7 +63,7 @@ export default function DoctorSettingsPage() {
     return () => {
       active = false
     }
-  }, [authLoading, isAr])
+  }, [authLoading, t])
 
   const handleCountryChange = useCallback((code: string) => {
     setCountry(code)
@@ -94,7 +87,7 @@ export default function DoctorSettingsPage() {
     if (!country.trim() || !city.trim()) {
       setNotice({
         type: 'error',
-        text: isAr ? 'يرجى اختيار الدولة والمدينة' : 'Please select country and city',
+        text: t('selectLocationError'),
       })
       return
     }
@@ -122,20 +115,18 @@ export default function DoctorSettingsPage() {
       if (res.ok && json.success) {
         setNotice({
           type: 'success',
-          text: isAr
-            ? 'تم حفظ إعدادات العيادة والموقع — ستظهر مباشرة على الخريطة والوصفات ✅'
-            : 'Clinic & location settings saved successfully ✅',
+          text: t('saveSuccess'),
         })
       } else {
         setNotice({
           type: 'error',
-          text: json.error?.message || (isAr ? 'فشل حفظ التغييرات' : 'Failed to save changes'),
+          text: json.error?.message || t('saveError'),
         })
       }
     } catch {
       setNotice({
         type: 'error',
-        text: isAr ? 'حدث خطأ في الاتصال' : 'Connection error',
+        text: t('connectionError'),
       })
     } finally {
       setSaving(false)
@@ -150,14 +141,12 @@ export default function DoctorSettingsPage() {
     )
   }
 
+  const backArrow = dir === 'rtl' ? '→' : '←'
+
   return (
     <DoctorSubpageLayout
-      title={isAr ? 'إعدادات العيادة والموقع 🏥' : 'Clinic & Location Settings 🏥'}
-      subtitle={
-        fullName
-          ? `${fullName} — ${isAr ? 'البيانات تظهر في خريطة الأطباء وترويسة الوصفة الطبية' : 'Used on Doctors Map and prescription headers'}`
-          : undefined
-      }
+      title={t('title')}
+      subtitle={fullName ? t('subtitleWithName', { name: fullName }) : undefined}
       maxWidth="4xl"
     >
       {notice && (
@@ -174,13 +163,11 @@ export default function DoctorSettingsPage() {
 
       <form onSubmit={handleSave} className="space-y-6">
         <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 space-y-4">
-          <h2 className="text-white font-semibold text-base">
-            {isAr ? 'التخصص والبيانات المهنية' : 'Specialty & Professional Info'}
-          </h2>
+          <h2 className="text-white font-semibold text-base">{t('sectionSpecialty')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-sm text-slate-300 mb-2">
-                {isAr ? 'التخصص الرئيسي' : 'Primary Specialty'} *
+                {t('primarySpecialty')} *
               </label>
               <input
                 type="text"
@@ -192,7 +179,7 @@ export default function DoctorSettingsPage() {
             </div>
             <div>
               <label className="block text-sm text-slate-300 mb-2">
-                {isAr ? 'التخصص الفرعي' : 'Sub-specialty'}
+                {t('subSpecialty')}
               </label>
               <input
                 type="text"
@@ -203,7 +190,7 @@ export default function DoctorSettingsPage() {
             </div>
             <div>
               <label className="block text-sm text-slate-300 mb-2">
-                {isAr ? 'سنوات الخبرة' : 'Years of Experience'}
+                {t('yearsOfExperience')}
               </label>
               <input
                 type="number"
@@ -217,7 +204,7 @@ export default function DoctorSettingsPage() {
             </div>
             <div>
               <label className="block text-sm text-slate-300 mb-2">
-                {isAr ? 'رقم هاتف العيادة' : 'Clinic Phone'}
+                {t('clinicPhone')}
               </label>
               <input
                 type="tel"
@@ -232,36 +219,36 @@ export default function DoctorSettingsPage() {
 
           <div>
             <label className="block text-sm text-slate-300 mb-2">
-              {isAr ? 'نبذة تعريفية للطبيب' : 'Doctor Bio'}
+              {t('doctorBio')}
             </label>
             <textarea
               rows={3}
               value={bio}
               onChange={e => setBio(e.target.value)}
-              placeholder={isAr ? 'اكتب نبذة مختصرة عن خبرتك وطريقة متابعة المرضى...' : 'Brief clinical background...'}
+              placeholder={t('bioPlaceholder')}
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-500/50"
             />
           </div>
 
           <div>
             <label className="block text-sm text-slate-300 mb-2">
-              {isAr ? 'لغات الاستشارة' : 'Consultation Languages'}
+              {t('consultationLanguages')}
             </label>
             <div className="flex flex-wrap gap-2">
-              {LANGUAGE_OPTIONS.map(opt => {
-                const active = languages.includes(opt.code)
+              {LANGUAGE_CODES.map(code => {
+                const active = languages.includes(code)
                 return (
                   <button
-                    key={opt.code}
+                    key={code}
                     type="button"
-                    onClick={() => toggleLang(opt.code)}
+                    onClick={() => toggleLang(code)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all ${
                       active
                         ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
                         : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'
                     }`}
                   >
-                    {isAr ? opt.labelAr : opt.labelEn}
+                    {t(`lang.${code}`)}
                   </button>
                 )
               })}
@@ -272,20 +259,14 @@ export default function DoctorSettingsPage() {
         <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-white font-semibold text-base">
-                {isAr ? 'الموقع الجغرافي وعنوان العيادة 📍' : 'Clinic Location & Address 📍'}
-              </h2>
-              <p className="text-slate-400 text-xs mt-1">
-                {isAr
-                  ? 'يحدد موقعك على خريطة الأطباء ويُطبع تلقائياً على الوصفات والتقارير الطبية.'
-                  : 'Determines your pin on Doctors Map and clinic header on prescriptions.'}
-              </p>
+              <h2 className="text-white font-semibold text-base">{t('sectionLocation')}</h2>
+              <p className="text-slate-400 text-xs mt-1">{t('sectionLocationDesc')}</p>
             </div>
             <Link
               href="/doctors-map"
               className="text-xs px-3 py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/25 text-sky-300 hover:bg-sky-500/20"
             >
-              🗺️ {isAr ? 'معاينة خريطة الأطباء' : 'View Doctors Map'}
+              🗺️ {t('viewMapBtn')}
             </Link>
           </div>
 
@@ -299,20 +280,20 @@ export default function DoctorSettingsPage() {
 
           <div>
             <label className="block text-sm text-slate-300 mb-2">
-              {isAr ? 'العنوان التفصيلي للعيادة (الحي / الشارع / المبنى)' : 'Street / Clinic Address'}
+              {t('streetAddress')}
             </label>
             <input
               type="text"
               value={address}
               onChange={e => setAddress(e.target.value)}
-              placeholder={isAr ? 'مثال: حي العليا — طريق الملك فهد — مبنى 12' : 'Clinic street address'}
+              placeholder={t('addressPlaceholder')}
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-emerald-500/50"
             />
           </div>
 
           <div>
             <label className="block text-sm text-slate-300 mb-2">
-              {isAr ? 'رسوم الكشف الافتراضية (π Pi)' : 'Default Consultation Fee (π Pi)'}
+              {t('defaultFee')}
             </label>
             <div className="flex items-center gap-3">
               <input
@@ -336,21 +317,19 @@ export default function DoctorSettingsPage() {
             disabled={saving}
             className="flex-1 min-w-[200px] py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 text-white font-semibold text-sm disabled:opacity-50 transition-all"
           >
-            {saving
-              ? isAr ? 'جاري الحفظ...' : 'Saving...'
-              : isAr ? 'حفظ إعدادات العيادة والموقع' : 'Save Clinic Settings'}
+            {saving ? t('saving') : t('saveBtn')}
           </button>
           <Link
             href="/dashboard/doctor/payment-settings"
             className="px-5 py-3 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 text-sm font-medium text-center"
           >
-            💳 {isAr ? 'سياسة الدفع' : 'Payment Policy'}
+            💳 {t('paymentPolicyLink')}
           </Link>
           <Link
             href="/dashboard/doctor"
             className="px-5 py-3 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 text-sm font-medium text-center"
           >
-            ← {isAr ? 'لوحة الطبيب' : 'Doctor Hub'}
+            {backArrow} {t('doctorHubLink')}
           </Link>
         </div>
       </form>

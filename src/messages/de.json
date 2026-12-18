@@ -1977,5 +1977,196 @@
       "footerNotice": "Elektronisch über MRI ausgestellt — nur zur Abgabe der verordneten Medikamente in der Apotheke.",
       "refLabel": "Referenz-Nr.: {value}"
     }
+  },
+  "doctorPaymentSettings": {
+    "title": "Zahlungseinstellungen 💳",
+    "subtitle": "Zahlungsrichtlinie — nur Pi",
+    "piOnlyPrefix": "🟣 Die Plattform akzeptiert",
+    "piOnlyHighlight": "ausschließlich die Kryptowährung Pi",
+    "piOnlySuffix": "Beratungsgebühren werden in Pi angezeigt und über Pi Browser bezahlt.",
+    "commissionPrefix": "Eine Plattformgebühr von",
+    "commissionSuffix": "wird automatisch von jeder Zahlung abgezogen — die übrigen 95 % werden Ihrem Guthaben gutgeschrieben.",
+    "withdrawLink": "Guthaben auszahlen → Pi-Wallet",
+    "feeTitle": "Beratungsgebühr (π Pi)",
+    "feeDesc": "Betrag, den Patienten bei der Buchung sehen — nur in Pi",
+    "feePlaceholder": "Beispiel: 10",
+    "policies": {
+      "PAY_BEFORE_BOOKING": {
+        "label": "Vollständige Vorauszahlung",
+        "description": "Patient zahlt den vollen Betrag bei der Buchung in Pi"
+      },
+      "DEPOSIT_AND_PAY_LATER": {
+        "label": "Anzahlung + Restzahlung",
+        "description": "Pi-Anzahlung bei Buchung, Rest nach dem Termin"
+      },
+      "PAY_ON_SERVICE": {
+        "label": "Zahlung nach dem Termin",
+        "description": "Patient zahlt nach dem Termin in Pi (Standard)"
+      }
+    },
+    "depositTitle": "Höhe der Anzahlung",
+    "depositAmountLabel": "Betrag bei Buchung ({pct}%)",
+    "payOnServiceNote": "🤝 Der Patient zahlt die Gebühr ({fee} π) nach dem Besuch — keine Vorauszahlungsfrist nötig",
+    "deadlineTitle": "Zahlungsfrist vor dem Termin",
+    "hoursUnit": "Stunden",
+    "pendingRuleNote": "ℹ️ Die Zahlungsrichtlinie kann nicht geändert werden, solange offene Termine vorliegen",
+    "saveBtn": "Zahlungseinstellungen speichern",
+    "saving": "Wird gespeichert...",
+    "saveSuccess": "Zahlungseinstellungen gespeichert ✅",
+    "saveError": "Ein Fehler ist aufgetreten",
+    "connectionError": "Verbindungsfehler",
+    "backToSchedule": "Zurück zum Terminplan",
+    "continueToSchedule": "Weiter zum Terminplan"
+  },
+  "doctorPremio": {
+    "title": "Premio 💎",
+    "subtitle": "Zahlung ausschließlich in Pi",
+    "piOnlyPrefix": "🟣 Alle Zahlungen auf der Plattform — einschließlich Premio — erfolgen",
+    "piOnlyOnly": "nur",
+    "piOnlySuffix": "in",
+    "piOnlyEnd": "im Pi Browser.",
+    "consentRequired": "Bitte stimmen Sie den Pi-Zahlungsbedingungen zu",
+    "subscribeSuccess": "💎 Zahlung abgeschlossen und Premio aktiviert!",
+    "types": {
+      "MONTHLY": "Monatlich",
+      "YEARLY": "Jährlich",
+      "LIFETIME": "Lebenslang",
+      "FREE_GIFT": "Gratis-Geschenk 🎁"
+    },
+    "activeTitle": "Aktives {type}-Abo",
+    "expiresOn": "Läuft ab am: {date}",
+    "neverExpires": "Läuft nie ab ♾️",
+    "choosePlan": "Wählen Sie Ihren Tarif",
+    "serviceLabel": "Premio-Abonnement",
+    "paying": "Zahlung über Pi...",
+    "payBtn": "{price} π zahlen — {label}",
+    "selectToContinue": "Tarif auswählen, um fortzufahren",
+    "noPlans": "Premio-Tarife wurden vom Betreiber noch nicht aktiviert."
+  },
+  "doctorPublications": {
+    "title": "Meine medizinischen Beiträge",
+    "subtitle": "{count} Beiträge",
+    "newBtn": "+ Neuer Beitrag",
+    "reviewNotice": "ℹ️ Alle Beiträge werden vor der Veröffentlichung vom Admin geprüft.",
+    "emptyText": "Sie haben noch keinen Artikel veröffentlicht",
+    "startWriting": "Schreiben beginnen",
+    "types": {
+      "ARTICLE": "Fachartikel",
+      "RESEARCH": "Forschungsarbeit",
+      "CASE_STUDY": "Fallstudie",
+      "TIP": "Medizinischer Tipp",
+      "ANNOUNCEMENT": "Ankündigung"
+    },
+    "statuses": {
+      "DRAFT": "Entwurf",
+      "PENDING_REVIEW": "In Prüfung",
+      "PUBLISHED": "Veröffentlicht",
+      "REJECTED": "Abgelehnt",
+      "ARCHIVED": "Archiviert"
+    },
+    "actions": {
+      "hide": "Ausblenden",
+      "pending": "In Prüfung",
+      "resubmit": "Erneut einreichen",
+      "submit": "Zur Prüfung einreichen"
+    },
+    "sentForReview": "✅ Beitrag zur Prüfung eingereicht — Sie werden benachrichtigt",
+    "draftSaved": "✅ Entwurf gespeichert",
+    "confirmDelete": "Diesen Beitrag löschen?",
+    "modalTitle": "Neuer Beitrag",
+    "fieldType": "Typ",
+    "fieldTitle": "Titel *",
+    "titlePlaceholder": "Titel des Fachartikels",
+    "fieldSummary": "Kurzfassung",
+    "summaryPlaceholder": "Zusammenfassung für die Vorschaukarte...",
+    "fieldContent": "Inhalt * (mindestens 50 Zeichen)",
+    "contentPlaceholder": "Schreiben Sie Ihren Artikel hier...",
+    "fieldTags": "Schlagwörter (kommagetrennt)",
+    "tagsPlaceholder": "Herz, Blutdruck, Diabetes",
+    "submitToggleLabel": "Zur Prüfung einreichen (empfohlen)",
+    "saving": "Wird gespeichert...",
+    "saveSubmit": "Zur Prüfung einreichen",
+    "saveDraft": "Als Entwurf speichern",
+    "cancel": "Abbrechen"
+  },
+  "doctorSettings": {
+    "title": "Praxis- & Standorteinstellungen 🏥",
+    "subtitleWithName": "{name} — Wird auf der Ärztekarte und in Rezeptköpfen angezeigt",
+    "loadError": "Einstellungen konnten nicht geladen werden",
+    "selectLocationError": "Bitte Land und Stadt auswählen",
+    "saveSuccess": "Praxis- und Standorteinstellungen gespeichert ✅",
+    "saveError": "Speichern fehlgeschlagen",
+    "connectionError": "Verbindungsfehler",
+    "sectionSpecialty": "Fachrichtung & Berufsdaten",
+    "primarySpecialty": "Hauptfachrichtung",
+    "subSpecialty": "Teilgebiet",
+    "yearsOfExperience": "Jahre Erfahrung",
+    "clinicPhone": "Praxistelefon",
+    "doctorBio": "Kurzvita",
+    "bioPlaceholder": "Kurze Beschreibung Ihrer Erfahrung und Arbeitsweise...",
+    "consultationLanguages": "Beratungssprachen",
+    "lang": {
+      "ar": "Arabisch",
+      "en": "Englisch",
+      "fr": "Französisch",
+      "de": "Deutsch",
+      "tr": "Türkisch"
+    },
+    "sectionLocation": "Standort & Praxisadresse 📍",
+    "sectionLocationDesc": "Bestimmt Ihre Position auf der Ärztekarte und den Rezeptkopf.",
+    "viewMapBtn": "Ärztekarte ansehen",
+    "streetAddress": "Genaue Praxisadresse",
+    "addressPlaceholder": "z. B. Hauptstraße 12, Praxis 3",
+    "defaultFee": "Standardgebühr (π Pi)",
+    "saving": "Wird gespeichert...",
+    "saveBtn": "Praxiseinstellungen speichern",
+    "paymentPolicyLink": "Zahlungsrichtlinie",
+    "doctorHubLink": "Arztbereich"
+  },
+  "doctorTransactions": {
+    "title": "📒 Transaktionsverlauf",
+    "subtitle": "Alle Zahlungen, Auszahlungen und Einnahmen",
+    "currentBalance": "Aktuelles Guthaben",
+    "withdrawBtn": "💸 Auszahlen",
+    "empty": "Noch keine Transaktionen",
+    "colDate": "Datum",
+    "colType": "Typ",
+    "colNet": "Netto",
+    "colStatus": "Status",
+    "fee": "Gebühr {amount}",
+    "backToSchedule": "Zurück zum Terminplan",
+    "statuses": {
+      "PENDING": "⏳ Ausstehend",
+      "COMPLETED": "✅ Abgeschlossen",
+      "FAILED": "❌ Fehlgeschlagen",
+      "REFUNDED": "↩️ Erstattet"
+    }
+  },
+  "doctorWithdrawals": {
+    "title": "💸 Auszahlung beantragen",
+    "subtitle": "Übertragen Sie Ihr Guthaben in Ihre Pi-Wallet",
+    "introLine1": "Ihr internes Guthaben sammelt sich aus Terminen und Sofortberatungen (abzgl. 5 % Gebühr). Nach Freigabe wird π an das verknüpfte Pi-Konto gesendet.",
+    "introLine2Prefix": "Melden Sie sich im Pi Browser an und verknüpfen Sie @piUsername im",
+    "profileLink": "Profil",
+    "availableBalance": "Verfügbares Guthaben",
+    "newRequestTitle": "Neue Auszahlungsanfrage",
+    "amountLabel": "Betrag (π)",
+    "amountPlaceholder": "Minimum {min} π",
+    "submitBtn": "Auszahlung anfordern",
+    "openRequestWarning": "Sie haben eine offene Anfrage — bitte warten Sie den Abschluss ab.",
+    "withdrawAllBtn": "Gesamtes Guthaben auszahlen",
+    "invalidAmount": "⚠️ Bitte einen gültigen Betrag eingeben",
+    "requestFailed": "Anfrage fehlgeschlagen",
+    "requestSent": "Anfrage gesendet",
+    "historyTitle": "Anfragenverlauf",
+    "empty": "Keine Auszahlungsanfragen",
+    "backToAnalytics": "Zurück zu Analysen",
+    "statuses": {
+      "PENDING": "⏳ Wartet auf Admin",
+      "PROCESSING": "🔄 In Bearbeitung",
+      "COMPLETED": "✅ Abgeschlossen",
+      "REJECTED": "❌ Abgelehnt",
+      "FAILED": "⚠️ Fehlgeschlagen"
+    }
   }
 }
