@@ -1,7 +1,8 @@
 'use client'
-// لوحة المستندات المشبوهة — forensics + تزوير محتمل
+// Suspicious documents forensics panel
 
 import { useState, useEffect, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -9,13 +10,8 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 import Navbar from '@/components/common/Navbar'
 import AdminDocumentModal from '@/components/admin/AdminDocumentModal'
 
-const DOC_TYPE_LABELS: Record<string, string> = {
-  CREDENTIAL:  '🎓 شهادة جامعية',
-  LICENSE:     '📋 رخصة',
-  DATAFLOW:    '📊 Dataflow',
-  ID_DOCUMENT: '🪪 هوية',
-  SELFIE:      '🤳 سيلفي',
-}
+const DOC_TYPE_KEYS = ['CREDENTIAL', 'LICENSE', 'DATAFLOW', 'ID_DOCUMENT', 'SELFIE'] as const
+const DOC_TYPE_SET = new Set<string>(DOC_TYPE_KEYS)
 
 function scoreColor(score: number): string {
   if (score >= 70) return '#ef4444'
@@ -46,6 +42,7 @@ interface SuspiciousDoc {
 export default function SuspiciousDocumentsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const t = useTranslations('adminSuspiciousDocs')
   const { locale, dir, dateLocale } = useAppLocale()
 
   const [docs,    setDocs]    = useState<SuspiciousDoc[]>([])
@@ -88,14 +85,14 @@ export default function SuspiciousDocumentsPage() {
 
         <div className="flex items-center justify-between mt-2 flex-wrap gap-3">
           <div>
-            <h1 className="text-xl font-bold text-white">🔬 مستندات مشبوهة</h1>
+            <h1 className="text-xl font-bold text-white">{t('title')}</h1>
             <p className="text-slate-500 text-sm mt-1">
-              فحص metadata وسلامة الملف — ليس حكماً قانونياً نهائياً
+              {t('subtitle')}
             </p>
           </div>
           <Link href="/admin/verification-v2"
             className="text-sm text-blue-400 hover:underline">
-            ← التحقق v2
+            {dir === 'rtl' ? '→' : '←'} {t('backToV2')}
           </Link>
         </div>
 
@@ -103,19 +100,19 @@ export default function SuspiciousDocumentsPage() {
         <div className="flex flex-wrap gap-3">
           <select value={minScore} onChange={(e) => setMinScore(Number(e.target.value))}
             className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-slate-300">
-            <option value={30}>درجة ≥ 30</option>
-            <option value={40}>درجة ≥ 40</option>
-            <option value={50}>درجة ≥ 50</option>
-            <option value={70}>درجة ≥ 70</option>
+            <option value={30}>{t('scoreGte', { score: 30 })}</option>
+            <option value={40}>{t('scoreGte', { score: 40 })}</option>
+            <option value={50}>{t('scoreGte', { score: 50 })}</option>
+            <option value={70}>{t('scoreGte', { score: 70 })}</option>
           </select>
           <select value={docType} onChange={(e) => setDocType(e.target.value)}
             className="bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-slate-300">
-            <option value="">كل الأنواع</option>
-            {Object.entries(DOC_TYPE_LABELS).map(([k, v]) => (
-              <option key={k} value={k}>{v}</option>
+            <option value="">{t('allTypes')}</option>
+            {DOC_TYPE_KEYS.map((k) => (
+              <option key={k} value={k}>{t(`docTypes.${k}`)}</option>
             ))}
           </select>
-          <span className="text-slate-500 text-sm self-center">{total} مستند</span>
+          <span className="text-slate-500 text-sm self-center">{t('docCount', { count: total })}</span>
         </div>
 
         {loading ? (
@@ -125,7 +122,7 @@ export default function SuspiciousDocumentsPage() {
         ) : docs.length === 0 ? (
           <div className="text-center py-16 text-slate-500">
             <div className="text-4xl mb-3">✅</div>
-            لا توجد مستندات مشبوهة بهذا الفلتر
+            {t('empty')}
           </div>
         ) : (
           <div className="space-y-3">
@@ -144,14 +141,14 @@ export default function SuspiciousDocumentsPage() {
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-white font-medium">
-                            {DOC_TYPE_LABELS[doc.docType] ?? doc.docTypeLabel}
+                            {DOC_TYPE_SET.has(doc.docType) ? t(`docTypes.${doc.docType}`) : doc.docTypeLabel}
                           </span>
                           {doc.legalName && (
                             <span className="text-slate-500 text-sm">· {doc.legalName}</span>
                           )}
                         </div>
                         <p className="text-slate-400 text-sm mt-0.5">
-                          {doc.doctorName ?? 'طبيب غير معروف'}
+                          {doc.doctorName ?? t('unknownDoctor')}
                           {doc.specialization && ` · ${doc.specialization}`}
                         </p>
                         <p className="text-slate-600 text-xs mt-1">
@@ -163,11 +160,11 @@ export default function SuspiciousDocumentsPage() {
                       <button type="button"
                         onClick={() => setPreview({ url: doc.url, mimeType: doc.mimeType, label: doc.docTypeLabel })}
                         className="px-3 py-1.5 rounded-lg text-xs text-blue-400 border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20">
-                        عرض
+                        {t('viewBtn')}
                       </button>
                       <Link href={`/admin/verification-v2/${doc.sessionId}`}
                         className="px-3 py-1.5 rounded-lg text-xs text-emerald-400 border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/20">
-                        مراجعة
+                        {t('reviewBtn')}
                       </Link>
                     </div>
                   </div>
@@ -200,7 +197,7 @@ export default function SuspiciousDocumentsPage() {
         open={!!preview}
         url={preview?.url ?? ''}
         mimeType={preview?.mimeType}
-        label={preview?.label ?? 'وثيقة'}
+        label={preview?.label ?? t('defaultDocLabel')}
         onClose={() => setPreview(null)}
       />
     </div>

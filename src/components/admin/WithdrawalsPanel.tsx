@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
 
@@ -21,18 +22,13 @@ interface WithdrawalRow {
   doctorBalance?: number
 }
 
-const STATUS_LABELS: Record<string, string> = {
-  PENDING: '⏳ جديد',
-  PROCESSING: '🔄 قيد التحويل',
-  COMPLETED: '✅ مكتمل',
-  REJECTED: '❌ مرفوض',
-  FAILED: '⚠️ فشل',
-}
+const STATUS_KEYS = new Set(['PENDING', 'PROCESSING', 'COMPLETED', 'REJECTED', 'FAILED'])
 
 export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: string }) {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('adminWithdrawals')
+  const { dateLocale } = useAppLocale()
   const [rows, setRows] = useState<WithdrawalRow[]>([])
   const [loading, setLoading] = useState(true)
   const [msg, setMsg] = useState('')
@@ -73,13 +69,16 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
     })
     const data = await res.json()
     if (!data.success || data.data?.error) {
-      setMsg(`❌ ${data.data?.message ?? 'فشل'}`)
+      setMsg(`❌ ${data.data?.message ?? t('failedFallback')}`)
     } else if (action === 'start') {
       setMsg(
-        `✅ بدء التحويل — Pi payment: ${data.data.piPaymentId ?? '—'}${data.data.toAddress ? ` → ${data.data.toAddress}` : ''}. أرسل π من محفظة التطبيق ثم أدخل txid.`,
+        t('startMsg', {
+          paymentId: data.data.piPaymentId ?? '—',
+          addressPart: data.data.toAddress ? ` → ${data.data.toAddress}` : '',
+        }),
       )
     } else {
-      setMsg('✅ تم')
+      setMsg(t('doneMsg'))
       setRejectId(null)
     }
     await load()
@@ -97,39 +96,39 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
   const pending = rows.filter((r) => r.status === 'PENDING' || r.status === 'PROCESSING')
 
   return (
-    <OwnerSubpageLayout backHref={session?.user?.role === "OWNER" ? backHref : "/admin"} title="💸 سحب مستحقات الأطباء" subtitle="تحويل π من محفظة التطبيق إلى محفظة الطبيب (A2U)">
+    <OwnerSubpageLayout backHref={session?.user?.role === "OWNER" ? backHref : "/admin"} title={t('title')} subtitle={t('subtitle')}>
       <div className="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-sm text-amber-100">
-        <p className="font-medium mb-1">خطوات التحويل:</p>
+        <p className="font-medium mb-1">{t('stepsTitle')}</p>
         <ol className="list-decimal list-inside text-xs space-y-1 text-amber-200/90">
-          <li>«بدء التحويل» — ينشئ دفعة A2U على Pi Network</li>
-          <li>أرسل π من محفظة تطبيق المنصة إلى العنوان المعروض (مع memo الدفع)</li>
-          <li>الصق txid من البلوكشين واضغط «تأكيد التحويل»</li>
+          <li>{t('step1')}</li>
+          <li>{t('step2')}</li>
+          <li>{t('step3')}</li>
         </ol>
       </div>
 
       {msg && <p className={`mb-4 text-sm ${msg.startsWith('❌') ? 'text-red-400' : 'text-emerald-400'}`}>{msg}</p>}
 
-      <p className="text-slate-400 text-sm mb-4">{pending.length} طلب بانتظار الإجراء</p>
+      <p className="text-slate-400 text-sm mb-4">{t('pendingCount', { count: pending.length })}</p>
 
       {rows.length === 0 ? (
-        <p className="text-slate-500 text-center py-12">لا توجد طلبات</p>
+        <p className="text-slate-500 text-center py-12">{t('empty')}</p>
       ) : (
         <div className="space-y-4">
           {rows.map((r) => (
             <div key={r.id} className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
               <div className="flex flex-wrap justify-between gap-2 mb-2">
                 <div>
-                  <p className="text-white font-medium">{r.doctorName ?? 'طبيب'}</p>
+                  <p className="text-white font-medium">{r.doctorName ?? t('doctorFallback')}</p>
                   <p className="text-slate-500 text-xs">
                     {r.doctorContact && `🟣 ${r.doctorContact} · `}
-                    رصيد حالي: {(r.doctorBalance ?? 0).toFixed(4)} π
+                    {t('currentBalance', { balance: (r.doctorBalance ?? 0).toFixed(4) })}
                   </p>
                 </div>
-                <div className="text-left">
+                <div className="text-end">
                   <p className="text-emerald-400 font-bold" dir="ltr">
                     {r.amount.toFixed(4)} π
                   </p>
-                  <p className="text-xs text-slate-500">{STATUS_LABELS[r.status] ?? r.status}</p>
+                  <p className="text-xs text-slate-500">{STATUS_KEYS.has(r.status) ? t(`status.${r.status}`) : r.status}</p>
                 </div>
               </div>
               <p className="text-slate-500 text-xs">{new Date(r.createdAt).toLocaleString(dateLocale)}</p>
@@ -152,14 +151,14 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
                     onClick={() => void act(r.id, 'start')}
                     className="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm"
                   >
-                    بدء التحويل
+                    {t('startBtn')}
                   </button>
                   <button
                     type="button"
                     onClick={() => setRejectId(r.id)}
                     className="px-4 py-2 rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 text-sm"
                   >
-                    رفض
+                    {t('rejectBtn')}
                   </button>
                 </div>
               )}
@@ -168,7 +167,7 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
                 <div className="mt-3 space-y-2">
                   <input
                     type="text"
-                    placeholder="txid من Pi Blockchain"
+                    placeholder={t('txidPlaceholder')}
                     value={txInputs[r.id] ?? ''}
                     onChange={(e) => setTxInputs((p) => ({ ...p, [r.id]: e.target.value }))}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm"
@@ -183,14 +182,14 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
                       }
                       className="flex-1 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm"
                     >
-                      تأكيد التحويل
+                      {t('confirmTransferBtn')}
                     </button>
                     <button
                       type="button"
                       onClick={() => setRejectId(r.id)}
                       className="px-4 py-2 rounded-xl bg-red-500/20 border border-red-500/30 text-red-400 text-sm"
                     >
-                      رفض
+                      {t('rejectBtn')}
                     </button>
                   </div>
                 </div>
@@ -201,7 +200,7 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
                   <textarea
                     value={rejectReason}
                     onChange={(e) => setRejectReason(e.target.value)}
-                    placeholder="سبب الرفض"
+                    placeholder={t('rejectReasonPlaceholder')}
                     className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-white text-sm min-h-[60px]"
                   />
                   <div className="flex gap-2">
@@ -213,7 +212,7 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
                       }
                       className="flex-1 py-2 rounded-xl bg-red-600 text-white text-sm"
                     >
-                      تأكيد الرفض
+                      {t('confirmRejectBtn')}
                     </button>
                     <button
                       type="button"
@@ -223,7 +222,7 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
                       }}
                       className="px-4 py-2 rounded-xl border border-white/10 text-slate-400 text-sm"
                     >
-                      إلغاء
+                      {t('cancelBtn')}
                     </button>
                   </div>
                 </div>

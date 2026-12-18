@@ -4,6 +4,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface SessionRow {
@@ -35,40 +36,32 @@ const RISK_COLORS: Record<string, string> = {
   LOW: '#10b981',
 }
 
-const FILTERS = [
-  { key: 'PENDING_HUMAN', label: '⏳ قيد المراجعة البشرية' },
-  { key: 'FACE_SUBMITTED', label: '🪪 وجه مُرسَل' },
-  { key: 'FRAUD_CHECK', label: '🔬 فحص احتيال' },
-  { key: 'CREDENTIALS_UPLOADED', label: '🎓 شهادات مرفوعة' },
-  { key: 'LICENSE_UPLOADED', label: '📋 رخصة مرفوعة' },
-  { key: 'APPROVED', label: '✅ مقبول' },
-  { key: 'REJECTED', label: '❌ مرفوض' },
+const FILTER_KEYS = [
+  'PENDING_HUMAN',
+  'FACE_SUBMITTED',
+  'FRAUD_CHECK',
+  'CREDENTIALS_UPLOADED',
+  'LICENSE_UPLOADED',
+  'APPROVED',
+  'REJECTED',
 ] as const
 
-const ASSIGN_FILTERS = [
-  { key: 'all', label: 'الكل' },
-  { key: 'mine', label: '👤 مهامي' },
-  { key: 'unassigned', label: '📥 غير مُسنَد' },
-] as const
+const ASSIGN_FILTER_KEYS = ['all', 'mine', 'unassigned'] as const
 
-const RISK_FILTERS = [
-  { key: '', label: 'كل المخاطر' },
-  { key: 'HIGH', label: '🚨 عالي' },
-  { key: 'MEDIUM', label: '⚠️ متوسط' },
-  { key: 'LOW', label: '✅ منخفض' },
-] as const
+const RISK_FILTER_KEYS = ['', 'HIGH', 'MEDIUM', 'LOW'] as const
 
-const VALID_STATUS = new Set(FILTERS.map((f) => f.key))
+const VALID_STATUS = new Set<string>(FILTER_KEYS)
 
 function VerificationV2Content() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const searchParams = useSearchParams()
+  const t = useTranslations('adminVerificationV2')
   const { dateLocale } = useAppLocale()
   const [authReady, setAuthReady] = useState(false)
 
   const statusFromUrl = searchParams.get('status') ?? 'PENDING_HUMAN'
-  const initialFilter = VALID_STATUS.has(statusFromUrl as typeof FILTERS[number]['key'])
+  const initialFilter = VALID_STATUS.has(statusFromUrl)
     ? statusFromUrl
     : 'PENDING_HUMAN'
 
@@ -145,34 +138,34 @@ function VerificationV2Content() {
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="flex items-center justify-between mb-6 gap-3 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold text-white">مراجعة التحقق من الأطباء</h1>
-          <p className="text-slate-400 text-sm mt-1">مركز التحقق v2 — OCR + مقارنة الوجه + فحص الاحتيال</p>
+          <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
+          <p className="text-slate-400 text-sm mt-1">{t('subtitle')}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <Link href="/admin/verification-stats" className="px-3 py-1.5 rounded-lg text-xs bg-white/5 border border-white/10 text-slate-300 hover:text-white">
-            📊 الإحصائيات
+            {t('statsBtn')}
           </Link>
           <Link href="/admin/suspicious-documents" className="px-3 py-1.5 rounded-lg text-xs bg-red-500/10 border border-red-500/20 text-red-300 hover:bg-red-500/20">
-            🔬 المستندات المشبوهة
+            {t('suspiciousDocsBtn')}
           </Link>
           <Link href="/admin/fraud-events" className="px-3 py-1.5 rounded-lg text-xs bg-amber-500/10 border border-amber-500/20 text-amber-300 hover:bg-amber-500/20">
-            🛡️ أحداث الاحتيال
+            {t('fraudEventsBtn')}
           </Link>
-          <span className="text-slate-400 text-sm px-2">{total} طلب</span>
+          <span className="text-slate-400 text-sm px-2">{t('requestCount', { count: total })}</span>
         </div>
       </div>
 
       <div className="mb-4 -mx-1 px-1 overflow-x-auto overscroll-x-contain">
         <div className="flex gap-2 min-w-max pb-1">
-          {FILTERS.map((f) => (
-            <button key={f.key} type="button" onClick={() => selectFilter(f.key)}
+          {FILTER_KEYS.map((key) => (
+            <button key={key} type="button" onClick={() => selectFilter(key)}
               className="shrink-0 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap"
               style={{
-                background: filter === f.key ? 'rgba(59,130,246,0.2)' : 'rgba(255,255,255,0.04)',
-                border: `1px solid ${filter === f.key ? 'rgba(59,130,246,0.4)' : 'rgba(255,255,255,0.08)'}`,
-                color: filter === f.key ? '#60a5fa' : '#94a3b8',
+                background: filter === key ? 'rgba(59,130,246,0.2)' : 'rgba(255,255,255,0.04)',
+                border: `1px solid ${filter === key ? 'rgba(59,130,246,0.4)' : 'rgba(255,255,255,0.08)'}`,
+                color: filter === key ? '#60a5fa' : '#94a3b8',
               }}>
-              {f.label}
+              {t(`filters.${key}`)}
             </button>
           ))}
         </div>
@@ -180,26 +173,26 @@ function VerificationV2Content() {
 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div className="flex flex-wrap items-center gap-2">
-          {filter === 'PENDING_HUMAN' && ASSIGN_FILTERS.map((f) => (
-            <button key={f.key} type="button" onClick={() => selectAssignFilter(f.key)}
+          {filter === 'PENDING_HUMAN' && ASSIGN_FILTER_KEYS.map((key) => (
+            <button key={key} type="button" onClick={() => selectAssignFilter(key)}
               className="px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
               style={{
-                background: assignFilter === f.key ? 'rgba(16,185,129,0.15)' : 'rgba(255,255,255,0.04)',
-                border: `1px solid ${assignFilter === f.key ? 'rgba(16,185,129,0.35)' : 'rgba(255,255,255,0.08)'}`,
-                color: assignFilter === f.key ? '#34d399' : '#94a3b8',
+                background: assignFilter === key ? 'rgba(16,185,129,0.15)' : 'rgba(255,255,255,0.04)',
+                border: `1px solid ${assignFilter === key ? 'rgba(16,185,129,0.35)' : 'rgba(255,255,255,0.08)'}`,
+                color: assignFilter === key ? '#34d399' : '#94a3b8',
               }}>
-              {f.label}
+              {t(`assign.${key}`)}
             </button>
           ))}
-          {RISK_FILTERS.map((f) => (
-            <button key={f.key || 'all-risk'} type="button" onClick={() => selectRiskFilter(f.key)}
+          {RISK_FILTER_KEYS.map((key) => (
+            <button key={key || 'all-risk'} type="button" onClick={() => selectRiskFilter(key)}
               className="px-3 py-1.5 rounded-lg text-xs font-medium transition-all"
               style={{
-                background: riskFilter === f.key ? 'rgba(139,92,246,0.18)' : 'rgba(255,255,255,0.04)',
-                border: `1px solid ${riskFilter === f.key ? 'rgba(139,92,246,0.4)' : 'rgba(255,255,255,0.08)'}`,
-                color: riskFilter === f.key ? '#c4b5fd' : '#94a3b8',
+                background: riskFilter === key ? 'rgba(139,92,246,0.18)' : 'rgba(255,255,255,0.04)',
+                border: `1px solid ${riskFilter === key ? 'rgba(139,92,246,0.4)' : 'rgba(255,255,255,0.08)'}`,
+                color: riskFilter === key ? '#c4b5fd' : '#94a3b8',
               }}>
-              {f.label}
+              {t(`risk.${key || 'ALL'}`)}
             </button>
           ))}
         </div>
@@ -207,7 +200,7 @@ function VerificationV2Content() {
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="بحث بالاسم، رقم الرخصة، أو البريد..."
+          placeholder={t('searchPlaceholder')}
           className="w-full sm:w-64 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500/40"
         />
       </div>
@@ -219,7 +212,7 @@ function VerificationV2Content() {
       ) : rows.length === 0 ? (
         <div className="text-center py-20 text-slate-500">
           <div className="text-4xl mb-3">📭</div>
-          <p>لا توجد طلبات في هذه الفئة</p>
+          <p>{t('empty')}</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -238,18 +231,18 @@ function VerificationV2Content() {
                       {row.finalScore ?? '?'}
                     </span>
                     <span className="text-xs" style={{ color: RISK_COLORS[row.riskLevel ?? 'HIGH'] }}>
-                      {row.riskLevel === 'HIGH' ? 'عالي' : row.riskLevel === 'MEDIUM' ? 'متوسط' : 'منخفض'}
+                      {row.riskLevel === 'HIGH' ? t('riskHighShort') : row.riskLevel === 'MEDIUM' ? t('riskMediumShort') : t('riskLowShort')}
                     </span>
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-white font-semibold">{row.doctorName || 'طبيب'}</span>
+                      <span className="text-white font-semibold">{row.doctorName || t('doctorFallback')}</span>
                       {row.licenseNumber && (
                         <span className="text-xs font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded">{row.licenseNumber}</span>
                       )}
                       {row.fraudFlagsCount > 0 && (
                         <span className="px-2 py-0.5 rounded text-xs font-medium bg-red-500/15 text-red-400 border border-red-500/20">
-                          ⚠️ {row.fraudFlagsCount} احتيال
+                          {t('fraudBadge', { count: row.fraudFlagsCount })}
                         </span>
                       )}
                       {(row.maxForensicsScore ?? 0) >= 40 && (
@@ -266,19 +259,19 @@ function VerificationV2Content() {
                     <div className="text-slate-400 text-sm">{row.specialization} {row.city ? `· ${row.city}` : ''}</div>
                     <div className="text-slate-500 text-xs mt-0.5 truncate">{row.email}</div>
                     {row.assigneeEmail && <div className="text-emerald-400/80 text-xs mt-1">👤 {row.assigneeEmail}</div>}
-                    {!row.assigneeEmail && filter === 'PENDING_HUMAN' && <div className="text-amber-400/70 text-xs mt-1">📥 غير مُسنَد</div>}
+                    {!row.assigneeEmail && filter === 'PENDING_HUMAN' && <div className="text-amber-400/70 text-xs mt-1">{t('unassignedBadge')}</div>}
                   </div>
                 </div>
-                <div className="text-left space-y-1.5 shrink-0">
+                <div className="text-end space-y-1.5 shrink-0">
                   <div className="flex items-center gap-1.5 justify-end flex-wrap">
                     <span className={`text-xs px-2 py-0.5 rounded ${row.hasLicense ? 'text-accent bg-emerald-500/10' : 'text-red-400 bg-red-500/10'}`}>
-                      {row.hasLicense ? '✅' : '❌'} رخصة {row.ocrConfidence != null ? `(${row.ocrConfidence}%)` : ''}
+                      {row.hasLicense ? '✅' : '❌'} {t('licenseBadge')} {row.ocrConfidence != null ? `(${row.ocrConfidence}%)` : ''}
                     </span>
                     <span className={`text-xs px-2 py-0.5 rounded ${row.hasSelfie ? 'text-accent bg-emerald-500/10' : 'text-red-400 bg-red-500/10'}`}>
-                      {row.hasSelfie ? '✅' : '❌'} وجه {row.faceMatchScore != null ? `(${row.faceMatchScore}%)` : ''}
+                      {row.hasSelfie ? '✅' : '❌'} {t('faceBadge')} {row.faceMatchScore != null ? `(${row.faceMatchScore}%)` : ''}
                     </span>
                   </div>
-                  <div className="text-slate-500 text-xs text-left">
+                  <div className="text-slate-500 text-xs text-end">
                     {new Date(row.updatedAt).toLocaleDateString(dateLocale)}
                   </div>
                 </div>

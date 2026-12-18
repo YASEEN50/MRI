@@ -1,22 +1,22 @@
 'use client'
 // src/app/admin/fraud-events/page.tsx
-// لوحة مراقبة أحداث الاحتيال للأدمن
 
 import { useState, useEffect, useCallback } from 'react'
+import { useTranslations } from 'next-intl'
 import { useSession }  from 'next-auth/react'
 import { useRouter }   from 'next/navigation'
 import Navbar          from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link            from 'next/link'
 
-const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
-  MULTI_ACCOUNT_DEVICE:    { label: 'جهاز متعدد الحسابات', icon: '📱', color: '#ef4444' },
-  HIGH_FREQUENCY_ATTEMPT:  { label: 'محاولات متكررة',       icon: '⚡', color: '#f97316' },
-  AUTOMATION_SUSPECTED:    { label: 'سلوك آلي',              icon: '🤖', color: '#a855f7' },
-  SHARED_DEVICE:           { label: 'جهاز مشترك',            icon: '🔗', color: '#f59e0b' },
-  IP_FLOOD:                { label: 'Flood من IP',            icon: '🌊', color: '#ef4444' },
-  RAPID_RESUBMISSION:      { label: 'إعادة تقديم سريعة',    icon: '🔄', color: '#f97316' },
-  SUSPICIOUS_UA:           { label: 'User-Agent مشبوه',      icon: '🕵️', color: '#64748b' },
+const TYPE_META: Record<string, { icon: string; color: string }> = {
+  MULTI_ACCOUNT_DEVICE:    { icon: '📱', color: '#ef4444' },
+  HIGH_FREQUENCY_ATTEMPT:  { icon: '⚡', color: '#f97316' },
+  AUTOMATION_SUSPECTED:    { icon: '🤖', color: '#a855f7' },
+  SHARED_DEVICE:           { icon: '🔗', color: '#f59e0b' },
+  IP_FLOOD:                { icon: '🌊', color: '#ef4444' },
+  RAPID_RESUBMISSION:      { icon: '🔄', color: '#f97316' },
+  SUSPICIOUS_UA:           { icon: '🕵️', color: '#64748b' },
 }
 
 const SEVERITY_STYLE: Record<string, string> = {
@@ -37,6 +37,7 @@ interface FraudEvent {
 export default function FraudEventsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const tx = useTranslations('adminFraudEvents')
   const { locale, dir, dateLocale } = useAppLocale()
 
   const [events,   setEvents]   = useState<FraudEvent[]>([])
@@ -102,15 +103,15 @@ export default function FraudEventsPage() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <Link href="/admin" className="text-slate-500 hover:text-white text-sm">← الإدارة</Link>
+              <Link href="/admin" className="text-slate-500 hover:text-white text-sm">{dir === 'rtl' ? '→' : '←'} {tx('backToAdmin')}</Link>
             </div>
-            <h1 className="text-2xl font-bold text-white">🚨 أحداث الاحتيال</h1>
-            <p className="text-slate-400 text-sm mt-1">{total} حدث غير محلول</p>
+            <h1 className="text-2xl font-bold text-white">{tx('title')}</h1>
+            <p className="text-slate-400 text-sm mt-1">{tx('unresolvedCount', { count: total })}</p>
           </div>
           <button onClick={load} disabled={loading}
             className="px-4 py-2 rounded-xl text-sm transition-all"
             style={{ background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.2)', color: '#60a5fa' }}>
-            {loading ? '...' : '↺ تحديث'}
+            {loading ? '...' : tx('refreshBtn')}
           </button>
         </div>
 
@@ -122,7 +123,7 @@ export default function FraudEventsPage() {
               return (
                 <button key={s.type}
                   onClick={() => setFilter(f => ({ ...f, type: f.type === s.type ? '' : s.type }))}
-                  className="rounded-xl p-3 text-right transition-all"
+                  className="rounded-xl p-3 text-start transition-all"
                   style={{
                     background: filter.type === s.type ? `${meta?.color ?? '#64748b'}20` : 'rgba(255,255,255,0.03)',
                     border: `1px solid ${filter.type === s.type ? (meta?.color ?? '#64748b') + '40' : 'rgba(255,255,255,0.07)'}`,
@@ -131,7 +132,7 @@ export default function FraudEventsPage() {
                     <span className="text-lg">{meta?.icon ?? '⚠️'}</span>
                     <span className="text-xl font-bold text-white">{s.count}</span>
                   </div>
-                  <p className="text-xs text-slate-400 leading-tight">{meta?.label ?? s.type}</p>
+                  <p className="text-xs text-slate-400 leading-tight">{meta ? tx(`types.${s.type}`) : s.type}</p>
                 </button>
               )
             })}
@@ -151,13 +152,13 @@ export default function FraudEventsPage() {
           {/* Show resolved toggle */}
           <button
             onClick={() => setFilter(f => ({ ...f, resolved: f.resolved === 'false' ? 'true' : 'false' }))}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all mr-auto"
+            className="px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ms-auto"
             style={{
               background: filter.resolved === 'true' ? 'rgba(16,185,129,0.15)' : 'rgba(255,255,255,0.04)',
               border: '1px solid rgba(255,255,255,0.1)',
               color: filter.resolved === 'true' ? '#34d399' : '#64748b',
             }}>
-            {filter.resolved === 'true' ? '✅ المحلولة' : '⏳ غير المحلولة'}
+            {filter.resolved === 'true' ? tx('resolvedFilter') : tx('unresolvedFilter')}
           </button>
         </div>
 
@@ -169,7 +170,7 @@ export default function FraudEventsPage() {
         ) : events.length === 0 ? (
           <div className="text-center py-20 text-slate-500">
             <div className="text-4xl mb-3">🛡️</div>
-            <p>لا توجد أحداث في هذه الفئة</p>
+            <p>{tx('empty')}</p>
           </div>
         ) : (
           <div className="space-y-2">
@@ -183,7 +184,7 @@ export default function FraudEventsPage() {
                       <span className="text-xl flex-shrink-0 mt-0.5">{meta?.icon ?? '⚠️'}</span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
-                          <span className="text-white font-medium text-sm">{meta?.label ?? ev.type}</span>
+                          <span className="text-white font-medium text-sm">{meta ? tx(`types.${ev.type}`) : ev.type}</span>
                           <span className={`text-xs px-2 py-0.5 rounded border ${SEVERITY_STYLE[ev.severity]}`}>
                             {ev.severity}
                           </span>
@@ -195,7 +196,7 @@ export default function FraudEventsPage() {
                           {ev.sessionId && (
                             <Link href={`/admin/verification-v2/${ev.sessionId}`}
                               className="text-blue-400 hover:text-blue-300 transition-colors">
-                              🔍 فتح الجلسة
+                              {tx('openSession')}
                             </Link>
                           )}
                           <span>{new Date(ev.createdAt).toLocaleString(dateLocale)}</span>
@@ -220,7 +221,7 @@ export default function FraudEventsPage() {
                         disabled={resolving === ev.id}
                         className="flex-shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium transition-all disabled:opacity-50"
                         style={{ background: 'rgba(16,185,129,0.1)', color: '#34d399', border: '1px solid rgba(16,185,129,0.2)' }}>
-                        {resolving === ev.id ? '...' : '✓ حلّ'}
+                        {resolving === ev.id ? '...' : tx('resolveBtn')}
                       </button>
                     )}
                   </div>
