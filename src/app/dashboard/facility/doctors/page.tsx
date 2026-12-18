@@ -36,6 +36,7 @@ export default function FacilityDoctorsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const tf = useTranslations('dashboard.facility')
+  const tx = useTranslations('dashboardExtra')
 
   const [doctors, setDoctors] = useState<FacilityDoctor[]>([])
   const [isLoading, setIsLoading] = useState(true)
@@ -233,7 +234,7 @@ export default function FacilityDoctorsPage() {
                     className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.07]"
                   >
                     <div className="min-w-0">
-                      <p className="text-white text-sm font-medium truncate">د. {r.fullName}</p>
+                      <p className="text-white text-sm font-medium truncate">{tx('doctorPrefix')} {r.fullName}</p>
                       <p className="text-emerald-400 text-xs truncate">
                         {r.specialization} · {r.city} · ⭐ {r.averageRating.toFixed(1)}
                       </p>
@@ -293,7 +294,7 @@ export default function FacilityDoctorsPage() {
                         href={`/doctors/${d.doctorId}`}
                         className="font-semibold text-white hover:text-teal-300 transition-colors"
                       >
-                        د. {d.doctor.firstName} {d.doctor.lastName}
+                        {tx('doctorPrefix')} {d.doctor.firstName} {d.doctor.lastName}
                       </Link>
                       <p className="text-emerald-400 text-sm">
                         {d.doctor.specialization} · ⭐ {d.doctor.averageRating.toFixed(1)}

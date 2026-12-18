@@ -2168,5 +2168,26 @@
       "REJECTED": "❌ Reddedildi",
       "FAILED": "⚠️ Başarısız"
     }
+  },
+  "dashboardExtra": {
+    "doctorPrefix": "Dr.",
+    "reviewPluralSuffix": "",
+    "rxReportBtn": "💊 Reçete ve Rapor",
+    "diagnosisLabel": "Tanı: {diagnosis}",
+    "medsCount": "💊 {count} ilaç",
+    "viewPrintRxBtn": "📄 Reçeteyi Gör / Eczane İçin Yazdır",
+    "ownershipOk": "✅ Mülkiyet",
+    "ownershipPending": "⏳ Mülkiyet",
+    "licenseOk": "✅ Ruhsat",
+    "licensePending": "⏳ Ruhsat",
+    "suspiciousDocsBtn": "🔬 Şüpheli Belgeler",
+    "verificationStatsBtn": "📊 Doğrulama İstatistikleri",
+    "aiFullCheckBtn": "🔍 Tam AI Kontrolü",
+    "doctorLicenseMeta": "Lisans: {license} · {count} belge",
+    "facilityLicenseMeta": "Ruhsat: {license}",
+    "facilityPreviewTitle": "👑 Kurum Önizleme Modu Aktif (Sahip)",
+    "facilityPreviewSubtitle": "Bölümleri, doktorları, nöbetleri ve ayarları deneyin, dilediğiniz zaman Sahip Paneline dönün.",
+    "returningToOwner": "Dönülüyor...",
+    "returnToOwnerBtn": "👑 Sahip Paneline Dön"
   }
 }

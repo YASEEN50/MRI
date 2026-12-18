@@ -38,6 +38,7 @@ function DepartmentDoctorsContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const tf = useTranslations('dashboard.facility')
+  const tx = useTranslations('dashboardExtra')
 
   const [departments, setDepartments] = useState<Department[]>([])
   const [facilityDoctors, setFacilityDoctors] = useState<FacilityDoctor[]>([])
@@ -228,7 +229,7 @@ function DepartmentDoctorsContent() {
                       <option value="" className="bg-slate-900">{tf('dept_doctors_select_placeholder')}</option>
                       {availableDoctors.map((d) => (
                         <option key={d.doctorId} value={d.doctorId} className="bg-slate-900">
-                          د. {d.doctor.firstName} {d.doctor.lastName} — {d.doctor.specialization}
+                          {tx('doctorPrefix')} {d.doctor.firstName} {d.doctor.lastName} — {d.doctor.specialization}
                         </option>
                       ))}
                     </select>
@@ -273,7 +274,7 @@ function DepartmentDoctorsContent() {
                   >
                     <div className="min-w-0">
                       <p className="text-white font-medium">
-                        د. {a.doctor.firstName} {a.doctor.lastName}
+                        {tx('doctorPrefix')} {a.doctor.firstName} {a.doctor.lastName}
                       </p>
                       <p className="text-emerald-400 text-sm">{a.doctor.specialization}</p>
                       {a.role && <p className="text-slate-500 text-xs mt-0.5">{a.role}</p>}

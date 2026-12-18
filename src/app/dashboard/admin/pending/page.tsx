@@ -31,6 +31,7 @@ export default function AdminPendingPage() {
   const router = useRouter()
   const t = useTranslations('admin')
   const ta = useTranslations('dashboard.admin')
+  const tx = useTranslations('dashboardExtra')
   const { dateLocale } = useAppLocale()
   const [tab,       setTab]       = useState<Tab>('doctors')
   const [doctors,   setDoctors]   = useState<PendingItem[]>([])
@@ -147,9 +148,9 @@ export default function AdminPendingPage() {
                         </Link>
                         {tab === 'facilities' && (
                           <p className="text-slate-500 text-xs font-normal mt-1">
-                            {item.hasOwnershipDoc ? '✅ ملكية' : '⏳ ملكية'}
+                            {item.hasOwnershipDoc ? tx('ownershipOk') : tx('ownershipPending')}
                             {' · '}
-                            {item.hasLicenseDoc ? '✅ تصريح' : '⏳ تصريح'}
+                            {item.hasLicenseDoc ? tx('licenseOk') : tx('licensePending')}
                           </p>
                         )}
                         <p className="text-slate-400 text-sm mt-1">

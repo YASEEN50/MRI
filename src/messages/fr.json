@@ -2168,5 +2168,26 @@
       "REJECTED": "❌ Refusé",
       "FAILED": "⚠️ Échec"
     }
+  },
+  "dashboardExtra": {
+    "doctorPrefix": "Dr",
+    "reviewPluralSuffix": "s",
+    "rxReportBtn": "💊 Ordonnance & Rapport",
+    "diagnosisLabel": "Diagnostic : {diagnosis}",
+    "medsCount": "💊 {count} médicaments",
+    "viewPrintRxBtn": "📄 Voir l’ordonnance / Imprimer pour le pharmacien",
+    "ownershipOk": "✅ Propriété",
+    "ownershipPending": "⏳ Propriété",
+    "licenseOk": "✅ Licence",
+    "licensePending": "⏳ Licence",
+    "suspiciousDocsBtn": "🔬 Documents suspects",
+    "verificationStatsBtn": "📊 Stats de vérification",
+    "aiFullCheckBtn": "🔍 Analyse IA complète",
+    "doctorLicenseMeta": "Licence : {license} · {count} diplômes",
+    "facilityLicenseMeta": "Licence : {license}",
+    "facilityPreviewTitle": "👑 Mode aperçu établissement (Propriétaire)",
+    "facilityPreviewSubtitle": "Testez les services, médecins, gardes et paramètres, puis revenez au panneau Propriétaire à tout moment.",
+    "returningToOwner": "Retour en cours...",
+    "returnToOwnerBtn": "👑 Retour au panneau Propriétaire"
   }
 }

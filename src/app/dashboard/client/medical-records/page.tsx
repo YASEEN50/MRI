@@ -48,6 +48,7 @@ export default function MedicalRecordsPage() {
   const t = useTranslations()
   const tm = useTranslations('dashboard.medical_records')
   const td = useTranslations('dashboard')
+  const tx = useTranslations('dashboardExtra')
   const [records, setRecords] = useState<MedicalRecord[]>([])
   const [loading, setLoading] = useState(true)
   const [showAdd, setShowAdd] = useState(false)
@@ -244,7 +245,7 @@ export default function MedicalRecordsPage() {
                 {rec.clinicalReport ? (
                   <div className="mb-3 space-y-1.5">
                     <p className="text-slate-200 text-xs font-medium">
-                      التشخيص: {rec.clinicalReport.diagnosis}
+                      {tx('diagnosisLabel', { diagnosis: rec.clinicalReport.diagnosis })}
                     </p>
                     <div className="flex flex-wrap items-center gap-2 text-[11px]">
                       <span className="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-500/25 text-sky-300 font-mono">
@@ -252,7 +253,7 @@ export default function MedicalRecordsPage() {
                       </span>
                       {rec.clinicalReport.medications.length > 0 && (
                         <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/25 text-emerald-300">
-                          💊 {rec.clinicalReport.medications.length} أدوية
+                          {tx('medsCount', { count: rec.clinicalReport.medications.length })}
                         </span>
                       )}
                     </div>
@@ -273,7 +274,7 @@ export default function MedicalRecordsPage() {
                     }
                     className="w-full mb-3 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-all"
                   >
-                    📄 عرض الوصفة / طباعة للصيدلاني
+                    {tx('viewPrintRxBtn')}
                   </button>
                 )}
                 {rec.fileUrl && (

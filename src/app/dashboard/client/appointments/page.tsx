@@ -22,6 +22,7 @@ export default function ClientAppointmentsPage() {
   const td = useTranslations('dashboard')
   const tc = useTranslations('dashboard.client')
   const tn = useTranslations('dashboard.nav')
+  const tx = useTranslations('dashboardExtra')
   const { dateLocale } = useAppLocale()
   const { appointments, total, isLoading, cancelAppointment, refetch } = useAppointments({ as: 'patient' })
 
@@ -36,7 +37,7 @@ export default function ClientAppointmentsPage() {
   const cancelled = appointments.filter(a => ['CANCELLED','NO_SHOW'].includes(a.status))
   const pendingReviews = completed.filter(a => isReviewPending(a))
   const reviewPlural = pendingReviews.length > 1
-    ? (dateLocale === 'ar-SA' ? 'ات' : 's')
+    ? tx('reviewPluralSuffix')
     : ''
 
   return (
@@ -159,6 +160,7 @@ function AppointmentCard({
 }) {
   const t = useTranslations()
   const td = useTranslations('dashboard')
+  const tx = useTranslations('dashboardExtra')
   const date = new Date(apt.scheduledAt)
 
   const paymentStatus = apt.isPaid
@@ -222,7 +224,7 @@ function AppointmentCard({
               href={`/dashboard/client/medical-records?rx=${apt.medicalRecordId}`}
               className="px-3 py-1.5 bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium transition-all text-center"
             >
-              💊 الوصفة والتقرير
+              {tx('rxReportBtn')}
             </Link>
           )}
           {!apt.isPaid && apt.fee && (

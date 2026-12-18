@@ -45,6 +45,7 @@ export default function FacilityOnCallPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const tf = useTranslations('dashboard.facility')
+  const tx = useTranslations('dashboardExtra')
   const { locale, dateLocale } = useAppLocale()
   const isAr = locale === 'ar'
   const [departments, setDepartments] = useState<Department[]>([])
@@ -226,7 +227,7 @@ export default function FacilityOnCallPage() {
                     ) : (
                       departmentDoctors.map((d) => (
                         <option key={d.doctorId} value={d.doctorId} className="bg-slate-900">
-                          د. {d.doctor.firstName} {d.doctor.lastName} — {d.doctor.specialization}
+                          {tx('doctorPrefix')} {d.doctor.firstName} {d.doctor.lastName} — {d.doctor.specialization}
                         </option>
                       ))
                     )}

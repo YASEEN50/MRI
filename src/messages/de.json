@@ -2168,5 +2168,26 @@
       "REJECTED": "❌ Abgelehnt",
       "FAILED": "⚠️ Fehlgeschlagen"
     }
+  },
+  "dashboardExtra": {
+    "doctorPrefix": "Dr.",
+    "reviewPluralSuffix": "en",
+    "rxReportBtn": "💊 Rezept & Bericht",
+    "diagnosisLabel": "Diagnose: {diagnosis}",
+    "medsCount": "💊 {count} Medikamente",
+    "viewPrintRxBtn": "📄 Rezept ansehen / Für Apotheke drucken",
+    "ownershipOk": "✅ Eigentum",
+    "ownershipPending": "⏳ Eigentum",
+    "licenseOk": "✅ Lizenz",
+    "licensePending": "⏳ Lizenz",
+    "suspiciousDocsBtn": "🔬 Verdächtige Dokumente",
+    "verificationStatsBtn": "📊 Verifizierungsstatistik",
+    "aiFullCheckBtn": "🔍 Vollständiger KI-Check",
+    "doctorLicenseMeta": "Lizenz: {license} · {count} Nachweise",
+    "facilityLicenseMeta": "Lizenz: {license}",
+    "facilityPreviewTitle": "👑 Eigentümer-Vorschaumodus für Einrichtung aktiv",
+    "facilityPreviewSubtitle": "Testen Sie Abteilungen, Ärzte, Bereitschaftsdienste und Einstellungen und kehren Sie jederzeit zurück.",
+    "returningToOwner": "Wird zurückgekehrt...",
+    "returnToOwnerBtn": "👑 Zum Eigentümer-Panel"
   }
 }

@@ -29,17 +29,6 @@ interface FacilityProfile {
   totalReviews: number
 }
 
-const TYPE_LABELS: Record<string, string> = {
-  HOSPITAL: 'مستشفى',
-  CLINIC: 'عيادة',
-  MEDICAL_CENTER: 'مركز طبي',
-  LABORATORY: 'مختبر',
-  PHARMACY: 'صيدلية',
-  SCIENTIFIC_INSTITUTE: 'معهد علمي',
-  UNIVERSITY: 'جامعة',
-  MEDICAL_COLLEGE: 'كلية طب',
-}
-
 export default function FacilitySettingsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()

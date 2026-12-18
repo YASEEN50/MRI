@@ -2168,5 +2168,26 @@
       "REJECTED": "❌ Отклонено",
       "FAILED": "⚠️ Ошибка"
     }
+  },
+  "dashboardExtra": {
+    "doctorPrefix": "Д-р",
+    "reviewPluralSuffix": "",
+    "rxReportBtn": "💊 Рецепт и заключение",
+    "diagnosisLabel": "Диагноз: {diagnosis}",
+    "medsCount": "💊 {count} препаратов",
+    "viewPrintRxBtn": "📄 Открыть рецепт / Печать для аптеки",
+    "ownershipOk": "✅ Собственность",
+    "ownershipPending": "⏳ Собственность",
+    "licenseOk": "✅ Лицензия",
+    "licensePending": "⏳ Лицензия",
+    "suspiciousDocsBtn": "🔬 Подозрительные документы",
+    "verificationStatsBtn": "📊 Статистика проверки",
+    "aiFullCheckBtn": "🔍 Полная AI-проверка",
+    "doctorLicenseMeta": "Лицензия: {license} · {count} сертификатов",
+    "facilityLicenseMeta": "Лицензия: {license}",
+    "facilityPreviewTitle": "👑 Режим предпросмотра клиники (Владелец)",
+    "facilityPreviewSubtitle": "Тестируйте отделения, врачей, смены и настройки, и в любой момент возвращайтесь в панель владельца.",
+    "returningToOwner": "Возврат...",
+    "returnToOwnerBtn": "👑 В панель владельца"
   }
 }

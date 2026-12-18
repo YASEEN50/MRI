@@ -2168,5 +2168,26 @@
       "REJECTED": "❌ Rejected",
       "FAILED": "⚠️ Failed"
     }
+  },
+  "dashboardExtra": {
+    "doctorPrefix": "Dr.",
+    "reviewPluralSuffix": "s",
+    "rxReportBtn": "💊 Prescription & Report",
+    "diagnosisLabel": "Diagnosis: {diagnosis}",
+    "medsCount": "💊 {count} medications",
+    "viewPrintRxBtn": "📄 View Prescription / Print for Pharmacist",
+    "ownershipOk": "✅ Ownership",
+    "ownershipPending": "⏳ Ownership",
+    "licenseOk": "✅ License",
+    "licensePending": "⏳ License",
+    "suspiciousDocsBtn": "🔬 Suspicious Documents",
+    "verificationStatsBtn": "📊 Verification Stats",
+    "aiFullCheckBtn": "🔍 Full AI Check",
+    "doctorLicenseMeta": "License: {license} · {count} credentials",
+    "facilityLicenseMeta": "License: {license}",
+    "facilityPreviewTitle": "👑 Owner Facility-Preview Mode Active",
+    "facilityPreviewSubtitle": "Test departments, staff, on-call shifts, and settings safely, then return to Owner Panel anytime.",
+    "returningToOwner": "Returning...",
+    "returnToOwnerBtn": "👑 Return to Owner Panel"
   }
 }

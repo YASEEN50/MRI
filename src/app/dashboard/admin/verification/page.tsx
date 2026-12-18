@@ -39,6 +39,7 @@ export default function AdminVerificationPage() {
   const t = useTranslations('admin')
   const td = useTranslations('dashboard')
   const ta = useTranslations('dashboard.admin')
+  const tx = useTranslations('dashboardExtra')
   const [tab, setTab] = useState<Tab>('doctors')
   const [doctors, setDoctors] = useState<PendingDoctor[]>([])
   const [facilities, setFacilities] = useState<PendingFacility[]>([])
@@ -89,10 +90,10 @@ export default function AdminVerificationPage() {
               🛡️ {ta('advanced_verification')}
             </Link>
             <Link href="/admin/suspicious-documents" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-500/10 border border-red-500/25 text-red-300 hover:bg-red-500/20 transition-all">
-              🔬 المستندات المشبوهة
+              {tx('suspiciousDocsBtn')}
             </Link>
             <Link href="/admin/verification-stats" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white transition-all">
-              📊 إحصائيات التحقق
+              {tx('verificationStatsBtn')}
             </Link>
           </div>
         </div>
@@ -122,14 +123,14 @@ export default function AdminVerificationPage() {
                   <div>
                     <h3 className="font-bold text-white">{d.fullName}</h3>
                     <p className="text-accent text-sm">{d.specialization}</p>
-                    <p className="text-slate-500 text-xs mt-1">رخصة: {d.licenseNumber} · {d.credentialsCount} شهادات</p>
+                    <p className="text-slate-500 text-xs mt-1">{tx('doctorLicenseMeta', { license: d.licenseNumber, count: d.credentialsCount })}</p>
                     {d.city && <p className="text-slate-500 text-xs">📍 {d.city}, {d.country}</p>}
                   </div>
                   <div className="flex gap-2 flex-shrink-0 flex-wrap justify-end">
                     {d.sessionId && (
                       <Link href={`/admin/verification-v2/${d.sessionId}`}
                         className="px-4 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 rounded-xl text-sm font-medium transition-all">
-                        🔍 فحص AI الكامل
+                        {tx('aiFullCheckBtn')}
                       </Link>
                     )}
                     <Link href={`/admin/doctors/${d.id}/verify`}
@@ -170,10 +171,10 @@ export default function AdminVerificationPage() {
                   <div>
                     <h3 className="font-bold text-white">{f.name}</h3>
                     <p className="text-teal-400 text-sm">{f.type}</p>
-                    <p className="text-slate-500 text-xs mt-1">ترخيص: {f.licenseNumber}</p>
+                    <p className="text-slate-500 text-xs mt-1">{tx('facilityLicenseMeta', { license: f.licenseNumber })}</p>
                     <p className="text-slate-500 text-xs">📍 {f.city}</p>
                     <p className="text-slate-500 text-xs mt-1">
-                      {f.hasOwnershipDoc ? '✅ ملكية' : '⏳ ملكية'} · {f.hasLicenseDoc ? '✅ تصريح' : '⏳ تصريح'}
+                      {f.hasOwnershipDoc ? tx('ownershipOk') : tx('ownershipPending')} · {f.hasLicenseDoc ? tx('licenseOk') : tx('licensePending')}
                     </p>
                   </div>
                   <div className="flex gap-2 flex-shrink-0 flex-wrap justify-end">

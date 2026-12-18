@@ -2168,5 +2168,26 @@
       "REJECTED": "❌ مرفوض",
       "FAILED": "⚠️ فشل"
     }
+  },
+  "dashboardExtra": {
+    "doctorPrefix": "د.",
+    "reviewPluralSuffix": "ات",
+    "rxReportBtn": "💊 الوصفة والتقرير",
+    "diagnosisLabel": "التشخيص: {diagnosis}",
+    "medsCount": "💊 {count} أدوية",
+    "viewPrintRxBtn": "📄 عرض الوصفة / طباعة للصيدلاني",
+    "ownershipOk": "✅ ملكية",
+    "ownershipPending": "⏳ ملكية",
+    "licenseOk": "✅ تصريح",
+    "licensePending": "⏳ تصريح",
+    "suspiciousDocsBtn": "🔬 المستندات المشبوهة",
+    "verificationStatsBtn": "📊 إحصائيات التحقق",
+    "aiFullCheckBtn": "🔍 فحص AI الكامل",
+    "doctorLicenseMeta": "رخصة: {license} · {count} شهادات",
+    "facilityLicenseMeta": "ترخيص: {license}",
+    "facilityPreviewTitle": "👑 أنت تتصفح المنصة الآن بوضع معاينة المنشأة (خاص بالمالك)",
+    "facilityPreviewSubtitle": "يمكنك تجربة الأقسام، الأطباء، المناوبات، وإعدادات المنشأة والعودة للوحة المالك في أي وقت.",
+    "returningToOwner": "جاري العودة...",
+    "returnToOwnerBtn": "👑 العودة للوحة المالك"
   }
 }

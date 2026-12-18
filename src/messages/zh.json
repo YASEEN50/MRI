@@ -2168,5 +2168,26 @@
       "REJECTED": "❌ 已拒绝",
       "FAILED": "⚠️ 失败"
     }
+  },
+  "dashboardExtra": {
+    "doctorPrefix": "Dr.",
+    "reviewPluralSuffix": "",
+    "rxReportBtn": "💊 处方与报告",
+    "diagnosisLabel": "诊断：{diagnosis}",
+    "medsCount": "💊 {count} 种药物",
+    "viewPrintRxBtn": "📄 查看处方 / 打印给药剂师",
+    "ownershipOk": "✅ 产权证明",
+    "ownershipPending": "⏳ 产权证明",
+    "licenseOk": "✅ 执业许可",
+    "licensePending": "⏳ 执业许可",
+    "suspiciousDocsBtn": "🔬 可疑文档",
+    "verificationStatsBtn": "📊 审核统计",
+    "aiFullCheckBtn": "🔍 完整 AI 检测",
+    "doctorLicenseMeta": "执照：{license} · {count} 份资质",
+    "facilityLicenseMeta": "许可：{license}",
+    "facilityPreviewTitle": "👑 机构预览模式已开启（所有者）",
+    "facilityPreviewSubtitle": "可安全体验科室、医生、值班与设置，并随时返回所有者面板。",
+    "returningToOwner": "正在返回...",
+    "returnToOwnerBtn": "👑 返回所有者面板"
   }
 }

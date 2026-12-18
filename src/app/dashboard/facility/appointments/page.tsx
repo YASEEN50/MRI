@@ -30,6 +30,7 @@ export default function FacilityAppointmentsPage() {
   const tf = useTranslations('dashboard.facility')
   const ta = useTranslations('appointment')
   const td = useTranslations('dashboard')
+  const tx = useTranslations('dashboardExtra')
   const { dateLocale } = useAppLocale()
 
   const [activeFilter, setActiveFilter] = useState<string>('all')
@@ -142,7 +143,7 @@ export default function FacilityAppointmentsPage() {
             </option>
             {doctors.map((d) => (
               <option key={d.doctorId} value={d.doctorId} className="bg-slate-900">
-                د. {d.doctor.firstName} {d.doctor.lastName}
+                {tx('doctorPrefix')} {d.doctor.firstName} {d.doctor.lastName}
               </option>
             ))}
           </select>

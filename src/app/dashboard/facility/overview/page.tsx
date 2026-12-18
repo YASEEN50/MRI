@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import Link from 'next/link'
-import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface OverviewStats {
   facilityId: string
@@ -31,8 +30,7 @@ export default function FacilityOverviewPage() {
   const tf = useTranslations('dashboard.facility')
   const ta = useTranslations('dashboard.admin')
   const td = useTranslations('dashboard')
-  const { locale } = useAppLocale()
-  const isAr = locale === 'ar'
+  const tx = useTranslations('dashboardExtra')
   const isOwnerPreview = Boolean(session?.user?.isOwnerPreview)
   const [exitingPreview, setExitingPreview] = useState(false)
   const [stats, setStats] = useState<OverviewStats | null>(null)
@@ -100,12 +98,10 @@ export default function FacilityOverviewPage() {
           <div className="mb-6 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-500/15 via-purple-500/10 to-teal-500/10 border border-indigo-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <p className="text-indigo-200 font-semibold text-sm">
-                👑 {isAr ? 'أنت تتصفح المنصة الآن بوضع معاينة المنشأة (خاص بالمالك)' : 'Owner Facility-Preview Mode Active'}
+                {tx('facilityPreviewTitle')}
               </p>
               <p className="text-slate-300 text-xs mt-1">
-                {isAr
-                  ? 'يمكنك تجربة الأقسام، الأطباء، المناوبات، وإعدادات المنشأة والعودة للوحة المالك في أي وقت.'
-                  : 'Test departments, staff, on-call shifts, and settings safely, then return to Owner Panel anytime.'}
+                {tx('facilityPreviewSubtitle')}
               </p>
             </div>
             <button
@@ -114,13 +110,7 @@ export default function FacilityOverviewPage() {
               disabled={exitingPreview}
               className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold disabled:opacity-50 transition-all self-start sm:self-auto"
             >
-              {exitingPreview
-                ? isAr
-                  ? 'جاري العودة...'
-                  : 'Returning...'
-                : isAr
-                  ? '👑 العودة للوحة المالك'
-                  : '👑 Return to Owner Panel'}
+              {exitingPreview ? tx('returningToOwner') : tx('returnToOwnerBtn')}
             </button>
           </div>
         )}
