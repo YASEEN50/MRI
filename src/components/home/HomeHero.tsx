@@ -16,6 +16,7 @@ const TRUST_CHIPS = [
 
 export default async function HomeHero({ locale, role }: HomeHeroProps) {
   const t = await getTranslations('home')
+  const tw = await getTranslations('widgetsExtra')
 
   return (
     <section className="relative overflow-hidden mpi-grid-bg mpi-hero-glow">
@@ -25,7 +26,7 @@ export default async function HomeHero({ locale, role }: HomeHeroProps) {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-16 sm:pb-[4.5rem] text-center animate-fade-in">
         <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/25 rounded-full text-accent text-sm mb-6">
           <span className="w-2 h-2 rounded-full bg-accent animate-pulse-soft" />
-          {locale === 'ar' ? 'MRI — منصة طبية موثوقة' : 'MRI — Trusted Medical Platform'}
+          {tw('heroBadge')}
         </div>
 
         <div className="flex items-center justify-center gap-3 mb-5">

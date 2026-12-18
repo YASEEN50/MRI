@@ -8,36 +8,39 @@ interface HomeHeroActionsProps {
   isLoggedIn: boolean
 }
 
-function dashboardCta(role: Role | undefined, locale: string): { href: string; label: string; icon: string } | null {
+function dashboardCta(
+  role: Role | undefined,
+  tw: (key: string) => string,
+): { href: string; label: string; icon: string } | null {
   switch (role) {
     case Role.DOCTOR:
       return {
         href: '/dashboard/doctor/publications',
-        label: locale === 'ar' ? 'منشوراتي' : 'My publications',
+        label: tw('myPublications'),
         icon: '📝',
       }
     case Role.FACILITY:
       return {
         href: '/dashboard/facility/overview',
-        label: locale === 'ar' ? 'لوحة المنشأة' : 'Facility dashboard',
+        label: tw('facilityDashboard'),
         icon: '🏥',
       }
     case Role.ADMIN:
       return {
         href: '/dashboard/admin/verification',
-        label: locale === 'ar' ? 'لوحة التحكم' : 'Admin dashboard',
+        label: tw('adminDashboard'),
         icon: '⚙️',
       }
     case Role.OWNER:
       return {
         href: '/owner',
-        label: locale === 'ar' ? 'لوحة المالك' : 'Owner dashboard',
+        label: tw('ownerDashboard'),
         icon: '👑',
       }
     case Role.CLIENT:
       return {
         href: '/dashboard/client/appointments',
-        label: locale === 'ar' ? 'مواعيدي' : 'My appointments',
+        label: tw('myAppointments'),
         icon: '📅',
       }
     default:
@@ -48,15 +51,12 @@ function dashboardCta(role: Role | undefined, locale: string): { href: string; l
 const secondaryBtn =
   'mpi-btn-ripple inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-slate-200 font-medium rounded-2xl transition-all duration-300 text-sm'
 
-export default async function HomeHeroActions({ locale, role, isLoggedIn }: HomeHeroActionsProps) {
+export default async function HomeHeroActions({ role, isLoggedIn }: HomeHeroActionsProps) {
   const t = await getTranslations('home')
-  const dashboard = isLoggedIn ? dashboardCta(role, locale) : null
-
+  const tw = await getTranslations('widgetsExtra')
+  const dashboard = isLoggedIn ? dashboardCta(role, tw) : null
   const primaryHref = role === Role.DOCTOR ? '/dashboard/doctor/schedule' : '/doctors'
-  const primaryLabel =
-    role === Role.DOCTOR
-      ? (locale === 'ar' ? 'جدولي' : 'My schedule')
-      : t('hero_cta')
+  const primaryLabel = role === Role.DOCTOR ? tw('mySchedule') : t('hero_cta')
   const primaryIcon = role === Role.DOCTOR ? '📅' : '🔍'
 
   return (
@@ -68,12 +68,10 @@ export default async function HomeHeroActions({ locale, role, isLoggedIn }: Home
         <span aria-hidden>{primaryIcon}</span>
         {primaryLabel}
       </Link>
-
       <Link href="/publications" className={secondaryBtn}>
         <span aria-hidden>📰</span>
-        {locale === 'ar' ? 'منشورات الأطباء' : 'Doctor publications'}
+        {tw('doctorPublications')}
       </Link>
-
       {dashboard ? (
         <Link href={dashboard.href} className={secondaryBtn}>
           <span aria-hidden>{dashboard.icon}</span>

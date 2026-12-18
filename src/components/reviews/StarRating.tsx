@@ -1,5 +1,7 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+
 interface StarRatingProps {
   value: number
   max?: number
@@ -17,10 +19,11 @@ export default function StarRating({
   interactive = false,
   onChange,
 }: StarRatingProps) {
+  const t = useTranslations('widgetsExtra')
   const cls = SIZES[size]
 
   return (
-    <div className="flex gap-0.5" role={interactive ? 'group' : 'img'} aria-label={`${value} من ${max}`}>
+    <div className="flex gap-0.5" role={interactive ? 'group' : 'img'} aria-label={t('ratingOutOf', { value, max })}>
       {Array.from({ length: max }, (_, i) => i + 1).map(star => (
         <button
           key={star}

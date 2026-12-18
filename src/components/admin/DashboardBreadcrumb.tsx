@@ -4,6 +4,8 @@
 
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import { getDashboardHref as getDashHref, getDashboardLabel as getDashLabel } from '@/lib/navigation/breadcrumbs'
 
 export interface BreadcrumbItem {
@@ -20,8 +22,8 @@ export function getAdminDashboardHref(role?: string): string {
   return getDashHref(role)
 }
 
-export function getAdminDashboardLabel(role?: string): string {
-  return getDashLabel('ar', role)
+export function getAdminDashboardLabel(role?: string, locale = 'ar'): string {
+  return getDashLabel(locale, role)
 }
 
 /** يعرض مساراً إضافياً عند الحاجة لتسمية مخصصة (الرجوع العام في Navbar). */
@@ -29,7 +31,9 @@ export default function DashboardBreadcrumb({ items, className = '' }: Props) {
   const { data: session } = useSession()
   const role = session?.user?.role
   const dashboardHref = getDashHref(role)
-  const dashboardLabel = getDashLabel('ar', role)
+  const { locale } = useAppLocale()
+  const ts = useTranslations('shellExtra')
+  const dashboardLabel = getDashLabel(locale, role)
 
   const crumbs: BreadcrumbItem[] = [
     { label: dashboardLabel, href: dashboardHref },
@@ -41,7 +45,7 @@ export default function DashboardBreadcrumb({ items, className = '' }: Props) {
   return (
     <nav
       className={`flex items-center flex-wrap gap-x-1.5 gap-y-1 text-sm mb-3 ${className}`}
-      aria-label="مسار التنقل"
+      aria-label={ts('breadcrumbAria')}
     >
       {crumbs.map((crumb, i) => {
         const isLast = i === crumbs.length - 1

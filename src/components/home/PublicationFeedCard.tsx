@@ -4,6 +4,7 @@ import { publicationTypeLabel, PUBLICATION_TYPE_COLORS } from '@/lib/publication
 import { publicationExcerpt, hasPublicationBody } from '@/lib/publications/excerpt'
 import { estimateReadTimeMinutes, formatReadTime } from '@/lib/publications/read-time'
 import type { HomePublication } from '@/lib/home/get-home-publications'
+import { getTranslations } from 'next-intl/server'
 import { getLocaleMeta } from '@/i18n/locales'
 
 interface PublicationFeedCardProps {
@@ -12,12 +13,12 @@ interface PublicationFeedCardProps {
   compact?: boolean
 }
 
-export default function PublicationFeedCard({ pub, locale, compact }: PublicationFeedCardProps) {
-  const { dateLocale } = getLocaleMeta(locale)
+export default async function PublicationFeedCard({ pub, locale, compact }: PublicationFeedCardProps) {
+  const { dateLocale, dir } = getLocaleMeta(locale)
+  const tw = await getTranslations('widgetsExtra')
+  const tx = await getTranslations('dashboardExtra')
   const authorName = pub.doctor
-    ? locale === 'ar'
-      ? `د. ${pub.doctor.firstName} ${pub.doctor.lastName}`
-      : `Dr. ${pub.doctor.firstName} ${pub.doctor.lastName}`
+    ? `${tx('doctorPrefix')} ${pub.doctor.firstName} ${pub.doctor.lastName}`
     : null
 
   const excerpt = publicationExcerpt(pub.summary, pub.content, compact ? 140 : 180)
@@ -92,7 +93,7 @@ export default function PublicationFeedCard({ pub, locale, compact }: Publicatio
           </div>
           {showReadMore && (
             <span className="text-accent text-xs font-semibold group-hover:underline shrink-0">
-              {locale === 'ar' ? 'اقرأ المزيد ←' : 'Read more →'}
+              {tw('readMore')} {dir === 'rtl' ? '←' : '→'}
             </span>
           )}
         </div>

@@ -16,6 +16,7 @@ interface ChatWorkspaceProps {
 export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps) {
   const t = useTranslations('dashboard.chat')
   const td = useTranslations('dashboard.doctor')
+  const tw = useTranslations('widgetsExtra')
   const { dateLocale, locale } = useAppLocale()
   const {
     rooms,
@@ -210,14 +211,14 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
                       onClick={() => setRecordsOpen(true)}
                       className="shrink-0 px-3 py-2 rounded-xl bg-sky-500/20 border border-sky-500/30 hover:bg-sky-500/30 text-sky-300 text-xs font-medium"
                     >
-                      📂 ملف المريض
+                      {tw('chatPatientRecords')}
                     </button>
                     <button
                       type="button"
                       onClick={() => setRxModalOpen(true)}
                       className="shrink-0 px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-500/30 hover:bg-emerald-500/30 text-emerald-300 text-xs font-medium"
                     >
-                      💊 وصفة / تقرير
+                      {tw('chatRxReport')}
                     </button>
                   </>
                 )}
@@ -259,7 +260,7 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
                       disabled={closing}
                       className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-xs"
                     >
-                      {locale === 'ar' ? 'إلغاء' : 'Cancel'}
+                      {tw('chatCancel')}
                     </button>
                   </div>
                 </div>
@@ -384,7 +385,7 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
           patientLabel={active?.otherParty?.name ?? otherPartyFallback}
           onClose={() => setRxModalOpen(false)}
           onSaved={() => {
-            setRxSavedMsg('✅ تم إصدار التقرير والوصفة وإشعار المريض')
+            setRxSavedMsg(tw('chatRxSaved'))
             window.setTimeout(() => setRxSavedMsg(''), 4000)
           }}
           />

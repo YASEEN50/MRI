@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import type { Map as LeafletMap, Marker as LeafletMarker } from 'leaflet'
 import { coordsForCity, MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM } from '@/lib/maps/city-coords'
 
@@ -18,6 +19,7 @@ interface MapDoctor {
 }
 
 export default function DoctorsMapView() {
+  const t = useTranslations('doctorsMap')
   const mapRef = useRef<HTMLDivElement>(null)
   const mapInstance = useRef<LeafletMap | null>(null)
   const markersRef = useRef<LeafletMarker[]>([])
@@ -34,7 +36,7 @@ export default function DoctorsMapView() {
     try {
       const res = await fetch('/api/doctors?limit=100')
       const json = await res.json()
-      if (!res.ok) throw new Error(json?.message ?? 'فشل تحميل الأطباء')
+      if (!res.ok) throw new Error(json?.message ?? t('loadFailed'))
 
       const list: MapDoctor[] = (json.data ?? []).map((d: {
         id: string
@@ -58,11 +60,11 @@ export default function DoctorsMapView() {
       setDoctors(list)
       setFiltered(list)
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'خطأ غير متوقع')
+      setError(e instanceof Error ? e.message : t('unexpectedError'))
     } finally {
       setLoading(false)
     }
-  }, [])
+  }, [t])
 
   useEffect(() => { void loadDoctors() }, [loadDoctors])
 
@@ -150,27 +152,27 @@ export default function DoctorsMapView() {
           type="search"
           value={search}
           onChange={e => setSearch(e.target.value)}
-          placeholder="ابحث بالاسم أو التخصص أو المدينة..."
+          placeholder={t('searchPlaceholder')}
           className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500/60"
         />
 
         {loading && (
-          <p className="text-slate-400 text-sm text-center py-4">جاري تحميل الأطباء...</p>
+          <p className="text-slate-400 text-sm text-center py-4">{t('loadingDoctors')}</p>
         )}
         {error && (
           <p className="text-red-400 text-sm text-center py-2">{error}</p>
         )}
 
-        <div className="flex-1 overflow-y-auto space-y-2 pr-1">
+        <div className="flex-1 overflow-y-auto space-y-2 pe-1">
           {!loading && filtered.length === 0 && (
-            <p className="text-slate-500 text-sm text-center py-6">لا توجد نتائج</p>
+            <p className="text-slate-500 text-sm text-center py-6">{t('noResults')}</p>
           )}
           {filtered.map(doc => (
             <button
               key={doc.id}
               type="button"
               onClick={() => setSelected(doc)}
-              className={`w-full text-right p-3 rounded-xl border transition-all
+              className={`w-full text-start p-3 rounded-xl border transition-all
                 ${selected?.id === doc.id
                   ? 'bg-emerald-500/15 border-emerald-500/40'
                   : 'bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.06]'}`}
@@ -183,7 +185,7 @@ export default function DoctorsMapView() {
         </div>
 
         <p className="text-slate-600 text-xs text-center">
-          {filtered.length} طبيب على الخريطة
+          {t('doctorsCount', { count: filtered.length })}
         </p>
       </aside>
 
@@ -197,12 +199,12 @@ export default function DoctorsMapView() {
             <button
               type="button"
               onClick={() => setSelected(null)}
-              className="absolute top-2 left-2 text-slate-500 hover:text-white text-lg leading-none"
-              aria-label="إغلاق"
+              className="absolute top-2 end-2 text-slate-500 hover:text-white text-lg leading-none"
+              aria-label={t('close')}
             >
               ×
             </button>
-            <h3 className="text-white font-bold pr-6">{selected.fullName}</h3>
+            <h3 className="text-white font-bold pe-6">{selected.fullName}</h3>
             <p className="text-emerald-400 text-sm mt-1">{selected.specialization}</p>
             <p className="text-slate-400 text-xs mt-2">
               {selected.city ?? '—'} · ⭐ {selected.averageRating.toFixed(1)} ({selected.totalReviews})
@@ -215,13 +217,13 @@ export default function DoctorsMapView() {
                 href={`/doctors/${selected.id}`}
                 className="flex-1 text-center py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 rounded-xl text-xs font-medium transition-all"
               >
-                عرض الملف
+                {t('viewProfile')}
               </Link>
               <Link
                 href={`/doctors/${selected.id}#booking`}
                 className="flex-1 text-center py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-400 rounded-xl text-xs font-medium transition-all"
               >
-                حجز موعد
+                {t('bookAppointment')}
               </Link>
             </div>
           </div>

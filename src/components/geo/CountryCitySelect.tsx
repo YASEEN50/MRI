@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface GeoCountry {
@@ -40,8 +41,9 @@ export default function CountrySelect({
   required,
   disabled,
 }: Omit<Props, 'city' | 'onCityChange'>) {
-  const { locale } = useAppLocale()
-  const isAr = locale === 'ar'
+  const { locale, dir } = useAppLocale()
+  const t = useTranslations('geoSelect')
+  const listArrow = dir === 'rtl' ? '→' : '←'
   const [countries, setCountries] = useState<GeoCountry[]>([])
   const [filter, setFilter] = useState('')
   const [loading, setLoading] = useState(true)
@@ -86,13 +88,13 @@ export default function CountrySelect({
   return (
     <div>
       <label className={labelClassName}>
-        {isAr ? 'الدولة' : 'Country'} {required && <span className="text-red-400">*</span>}
+        {t('country')} {required && <span className="text-red-400">*</span>}
       </label>
       <input
         type="text"
         value={filter}
         onChange={e => setFilter(e.target.value)}
-        placeholder={isAr ? 'ابحث عن دولة...' : 'Search country...'}
+        placeholder={t('searchCountry')}
         disabled={disabled || loading}
         className={inputClassName + ' mb-2'}
       />
@@ -103,7 +105,7 @@ export default function CountrySelect({
         className={inputClassName}
       >
         <option value="" className="bg-slate-900">
-          {loading ? (isAr ? 'جاري التحميل...' : 'Loading...') : (isAr ? 'اختر الدولة' : 'Select country')}
+          {loading ? t('loading') : t('selectCountry')}
         </option>
         {filtered.map(c => (
           <option key={c.code} value={c.code} className="bg-slate-900">
@@ -126,8 +128,9 @@ export function CountryCitySelect({
   required,
   disabled,
 }: Props) {
-  const { locale } = useAppLocale()
-  const isAr = locale === 'ar'
+  const { locale, dir } = useAppLocale()
+  const t = useTranslations('geoSelect')
+  const listArrow = dir === 'rtl' ? '→' : '←'
   const [countries, setCountries] = useState<GeoCountry[]>([])
   const [cities, setCities] = useState<GeoCity[]>([])
   const [countryFilter, setCountryFilter] = useState('')
@@ -243,13 +246,13 @@ export function CountryCitySelect({
     <div className="space-y-4">
       <div>
         <label className={labelClassName}>
-          {isAr ? 'الدولة' : 'Country'} {required && <span className="text-red-400">*</span>}
+          {t('country')} {required && <span className="text-red-400">*</span>}
         </label>
         <input
           type="text"
           value={countryFilter}
           onChange={e => setCountryFilter(e.target.value)}
-          placeholder={isAr ? 'ابحث عن دولة...' : 'Search country...'}
+          placeholder={t('searchCountry')}
           disabled={disabled || loadingCountries}
           className={inputClassName + ' mb-2'}
         />
@@ -260,7 +263,7 @@ export function CountryCitySelect({
           className={inputClassName}
         >
           <option value="" className="bg-slate-900">
-            {loadingCountries ? (isAr ? 'جاري التحميل...' : 'Loading...') : (isAr ? 'اختر الدولة' : 'Select country')}
+            {loadingCountries ? t('loading') : t('selectCountry')}
           </option>
           {filteredCountries.map(c => (
             <option key={c.code} value={c.code} className="bg-slate-900">
@@ -273,7 +276,7 @@ export function CountryCitySelect({
       <div>
         <div className="flex items-center justify-between mb-2">
           <label className={labelClassName + ' mb-0'}>
-            {isAr ? 'المدينة' : 'City'} {required && <span className="text-red-400">*</span>}
+            {t('city')} {required && <span className="text-red-400">*</span>}
           </label>
           <button
             type="button"
@@ -284,8 +287,8 @@ export function CountryCitySelect({
             className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
           >
             {customCity
-              ? (isAr ? '← اختر من القائمة' : '← Choose from list')
-              : (isAr ? 'مدينة غير موجودة؟' : 'City not listed?')}
+              ? `${listArrow} ${t('chooseFromList')}`
+              : t('cityNotListed')}
           </button>
         </div>
 
@@ -294,7 +297,7 @@ export function CountryCitySelect({
             type="text"
             value={city}
             onChange={e => onCityChange(e.target.value)}
-            placeholder={isAr ? 'اكتب اسم المدينة' : 'Enter city name'}
+            placeholder={t('enterCity')}
             disabled={disabled}
             className={inputClassName}
           />
@@ -306,8 +309,8 @@ export function CountryCitySelect({
               onChange={e => setCityFilter(e.target.value)}
               placeholder={
                 normalizedCountry
-                  ? (isAr ? 'ابحث عن مدينة (عربي أو إنجليزي)...' : 'Search city...')
-                  : (isAr ? 'اختر الدولة أولاً' : 'Select country first')
+                  ? t('searchCity')
+                  : t('selectCountryFirst')
               }
               disabled={disabled || !normalizedCountry}
               className={inputClassName + ' mb-2'}
@@ -320,12 +323,12 @@ export function CountryCitySelect({
             >
               <option value="" className="bg-slate-900">
                 {!normalizedCountry
-                  ? (isAr ? 'اختر الدولة أولاً' : 'Select country first')
+                  ? t('selectCountryFirst')
                   : loadingCities
-                    ? (isAr ? 'جاري تحميل المدن...' : 'Loading cities...')
+                    ? t('loadingCities')
                     : cities.length === 0
-                      ? (isAr ? 'لا توجد نتائج — استخدم «مدينة غير موجودة»' : 'No results — use manual entry')
-                      : (isAr ? 'اختر المدينة' : 'Select city')}
+                      ? t('noCitiesFound')
+                      : t('selectCity')}
               </option>
               {cities.map((c, idx) => (
                 <option key={`${c.name}-${idx}`} value={c.name} className="bg-slate-900">
@@ -335,7 +338,7 @@ export function CountryCitySelect({
             </select>
             {!loadingCities && normalizedCountry && cities.length >= 500 && (
               <p className="text-slate-500 text-xs mt-1">
-                {isAr ? 'عرض أول 500 نتيجة — استخدم البحث لتضييق النتائج' : 'Showing top 500 cities — use search to filter'}
+                {t('top500Notice')}
               </p>
             )}
           </>

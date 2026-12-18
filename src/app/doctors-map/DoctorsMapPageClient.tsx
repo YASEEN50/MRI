@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import { getLocaleMeta } from '@/i18n/locales'
 
@@ -22,15 +23,15 @@ interface Props {
 
 export default function DoctorsMapPageClient({ locale }: Props) {
   const { dir } = getLocaleMeta(locale)
+  const t = useTranslations('doctorsMap')
+
   return (
     <div className="min-h-screen bg-slate-950" dir={dir}>
       <Navbar locale={locale} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="mb-6">
-          <h1 className="text-2xl sm:text-3xl font-bold text-white">خريطة الأطباء</h1>
-          <p className="text-slate-400 text-sm mt-1">
-            ابحث عن طبيب واضغط على العلامة لعرض التفاصيل — المواقع تقريبية حسب المدينة
-          </p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white">{t('title')}</h1>
+          <p className="text-slate-400 text-sm mt-1">{t('subtitle')}</p>
         </div>
         <DoctorsMapView />
       </div>

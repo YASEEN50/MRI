@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
@@ -22,7 +23,9 @@ export default function OwnerSubpageLayout({
   title, subtitle, children, maxWidth = '2xl', backHref = '/owner', backLabel,
 }: OwnerSubpageLayoutProps) {
   const { locale, dir } = useAppLocale()
-  const resolvedBack = backLabel ?? (locale === 'ar' ? '← لوحة المالك' : '← Owner Panel')
+  const tw = useTranslations('widgetsExtra')
+  const backArrow = dir === 'rtl' ? '→' : '←'
+  const resolvedBack = backLabel ?? `${backArrow} ${tw('ownerPanelBack')}`
   return (
     <div className="min-h-screen bg-background" dir={dir}>
       <Navbar locale={locale} />

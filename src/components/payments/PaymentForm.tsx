@@ -1,7 +1,9 @@
 'use client'
 // src/components/payments/PaymentForm.tsx — Pi Network only (U2A)
+
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { payForAppointment, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
 import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
 import { useAppLocale } from '@/hooks/useAppLocale'
@@ -38,12 +40,14 @@ export default function PaymentForm({
 }: PaymentFormProps) {
   const router = useRouter()
   const { dir } = useAppLocale()
+  const t = useTranslations('paymentForm')
   const [isPaying, setIsPaying] = useState(false)
   const [paymentConsent, setPaymentConsent] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
   const depositPctAmount = fee * (depositPercentage / 100)
   const remainingAmount = fee - (depositAmount ?? depositPctAmount)
+
   const quote = resolveAppointmentPayment({
     fee,
     paymentPolicy,
@@ -56,7 +60,7 @@ export default function PaymentForm({
 
   async function handlePay() {
     if (!paymentConsent) {
-      setMessage({ type: 'error', text: 'يرجى الموافقة على شروط الدفع عبر Pi' })
+      setMessage({ type: 'error', text: t('consentRequired') })
       return
     }
     setIsPaying(true)
@@ -77,18 +81,14 @@ export default function PaymentForm({
         router.refresh()
         return
       }
-      setMessage({ type: 'success', text: 'تم الدفع بنجاح ✅' })
+      setMessage({ type: 'success', text: t('success') })
       setTimeout(() => {
         onSuccess?.()
         router.refresh()
       }, 1500)
     } catch (err) {
       const text = piPaymentErrorMessage(err)
-      if (variant === 'compact') {
-        setMessage({ type: 'error', text })
-      } else {
-        setMessage({ type: 'error', text })
-      }
+      setMessage({ type: 'error', text })
     } finally {
       setIsPaying(false)
     }
@@ -101,7 +101,7 @@ export default function PaymentForm({
     return (
       <div className="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-4">
         <p className="text-blue-400 text-sm text-center">
-          💳 الدفع بـ Pi ({fee} π) بعد إتمام الموعد — سيظهر زر الدفع عند اكتمال الزيارة
+          {t('payOnServiceNotice', { fee })}
         </p>
       </div>
     )
@@ -117,13 +117,13 @@ export default function PaymentForm({
           disabled={isPaying || !paymentConsent}
           className="px-3 py-1.5 bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/30 text-purple-300 rounded-lg text-xs transition-all disabled:opacity-50"
         >
-          {isPaying ? 'جاري الدفع...' : `🟣 ادفع ${quote.amount.toFixed(4)} Pi`}
+          {isPaying ? t('paying') : t('payCompact', { amount: quote.amount.toFixed(4) })}
         </button>
         <PiPaymentConsent
           checked={paymentConsent}
           onCheckedChange={setPaymentConsent}
           amount={quote.amount}
-          serviceLabel="موعد طبي"
+          serviceLabel={t('serviceLabel')}
         />
         {message?.type === 'error' && (
           <p className="text-red-400 text-xs">{message.text}</p>
@@ -134,27 +134,29 @@ export default function PaymentForm({
 
   return (
     <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5" dir={dir}>
-      <h3 className="text-white font-semibold mb-4">💳 إتمام الدفع</h3>
+      <h3 className="text-white font-semibold mb-4">{t('title')}</h3>
       <div className="space-y-2 mb-4">
         <div className="flex justify-between text-sm">
-          <span className="text-slate-400">الرسوم الكاملة</span>
-          <span className="text-white">{fee} Pi</span>
+          <span className="text-slate-400">{t('fullFee')}</span>
+          <span className="text-white" dir="ltr">{fee} Pi</span>
         </div>
         {paymentPolicy === 'DEPOSIT_AND_PAY_LATER' && (
           <>
             <div className="flex justify-between text-sm">
-              <span className="text-slate-400">الإيداع ({depositPercentage}%)</span>
-              <span className="text-amber-400">{depositPctAmount.toFixed(4)} Pi</span>
+              <span className="text-slate-400">{t('depositLabel', { pct: depositPercentage })}</span>
+              <span className="text-amber-400" dir="ltr">{depositPctAmount.toFixed(4)} Pi</span>
             </div>
             <div className="h-px bg-white/10 my-2" />
           </>
         )}
         <div className="flex justify-between text-sm font-semibold">
-          <span className="text-white">المبلغ الآن</span>
-          <span className="text-emerald-400">{quote.amount.toFixed(4)} Pi</span>
+          <span className="text-white">{t('dueNow')}</span>
+          <span className="text-emerald-400" dir="ltr">{quote.amount.toFixed(4)} Pi</span>
         </div>
         {paymentPolicy === 'DEPOSIT_AND_PAY_LATER' && isDepositPaid && (
-          <p className="text-slate-500 text-xs">المتبقي بعد الإيداع: {remainingAmount.toFixed(4)} Pi</p>
+          <p className="text-slate-500 text-xs">
+            {t('remainingAfterDeposit', { amount: remainingAmount.toFixed(4) })}
+          </p>
         )}
       </div>
 
@@ -174,7 +176,7 @@ export default function PaymentForm({
         checked={paymentConsent}
         onCheckedChange={setPaymentConsent}
         amount={quote.amount}
-        serviceLabel="موعد طبي"
+        serviceLabel={t('serviceLabel')}
       />
 
       <button
@@ -182,9 +184,9 @@ export default function PaymentForm({
         disabled={isPaying || !paymentConsent}
         className="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 disabled:opacity-50 text-white rounded-xl font-medium transition-all"
       >
-        {isPaying ? 'جاري الدفع...' : `دفع ${quote.amount.toFixed(4)} Pi عبر Pi Network`}
+        {isPaying ? t('paying') : t('payFullBtn', { amount: quote.amount.toFixed(4) })}
       </button>
-      <p className="text-slate-500 text-xs text-center mt-2">🔒 الدفع آمن عبر Pi Network Blockchain</p>
+      <p className="text-slate-500 text-xs text-center mt-2">{t('secureFooter')}</p>
     </div>
   )
 }
