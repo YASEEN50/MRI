@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
 
 interface PremioSettings {
@@ -16,6 +17,7 @@ interface PremioSettings {
 export default function PremioSettingsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const t = useTranslations('ownerPremioSettings')
   const [settings, setSettings] = useState<PremioSettings>({
     monthlyPrice: '', yearlyPrice: '', lifetimePrice: '',
     isMonthlyEnabled: true, isYearlyEnabled: true, isLifetimeEnabled: true,
@@ -65,9 +67,9 @@ export default function PremioSettingsPage() {
         }),
       })
       const data = await res.json()
-      if (data.success) setMessage({ type: 'success', text: 'تم حفظ الإعدادات بنجاح ✅' })
-      else setMessage({ type: 'error', text: data.error?.message || 'حدث خطأ' })
-    } catch { setMessage({ type: 'error', text: 'حدث خطأ في الاتصال' }) }
+      if (data.success) setMessage({ type: 'success', text: t('saveSuccess') })
+      else setMessage({ type: 'error', text: data.error?.message || t('errorGeneric') })
+    } catch { setMessage({ type: 'error', text: t('connectionError') }) }
     finally { setIsSaving(false) }
   }
 
@@ -78,13 +80,13 @@ export default function PremioSettingsPage() {
   )
 
   const plans = [
-    { key: 'monthly' as const, label: 'الاشتراك الشهري', desc: 'يجدد كل شهر', enabled: 'isMonthlyEnabled' as const, price: 'monthlyPrice' as const },
-    { key: 'yearly' as const, label: 'الاشتراك السنوي', desc: 'يجدد كل سنة', enabled: 'isYearlyEnabled' as const, price: 'yearlyPrice' as const },
-    { key: 'lifetime' as const, label: 'اشتراك مدى الحياة', desc: 'دفعة واحدة للأبد', enabled: 'isLifetimeEnabled' as const, price: 'lifetimePrice' as const },
+    { key: 'monthly' as const, label: t('monthlyLabel'), desc: t('monthlyDesc'), enabled: 'isMonthlyEnabled' as const, price: 'monthlyPrice' as const },
+    { key: 'yearly' as const, label: t('yearlyLabel'), desc: t('yearlyDesc'), enabled: 'isYearlyEnabled' as const, price: 'yearlyPrice' as const },
+    { key: 'lifetime' as const, label: t('lifetimeLabel'), desc: t('lifetimeDesc'), enabled: 'isLifetimeEnabled' as const, price: 'lifetimePrice' as const },
   ]
 
   return (
-    <OwnerSubpageLayout title="إعدادات البريميو 💎" subtitle="تحكم بأسعار اشتراكات البريميو">
+    <OwnerSubpageLayout title={t('title')} subtitle={t('subtitle')}>
 
         {message && (
           <div className={`mb-6 px-4 py-3 rounded-xl text-sm font-medium ${message.type === 'success' ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border border-red-500/20 text-red-400'}`}>
@@ -101,7 +103,7 @@ export default function PremioSettingsPage() {
                   <p className="text-slate-400 text-xs mt-0.5">{plan.desc}</p>
                 </div>
                 <button onClick={() => setSettings(s => ({ ...s, [plan.enabled]: !s[plan.enabled] }))}
-                  className={`w-12 h-6 rounded-full transition-colors ${settings[plan.enabled] ? 'bg-emerald-500' : 'bg-slate-600'}`}>
+                  dir="ltr" className={`w-12 h-6 rounded-full transition-colors ${settings[plan.enabled] ? 'bg-emerald-500' : 'bg-slate-600'}`}>
                   <div className={`w-5 h-5 bg-white rounded-full mx-0.5 transition-transform ${settings[plan.enabled] ? 'translate-x-6' : 'translate-x-0'}`} />
                 </button>
               </div>
@@ -119,7 +121,7 @@ export default function PremioSettingsPage() {
 
         <button onClick={handleSave} disabled={isSaving}
           className="w-full mt-6 py-3 bg-primary hover:bg-primary-400 disabled:opacity-50 text-white rounded-xl font-medium transition-all shadow-glow-primary">
-          {isSaving ? 'جاري الحفظ...' : 'حفظ الإعدادات'}
+          {isSaving ? t('saving') : t('saveBtn')}
         </button>
     </OwnerSubpageLayout>
   )

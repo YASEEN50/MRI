@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface AuditEntry {
@@ -13,6 +14,7 @@ interface AuditEntry {
 export default function OwnerAuditLogsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const t = useTranslations('ownerAuditLogs')
   const { dateLocale } = useAppLocale()
   const [rows, setRows] = useState<AuditEntry[]>([])
   const [source, setSource] = useState<'all' | 'activity' | 'audit'>('all')
@@ -41,10 +43,10 @@ export default function OwnerAuditLogsPage() {
   }, [status, session, load])
 
   return (
-    <OwnerSubpageLayout title="📜 سجل التدقيق والرقابة" subtitle="مراقبة جميع قرارات المشرفين والمالك وتغييرات الإعدادات الحساسة" maxWidth="7xl">
+    <OwnerSubpageLayout title={t('title')} subtitle={t('subtitle')} maxWidth="7xl">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div className="flex gap-2">
-          {[{ id: 'all', label: 'الكل' }, { id: 'activity', label: 'إجراءات الإدارة' }, { id: 'audit', label: 'سجل الأمان والتحقق' }].map((opt) => (
+          {[{ id: 'all', label: t('filterAll') }, { id: 'activity', label: t('filterActivity') }, { id: 'audit', label: t('filterAudit') }].map((opt) => (
             <button key={opt.id} type="button" onClick={() => setSource(opt.id as 'all' | 'activity' | 'audit')}
               className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all ${source === opt.id ? 'bg-emerald-500/20 border-emerald-500/35 text-emerald-300' : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'}`}>
               {opt.label}
@@ -53,15 +55,15 @@ export default function OwnerAuditLogsPage() {
         </div>
         <div className="flex gap-2">
           <input value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && void load()}
-            placeholder="بحث بالإجراء أو الفاعل أو الهدف..." className="bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-white text-xs sm:text-sm min-w-[220px]" />
-          <button type="button" onClick={() => void load()} className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm">بحث</button>
+            placeholder={t('searchPlaceholder')} className="bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-white text-xs sm:text-sm min-w-[220px]" />
+          <button type="button" onClick={() => void load()} className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm">{t('searchBtn')}</button>
         </div>
       </div>
 
       {loading ? (
         <div className="flex justify-center py-20"><div className="animate-spin w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full" /></div>
       ) : rows.length === 0 ? (
-        <div className="text-center py-16 rounded-2xl mpi-card text-slate-400 text-sm">لا توجد سجلات مطابقة</div>
+        <div className="text-center py-16 rounded-2xl mpi-card text-slate-400 text-sm">{t('empty')}</div>
       ) : (
         <div className="space-y-2.5">
           {rows.map((r) => {
@@ -78,7 +80,7 @@ export default function OwnerAuditLogsPage() {
                   <div className="flex items-center gap-2">
                     <span className="text-slate-500 text-xs">{new Date(r.createdAt).toLocaleString(dateLocale)}</span>
                     <button type="button" onClick={() => setExpandedId(expanded ? null : r.id)} className="text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300">
-                      {expanded ? 'إخفاء' : 'التفاصيل'}
+                      {expanded ? t('hide') : t('details')}
                     </button>
                   </div>
                 </div>

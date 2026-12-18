@@ -4,6 +4,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface FinanceSummary {
@@ -17,15 +18,16 @@ interface FinanceTx {
   id: string; type: string; status: string; amountTotal: number; platformFee: number; receiverAmount: number
   txHash: string | null; createdAt: string; userLabel: string; doctorName: string | null
 }
-const TX_LABELS: Record<string, string> = {
-  APPOINTMENT_FEE: 'رسوم موعد', INSTANT_CONSULT: 'استشارة فورية', DEPOSIT: 'عربون موعد',
-  FINAL_PAYMENT: 'دفعة نهائية', PREMIO_PURCHASE: 'اشتراك بريميو', PAID_AD: 'إعلان مدفوع',
-  DOCTOR_WITHDRAWAL: 'سحب طبيب', REFUND: 'استرداد مريض', REFERRAL_REWARD: 'مكافأة إحالة',
+const TX_LABEL_KEYS: Record<string, string> = {
+  APPOINTMENT_FEE: 'appointmentFee', INSTANT_CONSULT: 'instantConsult', DEPOSIT: 'deposit',
+  FINAL_PAYMENT: 'finalPayment', PREMIO_PURCHASE: 'premioPurchase', PAID_AD: 'paidAd',
+  DOCTOR_WITHDRAWAL: 'doctorWithdrawal', REFUND: 'refund', REFERRAL_REWARD: 'referralReward',
 }
 
 export default function OwnerFinancePage() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const tx = useTranslations('ownerFinance')
   const { dateLocale } = useAppLocale()
   const [summary, setSummary] = useState<FinanceSummary | null>(null)
   const [transactions, setTransactions] = useState<FinanceTx[]>([])
@@ -37,11 +39,11 @@ export default function OwnerFinancePage() {
     try {
       const res = await fetch('/api/owner/finance')
       const json = await res.json()
-      if (!res.ok || !json.success) { setError(json?.error?.message ?? 'تعذر تحميل البيانات المالية'); return }
+      if (!res.ok || !json.success) { setError(json?.error?.message ?? tx('loadError')); return }
       setSummary(json.data.summary)
       setTransactions(json.data.recentTransactions ?? [])
-    } catch { setError('حدث خطأ في الاتصال') } finally { setLoading(false) }
-  }, [])
+    } catch { setError(tx('connectionError')) } finally { setLoading(false) }
+  }, [tx])
 
   useEffect(() => {
     if (status === 'unauthenticated') router.push('/login')
@@ -53,7 +55,7 @@ export default function OwnerFinancePage() {
   }, [status, session, load])
 
   return (
-    <OwnerSubpageLayout title="💰 المركز المالي للمنصة (Pi Treasury)" subtitle="صافي إيرادات المنصة، الأرصدة المعلّقة بالضمان، مستحقات الأطباء، وسجل المعاملات" maxWidth="7xl">
+    <OwnerSubpageLayout title={tx('title')} subtitle={tx('subtitle')} maxWidth="7xl">
       {error && <div className="mb-6 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-sm">{error}</div>}
       {loading || !summary ? (
         <div className="flex justify-center py-20"><div className="animate-spin w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full" /></div>
@@ -61,59 +63,59 @@ export default function OwnerFinancePage() {
         <div className="space-y-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="rounded-2xl p-5 bg-emerald-500/10 border border-emerald-500/25">
-              <p className="text-xs text-emerald-300 mb-1">صافي إيرادات المنصة</p>
+              <p className="text-xs text-emerald-300 mb-1">{tx('netRevenue')}</p>
               <p className="text-2xl font-bold text-white" dir="ltr">{summary.totalPlatformRevenue.toFixed(4)} π</p>
-              <p className="text-xs text-slate-400 mt-1">عمولة حالية: {(summary.platformFeeRate * 100).toFixed(1)}%</p>
+              <p className="text-xs text-slate-400 mt-1">{tx('currentFee', { rate: (summary.platformFeeRate * 100).toFixed(1) })}</p>
             </div>
             <div className="rounded-2xl p-5 bg-blue-500/10 border border-blue-500/25">
-              <p className="text-xs text-blue-300 mb-1">إجمالي التداول المكتمل</p>
+              <p className="text-xs text-blue-300 mb-1">{tx('grossVolume')}</p>
               <p className="text-2xl font-bold text-white" dir="ltr">{summary.grossVolumePi.toFixed(4)} π</p>
-              <p className="text-xs text-slate-400 mt-1">{summary.completedTransactionsCount} معاملة مكتملة</p>
+              <p className="text-xs text-slate-400 mt-1">{tx('completedTxCount', { count: summary.completedTransactionsCount })}</p>
             </div>
             <div className="rounded-2xl p-5 bg-amber-500/10 border border-amber-500/25">
-              <p className="text-xs text-amber-300 mb-1">مستحقات الأطباء المفتوحة</p>
+              <p className="text-xs text-amber-300 mb-1">{tx('doctorPayables')}</p>
               <p className="text-2xl font-bold text-white" dir="ltr">{summary.doctorPayableBalancePi.toFixed(4)} π</p>
-              <p className="text-xs text-slate-400 mt-1">بالضمان: {summary.escrowPendingPi.toFixed(4)} π</p>
+              <p className="text-xs text-slate-400 mt-1">{tx('escrowAmount', { amount: summary.escrowPendingPi.toFixed(4) })}</p>
             </div>
             <div className="rounded-2xl p-5 bg-purple-500/10 border border-purple-500/25">
-              <p className="text-xs text-purple-300 mb-1">سحوبات واستردادات معلقة</p>
+              <p className="text-xs text-purple-300 mb-1">{tx('pendingPayouts')}</p>
               <p className="text-2xl font-bold text-white" dir="ltr">{(summary.pendingWithdrawalsPi + summary.pendingRefundsPi).toFixed(4)} π</p>
-              <p className="text-xs text-slate-400 mt-1">{summary.pendingWithdrawalsCount} سحب · {summary.pendingRefundsCount} استرداد</p>
+              <p className="text-xs text-slate-400 mt-1">{tx('pendingBreakdown', { withdrawals: summary.pendingWithdrawalsCount, refunds: summary.pendingRefundsCount })}</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">عمولات المواعيد والاستشارات</p><p className="text-xl font-bold text-teal-300 mt-1" dir="ltr">{summary.consultationsRevenue.toFixed(4)} π</p></div>
-            <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">اشتراكات البريميو ({summary.activePremios} نشط)</p><p className="text-xl font-bold text-violet-300 mt-1" dir="ltr">{summary.premioRevenue.toFixed(4)} π</p></div>
-            <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">الإعلانات المدفوعة ({summary.activeAds} نشط)</p><p className="text-xl font-bold text-amber-300 mt-1" dir="ltr">{summary.adsRevenue.toFixed(4)} π</p></div>
+            <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">{tx('consultationsCommission')}</p><p className="text-xl font-bold text-teal-300 mt-1" dir="ltr">{summary.consultationsRevenue.toFixed(4)} π</p></div>
+            <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">{tx('premioSubscriptions', { count: summary.activePremios })}</p><p className="text-xl font-bold text-violet-300 mt-1" dir="ltr">{summary.premioRevenue.toFixed(4)} π</p></div>
+            <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">{tx('paidAds', { count: summary.activeAds })}</p><p className="text-xl font-bold text-amber-300 mt-1" dir="ltr">{summary.adsRevenue.toFixed(4)} π</p></div>
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <Link href="/owner/withdrawals" className="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm hover:bg-emerald-500/25 transition-all">💸 سحوبات الأطباء ({summary.pendingWithdrawalsCount})</Link>
-            <Link href="/owner/patient-refunds" className="px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 text-sm hover:bg-sky-500/25 transition-all">↩️ استردادات المرضى ({summary.pendingRefundsCount})</Link>
-            <Link href="/owner/settings" className="px-4 py-2.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 text-sm hover:bg-purple-500/25 transition-all">⚙️ تعديل نسبة العمولة وحد السحب</Link>
+            <Link href="/owner/withdrawals" className="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm hover:bg-emerald-500/25 transition-all">{tx('withdrawalsLink', { count: summary.pendingWithdrawalsCount })}</Link>
+            <Link href="/owner/patient-refunds" className="px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 text-sm hover:bg-sky-500/25 transition-all">{tx('refundsLink', { count: summary.pendingRefundsCount })}</Link>
+            <Link href="/owner/settings" className="px-4 py-2.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 text-sm hover:bg-purple-500/25 transition-all">{tx('settingsLink')}</Link>
           </div>
 
           <div className="rounded-2xl p-5 mpi-card">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-white font-semibold text-base">آخر 25 معاملة مالية</h2>
-              <button type="button" onClick={() => void load()} className="text-xs px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white">🔄 تحديث</button>
+              <h2 className="text-white font-semibold text-base">{tx('recentTransactions')}</h2>
+              <button type="button" onClick={() => void load()} className="text-xs px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 hover:text-white">{tx('refreshBtn')}</button>
             </div>
             {transactions.length === 0 ? (
-              <p className="text-slate-500 text-sm text-center py-8">لا توجد معاملات مسجلة بعد</p>
+              <p className="text-slate-500 text-sm text-center py-8">{tx('empty')}</p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-slate-400 text-xs border-b border-white/10">
-                      <th className="py-2.5 px-2 text-start">النوع</th><th className="py-2.5 px-2 text-start">الحالة</th><th className="py-2.5 px-2 text-start">المستخدم</th>
-                      <th className="py-2.5 px-2 text-start">الإجمالي</th><th className="py-2.5 px-2 text-start">حصة المنصة</th><th className="py-2.5 px-2 text-start">حصة الطبيب</th><th className="py-2.5 px-2 text-start">التاريخ</th>
+                      <th className="py-2.5 px-2 text-start">{tx('colType')}</th><th className="py-2.5 px-2 text-start">{tx('colStatus')}</th><th className="py-2.5 px-2 text-start">{tx('colUser')}</th>
+                      <th className="py-2.5 px-2 text-start">{tx('colTotal')}</th><th className="py-2.5 px-2 text-start">{tx('colPlatformFee')}</th><th className="py-2.5 px-2 text-start">{tx('colDoctorShare')}</th><th className="py-2.5 px-2 text-start">{tx('colDate')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {transactions.map((t) => (
                       <tr key={t.id} className="border-b border-white/5 hover:bg-white/[0.02]">
-                        <td className="py-2.5 px-2 text-white">{TX_LABELS[t.type] ?? t.type}</td>
+                        <td className="py-2.5 px-2 text-white">{TX_LABEL_KEYS[t.type] ? tx(`txTypes.${TX_LABEL_KEYS[t.type]}`) : t.type}</td>
                         <td className="py-2.5 px-2"><span className="text-xs px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-slate-300">{t.status}</span></td>
                         <td className="py-2.5 px-2 text-slate-300 text-xs"><div>{t.userLabel}</div>{t.doctorName && <div className="text-slate-500">{t.doctorName}</div>}</td>
                         <td className="py-2.5 px-2 text-white font-medium" dir="ltr">{t.amountTotal.toFixed(4)} π</td>
