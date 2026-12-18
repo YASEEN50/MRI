@@ -84,7 +84,10 @@
     "reviews": "avis",
     "consultation_fee": "Tarif de consultation",
     "available_today": "Disponible aujourd'hui",
-    "no_results": "Aucun résultat trouvé"
+    "no_results": "Aucun résultat trouvé",
+    "verifiedBadge": "Vérifié",
+    "foundCount": "{count} médecins trouvés",
+    "searchNameOrSpecialty": "Rechercher par nom ou spécialité..."
   },
   "facilities": {
     "title": "Établissements médicaux",
@@ -97,7 +100,10 @@
       "HOSPITAL": "Hôpital",
       "CLINIC": "Clinique",
       "PHARMACY": "Pharmacie"
-    }
+    },
+    "foundCount": "{count} établissements",
+    "cityPlaceholder": "Ville...",
+    "allTypes": "Tous les types"
   },
   "appointment": {
     "title": "Prendre rendez-vous",
@@ -134,6 +140,45 @@
       "not_online": "Ce n'est pas un rendez-vous en ligne",
       "disabled": "Les consultations en ligne sont désactivées",
       "unavailable": "Salle vidéo indisponible"
+    },
+    "form": {
+      "slotsUnavailable": "Aucun créneau disponible",
+      "slotsLoadError": "Impossible de charger les créneaux disponibles",
+      "selfBookingError": "Vous ne pouvez pas prendre rendez-vous avec vous-même — choisissez un autre médecin",
+      "selectSlotError": "Veuillez sélectionner un créneau disponible",
+      "consentRequired": "Veuillez accepter les conditions de paiement Pi",
+      "genericError": "Une erreur est survenue",
+      "bookingError": "Une erreur est survenue lors de la réservation",
+      "connectionError": "Une erreur de connexion est survenue",
+      "paymentCreatedRedirect": "{error} — Rendez-vous créé. Vous pouvez finaliser le paiement depuis la page de vos rendez-vous.",
+      "bookedAndPaid": "Réservation et paiement réussis !",
+      "requestSent": "Demande de rendez-vous envoyée !",
+      "notificationRedirect": "Vous serez notifié dès la confirmation du médecin — redirection...",
+      "payingWithPi": "Paiement via Pi...",
+      "booking": "Réservation...",
+      "bookAndPay": "📅 Réserver et payer {amount} π",
+      "requestBooking": "📅 Demander un rendez-vous",
+      "piPaymentNotice": "🟣 Paiement Pi requis maintenant via Pi Browser — {amount} π",
+      "availableTime": "Créneau disponible",
+      "loadingSlots": "Chargement des créneaux...",
+      "noSlotsToday": "Aucun créneau disponible ce jour",
+      "reasonPlaceholder": "ex. Bilan, consultation...",
+      "notesOptional": "Notes (facultatif)",
+      "consentServiceLabel": "Réservation de rendez-vous médical",
+      "selfProfileBanner": "Ceci est votre propre profil — vous ne pouvez pas réserver avec vous-même, mais avec tout autre médecin.",
+      "mustLoginBefore": "Veuillez",
+      "loginLink": "vous connecter",
+      "mustLoginAfter": "pour réserver"
+    },
+    "deposit": {
+      "paymentPolicyTitle": "💳 Politique de paiement",
+      "payAfterAppointment": "Paiement après le rendez-vous",
+      "payFullUpfront": "Paiement intégral à l’avance",
+      "paymentDetailsTitle": "💳 Détails du paiement",
+      "fullFee": "Tarif complet",
+      "depositNow": "Acompte maintenant ({percent}%)",
+      "paid": "✅ Payé",
+      "remainingAfterService": "Solde après la consultation"
     }
   },
   "review": {
@@ -1617,6 +1662,96 @@
     "save": {
       "saving": "Enregistrement...",
       "submit": "Enregistrer les modifications"
+    }
+  },
+  "doctorDetail": {
+    "verifiedBadge": "Médecin vérifié ✓",
+    "doctorPrefix": "Dr",
+    "reviewsCount": "{count} avis",
+    "yearsExp": "{count} ans d'expérience",
+    "appointmentsCount": "{count} rendez-vous",
+    "consultationFee": "Tarif de consultation",
+    "aboutTitle": "À propos du médecin",
+    "workingHoursTitle": "Horaires de travail",
+    "slotDuration": "{minutes} min/créneau",
+    "credentialsTitle": "Diplômes et qualifications",
+    "credentialVerified": "✓ Vérifié",
+    "publicationsTitle": "Publications médicales",
+    "viewAll": "Voir tout",
+    "patientReviewsTitle": "Avis des patients",
+    "allReviewsLink": "Tous les avis ({count})",
+    "patientInitial": "P",
+    "anonymousPatient": "Patient",
+    "bookAppointmentTitle": "Prendre rendez-vous",
+    "contactTitle": "Coordonnées",
+    "licenseLabel": "Licence : {license}",
+    "statsTitle": "Statistiques",
+    "statsExperience": "Années d'exp.",
+    "statsAppointments": "Total RDV",
+    "statsReviews": "Avis",
+    "statsPublications": "Publications",
+    "paymentPolicies": {
+      "PAY_BEFORE_BOOKING": "Paiement préalable",
+      "DEPOSIT_AND_PAY_LATER": "Acompte requis",
+      "PAY_ON_SERVICE": "Paiement sur place"
+    },
+    "reviewsPage": {
+      "backToDoctor": "Retour au profil du médecin",
+      "title": "Avis sur {name}",
+      "reviewsCount": "{count} avis",
+      "empty": "Aucun avis pour le moment",
+      "previous": "Précédent",
+      "next": "Suivant"
+    }
+  },
+  "facilityDetail": {
+    "verifiedBadge": "Vérifié ✓",
+    "reviewsCount": "{count} avis",
+    "doctorsCount": "{count} médecins",
+    "website": "Site web",
+    "aboutTitle": "À propos de l'établissement",
+    "workingHoursTitle": "Horaires de travail",
+    "departmentsOnCallTitle": "Services et gardes",
+    "onCallNow": "● De garde maintenant",
+    "doctorPrefix": "Dr",
+    "viewProfile": "Profil",
+    "floorLabel": "Étage {floor}",
+    "medicalStaffTitle": "Équipe médicale ({count} médecins)",
+    "yearsExp": "{count} ans d'expérience",
+    "patientReviewsTitle": "Avis des patients",
+    "patientInitial": "P",
+    "anonymousPatient": "Patient",
+    "bookAppointmentTitle": "Prendre rendez-vous",
+    "facilityInfoTitle": "Informations sur l'établissement",
+    "licenseLabel": "N° de licence : {license}",
+    "statsTitle": "Statistiques",
+    "statsDoctors": "Médecins",
+    "statsReviews": "Avis",
+    "shifts": {
+      "MORNING": "Matin",
+      "EVENING": "Soir",
+      "NIGHT": "Nuit",
+      "FULL_DAY": "24 heures"
+    }
+  },
+  "publicationsPage": {
+    "title": "Publications médicales",
+    "subtitle": "Articles et recherches de médecins vérifiés",
+    "searchPlaceholder": "Rechercher des publications...",
+    "allTypes": "Tout",
+    "empty": "Aucune publication pour le moment",
+    "readMore": "Lire la suite",
+    "backToList": "Publications",
+    "viewsCount": "{count} vues",
+    "aboutAuthor": "À propos du médecin",
+    "reviewsCount": "{count} avis",
+    "bookAppointment": "Prendre rendez-vous",
+    "types": {
+      "ARTICLE": "Article",
+      "RESEARCH": "Recherche",
+      "CASE_STUDY": "Étude de cas",
+      "ANNOUNCEMENT": "Annonce",
+      "TIP": "Conseil médical"
     }
   }
 }

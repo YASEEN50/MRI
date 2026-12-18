@@ -84,7 +84,10 @@
     "reviews": "reseñas",
     "consultation_fee": "Tarifa de consulta",
     "available_today": "Disponible hoy",
-    "no_results": "No se encontraron resultados"
+    "no_results": "No se encontraron resultados",
+    "verifiedBadge": "Verificado",
+    "foundCount": "{count} médicos encontrados",
+    "searchNameOrSpecialty": "Buscar por nombre o especialidad..."
   },
   "facilities": {
     "title": "Centros médicos",
@@ -97,7 +100,10 @@
       "HOSPITAL": "Hospital",
       "CLINIC": "Clínica",
       "PHARMACY": "Farmacia"
-    }
+    },
+    "foundCount": "{count} centros médicos",
+    "cityPlaceholder": "Ciudad...",
+    "allTypes": "Todos los tipos"
   },
   "appointment": {
     "title": "Reservar cita",
@@ -134,6 +140,45 @@
       "not_online": "This is not an online appointment",
       "disabled": "Online consultations are currently disabled",
       "unavailable": "Video room unavailable"
+    },
+    "form": {
+      "slotsUnavailable": "No hay horarios disponibles",
+      "slotsLoadError": "No se pudieron cargar los horarios disponibles",
+      "selfBookingError": "No puedes reservar una cita contigo mismo — elige otro médico",
+      "selectSlotError": "Por favor, selecciona un horario disponible",
+      "consentRequired": "Por favor, acepta los términos de pago con Pi",
+      "genericError": "Ocurrió un error",
+      "bookingError": "Ocurrió un error al reservar",
+      "connectionError": "Ocurrió un error de conexión",
+      "paymentCreatedRedirect": "{error} — Cita creada. Puedes completar el pago desde tu página de citas.",
+      "bookedAndPaid": "¡Reserva y pago realizados con éxito!",
+      "requestSent": "¡Solicitud de cita enviada!",
+      "notificationRedirect": "Recibirás una notificación cuando el médico confirme — redirigiendo...",
+      "payingWithPi": "Pagando con Pi...",
+      "booking": "Reservando...",
+      "bookAndPay": "📅 Reservar y pagar {amount} π",
+      "requestBooking": "📅 Solicitar cita",
+      "piPaymentNotice": "🟣 Se requiere pago con Pi ahora vía Pi Browser — {amount} π",
+      "availableTime": "Horario disponible",
+      "loadingSlots": "Cargando horarios...",
+      "noSlotsToday": "No hay horarios disponibles este día",
+      "reasonPlaceholder": "ej. Revisión, consulta...",
+      "notesOptional": "Notas (opcional)",
+      "consentServiceLabel": "Reserva de cita médica",
+      "selfProfileBanner": "Este es tu propio perfil — no puedes reservar contigo mismo, pero puedes hacerlo con cualquier otro médico.",
+      "mustLoginBefore": "Debes",
+      "loginLink": "iniciar sesión",
+      "mustLoginAfter": "para reservar"
+    },
+    "deposit": {
+      "paymentPolicyTitle": "💳 Política de pago",
+      "payAfterAppointment": "Pago tras la cita",
+      "payFullUpfront": "Pago completo por adelantado",
+      "paymentDetailsTitle": "💳 Detalles del pago",
+      "fullFee": "Tarifa completa",
+      "depositNow": "Depósito ahora ({percent}%)",
+      "paid": "✅ Pagado",
+      "remainingAfterService": "Restante tras el servicio"
     }
   },
   "review": {
@@ -1617,6 +1662,96 @@
     "save": {
       "saving": "Guardando...",
       "submit": "Guardar cambios"
+    }
+  },
+  "doctorDetail": {
+    "verifiedBadge": "Médico verificado ✓",
+    "doctorPrefix": "Dr.",
+    "reviewsCount": "{count} reseñas",
+    "yearsExp": "{count} años de experiencia",
+    "appointmentsCount": "{count} citas",
+    "consultationFee": "Tarifa de consulta",
+    "aboutTitle": "Sobre el médico",
+    "workingHoursTitle": "Horario de atención",
+    "slotDuration": "{minutes} min/turno",
+    "credentialsTitle": "Formación y títulos",
+    "credentialVerified": "✓ Verificado",
+    "publicationsTitle": "Publicaciones médicas",
+    "viewAll": "Ver todo",
+    "patientReviewsTitle": "Reseñas de pacientes",
+    "allReviewsLink": "Todas las reseñas ({count})",
+    "patientInitial": "P",
+    "anonymousPatient": "Paciente",
+    "bookAppointmentTitle": "Reservar cita",
+    "contactTitle": "Información de contacto",
+    "licenseLabel": "Licencia: {license}",
+    "statsTitle": "Estadísticas",
+    "statsExperience": "Años de exp.",
+    "statsAppointments": "Total citas",
+    "statsReviews": "Reseñas",
+    "statsPublications": "Publicaciones",
+    "paymentPolicies": {
+      "PAY_BEFORE_BOOKING": "Pago anticipado",
+      "DEPOSIT_AND_PAY_LATER": "Depósito previo",
+      "PAY_ON_SERVICE": "Pago en el servicio"
+    },
+    "reviewsPage": {
+      "backToDoctor": "Volver al perfil del médico",
+      "title": "Reseñas de {name}",
+      "reviewsCount": "{count} reseñas",
+      "empty": "Aún no hay reseñas",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    }
+  },
+  "facilityDetail": {
+    "verifiedBadge": "Verificado ✓",
+    "reviewsCount": "{count} reseñas",
+    "doctorsCount": "{count} médicos",
+    "website": "Sitio web",
+    "aboutTitle": "Sobre el centro",
+    "workingHoursTitle": "Horario de atención",
+    "departmentsOnCallTitle": "Departamentos y guardias",
+    "onCallNow": "● De guardia ahora",
+    "doctorPrefix": "Dr.",
+    "viewProfile": "Perfil",
+    "floorLabel": "Planta {floor}",
+    "medicalStaffTitle": "Equipo médico ({count} médicos)",
+    "yearsExp": "{count} años de experiencia",
+    "patientReviewsTitle": "Reseñas de pacientes",
+    "patientInitial": "P",
+    "anonymousPatient": "Paciente",
+    "bookAppointmentTitle": "Reservar cita",
+    "facilityInfoTitle": "Información del centro",
+    "licenseLabel": "N.º de licencia: {license}",
+    "statsTitle": "Estadísticas",
+    "statsDoctors": "Médicos",
+    "statsReviews": "Reseñas",
+    "shifts": {
+      "MORNING": "Mañana",
+      "EVENING": "Tarde",
+      "NIGHT": "Noche",
+      "FULL_DAY": "24 horas"
+    }
+  },
+  "publicationsPage": {
+    "title": "Publicaciones médicas",
+    "subtitle": "Artículos e investigaciones de médicos verificados",
+    "searchPlaceholder": "Buscar publicaciones...",
+    "allTypes": "Todo",
+    "empty": "Aún no hay publicaciones",
+    "readMore": "Leer más",
+    "backToList": "Publicaciones",
+    "viewsCount": "{count} vistas",
+    "aboutAuthor": "Sobre el médico",
+    "reviewsCount": "{count} reseñas",
+    "bookAppointment": "Reservar cita",
+    "types": {
+      "ARTICLE": "Artículo",
+      "RESEARCH": "Investigación",
+      "CASE_STUDY": "Estudio de caso",
+      "ANNOUNCEMENT": "Anuncio",
+      "TIP": "Consejo médico"
     }
   }
 }

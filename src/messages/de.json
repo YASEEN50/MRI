@@ -84,7 +84,10 @@
     "reviews": "Bewertungen",
     "consultation_fee": "Beratungsgebühr",
     "available_today": "Heute verfügbar",
-    "no_results": "Keine Ergebnisse gefunden"
+    "no_results": "Keine Ergebnisse gefunden",
+    "verifiedBadge": "Verifiziert",
+    "foundCount": "{count} Ärzte gefunden",
+    "searchNameOrSpecialty": "Nach Name oder Fachgebiet suchen..."
   },
   "facilities": {
     "title": "Medizinische Einrichtungen",
@@ -97,7 +100,10 @@
       "HOSPITAL": "Krankenhaus",
       "CLINIC": "Klinik",
       "PHARMACY": "Apotheke"
-    }
+    },
+    "foundCount": "{count} Einrichtungen",
+    "cityPlaceholder": "Stadt...",
+    "allTypes": "Alle Typen"
   },
   "appointment": {
     "title": "Termin buchen",
@@ -134,6 +140,45 @@
       "not_online": "This is not an online appointment",
       "disabled": "Online consultations are currently disabled",
       "unavailable": "Video room unavailable"
+    },
+    "form": {
+      "slotsUnavailable": "Keine freien Termine",
+      "slotsLoadError": "Verfügbare Zeiten konnten nicht geladen werden",
+      "selfBookingError": "Sie können keinen Termin bei sich selbst buchen — wählen Sie einen anderen Arzt",
+      "selectSlotError": "Bitte wählen Sie einen freien Zeitslot",
+      "consentRequired": "Bitte stimmen Sie den Pi-Zahlungsbedingungen zu",
+      "genericError": "Ein Fehler ist aufgetreten",
+      "bookingError": "Fehler bei der Buchung",
+      "connectionError": "Verbindungsfehler aufgetreten",
+      "paymentCreatedRedirect": "{error} — Termin wurde erstellt. Sie können die Zahlung auf Ihrer Terminseite abschließen.",
+      "bookedAndPaid": "Erfolgreich gebucht und bezahlt!",
+      "requestSent": "Buchungsanfrage gesendet!",
+      "notificationRedirect": "Sie erhalten eine Benachrichtigung, sobald der Arzt bestätigt — Weiterleitung...",
+      "payingWithPi": "Zahlung über Pi...",
+      "booking": "Wird gebucht...",
+      "bookAndPay": "📅 Buchen & {amount} π zahlen",
+      "requestBooking": "📅 Termin anfragen",
+      "piPaymentNotice": "🟣 Pi-Zahlung jetzt über Pi Browser erforderlich — {amount} π",
+      "availableTime": "Verfügbare Zeit",
+      "loadingSlots": "Zeiten werden geladen...",
+      "noSlotsToday": "An diesem Tag sind keine Zeiten verfügbar",
+      "reasonPlaceholder": "z. B. Vorsorge, Beratung...",
+      "notesOptional": "Notizen (optional)",
+      "consentServiceLabel": "Medizinische Terminbuchung",
+      "selfProfileBanner": "Dies ist Ihr eigenes Profil — Sie können keinen Termin bei sich selbst buchen, aber bei jedem anderen Arzt.",
+      "mustLoginBefore": "Bitte",
+      "loginLink": "anmelden",
+      "mustLoginAfter": "zum Buchen"
+    },
+    "deposit": {
+      "paymentPolicyTitle": "💳 Zahlungsrichtlinie",
+      "payAfterAppointment": "Zahlung nach dem Termin",
+      "payFullUpfront": "Vollständige Vorauszahlung",
+      "paymentDetailsTitle": "💳 Zahlungsdetails",
+      "fullFee": "Gesamtgebühr",
+      "depositNow": "Anzahlung jetzt ({percent}%)",
+      "paid": "✅ Bezahlt",
+      "remainingAfterService": "Restbetrag nach der Behandlung"
     }
   },
   "review": {
@@ -1617,6 +1662,96 @@
     "save": {
       "saving": "Wird gespeichert...",
       "submit": "Änderungen speichern"
+    }
+  },
+  "doctorDetail": {
+    "verifiedBadge": "Verifizierter Arzt ✓",
+    "doctorPrefix": "Dr.",
+    "reviewsCount": "{count} Bewertungen",
+    "yearsExp": "{count} Jahre Erfahrung",
+    "appointmentsCount": "{count} Termine",
+    "consultationFee": "Beratungsgebühr",
+    "aboutTitle": "Über den Arzt",
+    "workingHoursTitle": "Sprechzeiten",
+    "slotDuration": "{minutes} Min./Termin",
+    "credentialsTitle": "Qualifikationen & Abschlüsse",
+    "credentialVerified": "✓ Verifiziert",
+    "publicationsTitle": "Medizinische Publikationen",
+    "viewAll": "Alle ansehen",
+    "patientReviewsTitle": "Patientenbewertungen",
+    "allReviewsLink": "Alle Bewertungen ({count})",
+    "patientInitial": "P",
+    "anonymousPatient": "Patient",
+    "bookAppointmentTitle": "Termin buchen",
+    "contactTitle": "Kontaktinformationen",
+    "licenseLabel": "Lizenz: {license}",
+    "statsTitle": "Statistiken",
+    "statsExperience": "Jahre Erf.",
+    "statsAppointments": "Termine gesamt",
+    "statsReviews": "Bewertungen",
+    "statsPublications": "Publikationen",
+    "paymentPolicies": {
+      "PAY_BEFORE_BOOKING": "Vorauszahlung",
+      "DEPOSIT_AND_PAY_LATER": "Anzahlung erforderlich",
+      "PAY_ON_SERVICE": "Zahlung beim Termin"
+    },
+    "reviewsPage": {
+      "backToDoctor": "Zurück zum Arztprofil",
+      "title": "Bewertungen für {name}",
+      "reviewsCount": "{count} Bewertungen",
+      "empty": "Noch keine Bewertungen",
+      "previous": "Zurück",
+      "next": "Weiter"
+    }
+  },
+  "facilityDetail": {
+    "verifiedBadge": "Verifiziert ✓",
+    "reviewsCount": "{count} Bewertungen",
+    "doctorsCount": "{count} Ärzte",
+    "website": "Website",
+    "aboutTitle": "Über die Einrichtung",
+    "workingHoursTitle": "Öffnungszeiten",
+    "departmentsOnCallTitle": "Abteilungen & Bereitschaft",
+    "onCallNow": "● Jetzt im Dienst",
+    "doctorPrefix": "Dr.",
+    "viewProfile": "Profil",
+    "floorLabel": "Etage {floor}",
+    "medicalStaffTitle": "Ärzteteam ({count} Ärzte)",
+    "yearsExp": "{count} Jahre Erfahrung",
+    "patientReviewsTitle": "Patientenbewertungen",
+    "patientInitial": "P",
+    "anonymousPatient": "Patient",
+    "bookAppointmentTitle": "Termin buchen",
+    "facilityInfoTitle": "Einrichtungsinformationen",
+    "licenseLabel": "Lizenznummer: {license}",
+    "statsTitle": "Statistiken",
+    "statsDoctors": "Ärzte",
+    "statsReviews": "Bewertungen",
+    "shifts": {
+      "MORNING": "Frühschicht",
+      "EVENING": "Spätschicht",
+      "NIGHT": "Nachtschicht",
+      "FULL_DAY": "24 Stunden"
+    }
+  },
+  "publicationsPage": {
+    "title": "Medizinische Publikationen",
+    "subtitle": "Artikel und Forschung von verifizierten Ärzten",
+    "searchPlaceholder": "Publikationen durchsuchen...",
+    "allTypes": "Alle",
+    "empty": "Noch keine Publikationen",
+    "readMore": "Weiterlesen",
+    "backToList": "Publikationen",
+    "viewsCount": "{count} Aufrufe",
+    "aboutAuthor": "Über den Arzt",
+    "reviewsCount": "{count} Bewertungen",
+    "bookAppointment": "Termin buchen",
+    "types": {
+      "ARTICLE": "Artikel",
+      "RESEARCH": "Forschung",
+      "CASE_STUDY": "Fallstudie",
+      "ANNOUNCEMENT": "Ankündigung",
+      "TIP": "Medizinischer Tipp"
     }
   }
 }

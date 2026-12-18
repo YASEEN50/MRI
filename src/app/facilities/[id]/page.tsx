@@ -7,17 +7,16 @@ import AppointmentForm from '@/components/appointments/AppointmentForm'
 import Link from 'next/link'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
-import { ON_CALL_SHIFT_LABELS } from '@/lib/facility/department-catalog'
 
-const FACILITY_TYPE_LABELS: Record<string, { label: string; icon: string; color: string }> = {
-  HOSPITAL:           { label: 'مستشفى',              icon: '🏥', color: '#3b82f6' },
-  CLINIC:             { label: 'عيادة',               icon: '🏪', color: '#10b981' },
-  MEDICAL_CENTER:     { label: 'مركز طبي',            icon: '⚕️', color: '#6366f1' },
-  LABORATORY:         { label: 'مختبر',               icon: '🧪', color: '#f59e0b' },
-  PHARMACY:           { label: 'صيدلية',              icon: '💊', color: '#ec4899' },
-  SCIENTIFIC_INSTITUTE:{ label: 'معهد علمي',          icon: '🔬', color: '#8b5cf6' },
-  UNIVERSITY:         { label: 'جامعة',               icon: '🎓', color: '#14b8a6' },
-  MEDICAL_COLLEGE:    { label: 'كلية طب',             icon: '📚', color: '#f97316' },
+const FACILITY_TYPE_STYLE: Record<string, { icon: string; color: string }> = {
+  HOSPITAL:             { icon: '🏥', color: '#3b82f6' },
+  CLINIC:               { icon: '🏪', color: '#10b981' },
+  MEDICAL_CENTER:       { icon: '⚕️', color: '#6366f1' },
+  LABORATORY:           { icon: '🧪', color: '#f59e0b' },
+  PHARMACY:             { icon: '💊', color: '#ec4899' },
+  SCIENTIFIC_INSTITUTE: { icon: '🔬', color: '#8b5cf6' },
+  UNIVERSITY:           { icon: '🎓', color: '#14b8a6' },
+  MEDICAL_COLLEGE:      { icon: '📚', color: '#f97316' },
 }
 
 const STAR = (filled: boolean) => (
@@ -31,8 +30,11 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
   const rawLocale = await getLocale()
   const meta = getLocaleMeta(rawLocale)
   const locale = meta.code
+  const t = await getTranslations('facilityDetail')
   const tFac = await getTranslations('facilities')
   const tDays = await getTranslations('dashboard.days')
+  const arrow = meta.dir === 'rtl' ? '←' : '→'
+  const listSep = locale === 'ar' ? '، ' : ', '
 
   const facility = await prisma.facilityProfile.findFirst({
     where: { id, deletedAt: null, approvalStatus: 'APPROVED' },
@@ -83,19 +85,15 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
     }),
   ])
 
-  const typeInfo  = FACILITY_TYPE_LABELS[facility.type] ?? { label: facility.type, icon: '🏥', color: '#10b981' }
+  const typeInfo  = FACILITY_TYPE_STYLE[facility.type] ?? { icon: '🏥', color: '#10b981' }
   const rating    = Number(facility.averageRating)
+
   const ratingDist = [5,4,3,2,1].map((s: any) => ({
     star: s,
     count: facility.reviews.filter((r: any) => r.rating === s).length,
     pct: facility.reviews.length > 0
       ? Math.round((facility.reviews.filter((r: any) => r.rating === s).length / facility.reviews.length) * 100) : 0,
   }))
-
-  const DAY_LABELS: Record<string,string> = {
-    SUNDAY:'الأحد', MONDAY:'الاثنين', TUESDAY:'الثلاثاء',
-    WEDNESDAY:'الأربعاء', THURSDAY:'الخميس', FRIDAY:'الجمعة', SATURDAY:'السبت',
-  }
 
   return (
     <div className="min-h-screen" style={{background:'#080c14'}} dir={meta.dir}>
@@ -108,7 +106,6 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
           style={{backgroundImage:`radial-gradient(circle at 30% 50%, ${typeInfo.color}25 0%, transparent 60%)`}}>
         </div>
 
-        {/* Cover Image */}
         {facility.coverUrl && (
           <div className="absolute inset-0 opacity-10">
             <Image src={facility.coverUrl} alt="" fill unoptimized className="object-cover" sizes="100vw" />
@@ -117,7 +114,6 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 relative">
           <div className="flex flex-col sm:flex-row items-start gap-6">
-            {/* Logo */}
             <div className="relative flex-shrink-0">
               <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden flex items-center justify-center"
                 style={{background:`${typeInfo.color}20`,border:`2px solid ${typeInfo.color}40`}}>
@@ -126,13 +122,12 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   : <span className="text-5xl">{typeInfo.icon}</span>
                 }
               </div>
-              <div className="absolute -bottom-2 -left-2 w-8 h-8 rounded-full flex items-center justify-center text-sm"
+              <div className="absolute -bottom-2 -start-2 w-8 h-8 rounded-full flex items-center justify-center text-sm"
                 style={{background:`${typeInfo.color}dd`,border:'2px solid #080c14'}}>
                 ✓
               </div>
             </div>
 
-            {/* Info */}
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="text-xs px-3 py-1 rounded-full font-medium"
@@ -141,7 +136,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                 </span>
                 <span className="text-xs px-2.5 py-1 rounded-full"
                   style={{background:'rgba(16,185,129,0.15)',color:'#34d399',border:'1px solid rgba(16,185,129,0.3)'}}>
-                  معتمدة ✓
+                  {t('verifiedBadge')}
                 </span>
               </div>
 
@@ -151,17 +146,16 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                 <div className="flex items-center gap-1.5">
                   <div className="flex">{[1,2,3,4,5].map((s: any) => <span key={s}>{STAR(s <= Math.round(rating))}</span>)}</div>
                   <span className="text-white font-bold">{rating.toFixed(1)}</span>
-                  <span className="text-slate-500 text-sm">({facility.totalReviews} تقييم)</span>
+                  <span className="text-slate-500 text-sm">({t('reviewsCount', { count: facility.totalReviews })})</span>
                 </div>
                 <span className="text-slate-600">·</span>
                 <span className="text-slate-300 text-sm">
-                  {facility.doctors.length} طبيب
+                  {t('doctorsCount', { count: facility.doctors.length })}
                 </span>
                 <span className="text-slate-600">·</span>
                 <span className="text-slate-400 text-sm">📍 {facility.city}</span>
               </div>
 
-              {/* Contact Row */}
               <div className="flex flex-wrap gap-3">
                 {facility.phone && (
                   <a href={`tel:${facility.phone}`}
@@ -174,14 +168,14 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   <a href={`mailto:${facility.email}`}
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-all"
                     style={{background:'rgba(255,255,255,0.06)',color:'#94a3b8',border:'1px solid rgba(255,255,255,0.1)'}}>
-                    ✉️ {facility.email}
+                    ✉️ <span dir="ltr">{facility.email}</span>
                   </a>
                 )}
                 {facility.website && (
                   <a href={facility.website} target="_blank" rel="noreferrer"
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-all"
                     style={{background:'rgba(255,255,255,0.06)',color:'#94a3b8',border:'1px solid rgba(255,255,255,0.1)'}}>
-                    🌐 الموقع الإلكتروني
+                    🌐 {t('website')}
                   </a>
                 )}
               </div>
@@ -193,33 +187,31 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-          {/* ═══ العمود الرئيسي ═══ */}
+          {/* Main Column */}
           <div className="lg:col-span-2 space-y-5">
 
-            {/* نبذة */}
             {facility.description && (
               <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
                 <h2 className="text-white font-bold mb-3 flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:typeInfo.color}}></span>
-                  عن المنشأة
+                  {t('aboutTitle')}
                 </h2>
                 <p className="text-slate-300 leading-relaxed text-sm">{facility.description}</p>
               </div>
             )}
 
-            {/* أوقات العمل */}
             {facility.availability.length > 0 && (
               <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
                 <h2 className="text-white font-bold mb-4 flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:'#3b82f6'}}></span>
-                  أوقات العمل
+                  {t('workingHoursTitle')}
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {facility.availability.map((a: any) => (
                     <div key={a.id} className="rounded-xl p-3 text-center"
                       style={{background:'rgba(59,130,246,0.08)',border:'1px solid rgba(59,130,246,0.15)'}}>
                       <p className="text-white text-sm font-medium mb-1">{tDays(a.dayOfWeek)}</p>
-                      <p className="text-xs" style={{color:'#60a5fa'}}>{a.startTime} - {a.endTime}</p>
+                      <p className="text-xs" style={{color:'#60a5fa'}} dir="ltr">{a.startTime} - {a.endTime}</p>
                     </div>
                   ))}
                 </div>
@@ -230,12 +222,12 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
               <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
                 <h2 className="text-white font-bold mb-4 flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:'#f43f5e'}}></span>
-                  الأقسام والمناوبون
+                  {t('departmentsOnCallTitle')}
                 </h2>
 
                 {onCallNow.length > 0 && (
                   <div className="mb-4 space-y-2">
-                    <p className="text-rose-400 text-xs font-medium">● مناوب الآن</p>
+                    <p className="text-rose-400 text-xs font-medium">{t('onCallNow')}</p>
                     {onCallNow.map((s) => (
                       <div key={s.id} className="rounded-xl p-3 flex items-center justify-between gap-3"
                         style={{background:'rgba(244,63,94,0.08)',border:'1px solid rgba(244,63,94,0.2)'}}>
@@ -244,16 +236,18 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                             {s.department.icon} {s.department.name}
                           </p>
                           <p className="text-slate-300 text-sm">
-                            د. {s.doctor.firstName} {s.doctor.lastName} · {s.doctor.specialization}
+                            {t('doctorPrefix')} {s.doctor.firstName} {s.doctor.lastName} · {s.doctor.specialization}
                           </p>
                           <p className="text-slate-500 text-xs">
-                            {(locale === 'ar' ? ON_CALL_SHIFT_LABELS[s.shiftType]?.ar : ON_CALL_SHIFT_LABELS[s.shiftType]?.en) ?? s.shiftType}
+                            {['MORNING', 'EVENING', 'NIGHT', 'FULL_DAY'].includes(s.shiftType)
+                              ? t(`shifts.${s.shiftType}`)
+                              : s.shiftType}
                           </p>
                         </div>
                         <Link href={`/doctors/${s.doctorId}`}
                           className="text-xs px-3 py-1.5 rounded-lg shrink-0"
                           style={{background:'rgba(255,255,255,0.08)',color:'#fda4af'}}>
-                          الملف
+                          {t('viewProfile')}
                         </Link>
                       </div>
                     ))}
@@ -267,7 +261,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                         style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)'}}>
                         <span className="text-xl">{d.icon ?? '🏥'}</span>
                         <p className="text-white text-sm font-medium mt-1">{d.name}</p>
-                        {d.floor && <p className="text-slate-500 text-xs">طابق {d.floor}</p>}
+                        {d.floor && <p className="text-slate-500 text-xs">{t('floorLabel', { floor: d.floor })}</p>}
                       </div>
                     ))}
                   </div>
@@ -275,12 +269,11 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
               </div>
             )}
 
-            {/* الأطباء */}
             {facility.doctors.length > 0 && (
               <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
                 <h2 className="text-white font-bold mb-4 flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:'#10b981'}}></span>
-                  الكادر الطبي ({facility.doctors.length} طبيب)
+                  {t('medicalStaffTitle', { count: facility.doctors.length })}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {facility.doctors.map((df: any) => (
@@ -296,31 +289,29 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-white text-sm font-medium truncate group-hover:text-emerald-400 transition-colors">
-                          د. {df.doctor.firstName} {df.doctor.lastName}
+                          {t('doctorPrefix')} {df.doctor.firstName} {df.doctor.lastName}
                         </p>
                         <p className="text-slate-400 text-xs truncate">{df.doctor.specialization}</p>
                         <div className="flex items-center gap-2 mt-0.5">
                           <span className="text-amber-400 text-xs">⭐ {Number(df.doctor.averageRating).toFixed(1)}</span>
                           <span className="text-slate-600 text-xs">·</span>
-                          <span className="text-slate-500 text-xs">{df.doctor.yearsOfExperience} سنة خبرة</span>
+                          <span className="text-slate-500 text-xs">{t('yearsExp', { count: df.doctor.yearsOfExperience })}</span>
                         </div>
                       </div>
-                      <span className="text-slate-600 group-hover:text-slate-400 transition-colors text-sm">←</span>
+                      <span className="text-slate-600 group-hover:text-slate-400 transition-colors text-sm">{arrow}</span>
                     </Link>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* التقييمات */}
             {facility.reviews.length > 0 && (
               <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
                 <h2 className="text-white font-bold mb-5 flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:'#f59e0b'}}></span>
-                  تقييمات المرضى
+                  {t('patientReviewsTitle')}
                 </h2>
 
-                {/* ملخص */}
                 <div className="flex flex-col sm:flex-row gap-6 mb-6 p-5 rounded-2xl"
                   style={{background:'rgba(245,158,11,0.05)',border:'1px solid rgba(245,158,11,0.1)'}}>
                   <div className="text-center">
@@ -328,7 +319,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                     <div className="flex justify-center mb-1">
                       {[1,2,3,4,5].map((s: any) => <span key={s}>{STAR(s <= Math.round(rating))}</span>)}
                     </div>
-                    <p className="text-slate-400 text-xs">{facility.totalReviews} تقييم</p>
+                    <p className="text-slate-400 text-xs">{t('reviewsCount', { count: facility.totalReviews })}</p>
                   </div>
                   <div className="flex-1 space-y-1.5">
                     {ratingDist.map((d: any) => (
@@ -350,14 +341,14 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                       <div className="flex items-start gap-3">
                         <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
                           style={{background:`${typeInfo.color}20`,color:typeInfo.color}}>
-                          {r.client.clientProfile?.firstName?.[0] ?? 'م'}
+                          {r.client.clientProfile?.firstName?.[0] ?? t('patientInitial')}
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
                             <p className="text-white text-sm font-medium">
                               {r.client.clientProfile
                                 ? `${r.client.clientProfile.firstName} ${r.client.clientProfile.lastName}`
-                                : 'مريض'}
+                                : t('anonymousPatient')}
                             </p>
                             <div className="flex">
                               {[1,2,3,4,5].map((s: any) => <span key={s}>{STAR(s <= r.rating)}</span>)}
@@ -376,14 +367,13 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
             )}
           </div>
 
-          {/* ═══ العمود الجانبي ═══ */}
+          {/* Sidebar */}
           <div className="lg:col-span-1 space-y-4">
 
-            {/* بطاقة الحجز */}
             <div className="rounded-2xl overflow-hidden"
               style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.08)'}}>
               <div className="p-5 border-b" style={{borderColor:'rgba(255,255,255,0.07)',background:`${typeInfo.color}10`}}>
-                <h3 className="text-white font-bold text-lg">حجز موعد</h3>
+                <h3 className="text-white font-bold text-lg">{t('bookAppointmentTitle')}</h3>
                 <p className="text-slate-400 text-sm mt-0.5">{facility.name}</p>
               </div>
               <div className="p-5">
@@ -391,13 +381,12 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
               </div>
             </div>
 
-            {/* بطاقة المعلومات */}
             <div className="rounded-2xl p-5" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
-              <h3 className="text-white font-semibold mb-3 text-sm">معلومات المنشأة</h3>
+              <h3 className="text-white font-semibold mb-3 text-sm">{t('facilityInfoTitle')}</h3>
               <div className="space-y-3">
                 <div className="flex items-start gap-2.5">
                   <span className="text-base flex-shrink-0 mt-0.5">📍</span>
-                  <p className="text-slate-300 text-sm">{facility.address}، {facility.city}</p>
+                  <p className="text-slate-300 text-sm">{[facility.address, facility.city].filter(Boolean).join(listSep)}</p>
                 </div>
                 {facility.phone && (
                   <div className="flex items-center gap-2.5">
@@ -410,32 +399,31 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">✉️</span>
                     <a href={`mailto:${facility.email}`} className="text-sm hover:text-white transition-colors"
-                      style={{color:'#60a5fa'}}>{facility.email}</a>
+                      style={{color:'#60a5fa'}} dir="ltr">{facility.email}</a>
                   </div>
                 )}
                 {facility.website && (
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">🌐</span>
                     <a href={facility.website} target="_blank" rel="noreferrer"
-                      className="text-sm hover:text-white transition-colors" style={{color:'#60a5fa'}}>
+                      className="text-sm hover:text-white transition-colors" style={{color:'#60a5fa'}} dir="ltr">
                       {facility.website.replace(/^https?:\/\//, '')}
                     </a>
                   </div>
                 )}
                 <div className="flex items-center gap-2.5">
                   <span className="text-base">🪪</span>
-                  <span className="text-slate-400 text-xs">رقم الترخيص: {facility.licenseNumber}</span>
+                  <span className="text-slate-400 text-xs">{t('licenseLabel', { license: facility.licenseNumber })}</span>
                 </div>
               </div>
             </div>
 
-            {/* إحصائيات */}
             <div className="rounded-2xl p-5" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
-              <h3 className="text-white font-semibold mb-3 text-sm">إحصائيات</h3>
+              <h3 className="text-white font-semibold mb-3 text-sm">{t('statsTitle')}</h3>
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { label: 'عدد الأطباء',  value: facility.doctors.length,   icon: '👨‍⚕️' },
-                  { label: 'التقييمات',    value: facility.totalReviews,      icon: '⭐' },
+                  { label: t('statsDoctors'),  value: facility.doctors.length,   icon: '👨‍⚕️' },
+                  { label: t('statsReviews'),  value: facility.totalReviews,     icon: '⭐' },
                 ].map((s: any) => (
                   <div key={s.label} className="rounded-xl p-3 text-center"
                     style={{background:'rgba(255,255,255,0.04)'}}>

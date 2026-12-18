@@ -44,6 +44,7 @@ export default function AppointmentForm({
   const { data: session } = useSession()
   const router = useRouter()
   const t = useTranslations('appointment')
+  const tf = useTranslations('appointment.form')
   const tv = useTranslations('appointment.video')
 
   const [type, setType] = useState<'IN_PERSON' | 'ONLINE'>('IN_PERSON')
@@ -98,18 +99,18 @@ export default function AppointmentForm({
       const data = await res.json()
       if (data.data?.error) {
         setSlots([])
-        setError(data.data.message ?? 'لا توجد أوقات متاحة')
+        setError(data.data.message ?? tf('slotsUnavailable'))
         return
       }
       setError('')
       setSlots(data.data ?? [])
     } catch {
       setSlots([])
-      setError('تعذّر تحميل الأوقات المتاحة')
+      setError(tf('slotsLoadError'))
     } finally {
       setSlotsLoading(false)
     }
-  }, [slotsUrl])
+  }, [slotsUrl, tf])
 
   useEffect(() => {
     if (date) void fetchSlots(date)
@@ -125,15 +126,15 @@ export default function AppointmentForm({
       return
     }
     if (isSelfTarget) {
-      setError('لا يمكنك حجز موعد مع نفسك — اختر طبيباً آخر')
+      setError(tf('selfBookingError'))
       return
     }
     if (!selectedSlot) {
-      setError('يرجى اختيار وقت متاح')
+      setError(tf('selectSlotError'))
       return
     }
     if (requiresUpfrontPayment && !paymentConsent) {
-      setError('يرجى الموافقة على شروط الدفع عبر Pi')
+      setError(tf('consentRequired'))
       return
     }
 
@@ -159,12 +160,12 @@ export default function AppointmentForm({
       const data = await res.json()
 
       if (data.data?.error) {
-        setError(data.data.message ?? 'حدث خطأ')
+        setError(data.data.message ?? tf('genericError'))
         return
       }
 
       if (!res.ok) {
-        setError(data.error?.message ?? 'حدث خطأ في الحجز')
+        setError(data.error?.message ?? tf('bookingError'))
         return
       }
 
@@ -183,7 +184,7 @@ export default function AppointmentForm({
           })
         } catch (payErr) {
           setError(
-            `${piPaymentErrorMessage(payErr)} — تم إنشاء الموعد. يمكنك إتمام الدفع من صفحة مواعيدك.`,
+            tf('paymentCreatedRedirect', { error: piPaymentErrorMessage(payErr) }),
           )
           setTimeout(() => router.push('/dashboard/client/appointments'), 2500)
           return
@@ -196,7 +197,7 @@ export default function AppointmentForm({
       onSuccess?.()
       setTimeout(() => router.push('/dashboard/client/appointments'), 1500)
     } catch {
-      setError('حدث خطأ في الاتصال')
+      setError(tf('connectionError'))
     } finally {
       setIsLoading(false)
     }
@@ -207,19 +208,19 @@ export default function AppointmentForm({
       <div className="text-center py-6">
         <div className="text-4xl mb-2">✅</div>
         <p className="text-emerald-400 font-medium">
-          {requiresUpfrontPayment ? 'تم الحجز والدفع بنجاح!' : 'تم إرسال طلب الحجز!'}
+          {requiresUpfrontPayment ? tf('bookedAndPaid') : tf('requestSent')}
         </p>
-        <p className="text-slate-400 text-sm mt-1">سيصلك إشعار عند تأكيد الطبيب — جاري التوجيه...</p>
+        <p className="text-slate-400 text-sm mt-1">{tf('notificationRedirect')}</p>
       </div>
     )
   }
 
   const submitLabel = (() => {
-    if (isLoading || paymentPending) return paymentPending ? 'جاري الدفع عبر Pi...' : 'جاري الحجز...'
+    if (isLoading || paymentPending) return paymentPending ? tf('payingWithPi') : tf('booking')
     if (requiresUpfrontPayment) {
-      return `📅 حجز ودفع ${paymentQuote.amount.toFixed(4)} π`
+      return tf('bookAndPay', { amount: paymentQuote.amount.toFixed(4) })
     }
-    return '📅 طلب حجز موعد'
+    return tf('requestBooking')
   })()
 
   return (
@@ -240,7 +241,7 @@ export default function AppointmentForm({
 
       {requiresUpfrontPayment && (
         <p className="text-purple-300/90 text-xs bg-purple-500/10 border border-purple-500/20 rounded-xl px-3 py-2">
-          🟣 الدفع بعملة Pi مطلوب الآن عبر Pi Browser — {paymentQuote.amount.toFixed(4)} π
+          {tf('piPaymentNotice', { amount: paymentQuote.amount.toFixed(4) })}
         </p>
       )}
 
@@ -273,7 +274,7 @@ export default function AppointmentForm({
       )}
 
       <div>
-        <label className="block text-sm font-medium text-slate-300 mb-1.5">التاريخ</label>
+        <label className="block text-sm font-medium text-slate-300 mb-1.5">{t('date')}</label>
         <input
           type="date"
           value={date}
@@ -285,11 +286,11 @@ export default function AppointmentForm({
 
       {date && (
         <div>
-          <label className="block text-sm font-medium text-slate-300 mb-1.5">الوقت المتاح</label>
+          <label className="block text-sm font-medium text-slate-300 mb-1.5">{tf('availableTime')}</label>
           {slotsLoading ? (
-            <p className="text-slate-500 text-sm py-2">جاري تحميل الأوقات...</p>
+            <p className="text-slate-500 text-sm py-2">{tf('loadingSlots')}</p>
           ) : slots.length === 0 ? (
-            <p className="text-slate-500 text-sm py-2">لا توجد أوقات متاحة في هذا اليوم</p>
+            <p className="text-slate-500 text-sm py-2">{tf('noSlotsToday')}</p>
           ) : (
             <div className="grid grid-cols-3 gap-2 max-h-40 overflow-y-auto">
               {slots.map(slot => (
@@ -312,18 +313,18 @@ export default function AppointmentForm({
       )}
 
       <div>
-        <label className="block text-sm font-medium text-slate-300 mb-1.5">سبب الزيارة</label>
+        <label className="block text-sm font-medium text-slate-300 mb-1.5">{t('reason')}</label>
         <input
           type="text"
           value={reason}
           onChange={e => setReason(e.target.value)}
-          placeholder="مثال: فحص دوري، استشارة..."
+          placeholder={tf('reasonPlaceholder')}
           className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-emerald-500/60 transition-all"
         />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-300 mb-1.5">ملاحظات (اختياري)</label>
+        <label className="block text-sm font-medium text-slate-300 mb-1.5">{tf('notesOptional')}</label>
         <textarea
           value={notes}
           onChange={e => setNotes(e.target.value)}
@@ -337,13 +338,13 @@ export default function AppointmentForm({
           checked={paymentConsent}
           onCheckedChange={setPaymentConsent}
           amount={paymentQuote.amount}
-          serviceLabel="حجز موعد طبي"
+          serviceLabel={tf('consentServiceLabel')}
         />
       )}
 
       {isSelfTarget && (
         <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs text-center">
-          هذا ملفك الشخصي — لا يمكنك حجز موعد مع نفسك، يمكنك حجز موعد لدى أي طبيب آخر.
+          {tf('selfProfileBanner')}
         </div>
       )}
       <button
@@ -363,11 +364,11 @@ export default function AppointmentForm({
 
       {!session && (
         <p className="text-center text-slate-500 text-xs">
-          يجب{' '}
+          {tf('mustLoginBefore')}{' '}
           <a href="/login" className="text-emerald-400 hover:underline">
-            تسجيل الدخول
-          </a>{' '}
-          للحجز
+            {tf('loginLink')}
+          </a>
+          {tf('mustLoginAfter') ? ` ${tf('mustLoginAfter')}` : ''}
         </p>
       )}
     </div>

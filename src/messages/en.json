@@ -84,7 +84,10 @@
     "reviews": "reviews",
     "consultation_fee": "Consultation Fee",
     "available_today": "Available Today",
-    "no_results": "No matching results found"
+    "no_results": "No matching results found",
+    "verifiedBadge": "Verified",
+    "foundCount": "{count} doctors found",
+    "searchNameOrSpecialty": "Search name or specialty..."
   },
   "facilities": {
     "title": "Medical Facilities",
@@ -97,7 +100,10 @@
       "HOSPITAL": "Hospital",
       "CLINIC": "Clinic",
       "PHARMACY": "Pharmacy"
-    }
+    },
+    "foundCount": "{count} facilities",
+    "cityPlaceholder": "City...",
+    "allTypes": "All Types"
   },
   "appointment": {
     "title": "Book Appointment",
@@ -134,6 +140,45 @@
       "not_online": "This is not an online appointment",
       "disabled": "Online consultations are currently disabled",
       "unavailable": "Video room unavailable"
+    },
+    "form": {
+      "slotsUnavailable": "No available times",
+      "slotsLoadError": "Failed to load available times",
+      "selfBookingError": "You cannot book an appointment with yourself — choose another doctor",
+      "selectSlotError": "Please select an available time slot",
+      "consentRequired": "Please accept the Pi payment terms",
+      "genericError": "An error occurred",
+      "bookingError": "An error occurred while booking",
+      "connectionError": "A connection error occurred",
+      "paymentCreatedRedirect": "{error} — Appointment created. You can complete payment from your appointments page.",
+      "bookedAndPaid": "Booked and paid successfully!",
+      "requestSent": "Booking request sent!",
+      "notificationRedirect": "You will be notified once the doctor confirms — redirecting...",
+      "payingWithPi": "Paying with Pi...",
+      "booking": "Booking...",
+      "bookAndPay": "📅 Book & Pay {amount} π",
+      "requestBooking": "📅 Request Appointment",
+      "piPaymentNotice": "🟣 Pi payment is required now via Pi Browser — {amount} π",
+      "availableTime": "Available Time",
+      "loadingSlots": "Loading available times...",
+      "noSlotsToday": "No available times on this day",
+      "reasonPlaceholder": "e.g. Checkup, consultation...",
+      "notesOptional": "Notes (optional)",
+      "consentServiceLabel": "Medical appointment booking",
+      "selfProfileBanner": "This is your own profile — you cannot book with yourself, but you can book with any other doctor.",
+      "mustLoginBefore": "Please",
+      "loginLink": "sign in",
+      "mustLoginAfter": "to book"
+    },
+    "deposit": {
+      "paymentPolicyTitle": "💳 Payment Policy",
+      "payAfterAppointment": "Pay after appointment",
+      "payFullUpfront": "Pay in full upfront",
+      "paymentDetailsTitle": "💳 Payment Details",
+      "fullFee": "Full fee",
+      "depositNow": "Deposit now ({percent}%)",
+      "paid": "✅ Paid",
+      "remainingAfterService": "Remaining after service"
     }
   },
   "review": {
@@ -1617,6 +1662,96 @@
     "save": {
       "saving": "Saving...",
       "submit": "Save Changes"
+    }
+  },
+  "doctorDetail": {
+    "verifiedBadge": "Verified Doctor ✓",
+    "doctorPrefix": "Dr.",
+    "reviewsCount": "{count} reviews",
+    "yearsExp": "{count} yrs experience",
+    "appointmentsCount": "{count} appointments",
+    "consultationFee": "Consultation Fee",
+    "aboutTitle": "About the Doctor",
+    "workingHoursTitle": "Working Hours",
+    "slotDuration": "{minutes} min/slot",
+    "credentialsTitle": "Education & Credentials",
+    "credentialVerified": "✓ Verified",
+    "publicationsTitle": "Medical Publications",
+    "viewAll": "View all",
+    "patientReviewsTitle": "Patient Reviews",
+    "allReviewsLink": "All reviews ({count})",
+    "patientInitial": "P",
+    "anonymousPatient": "Patient",
+    "bookAppointmentTitle": "Book Appointment",
+    "contactTitle": "Contact Information",
+    "licenseLabel": "License: {license}",
+    "statsTitle": "Statistics",
+    "statsExperience": "Years of Exp.",
+    "statsAppointments": "Total Appts.",
+    "statsReviews": "Reviews",
+    "statsPublications": "Publications",
+    "paymentPolicies": {
+      "PAY_BEFORE_BOOKING": "Prepayment required",
+      "DEPOSIT_AND_PAY_LATER": "Deposit required",
+      "PAY_ON_SERVICE": "Pay on service"
+    },
+    "reviewsPage": {
+      "backToDoctor": "Back to doctor profile",
+      "title": "Reviews for {name}",
+      "reviewsCount": "{count} reviews",
+      "empty": "No reviews yet",
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
+  "facilityDetail": {
+    "verifiedBadge": "Verified ✓",
+    "reviewsCount": "{count} reviews",
+    "doctorsCount": "{count} doctors",
+    "website": "Website",
+    "aboutTitle": "About the Facility",
+    "workingHoursTitle": "Working Hours",
+    "departmentsOnCallTitle": "Departments & On-Call",
+    "onCallNow": "● On call now",
+    "doctorPrefix": "Dr.",
+    "viewProfile": "Profile",
+    "floorLabel": "Floor {floor}",
+    "medicalStaffTitle": "Medical Staff ({count} doctors)",
+    "yearsExp": "{count} yrs experience",
+    "patientReviewsTitle": "Patient Reviews",
+    "patientInitial": "P",
+    "anonymousPatient": "Patient",
+    "bookAppointmentTitle": "Book Appointment",
+    "facilityInfoTitle": "Facility Information",
+    "licenseLabel": "License No.: {license}",
+    "statsTitle": "Statistics",
+    "statsDoctors": "Doctors",
+    "statsReviews": "Reviews",
+    "shifts": {
+      "MORNING": "Morning",
+      "EVENING": "Evening",
+      "NIGHT": "Night",
+      "FULL_DAY": "24 hours"
+    }
+  },
+  "publicationsPage": {
+    "title": "Medical Publications",
+    "subtitle": "Articles and research from verified doctors",
+    "searchPlaceholder": "Search publications...",
+    "allTypes": "All",
+    "empty": "No publications yet",
+    "readMore": "Read more",
+    "backToList": "Publications",
+    "viewsCount": "{count} views",
+    "aboutAuthor": "About the Doctor",
+    "reviewsCount": "{count} reviews",
+    "bookAppointment": "Book an appointment",
+    "types": {
+      "ARTICLE": "Article",
+      "RESEARCH": "Research",
+      "CASE_STUDY": "Case study",
+      "ANNOUNCEMENT": "Announcement",
+      "TIP": "Medical tip"
     }
   }
 }

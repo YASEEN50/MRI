@@ -1,6 +1,6 @@
 // src/app/doctors/[id]/page.tsx
 import { notFound } from 'next/navigation'
-import { getLocale } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { getLocaleMeta } from '@/i18n/locales'
 import Navbar from '@/components/common/Navbar'
 import AppointmentForm from '@/components/appointments/AppointmentForm'
@@ -14,6 +14,7 @@ import PremioBadge from '@/components/premio/PremioBadge'
 const LANGUAGE_LABELS: Record<string, string> = {
   ar: 'العربية', en: 'English', fr: 'Français',
   ur: 'اردو', hi: 'हिन्दी', tr: 'Türkçe',
+  de: 'Deutsch', es: 'Español', ru: 'Русский', zh: '中文',
 }
 
 const STAR = (filled: boolean) => (
@@ -26,6 +27,10 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
   const { id } = await params
   const rawLocale = await getLocale()
   const { code: locale, dir, dateLocale } = getLocaleMeta(rawLocale)
+  const t = await getTranslations('doctorDetail')
+  const tDays = await getTranslations('dashboard.days')
+  const arrow = dir === 'rtl' ? '←' : '→'
+  const listSep = locale === 'ar' ? '، ' : ', '
 
   await expireStalePremios()
 
@@ -50,12 +55,10 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
   if (!doctor) notFound()
 
   const premioTier = await getDoctorPremioTierByProfileId(id)
-
   const rating    = Number(doctor.averageRating)
   const fee       = doctor.consultationFee ? Number(doctor.consultationFee) : null
   const initials  = `${doctor.firstName[0]}${doctor.lastName?.[0] ?? ''}`
 
-  // توزيع التقييمات
   const ratingDist = [5,4,3,2,1].map((s: any) => ({
     star: s,
     count: doctor.reviews.filter((r: any) => r.rating === s).length,
@@ -64,10 +67,10 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
       : 0,
   }))
 
-  const DAY_LABELS: Record<string,string> = {
-    SUNDAY:'الأحد', MONDAY:'الاثنين', TUESDAY:'الثلاثاء',
-    WEDNESDAY:'الأربعاء', THURSDAY:'الخميس', FRIDAY:'الجمعة', SATURDAY:'السبت',
-  }
+  const paymentPolicyKey = (doctor.paymentPolicy ?? 'PAY_ON_SERVICE') as
+    | 'PAY_BEFORE_BOOKING'
+    | 'DEPOSIT_AND_PAY_LATER'
+    | 'PAY_ON_SERVICE'
 
   return (
     <div className="min-h-screen bg-background flex flex-col" dir={dir}>
@@ -84,7 +87,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                   : <span className="text-accent">{initials}</span>
                 }
               </div>
-              <div className="absolute -bottom-2 -left-2 w-8 h-8 rounded-full flex items-center justify-center text-sm bg-success border-2 border-background">
+              <div className="absolute -bottom-2 -start-2 w-8 h-8 rounded-full flex items-center justify-center text-sm bg-success border-2 border-background">
                 ✓
               </div>
             </div>
@@ -92,7 +95,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="text-xs px-2.5 py-1 rounded-full font-medium bg-success/15 text-success border border-success/30">
-                  طبيب معتمد ✓
+                  {t('verifiedBadge')}
                 </span>
                 <PremioBadge tier={premioTier} size="md" />
                 {doctor.piKycVerified && (
@@ -103,7 +106,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1">
-                د. {doctor.firstName} {doctor.lastName}
+                {t('doctorPrefix')} {doctor.firstName} {doctor.lastName}
               </h1>
               <p className="text-lg mb-0.5 text-accent">{doctor.specialization}</p>
               {doctor.subSpecialization && (
@@ -115,10 +118,10 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                 <div className="flex items-center gap-1.5">
                   <div className="flex">{[1,2,3,4,5].map((s: any) => <span key={s}>{STAR(s <= Math.round(rating))}</span>)}</div>
                   <span className="text-white font-bold">{rating.toFixed(1)}</span>
-                  <span className="text-slate-500 text-sm">({doctor.totalReviews} تقييم)</span>
+                  <span className="text-slate-500 text-sm">({t('reviewsCount', { count: doctor.totalReviews })})</span>
                 </div>
                 <span className="text-slate-600">·</span>
-                <span className="text-slate-300 text-sm">{doctor.yearsOfExperience} سنة خبرة</span>
+                <span className="text-slate-300 text-sm">{t('yearsExp', { count: doctor.yearsOfExperience })}</span>
                 {doctor.city && (
                   <>
                     <span className="text-slate-600">·</span>
@@ -126,7 +129,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                   </>
                 )}
                 <span className="text-slate-600">·</span>
-                <span className="text-slate-400 text-sm">{doctor.totalAppointments} موعد</span>
+                <span className="text-slate-400 text-sm">{t('appointmentsCount', { count: doctor.totalAppointments })}</span>
               </div>
 
               {/* Languages */}
@@ -144,7 +147,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
             {/* Fee Badge */}
             {fee && (
               <div className="flex-shrink-0 text-center px-6 py-4 rounded-2xl hidden sm:block bg-primary/10 border border-primary/25">
-                <p className="text-slate-400 text-xs mb-1">رسوم الاستشارة</p>
+                <p className="text-slate-400 text-xs mb-1">{t('consultationFee')}</p>
                 <p className="text-3xl font-bold text-accent">{fee}</p>
                 <p className="text-slate-400 text-xs mt-1">π Pi</p>
               </div>
@@ -156,45 +159,42 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-          {/* ═══════════════ العمود الرئيسي ═══════════════ */}
+          {/* Main Column */}
           <div className="lg:col-span-2 space-y-5">
 
-            {/* نبذة */}
             {doctor.bio && (
               <div className="rounded-2xl p-6 mpi-card">
                 <h2 className="text-white font-bold mb-3 flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full inline-block bg-accent"></span>
-                  نبذة عن الطبيب
+                  {t('aboutTitle')}
                 </h2>
                 <p className="text-slate-300 leading-relaxed text-sm">{doctor.bio}</p>
               </div>
             )}
 
-            {/* أوقات العمل */}
             {doctor.availability.length > 0 && (
               <div className="rounded-2xl p-6 mpi-card">
                 <h2 className="text-white font-bold mb-4 flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full inline-block bg-primary"></span>
-                  أوقات العمل
+                  {t('workingHoursTitle')}
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {doctor.availability.map((a: any) => (
                     <div key={a.id} className="rounded-xl p-3 text-center bg-primary/10 border border-primary/20">
-                      <p className="text-white text-sm font-medium mb-1">{DAY_LABELS[a.dayOfWeek]}</p>
-                      <p className="text-xs text-accent">{a.startTime} - {a.endTime}</p>
-                      <p className="text-slate-500 text-xs mt-0.5">{a.slotMinutes} دقيقة/موعد</p>
+                      <p className="text-white text-sm font-medium mb-1">{tDays(a.dayOfWeek)}</p>
+                      <p className="text-xs text-accent" dir="ltr">{a.startTime} - {a.endTime}</p>
+                      <p className="text-slate-500 text-xs mt-0.5">{t('slotDuration', { minutes: a.slotMinutes })}</p>
                     </div>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* المؤهلات العلمية */}
             {doctor.credentials.length > 0 && (
               <div className="rounded-2xl p-6 mpi-card">
                 <h2 className="text-white font-bold mb-4 flex items-center gap-2">
                   <span className="w-1 h-5 rounded-full inline-block bg-warning"></span>
-                  المؤهلات والشهادات العلمية
+                  {t('credentialsTitle')}
                 </h2>
                 <div className="space-y-3">
                   {doctor.credentials.map((c: any) => (
@@ -210,7 +210,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                           <span className="text-slate-500 text-xs">🌍 {c.country}</span>
                           {c.isVerified && (
                             <span className="text-xs px-2 py-0.5 rounded-full bg-success/15 text-success">
-                              ✓ موثّق
+                              {t('credentialVerified')}
                             </span>
                           )}
                         </div>
@@ -221,15 +221,16 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
               </div>
             )}
 
-            {/* المنشورات الطبية */}
             {doctor.publications.length > 0 && (
               <div className="rounded-2xl p-6 mpi-card">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-white font-bold flex items-center gap-2">
                     <span className="w-1 h-5 rounded-full inline-block bg-secondary"></span>
-                    المنشورات الطبية
+                    {t('publicationsTitle')}
                   </h2>
-                  <Link href="/publications" className="text-xs text-secondary-300 hover:text-secondary-200">عرض الكل ←</Link>
+                  <Link href="/publications" className="text-xs text-secondary-300 hover:text-secondary-200">
+                    {t('viewAll')} {arrow}
+                  </Link>
                 </div>
                 <div className="space-y-3">
                   {doctor.publications.map((p: any) => (
@@ -248,16 +249,15 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
               </div>
             )}
 
-            {/* التقييمات */}
             {(doctor.reviews.length > 0 || doctor.totalReviews > 0) && (
               <div className="rounded-2xl p-6 mpi-card">
                 <div className="flex items-center justify-between mb-5">
                   <h2 className="text-white font-bold flex items-center gap-2">
                     <span className="w-1 h-5 rounded-full inline-block bg-warning"></span>
-                    تقييمات المرضى
+                    {t('patientReviewsTitle')}
                   </h2>
                   <Link href={`/doctors/${doctor.id}/reviews`} className="text-xs text-warning hover:text-amber-300">
-                    كل التقييمات ({doctor.totalReviews}) ←
+                    {t('allReviewsLink', { count: doctor.totalReviews })} {arrow}
                   </Link>
                 </div>
 
@@ -267,7 +267,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                     <div className="flex justify-center mb-1">
                       {[1,2,3,4,5].map((s: any) => <span key={s}>{STAR(s <= Math.round(rating))}</span>)}
                     </div>
-                    <p className="text-slate-400 text-xs">{doctor.totalReviews} تقييم</p>
+                    <p className="text-slate-400 text-xs">{t('reviewsCount', { count: doctor.totalReviews })}</p>
                   </div>
                   <div className="flex-1 space-y-1.5">
                     {ratingDist.map((d: any) => (
@@ -283,20 +283,19 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                   </div>
                 </div>
 
-                {/* قائمة التقييمات */}
                 <div className="space-y-4">
                   {doctor.reviews.map((r: any) => (
                     <div key={r.id} className="pb-4 border-b border-white/5 last:border-0">
                       <div className="flex items-start gap-3">
                         <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 bg-success/15 text-success">
-                          {r.client.clientProfile?.firstName?.[0] ?? 'م'}
+                          {r.client.clientProfile?.firstName?.[0] ?? t('patientInitial')}
                         </div>
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
                             <p className="text-white text-sm font-medium">
                               {r.client.clientProfile
                                 ? `${r.client.clientProfile.firstName} ${r.client.clientProfile.lastName}`
-                                : 'مريض'}
+                                : t('anonymousPatient')}
                             </p>
                             <div className="flex">
                               {[1,2,3,4,5].map((s: any) => <span key={s}>{STAR(s <= r.rating)}</span>)}
@@ -317,13 +316,12 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
             )}
           </div>
 
-          {/* ═══════════════ العمود الجانبي ═══════════════ */}
+          {/* Sidebar */}
           <div className="lg:col-span-1 space-y-4">
 
-            {/* بطاقة الحجز */}
             <div id="booking" className="rounded-2xl overflow-hidden scroll-mt-24 mpi-card">
               <div className="p-5 border-b border-white/5 bg-primary/10">
-                <h3 className="text-white font-bold text-lg mb-1">حجز موعد</h3>
+                <h3 className="text-white font-bold text-lg mb-1">{t('bookAppointmentTitle')}</h3>
                 {fee && (
                   <div className="flex items-baseline gap-1">
                     <span className="text-2xl font-bold text-accent">{fee}</span>
@@ -332,7 +330,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                 )}
                 {doctor.paymentPolicy && (
                   <p className="text-slate-500 text-xs mt-1">
-                    {({PAY_BEFORE_BOOKING:'دفع مسبق', DEPOSIT_AND_PAY_LATER:'إيداع مسبق', PAY_ON_SERVICE:'دفع عند الخدمة'} as Record<string,string>)[doctor.paymentPolicy as string]}
+                    {t(`paymentPolicies.${paymentPolicyKey}`)}
                   </p>
                 )}
               </div>
@@ -347,14 +345,13 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
               </div>
             </div>
 
-            {/* معلومات الاتصال */}
             <div className="rounded-2xl p-5 mpi-card">
-              <h3 className="text-white font-semibold mb-3 text-sm">معلومات التواصل</h3>
+              <h3 className="text-white font-semibold mb-3 text-sm">{t('contactTitle')}</h3>
               <div className="space-y-2.5">
                 {doctor.city && (
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">📍</span>
-                    <span className="text-slate-300 text-sm">{doctor.city}، {doctor.country}</span>
+                    <span className="text-slate-300 text-sm">{[doctor.city, doctor.country].filter(Boolean).join(listSep)}</span>
                   </div>
                 )}
                 {(doctor as any).phone && (
@@ -365,20 +362,19 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                 )}
                 <div className="flex items-center gap-2.5">
                   <span className="text-base">📄</span>
-                  <span className="text-slate-400 text-xs">ترخيص: {doctor.licenseNumber}</span>
+                  <span className="text-slate-400 text-xs">{t('licenseLabel', { license: doctor.licenseNumber })}</span>
                 </div>
               </div>
             </div>
 
-            {/* إحصائيات سريعة */}
             <div className="rounded-2xl p-5 mpi-card">
-              <h3 className="text-white font-semibold mb-3 text-sm">إحصائيات</h3>
+              <h3 className="text-white font-semibold mb-3 text-sm">{t('statsTitle')}</h3>
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { label: 'سنوات الخبرة',  value: doctor.yearsOfExperience, icon: '🏅' },
-                  { label: 'إجمالي المواعيد', value: doctor.totalAppointments, icon: '📅' },
-                  { label: 'التقييمات',       value: doctor.totalReviews,      icon: '⭐' },
-                  { label: 'المنشورات',       value: doctor.publications.length, icon: '📝' },
+                  { label: t('statsExperience'),  value: doctor.yearsOfExperience, icon: '🏅' },
+                  { label: t('statsAppointments'), value: doctor.totalAppointments, icon: '📅' },
+                  { label: t('statsReviews'),       value: doctor.totalReviews,      icon: '⭐' },
+                  { label: t('statsPublications'),  value: doctor.publications.length, icon: '📝' },
                 ].map((s: any) => (
                   <div key={s.label} className="rounded-xl p-3 text-center bg-white/5">
                     <span className="text-xl block mb-1">{s.icon}</span>

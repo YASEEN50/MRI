@@ -84,7 +84,10 @@
     "reviews": "تقييم",
     "consultation_fee": "رسوم الاستشارة",
     "available_today": "متاح اليوم",
-    "no_results": "لا توجد نتائج مطابقة"
+    "no_results": "لا توجد نتائج مطابقة",
+    "verifiedBadge": "معتمد",
+    "foundCount": "{count} طبيب مسجل",
+    "searchNameOrSpecialty": "ابحث بالاسم أو التخصص..."
   },
   "facilities": {
     "title": "المنشآت الطبية",
@@ -97,7 +100,10 @@
       "HOSPITAL": "مستشفى",
       "CLINIC": "عيادة",
       "PHARMACY": "صيدلية"
-    }
+    },
+    "foundCount": "{count} منشأة مسجلة",
+    "cityPlaceholder": "المدينة...",
+    "allTypes": "جميع الأنواع"
   },
   "appointment": {
     "title": "حجز موعد",
@@ -134,6 +140,45 @@
       "not_online": "هذا الموعد ليس استشارة عن بعد",
       "disabled": "الاستشارات عن بعد غير مفعّلة حالياً",
       "unavailable": "غرفة الفيديو غير متاحة"
+    },
+    "form": {
+      "slotsUnavailable": "لا توجد أوقات متاحة",
+      "slotsLoadError": "تعذّر تحميل الأوقات المتاحة",
+      "selfBookingError": "لا يمكنك حجز موعد مع نفسك — اختر طبيباً آخر",
+      "selectSlotError": "يرجى اختيار وقت متاح",
+      "consentRequired": "يرجى الموافقة على شروط الدفع عبر Pi",
+      "genericError": "حدث خطأ",
+      "bookingError": "حدث خطأ في الحجز",
+      "connectionError": "حدث خطأ في الاتصال",
+      "paymentCreatedRedirect": "{error} — تم إنشاء الموعد. يمكنك إتمام الدفع من صفحة مواعيدك.",
+      "bookedAndPaid": "تم الحجز والدفع بنجاح!",
+      "requestSent": "تم إرسال طلب الحجز!",
+      "notificationRedirect": "سيصلك إشعار عند تأكيد الطبيب — جاري التوجيه...",
+      "payingWithPi": "جاري الدفع عبر Pi...",
+      "booking": "جاري الحجز...",
+      "bookAndPay": "📅 حجز ودفع {amount} π",
+      "requestBooking": "📅 طلب حجز موعد",
+      "piPaymentNotice": "🟣 الدفع بعملة Pi مطلوب الآن عبر Pi Browser — {amount} π",
+      "availableTime": "الوقت المتاح",
+      "loadingSlots": "جاري تحميل الأوقات...",
+      "noSlotsToday": "لا توجد أوقات متاحة في هذا اليوم",
+      "reasonPlaceholder": "مثال: فحص دوري، استشارة...",
+      "notesOptional": "ملاحظات (اختياري)",
+      "consentServiceLabel": "حجز موعد طبي",
+      "selfProfileBanner": "هذا ملفك الشخصي — لا يمكنك حجز موعد مع نفسك، يمكنك حجز موعد لدى أي طبيب آخر.",
+      "mustLoginBefore": "يجب",
+      "loginLink": "تسجيل الدخول",
+      "mustLoginAfter": "للحجز"
+    },
+    "deposit": {
+      "paymentPolicyTitle": "💳 سياسة الدفع",
+      "payAfterAppointment": "دفع بعد إتمام الموعد",
+      "payFullUpfront": "دفع كامل مسبقاً",
+      "paymentDetailsTitle": "💳 تفاصيل الدفع",
+      "fullFee": "الرسوم الكاملة",
+      "depositNow": "إيداع الآن ({percent}%)",
+      "paid": "✅ مدفوع",
+      "remainingAfterService": "المتبقي بعد الخدمة"
     }
   },
   "review": {
@@ -1617,6 +1662,96 @@
     "save": {
       "saving": "جاري الحفظ...",
       "submit": "حفظ التغييرات"
+    }
+  },
+  "doctorDetail": {
+    "verifiedBadge": "طبيب معتمد ✓",
+    "doctorPrefix": "د.",
+    "reviewsCount": "{count} تقييم",
+    "yearsExp": "{count} سنة خبرة",
+    "appointmentsCount": "{count} موعد",
+    "consultationFee": "رسوم الاستشارة",
+    "aboutTitle": "نبذة عن الطبيب",
+    "workingHoursTitle": "أوقات العمل",
+    "slotDuration": "{minutes} دقيقة/موعد",
+    "credentialsTitle": "المؤهلات والشهادات العلمية",
+    "credentialVerified": "✓ موثّق",
+    "publicationsTitle": "المنشورات الطبية",
+    "viewAll": "عرض الكل",
+    "patientReviewsTitle": "تقييمات المرضى",
+    "allReviewsLink": "كل التقييمات ({count})",
+    "patientInitial": "م",
+    "anonymousPatient": "مريض",
+    "bookAppointmentTitle": "حجز موعد",
+    "contactTitle": "معلومات التواصل",
+    "licenseLabel": "ترخيص: {license}",
+    "statsTitle": "إحصائيات",
+    "statsExperience": "سنوات الخبرة",
+    "statsAppointments": "إجمالي المواعيد",
+    "statsReviews": "التقييمات",
+    "statsPublications": "المنشورات",
+    "paymentPolicies": {
+      "PAY_BEFORE_BOOKING": "دفع مسبق",
+      "DEPOSIT_AND_PAY_LATER": "إيداع مسبق",
+      "PAY_ON_SERVICE": "دفع عند الخدمة"
+    },
+    "reviewsPage": {
+      "backToDoctor": "العودة لملف الطبيب",
+      "title": "تقييمات {name}",
+      "reviewsCount": "{count} تقييم",
+      "empty": "لا توجد تقييمات بعد",
+      "previous": "السابق",
+      "next": "التالي"
+    }
+  },
+  "facilityDetail": {
+    "verifiedBadge": "معتمدة ✓",
+    "reviewsCount": "{count} تقييم",
+    "doctorsCount": "{count} طبيب",
+    "website": "الموقع الإلكتروني",
+    "aboutTitle": "عن المنشأة",
+    "workingHoursTitle": "أوقات العمل",
+    "departmentsOnCallTitle": "الأقسام والمناوبون",
+    "onCallNow": "● مناوب الآن",
+    "doctorPrefix": "د.",
+    "viewProfile": "الملف",
+    "floorLabel": "طابق {floor}",
+    "medicalStaffTitle": "الكادر الطبي ({count} طبيب)",
+    "yearsExp": "{count} سنة خبرة",
+    "patientReviewsTitle": "تقييمات المرضى",
+    "patientInitial": "م",
+    "anonymousPatient": "مريض",
+    "bookAppointmentTitle": "حجز موعد",
+    "facilityInfoTitle": "معلومات المنشأة",
+    "licenseLabel": "رقم الترخيص: {license}",
+    "statsTitle": "إحصائيات",
+    "statsDoctors": "عدد الأطباء",
+    "statsReviews": "التقييمات",
+    "shifts": {
+      "MORNING": "صباحي",
+      "EVENING": "مسائي",
+      "NIGHT": "ليلي",
+      "FULL_DAY": "24 ساعة"
+    }
+  },
+  "publicationsPage": {
+    "title": "المنشورات الطبية",
+    "subtitle": "مقالات وأبحاث من أطباء موثوقين",
+    "searchPlaceholder": "ابحث في المنشورات...",
+    "allTypes": "الكل",
+    "empty": "لا توجد منشورات بعد",
+    "readMore": "قراءة المزيد",
+    "backToList": "المنشورات",
+    "viewsCount": "{count} مشاهدة",
+    "aboutAuthor": "عن الطبيب",
+    "reviewsCount": "{count} تقييم",
+    "bookAppointment": "احجز موعداً",
+    "types": {
+      "ARTICLE": "مقال",
+      "RESEARCH": "بحث",
+      "CASE_STUDY": "دراسة حالة",
+      "ANNOUNCEMENT": "إعلان",
+      "TIP": "نصيحة طبية"
     }
   }
 }

@@ -41,7 +41,6 @@ export default function DoctorCard({
   isVerified = true, premioTier,
 }: DoctorCardProps) {
   const t = useTranslations()
-
   return (
     <div className="group mpi-card-hover p-5">
       <div className="flex items-start gap-4">
@@ -58,7 +57,7 @@ export default function DoctorCard({
             <h3 className="font-bold text-white truncate group-hover:text-accent transition-colors">
               {fullName}
             </h3>
-            {isVerified && <Badge variant="success" dot>معتمد</Badge>}
+            {isVerified && <Badge variant="success" dot>{t('doctors.verifiedBadge')}</Badge>}
             <PremioBadge tier={premioTier} />
           </div>
           <p className="text-primary-400 text-sm mt-0.5">{specialization}</p>

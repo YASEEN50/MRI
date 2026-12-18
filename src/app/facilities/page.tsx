@@ -1,4 +1,6 @@
+// src/app/facilities/page.tsx
 import { getTranslations, getLocale } from 'next-intl/server'
+import { getLocaleMeta } from '@/i18n/locales'
 import Navbar from '@/components/common/Navbar'
 import FacilityCard from '@/components/facilities/FacilityCard'
 import { prisma } from '@/lib/prisma'
@@ -9,15 +11,18 @@ interface PageProps { searchParams: Promise<{ type?: string; city?: string; page
 export default async function FacilitiesPage({ searchParams }: PageProps) {
   const params = await searchParams
   const t = await getTranslations()
-  const locale = await getLocale() as 'ar' | 'en'
+  const { code: locale, dir } = getLocaleMeta(await getLocale())
   const page = Number(params.page ?? 1), limit = 12
+
   const where: any = { approvalStatus: ApprovalStatus.APPROVED, deletedAt: null }
   if (params.type) where.type = params.type as FacilityType
   if (params.city) where.city = { contains: params.city, mode: 'insensitive' }
+
   const [facilities, total] = await Promise.all([
     prisma.facilityProfile.findMany({ where, orderBy: [{ averageRating: 'desc' }], skip: (page-1)*limit, take: limit }),
     prisma.facilityProfile.count({ where }),
   ])
+
   const buildPageHref = (p: number) => {
     const qs = new URLSearchParams()
     qs.set('page', String(p))
@@ -25,20 +30,21 @@ export default async function FacilitiesPage({ searchParams }: PageProps) {
     if (params.type) qs.set('type', params.type)
     return `?${qs.toString()}`
   }
+
   return (
-    <div className="min-h-screen bg-slate-950">
+    <div className="min-h-screen bg-slate-950" dir={dir}>
       <Navbar locale={locale} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-white">{t('facilities.title')}</h1>
-          <p className="text-slate-400 mt-2">{total} {locale === 'ar' ? 'منشأة مسجلة' : 'facilities'}</p>
+          <p className="text-slate-400 mt-2">{t('facilities.foundCount', { count: total })}</p>
         </div>
         <form className="flex flex-wrap gap-3 mb-8" method="GET">
-          <input name="city" defaultValue={params.city} placeholder={locale === 'ar' ? 'المدينة...' : 'City...'}
+          <input name="city" defaultValue={params.city} placeholder={t('facilities.cityPlaceholder')}
             className="w-40 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-teal-500/60 transition-all" />
           <select name="type" defaultValue={params.type ?? ''}
             className="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none transition-all">
-            <option value="">{locale === 'ar' ? 'جميع الأنواع' : 'All Types'}</option>
+            <option value="">{t('facilities.allTypes')}</option>
             {(Object.values(FacilityType) as string[]).map((type: string) => (
               <option key={type} value={type}>{t(`facilities.types.${type}` as any)}</option>
             ))}

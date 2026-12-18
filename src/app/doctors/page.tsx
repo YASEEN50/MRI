@@ -1,5 +1,6 @@
 // src/app/doctors/page.tsx
 import { getTranslations, getLocale } from 'next-intl/server'
+import { getLocaleMeta } from '@/i18n/locales'
 import Navbar from '@/components/common/Navbar'
 import Footer from '@/components/common/Footer'
 import DoctorCard from '@/components/doctors/DoctorCard'
@@ -15,7 +16,7 @@ interface PageProps {
 export default async function DoctorsPage({ searchParams }: PageProps) {
   const params = await searchParams
   const t = await getTranslations()
-  const locale = await getLocale() as 'ar' | 'en'
+  const { code: locale, dir } = getLocaleMeta(await getLocale())
   const page = Number(params.page ?? 1)
   const limit = 12
 
@@ -47,20 +48,19 @@ export default async function DoctorsPage({ searchParams }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col" dir={dir}>
       <Navbar locale={locale} />
-
       <div className="relative mpi-grid-bg border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-in">
           <h1 className="text-3xl font-bold text-white">{t('doctors.title')}</h1>
-          <p className="text-slate-400 mt-2">{total} {locale === 'ar' ? 'طبيب مسجل' : 'doctors found'}</p>
+          <p className="text-slate-400 mt-2">{t('doctors.foundCount', { count: total })}</p>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1 w-full">
         <form className="flex flex-col sm:flex-row gap-3 mb-8 mpi-card p-4" method="GET">
           <input name="search" defaultValue={params.search}
-            placeholder={locale === 'ar' ? 'ابحث بالاسم أو التخصص...' : 'Search name or specialty...'}
+            placeholder={t('doctors.searchNameOrSpecialty')}
             className="flex-1 bg-surface/80 border border-white/10 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/20 transition-all" />
           <input name="specialization" defaultValue={params.specialization}
             placeholder={t('doctors.search_placeholder')}
@@ -118,7 +118,6 @@ export default async function DoctorsPage({ searchParams }: PageProps) {
           </div>
         )}
       </div>
-
       <Footer locale={locale} />
     </div>
   )

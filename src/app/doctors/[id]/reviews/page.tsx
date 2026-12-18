@@ -1,9 +1,10 @@
 'use client'
-// src/app/doctors/[id]/reviews/page.tsx — صفحة تقييمات الطبيب (نجوم ومراجعات)
+// src/app/doctors/[id]/reviews/page.tsx
 
 import { useEffect, useState, useCallback } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
+import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import StarRating from '@/components/reviews/StarRating'
 import { useAppLocale } from '@/hooks/useAppLocale'
@@ -27,6 +28,8 @@ interface DoctorSummary {
 export default function DoctorReviewsPage() {
   const params = useParams()
   const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('doctorDetail.reviewsPage')
+  const backArrow = dir === 'rtl' ? '→' : '←'
   const doctorId = params.id as string
 
   const [doctor, setDoctor]     = useState<DoctorSummary | null>(null)
@@ -78,12 +81,12 @@ export default function DoctorReviewsPage() {
       <Navbar locale={locale} />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <Link href={`/doctors/${doctorId}`} className="text-slate-400 hover:text-white text-sm mb-6 inline-block">
-          ← العودة لملف الطبيب
+          {backArrow} {t('backToDoctor')}
         </Link>
 
         {doctor && (
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-white">تقييمات {doctor.fullName}</h1>
+            <h1 className="text-2xl font-bold text-white">{t('title', { name: doctor.fullName })}</h1>
             <p className="text-emerald-400 text-sm mt-1">{doctor.specialization}</p>
           </div>
         )}
@@ -95,7 +98,7 @@ export default function DoctorReviewsPage() {
                 {(doctor?.averageRating ?? 0).toFixed(1)}
               </p>
               <StarRating value={Math.round(doctor?.averageRating ?? 0)} size="md" />
-              <p className="text-slate-500 text-xs mt-2">{doctor?.totalReviews ?? 0} تقييم</p>
+              <p className="text-slate-500 text-xs mt-2">{t('reviewsCount', { count: doctor?.totalReviews ?? 0 })}</p>
             </div>
             <div className="flex-1 w-full space-y-2">
               {dist.map(d => (
@@ -124,7 +127,7 @@ export default function DoctorReviewsPage() {
         ) : reviews.length === 0 ? (
           <div className="text-center py-16 text-slate-400">
             <p className="text-4xl mb-3">⭐</p>
-            <p>لا توجد تقييمات بعد</p>
+            <p>{t('empty')}</p>
           </div>
         ) : (
           <div className="space-y-4">
@@ -160,7 +163,7 @@ export default function DoctorReviewsPage() {
               onClick={() => setPage(p => Math.max(1, p - 1))}
               className="px-4 py-2 rounded-lg bg-white/5 text-slate-300 disabled:opacity-40"
             >
-              السابق
+              {t('previous')}
             </button>
             <span className="px-4 py-2 text-slate-400 text-sm">
               {page} / {totalPages}
@@ -171,7 +174,7 @@ export default function DoctorReviewsPage() {
               onClick={() => setPage(p => p + 1)}
               className="px-4 py-2 rounded-lg bg-white/5 text-slate-300 disabled:opacity-40"
             >
-              التالي
+              {t('next')}
             </button>
           </div>
         )}

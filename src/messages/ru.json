@@ -84,7 +84,10 @@
     "reviews": "отзывов",
     "consultation_fee": "Стоимость приёма",
     "available_today": "Доступен сегодня",
-    "no_results": "Ничего не найдено"
+    "no_results": "Ничего не найдено",
+    "verifiedBadge": "Проверен",
+    "foundCount": "Найдено врачей: {count}",
+    "searchNameOrSpecialty": "Поиск по имени или специальности..."
   },
   "facilities": {
     "title": "Медицинские учреждения",
@@ -97,7 +100,10 @@
       "HOSPITAL": "Больница",
       "CLINIC": "Клиника",
       "PHARMACY": "Аптека"
-    }
+    },
+    "foundCount": "Учреждений: {count}",
+    "cityPlaceholder": "Город...",
+    "allTypes": "Все типы"
   },
   "appointment": {
     "title": "Запись на приём",
@@ -134,6 +140,45 @@
       "not_online": "This is not an online appointment",
       "disabled": "Online consultations are currently disabled",
       "unavailable": "Video room unavailable"
+    },
+    "form": {
+      "slotsUnavailable": "Нет доступных слотов",
+      "slotsLoadError": "Не удалось загрузить доступное время",
+      "selfBookingError": "Вы не можете записаться к самому себе — выберите другого врача",
+      "selectSlotError": "Пожалуйста, выберите доступное время",
+      "consentRequired": "Пожалуйста, примите условия оплаты Pi",
+      "genericError": "Произошла ошибка",
+      "bookingError": "Ошибка при записи",
+      "connectionError": "Ошибка подключения",
+      "paymentCreatedRedirect": "{error} — Запись создана. Вы можете завершить оплату на странице своих записей.",
+      "bookedAndPaid": "Запись и оплата выполнены успешно!",
+      "requestSent": "Заявка на запись отправлена!",
+      "notificationRedirect": "Вы получите уведомление после подтверждения врачом — перенаправление...",
+      "payingWithPi": "Оплата через Pi...",
+      "booking": "Запись...",
+      "bookAndPay": "📅 Записаться и оплатить {amount} π",
+      "requestBooking": "📅 Запросить запись",
+      "piPaymentNotice": "🟣 Требуется оплата Pi сейчас через Pi Browser — {amount} π",
+      "availableTime": "Доступное время",
+      "loadingSlots": "Загрузка слотов...",
+      "noSlotsToday": "На этот день нет свободного времени",
+      "reasonPlaceholder": "например: осмотр, консультация...",
+      "notesOptional": "Примечания (необязательно)",
+      "consentServiceLabel": "Запись на приём к врачу",
+      "selfProfileBanner": "Это ваш собственный профиль — вы не можете записаться к себе, но можете выбрать любого другого врача.",
+      "mustLoginBefore": "Пожалуйста,",
+      "loginLink": "войдите",
+      "mustLoginAfter": "для записи"
+    },
+    "deposit": {
+      "paymentPolicyTitle": "💳 Политика оплаты",
+      "payAfterAppointment": "Оплата после приёма",
+      "payFullUpfront": "Полная предоплата",
+      "paymentDetailsTitle": "💳 Детали оплаты",
+      "fullFee": "Полная стоимость",
+      "depositNow": "Депозит сейчас ({percent}%)",
+      "paid": "✅ Оплачено",
+      "remainingAfterService": "Остаток после услуги"
     }
   },
   "review": {
@@ -1617,6 +1662,96 @@
     "save": {
       "saving": "Сохранение...",
       "submit": "Сохранить изменения"
+    }
+  },
+  "doctorDetail": {
+    "verifiedBadge": "Проверенный врач ✓",
+    "doctorPrefix": "Д-р",
+    "reviewsCount": "{count} отзывов",
+    "yearsExp": "Стаж: {count} лет",
+    "appointmentsCount": "{count} приёмов",
+    "consultationFee": "Стоимость консультации",
+    "aboutTitle": "О враче",
+    "workingHoursTitle": "Часы работы",
+    "slotDuration": "{minutes} мин/приём",
+    "credentialsTitle": "Образование и сертификаты",
+    "credentialVerified": "✓ Проверено",
+    "publicationsTitle": "Медицинские публикации",
+    "viewAll": "Смотреть все",
+    "patientReviewsTitle": "Отзывы пациентов",
+    "allReviewsLink": "Все отзывы ({count})",
+    "patientInitial": "П",
+    "anonymousPatient": "Пациент",
+    "bookAppointmentTitle": "Записаться на приём",
+    "contactTitle": "Контакты",
+    "licenseLabel": "Лицензия: {license}",
+    "statsTitle": "Статистика",
+    "statsExperience": "Лет стажа",
+    "statsAppointments": "Всего записей",
+    "statsReviews": "Отзывы",
+    "statsPublications": "Публикации",
+    "paymentPolicies": {
+      "PAY_BEFORE_BOOKING": "Предоплата",
+      "DEPOSIT_AND_PAY_LATER": "Требуется депозит",
+      "PAY_ON_SERVICE": "Оплата на приёме"
+    },
+    "reviewsPage": {
+      "backToDoctor": "Назад к профилю врача",
+      "title": "Отзывы: {name}",
+      "reviewsCount": "{count} отзывов",
+      "empty": "Отзывов пока нет",
+      "previous": "Назад",
+      "next": "Далее"
+    }
+  },
+  "facilityDetail": {
+    "verifiedBadge": "Проверено ✓",
+    "reviewsCount": "{count} отзывов",
+    "doctorsCount": "{count} врачей",
+    "website": "Веб-сайт",
+    "aboutTitle": "Об учреждении",
+    "workingHoursTitle": "Часы работы",
+    "departmentsOnCallTitle": "Отделения и дежурные врачи",
+    "onCallNow": "● Сейчас на дежурстве",
+    "doctorPrefix": "Д-р",
+    "viewProfile": "Профиль",
+    "floorLabel": "Этаж {floor}",
+    "medicalStaffTitle": "Медицинский персонал ({count} врачей)",
+    "yearsExp": "Стаж: {count} лет",
+    "patientReviewsTitle": "Отзывы пациентов",
+    "patientInitial": "П",
+    "anonymousPatient": "Пациент",
+    "bookAppointmentTitle": "Записаться на приём",
+    "facilityInfoTitle": "Информация об учреждении",
+    "licenseLabel": "№ лицензии: {license}",
+    "statsTitle": "Статистика",
+    "statsDoctors": "Врачи",
+    "statsReviews": "Отзывы",
+    "shifts": {
+      "MORNING": "Утренняя",
+      "EVENING": "Вечерняя",
+      "NIGHT": "Ночная",
+      "FULL_DAY": "24 часа"
+    }
+  },
+  "publicationsPage": {
+    "title": "Медицинские публикации",
+    "subtitle": "Статьи и исследования от проверенных врачей",
+    "searchPlaceholder": "Поиск по публикациям...",
+    "allTypes": "Все",
+    "empty": "Публикаций пока нет",
+    "readMore": "Читать далее",
+    "backToList": "Публикации",
+    "viewsCount": "{count} просмотров",
+    "aboutAuthor": "О враче",
+    "reviewsCount": "{count} отзывов",
+    "bookAppointment": "Записаться на приём",
+    "types": {
+      "ARTICLE": "Статья",
+      "RESEARCH": "Исследование",
+      "CASE_STUDY": "Клинический случай",
+      "ANNOUNCEMENT": "Объявление",
+      "TIP": "Медицинский совет"
     }
   }
 }

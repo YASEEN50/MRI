@@ -1,8 +1,10 @@
 'use client'
 // src/app/publications/[id]/page.tsx
+
 import { useState, useEffect } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
 import { useAppLocale } from '@/hooks/useAppLocale'
@@ -10,6 +12,8 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 export default function PublicationDetailPage() {
   const params = useParams()
   const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('publicationsPage')
+  const backArrow = dir === 'rtl' ? '→' : '←'
   const router = useRouter()
   const [pub,     setPub]     = useState<any>(null)
   const [loading, setLoading] = useState(true)
@@ -30,6 +34,7 @@ export default function PublicationDetailPage() {
       <div className="animate-spin w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full" />
     </div>
   )
+
   if (!pub) return null
 
   return (
@@ -38,7 +43,7 @@ export default function PublicationDetailPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
         {/* Back */}
         <Link href="/publications" className="text-slate-400 hover:text-white text-sm transition-colors mb-6 inline-block">
-          ← المنشورات
+          {backArrow} {t('backToList')}
         </Link>
 
         {/* Cover */}
@@ -75,8 +80,8 @@ export default function PublicationDetailPage() {
               </div>
             </div>
           )}
-          <div className="mr-auto flex items-center gap-4 text-slate-400 text-xs">
-            <span>👁 {pub.viewCount} مشاهدة</span>
+          <div className="ms-auto flex items-center gap-4 text-slate-400 text-xs">
+            <span>👁 {t('viewsCount', { count: pub.viewCount })}</span>
             <span>❤️ {pub.likeCount}</span>
             {pub.publishedAt && (
               <span>{new Date(pub.publishedAt).toLocaleDateString(dateLocale)}</span>
@@ -101,7 +106,7 @@ export default function PublicationDetailPage() {
         {/* Author Card */}
         {pub.author && typeof pub.author === 'object' && (
           <div className="mt-10 p-5 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <h3 className="text-white font-semibold mb-3 text-sm">عن الطبيب</h3>
+            <h3 className="text-white font-semibold mb-3 text-sm">{t('aboutAuthor')}</h3>
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-medium">
                 {pub.author.name?.[0] ?? '?'}
@@ -113,12 +118,12 @@ export default function PublicationDetailPage() {
                 {pub.author.bio && <p className="text-slate-400 text-xs mt-2 line-clamp-2">{pub.author.bio}</p>}
                 <div className="flex items-center gap-3 mt-2 text-xs text-slate-500">
                   <span>⭐ {Number(pub.author.rating).toFixed(1)}</span>
-                  <span>{pub.author.reviews} تقييم</span>
+                  <span>{t('reviewsCount', { count: pub.author.reviews })}</span>
                 </div>
                 {pub.author.id && (
                   <Link href={`/doctors/${pub.author.id}`}
                     className="inline-block mt-3 px-4 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-400 rounded-xl text-xs font-medium transition-all">
-                    احجز موعداً
+                    {t('bookAppointment')}
                   </Link>
                 )}
               </div>

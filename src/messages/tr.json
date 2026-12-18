@@ -84,7 +84,10 @@
     "reviews": "değerlendirme",
     "consultation_fee": "Muayene Ücreti",
     "available_today": "Bugün Müsait",
-    "no_results": "Sonuç bulunamadı"
+    "no_results": "Sonuç bulunamadı",
+    "verifiedBadge": "Doğrulandı",
+    "foundCount": "{count} doktor bulundu",
+    "searchNameOrSpecialty": "İsim veya uzmanlığa göre ara..."
   },
   "facilities": {
     "title": "Sağlık Kuruluşları",
@@ -97,7 +100,10 @@
       "HOSPITAL": "Hastane",
       "CLINIC": "Klinik",
       "PHARMACY": "Eczane"
-    }
+    },
+    "foundCount": "{count} sağlık kurumu",
+    "cityPlaceholder": "Şehir...",
+    "allTypes": "Tüm Türler"
   },
   "appointment": {
     "title": "Randevu Al",
@@ -134,6 +140,45 @@
       "not_online": "This is not an online appointment",
       "disabled": "Online consultations are currently disabled",
       "unavailable": "Video room unavailable"
+    },
+    "form": {
+      "slotsUnavailable": "Uygun saat bulunmuyor",
+      "slotsLoadError": "Uygun saatler yüklenemedi",
+      "selfBookingError": "Kendinizle randevu alamazsınız — başka bir doktor seçin",
+      "selectSlotError": "Lütfen uygun bir saat seçin",
+      "consentRequired": "Lütfen Pi ödeme koşullarını kabul edin",
+      "genericError": "Bir hata oluştu",
+      "bookingError": "Randevu alınırken bir hata oluştu",
+      "connectionError": "Bağlantı hatası oluştu",
+      "paymentCreatedRedirect": "{error} — Randevu oluşturuldu. Ödemeyi randevularım sayfasından tamamlayabilirsiniz.",
+      "bookedAndPaid": "Randevu ve ödeme başarılı!",
+      "requestSent": "Randevu talebi gönderildi!",
+      "notificationRedirect": "Doktor onayladığında bildirim alacaksınız — yönlendiriliyorsunuz...",
+      "payingWithPi": "Pi ile ödeniyor...",
+      "booking": "Randevu alınıyor...",
+      "bookAndPay": "📅 Randevu Al & {amount} π Öde",
+      "requestBooking": "📅 Randevu Talep Et",
+      "piPaymentNotice": "🟣 Pi Browser üzerinden şimdi Pi ödemesi gerekli — {amount} π",
+      "availableTime": "Uygun Saat",
+      "loadingSlots": "Saatler yükleniyor...",
+      "noSlotsToday": "Bu gün için uygun saat yok",
+      "reasonPlaceholder": "örn. Kontrol, danışma...",
+      "notesOptional": "Notlar (isteğe bağlı)",
+      "consentServiceLabel": "Tıbbi randevu rezervasyonu",
+      "selfProfileBanner": "Bu sizin kendi profiliniz — kendinizle randevu alamazsınız, başka bir doktorla alabilirsiniz.",
+      "mustLoginBefore": "Randevu almak için lütfen",
+      "loginLink": "giriş yapın",
+      "mustLoginAfter": ""
+    },
+    "deposit": {
+      "paymentPolicyTitle": "💳 Ödeme Politikası",
+      "payAfterAppointment": "Randevu sonrası ödeme",
+      "payFullUpfront": "Önceden tam ödeme",
+      "paymentDetailsTitle": "💳 Ödeme Detayları",
+      "fullFee": "Toplam ücret",
+      "depositNow": "Şimdi kapora ({percent}%)",
+      "paid": "✅ Ödendi",
+      "remainingAfterService": "Hizmet sonrası kalan"
     }
   },
   "review": {
@@ -1617,6 +1662,96 @@
     "save": {
       "saving": "Kaydediliyor...",
       "submit": "Değişiklikleri Kaydet"
+    }
+  },
+  "doctorDetail": {
+    "verifiedBadge": "Doğrulanmış Doktor ✓",
+    "doctorPrefix": "Dr.",
+    "reviewsCount": "{count} değerlendirme",
+    "yearsExp": "{count} yıl deneyim",
+    "appointmentsCount": "{count} randevu",
+    "consultationFee": "Muayene Ücreti",
+    "aboutTitle": "Doktor Hakkında",
+    "workingHoursTitle": "Çalışma Saatleri",
+    "slotDuration": "{minutes} dk/randevu",
+    "credentialsTitle": "Eğitim ve Sertifikalar",
+    "credentialVerified": "✓ Doğrulandı",
+    "publicationsTitle": "Tıbbi Yayınlar",
+    "viewAll": "Tümünü gör",
+    "patientReviewsTitle": "Hasta Değerlendirmeleri",
+    "allReviewsLink": "Tüm değerlendirmeler ({count})",
+    "patientInitial": "H",
+    "anonymousPatient": "Hasta",
+    "bookAppointmentTitle": "Randevu Al",
+    "contactTitle": "İletişim Bilgileri",
+    "licenseLabel": "Lisans: {license}",
+    "statsTitle": "İstatistikler",
+    "statsExperience": "Deneyim Yılı",
+    "statsAppointments": "Toplam Randevu",
+    "statsReviews": "Değerlendirmeler",
+    "statsPublications": "Yayınlar",
+    "paymentPolicies": {
+      "PAY_BEFORE_BOOKING": "Ön ödeme gerekli",
+      "DEPOSIT_AND_PAY_LATER": "Kapora gerekli",
+      "PAY_ON_SERVICE": "Hizmet anında ödeme"
+    },
+    "reviewsPage": {
+      "backToDoctor": "Doktor profiline dön",
+      "title": "{name} değerlendirmeleri",
+      "reviewsCount": "{count} değerlendirme",
+      "empty": "Henüz değerlendirme yok",
+      "previous": "Önceki",
+      "next": "Sonraki"
+    }
+  },
+  "facilityDetail": {
+    "verifiedBadge": "Doğrulandı ✓",
+    "reviewsCount": "{count} değerlendirme",
+    "doctorsCount": "{count} doktor",
+    "website": "Web sitesi",
+    "aboutTitle": "Kurum Hakkında",
+    "workingHoursTitle": "Çalışma Saatleri",
+    "departmentsOnCallTitle": "Bölümler ve Nöbetçiler",
+    "onCallNow": "● Şu an nöbette",
+    "doctorPrefix": "Dr.",
+    "viewProfile": "Profil",
+    "floorLabel": "Kat {floor}",
+    "medicalStaffTitle": "Sağlık Ekibi ({count} doktor)",
+    "yearsExp": "{count} yıl deneyim",
+    "patientReviewsTitle": "Hasta Değerlendirmeleri",
+    "patientInitial": "H",
+    "anonymousPatient": "Hasta",
+    "bookAppointmentTitle": "Randevu Al",
+    "facilityInfoTitle": "Kurum Bilgileri",
+    "licenseLabel": "Lisans No: {license}",
+    "statsTitle": "İstatistikler",
+    "statsDoctors": "Doktor Sayısı",
+    "statsReviews": "Değerlendirmeler",
+    "shifts": {
+      "MORNING": "Sabah",
+      "EVENING": "Akşam",
+      "NIGHT": "Gece",
+      "FULL_DAY": "24 saat"
+    }
+  },
+  "publicationsPage": {
+    "title": "Tıbbi Yayınlar",
+    "subtitle": "Doğrulanmış doktorlardan makale ve araştırmalar",
+    "searchPlaceholder": "Yayınlarda ara...",
+    "allTypes": "Tümü",
+    "empty": "Henüz yayın yok",
+    "readMore": "Devamını oku",
+    "backToList": "Yayınlar",
+    "viewsCount": "{count} görüntülenme",
+    "aboutAuthor": "Doktor Hakkında",
+    "reviewsCount": "{count} değerlendirme",
+    "bookAppointment": "Randevu al",
+    "types": {
+      "ARTICLE": "Makale",
+      "RESEARCH": "Araştırma",
+      "CASE_STUDY": "Vaka çalışması",
+      "ANNOUNCEMENT": "Duyuru",
+      "TIP": "Tıbbi öneri"
     }
   }
 }
