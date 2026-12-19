@@ -17,6 +17,7 @@ import HomePublicationsSection from '@/components/home/HomePublicationsSection'
 import HomeAdsSection from '@/components/home/HomeAdsSection'
 import HomeConsultBanner from '@/components/home/HomeConsultBanner'
 import HomeExploreTabs from '@/components/home/HomeExploreTabs'
+import type { HomeIconName } from '@/components/home/HomeIcon'
 import {
   HomeAdsSkeleton,
   HomeCardRowSkeleton,
@@ -68,10 +69,10 @@ export default async function HomePage() {
     console.error('[HomePage] stats error:', e)
   }
 
-  const statItems = [
-    { value: stats.doctors, label: t('home.stats_doctors'), icon: '👨‍⚕️' },
-    { value: stats.facilities, label: t('home.stats_facilities'), icon: '🏥' },
-    { value: stats.appointments, label: t('home.stats_appointments'), icon: '📅' },
+  const statItems: Array<{ value: number; label: string; icon: HomeIconName }> = [
+    { value: stats.doctors, label: t('home.stats_doctors'), icon: 'stethoscope' },
+    { value: stats.facilities, label: t('home.stats_facilities'), icon: 'hospital' },
+    { value: stats.appointments, label: t('home.stats_appointments'), icon: 'calendar' },
   ]
 
   return (

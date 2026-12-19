@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import Badge from '@/components/ui/Badge'
+import HomeIcon from '@/components/home/HomeIcon'
 
 interface HomeFacilityTileProps {
   id: string
@@ -34,7 +35,7 @@ export default function HomeFacilityTile({
           {logoUrl ? (
             <Image src={logoUrl} alt={name} fill className="object-cover" unoptimized loading="lazy" />
           ) : (
-            <span className="text-2xl" aria-hidden>🏥</span>
+            <HomeIcon name="hospital" className="w-6 h-6 text-accent" />
           )}
         </div>
         <div className="min-w-0 flex-1">
@@ -42,12 +43,18 @@ export default function HomeFacilityTile({
             {name}
           </h3>
           <Badge variant="accent" className="mt-1 text-[10px]">{typeLabel}</Badge>
-          <p className="text-slate-500 text-[11px] mt-1 truncate">📍 {city}</p>
+          <p className="text-slate-500 text-[11px] mt-1 truncate inline-flex items-center gap-1 max-w-full">
+            <HomeIcon name="pin" className="w-3 h-3 shrink-0" />
+            <span className="truncate">{city}</span>
+          </p>
         </div>
       </Link>
 
       <div className="flex items-center gap-2 text-xs mb-4">
-        <span className="text-warning font-semibold">⭐ {averageRating.toFixed(1)}</span>
+        <span className="text-warning font-semibold inline-flex items-center gap-1">
+          <HomeIcon name="star" className="w-3.5 h-3.5" filled />
+          {averageRating.toFixed(1)}
+        </span>
         <span className="text-slate-500">({totalReviews})</span>
       </div>
 

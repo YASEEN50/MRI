@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import PublicationFeedCard from '@/components/home/PublicationFeedCard'
+import HomeIcon from '@/components/home/HomeIcon'
 import type { HomePublication } from '@/lib/home/get-home-publications'
 
 interface HomePublicationsFeedProps {
@@ -25,7 +26,9 @@ export default async function HomePublicationsFeed({ publications, locale }: Hom
 
       {publications.length === 0 ? (
         <div className="mpi-card p-10 text-center">
-          <div className="text-4xl mb-3">📝</div>
+          <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-accent">
+            <HomeIcon name="file" className="w-7 h-7" />
+          </div>
           <p className="text-slate-400 text-sm">{t('feed_empty')}</p>
           <Link href="/publications" className="inline-block mt-4 text-accent text-sm hover:underline">
             {t('feed_view_all')}

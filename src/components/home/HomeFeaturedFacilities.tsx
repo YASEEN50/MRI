@@ -4,6 +4,7 @@ import { ApprovalStatus } from '@prisma/client'
 import HomeSectionHeader from '@/components/home/HomeSectionHeader'
 import HomeFacilityTile from '@/components/home/HomeFacilityTile'
 import HomeScrollRow from '@/components/home/HomeScrollRow'
+import HomeIcon from '@/components/home/HomeIcon'
 import { prisma } from '@/lib/prisma'
 
 export default async function HomeFeaturedFacilities() {
@@ -23,7 +24,8 @@ export default async function HomeFeaturedFacilities() {
   return (
     <>
       <HomeSectionHeader
-        title={`🏥 ${t('home.featured_facilities')}`}
+        icon="hospital"
+        title={t('home.featured_facilities')}
         href="/facilities"
         linkLabel={t('common.show_more')}
       />
@@ -44,7 +46,9 @@ export default async function HomeFeaturedFacilities() {
         </HomeScrollRow>
       ) : (
         <div className="mpi-card p-10 text-center">
-          <div className="text-4xl mb-3">🏥</div>
+          <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-accent">
+            <HomeIcon name="hospital" className="w-7 h-7" />
+          </div>
           <p className="text-slate-400 text-sm mb-4">{t('home.facilities_empty')}</p>
           <Link href="/facilities" className="text-accent text-sm hover:underline">
             {t('nav.facilities')} →

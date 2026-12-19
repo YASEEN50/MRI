@@ -6,6 +6,7 @@ import { estimateReadTimeMinutes, formatReadTime } from '@/lib/publications/read
 import type { HomePublication } from '@/lib/home/get-home-publications'
 import { getTranslations } from 'next-intl/server'
 import { getLocaleMeta } from '@/i18n/locales'
+import HomeIcon from '@/components/home/HomeIcon'
 
 interface PublicationFeedCardProps {
   pub: HomePublication
@@ -81,7 +82,10 @@ export default async function PublicationFeedCard({ pub, locale, compact }: Publ
 
         <div className="flex items-center justify-between pt-3 border-t border-white/5 gap-3">
           <div className="flex items-center gap-3 text-slate-500 text-[11px]">
-            <span>👁 {pub.viewCount.toLocaleString()}</span>
+            <span className="inline-flex items-center gap-1">
+              <HomeIcon name="eye" className="w-3.5 h-3.5" />
+              {pub.viewCount.toLocaleString()}
+            </span>
             {pub.publishedAt && (
               <span>
                 {new Date(pub.publishedAt).toLocaleDateString(dateLocale, {

@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import HomeIcon, { type HomeIconName } from '@/components/home/HomeIcon'
 
 interface StatItem {
   value: number
   label: string
-  icon: string
+  icon: HomeIconName
 }
 
 interface HomeStatsGridProps {
@@ -50,7 +51,9 @@ function StatCard({ stat, index }: { stat: StatItem; index: number }) {
     >
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none" />
       <div className="relative">
-        <div className="text-3xl mb-2">{stat.icon}</div>
+        <div className="w-11 h-11 mx-auto mb-3 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-accent">
+          <HomeIcon name={stat.icon} className="w-5 h-5" />
+        </div>
         {stat.value > 0 ? (
           <p className="text-3xl sm:text-4xl font-bold text-white tabular-nums">
             {animated.toLocaleString()}+

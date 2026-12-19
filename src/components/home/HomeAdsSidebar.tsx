@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { getLocaleMeta } from '@/i18n/locales'
+import HomeIcon from '@/components/home/HomeIcon'
 import type { HomeSidebarAd } from '@/lib/home/get-home-ads'
 
 interface HomeAdsSidebarProps {
@@ -27,7 +28,9 @@ export default async function HomeAdsSidebar({ ads, locale, variant = 'sidebar' 
 
       {ads.length === 0 ? (
         <div className="mpi-card p-6 sm:p-8 text-center border border-amber-500/15 bg-gradient-to-br from-amber-500/5 to-transparent">
-          <div className="text-4xl mb-3">📢</div>
+          <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-300">
+            <HomeIcon name="megaphone" className="w-7 h-7" />
+          </div>
           <p className="text-slate-400 text-sm mb-5 max-w-md mx-auto leading-relaxed">
             {t('adSpaceAvailable')}
           </p>

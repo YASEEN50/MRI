@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { Role } from '@prisma/client'
+import HomeIcon, { type HomeIconName } from '@/components/home/HomeIcon'
 
 interface HomeHeroActionsProps {
   locale: string
@@ -11,37 +12,37 @@ interface HomeHeroActionsProps {
 function dashboardCta(
   role: Role | undefined,
   tw: (key: string) => string,
-): { href: string; label: string; icon: string } | null {
+): { href: string; label: string; icon: HomeIconName } | null {
   switch (role) {
     case Role.DOCTOR:
       return {
         href: '/dashboard/doctor/publications',
         label: tw('myPublications'),
-        icon: '📝',
+        icon: 'file',
       }
     case Role.FACILITY:
       return {
         href: '/dashboard/facility/overview',
         label: tw('facilityDashboard'),
-        icon: '🏥',
+        icon: 'hospital',
       }
     case Role.ADMIN:
       return {
         href: '/dashboard/admin/verification',
         label: tw('adminDashboard'),
-        icon: '⚙️',
+        icon: 'settings',
       }
     case Role.OWNER:
       return {
         href: '/owner',
         label: tw('ownerDashboard'),
-        icon: '👑',
+        icon: 'crown',
       }
     case Role.CLIENT:
       return {
         href: '/dashboard/client/appointments',
         label: tw('myAppointments'),
-        icon: '📅',
+        icon: 'calendar',
       }
     default:
       return null
@@ -57,7 +58,7 @@ export default async function HomeHeroActions({ role, isLoggedIn }: HomeHeroActi
   const dashboard = isLoggedIn ? dashboardCta(role, tw) : null
   const primaryHref = role === Role.DOCTOR ? '/dashboard/doctor/schedule' : '/doctors'
   const primaryLabel = role === Role.DOCTOR ? tw('mySchedule') : t('hero_cta')
-  const primaryIcon = role === Role.DOCTOR ? '📅' : '🔍'
+  const primaryIcon: HomeIconName = role === Role.DOCTOR ? 'calendar' : 'search'
 
   return (
     <div className="flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
@@ -65,21 +66,21 @@ export default async function HomeHeroActions({ role, isLoggedIn }: HomeHeroActi
         href={primaryHref}
         className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-gradient-to-r from-primary to-primary-600 hover:from-primary-400 hover:to-primary text-white font-semibold rounded-2xl transition-all duration-300 shadow-glow-primary text-sm mpi-btn-ripple"
       >
-        <span aria-hidden>{primaryIcon}</span>
+        <HomeIcon name={primaryIcon} className="w-4 h-4" />
         {primaryLabel}
       </Link>
       <Link href="/publications" className={secondaryBtn}>
-        <span aria-hidden>📰</span>
+        <HomeIcon name="file" className="w-4 h-4 text-accent" />
         {tw('doctorPublications')}
       </Link>
       {dashboard ? (
         <Link href={dashboard.href} className={secondaryBtn}>
-          <span aria-hidden>{dashboard.icon}</span>
+          <HomeIcon name={dashboard.icon} className="w-4 h-4 text-accent" />
           {dashboard.label}
         </Link>
       ) : (
         <Link href="/register" className={secondaryBtn}>
-          <span aria-hidden>➕</span>
+          <HomeIcon name="plus" className="w-4 h-4 text-accent" />
           {t('hero_cta_secondary')}
         </Link>
       )}

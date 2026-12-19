@@ -1,38 +1,40 @@
-const SPECIALTY_ICONS: Record<string, string> = {
-  'طب عام': '🩺',
-  'general': '🩺',
-  'أطفال': '👶',
-  'pediatr': '👶',
-  'قلب': '❤️',
-  'cardio': '❤️',
-  'عظام': '🦴',
-  'ortho': '🦴',
-  'جلدية': '🧴',
-  'derma': '🧴',
-  'أسنان': '🦷',
-  'dental': '🦷',
-  'نفس': '🧠',
-  'psych': '🧠',
-  'عيون': '👁️',
-  'ophthal': '👁️',
-  'نساء': '🤰',
-  'gyn': '🤰',
-  'تجميل': '✨',
-  'plastic': '✨',
-  'باطنة': '🫀',
-  'internal': '🫀',
-  'جراحة': '🔬',
-  'surgery': '🔬',
-  'أنف': '👃',
-  'ent': '👃',
-  'تغذية': '🥗',
-  'nutrition': '🥗',
-}
+import type { HomeIconName } from '@/components/home/HomeIcon'
 
-export function specialtyIcon(name: string): string {
+const SPECIALTY_ICONS: Array<[string, HomeIconName]> = [
+  ['طب عام', 'stethoscope'],
+  ['general', 'stethoscope'],
+  ['أطفال', 'baby'],
+  ['pediatr', 'baby'],
+  ['قلب', 'heart'],
+  ['cardio', 'heart'],
+  ['عظام', 'bone'],
+  ['ortho', 'bone'],
+  ['جلدية', 'sparkle'],
+  ['derma', 'sparkle'],
+  ['أسنان', 'sparkle'],
+  ['dental', 'sparkle'],
+  ['نفس', 'brain'],
+  ['psych', 'brain'],
+  ['عيون', 'eye'],
+  ['ophthal', 'eye'],
+  ['نساء', 'heart'],
+  ['gyn', 'heart'],
+  ['تجميل', 'sparkle'],
+  ['plastic', 'sparkle'],
+  ['باطنة', 'activity'],
+  ['internal', 'activity'],
+  ['جراحة', 'microscope'],
+  ['surgery', 'microscope'],
+  ['أنف', 'activity'],
+  ['ent', 'activity'],
+  ['تغذية', 'leaf'],
+  ['nutrition', 'leaf'],
+]
+
+export function specialtyIcon(name: string): HomeIconName {
   const lower = name.toLowerCase()
-  for (const [key, icon] of Object.entries(SPECIALTY_ICONS)) {
+  for (const [key, icon] of SPECIALTY_ICONS) {
     if (lower.includes(key.toLowerCase()) || name.includes(key)) return icon
   }
-  return '🩺'
+  return 'stethoscope'
 }

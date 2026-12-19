@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import PremioBadge from '@/components/premio/PremioBadge'
+import HomeIcon from '@/components/home/HomeIcon'
 import type { PremioTier } from '@/lib/premio/tiers'
 
 interface HomeDoctorTileProps {
@@ -54,12 +55,20 @@ export default function HomeDoctorTile({
             <PremioBadge tier={premioTier} />
           </div>
           <p className="text-primary-400 text-xs mt-0.5 truncate">{specialization}</p>
-          {city && <p className="text-slate-500 text-[11px] mt-0.5 truncate">📍 {city}</p>}
+          {city && (
+            <p className="text-slate-500 text-[11px] mt-0.5 truncate inline-flex items-center gap-1 max-w-full">
+              <HomeIcon name="pin" className="w-3 h-3 shrink-0" />
+              <span className="truncate">{city}</span>
+            </p>
+          )}
         </div>
       </Link>
 
       <div className="flex items-center gap-2 text-xs mb-4">
-        <span className="text-warning font-semibold">⭐ {averageRating.toFixed(1)}</span>
+        <span className="text-warning font-semibold inline-flex items-center gap-1">
+          <HomeIcon name="star" className="w-3.5 h-3.5" filled />
+          {averageRating.toFixed(1)}
+        </span>
         <span className="text-slate-500">({totalReviews} {t('doctors.reviews')})</span>
       </div>
 

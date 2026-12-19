@@ -2,17 +2,18 @@ import { getTranslations } from 'next-intl/server'
 import HomeHeroSearch from '@/components/home/HomeHeroSearch'
 import HomeHeroActions from '@/components/home/HomeHeroActions'
 import { Role } from '@prisma/client'
+import HomeIcon, { type HomeIconName } from '@/components/home/HomeIcon'
 
 interface HomeHeroProps {
   locale: string
   role: Role
 }
 
-const TRUST_CHIPS = [
-  { key: 'verified', icon: '✅' },
-  { key: 'secure', icon: '🔒' },
-  { key: 'fast', icon: '⚡' },
-] as const
+const TRUST_CHIPS: ReadonlyArray<{ key: 'verified' | 'secure' | 'fast'; icon: HomeIconName }> = [
+  { key: 'verified', icon: 'shield' },
+  { key: 'secure', icon: 'lock' },
+  { key: 'fast', icon: 'bolt' },
+]
 
 export default async function HomeHero({ locale, role }: HomeHeroProps) {
   const t = await getTranslations('home')
@@ -54,7 +55,7 @@ export default async function HomeHero({ locale, role }: HomeHeroProps) {
               key={chip.key}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] border border-white/[0.08] text-slate-300"
             >
-              <span aria-hidden>{chip.icon}</span>
+              <HomeIcon name={chip.icon} className="w-3.5 h-3.5 text-accent" />
               {t(`trust_${chip.key}` as 'home.trust_verified')}
             </span>
           ))}
