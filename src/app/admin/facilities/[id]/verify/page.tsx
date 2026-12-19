@@ -6,13 +6,13 @@ import { useSession } from 'next-auth/react'
 import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
-const TYPE_LABELS: Record<string, string> = {
-  CLINIC: 'عيادة', HOSPITAL: 'مستشفى', MEDICAL_CENTER: 'مركز طبي',
-  LABORATORY: 'مختبر', PHARMACY: 'صيدلية', SCIENTIFIC_INSTITUTE: 'معهد علمي',
-  UNIVERSITY: 'جامعة', MEDICAL_COLLEGE: 'كلية طب',
-}
+const TYPE_KEYS = new Set([
+  'CLINIC', 'HOSPITAL', 'MEDICAL_CENTER', 'LABORATORY',
+  'PHARMACY', 'SCIENTIFIC_INSTITUTE', 'UNIVERSITY', 'MEDICAL_COLLEGE',
+])
 
 interface FacilityDetail {
   id: string
@@ -54,6 +54,7 @@ export default function FacilityVerifyPage() {
   const params = useParams()
   const facilityId = params.id as string
   const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('adminFacilityVerify')
 
   const [facility, setFacility] = useState<FacilityDetail | null>(null)
   const [documents, setDocuments] = useState<FacilityDocuments | null>(null)
@@ -76,12 +77,12 @@ export default function FacilityVerifyPage() {
       }
       setLoadError(
         data?.error?.message ??
-          (res.status === 401 ? 'يجب تسجيل الدخول كأدمن' : 'تعذّر تحميل المستندات'),
+          (res.status === 401 ? t('authRequired') : t('loadFailed')),
       )
     } catch {
-      setLoadError('خطأ في الاتصال — أعد تحميل الصفحة')
+      setLoadError(t('connectionError'))
     } finally { setIsLoading(false) }
-  }, [facilityId])
+  }, [facilityId, t])
 
   useEffect(() => {
     if (status === 'unauthenticated') { router.push('/login'); return }
@@ -123,19 +124,19 @@ export default function FacilityVerifyPage() {
       <div className="text-center">
         <div className="text-6xl mb-4">{done === 'approved' ? '✅' : '❌'}</div>
         <h2 className="text-2xl font-bold text-white mb-2">
-          {done === 'approved' ? 'تمت الموافقة على المنشأة' : 'تم رفض طلب المنشأة'}
+          {done === 'approved' ? t('approvedTitle') : t('rejectedTitle')}
         </h2>
         <Link href="/dashboard/admin/pending"
           className="mt-4 inline-block px-6 py-3 bg-primary hover:bg-primary-600 text-white rounded-xl text-sm font-medium transition-all">
-          العودة للطلبات المعلقة
+          {t('backToPending')}
         </Link>
       </div>
     </div>
   )
 
   if (!facility) return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <p className="text-slate-400">المنشأة غير موجودة</p>
+    <div className="min-h-screen bg-background flex items-center justify-center" dir={dir}>
+      <p className="text-slate-400">{t('notFound')}</p>
     </div>
   )
 
@@ -146,13 +147,13 @@ export default function FacilityVerifyPage() {
         <div className="mb-6">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-white">مراجعة منشأة: {facility.name}</h1>
+              <h1 className="text-2xl font-bold text-white">{t('title', { name: facility.name })}</h1>
               {facility.email && (
                 <p className="text-slate-500 text-xs mt-1">📧 {facility.email}</p>
               )}
             </div>
             <span className="px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-full text-sm">
-              قيد المراجعة
+              {t('statusPending')}
             </span>
           </div>
         </div>
@@ -165,17 +166,17 @@ export default function FacilityVerifyPage() {
 
         <div className="space-y-5">
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
-            <h2 className="text-lg font-bold text-white mb-4">بيانات المنشأة</h2>
+            <h2 className="text-lg font-bold text-white mb-4">{t('detailsTitle')}</h2>
             <div className="grid grid-cols-2 gap-4 text-sm">
               {[
-                { label: 'الاسم', value: facility.name },
-                { label: 'النوع', value: TYPE_LABELS[facility.type] ?? facility.type },
-                { label: 'رقم الترخيص', value: facility.licenseNumber },
-                { label: 'انتهاء الترخيص', value: facility.licenseExpiryDate ? new Date(facility.licenseExpiryDate).toLocaleDateString(dateLocale) : '—' },
-                { label: 'المدينة', value: facility.city },
-                { label: 'العنوان', value: facility.address },
-                { label: 'الهاتف', value: facility.phone ?? '—' },
-                { label: 'البريد', value: facility.email ?? '—' },
+                { label: t('name'), value: facility.name },
+                { label: t('type'), value: TYPE_KEYS.has(facility.type) ? t(`facilityTypes.${facility.type}`) : facility.type },
+                { label: t('licenseNumber'), value: facility.licenseNumber },
+                { label: t('licenseExpiry'), value: facility.licenseExpiryDate ? new Date(facility.licenseExpiryDate).toLocaleDateString(dateLocale) : '—' },
+                { label: t('city'), value: facility.city },
+                { label: t('address'), value: facility.address },
+                { label: t('phone'), value: facility.phone ?? '—' },
+                { label: t('email'), value: facility.email ?? '—' },
               ].map(item => (
                 <div key={item.label}>
                   <p className="text-slate-500 text-xs mb-0.5">{item.label}</p>
@@ -185,7 +186,7 @@ export default function FacilityVerifyPage() {
             </div>
             {facility.description && (
               <div className="mt-4 pt-4 border-t border-white/5">
-                <p className="text-slate-500 text-xs mb-1">الوصف</p>
+                <p className="text-slate-500 text-xs mb-1">{t('description')}</p>
                 <p className="text-slate-300 text-sm">{facility.description}</p>
               </div>
             )}
@@ -193,68 +194,68 @@ export default function FacilityVerifyPage() {
 
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-white">🏠 أوراق الملكية / عقد الإيجار</h2>
+              <h2 className="text-lg font-bold text-white">{t('ownershipTitle')}</h2>
               {documents?.ownership?.url && (
                 <a href={documents.ownership.url} target="_blank" rel="noopener noreferrer"
                   className="px-4 py-2 bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-xl text-sm">
-                  فتح ↗
+                  {t('openBtn')}
                 </a>
               )}
             </div>
             {documents?.ownership?.url ? (
-              <DocumentPreview url={documents.ownership.url} mimeType={documents.ownership.mimeType} label="أوراق الملكية" />
+              <DocumentPreview url={documents.ownership.url} mimeType={documents.ownership.mimeType} label={t('ownershipDocLabel')} />
             ) : (
               <p className="text-amber-400 text-sm bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3">
-                لم تُرفع أوراق الملكية بعد
+                {t('noOwnership')}
               </p>
             )}
           </div>
 
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-lg font-bold text-white">📋 التصريح / الترخيص الرسمي</h2>
+              <h2 className="text-lg font-bold text-white">{t('licenseTitle')}</h2>
               {documents?.license?.url && (
                 <a href={documents.license.url} target="_blank" rel="noopener noreferrer"
                   className="px-4 py-2 bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-xl text-sm">
-                  فتح ↗
+                  {t('openBtn')}
                 </a>
               )}
             </div>
             {documents?.license?.url ? (
-              <DocumentPreview url={documents.license.url} mimeType={documents.license.mimeType} label="التصريح الرسمي" />
+              <DocumentPreview url={documents.license.url} mimeType={documents.license.mimeType} label={t('licenseDocLabel')} />
             ) : (
               <p className="text-amber-400 text-sm bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3">
-                لم يُرفع التصريح الرسمي بعد
+                {t('noLicense')}
               </p>
             )}
           </div>
 
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
-            <h2 className="text-lg font-bold text-white mb-4">⚖️ القرار</h2>
+            <h2 className="text-lg font-bold text-white mb-4">{t('decisionTitle')}</h2>
             {!showRejectForm ? (
               <div className="flex gap-3">
                 <button onClick={handleApprove} disabled={isSubmitting}
                   className="flex-1 py-3 bg-primary/20 hover:bg-primary/30 border border-primary/30 text-accent rounded-xl font-medium disabled:opacity-50">
-                  ✅ قبول المنشأة
+                  {t('approveBtn')}
                 </button>
                 <button onClick={() => setShowRejectForm(true)} disabled={isSubmitting}
                   className="flex-1 py-3 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 rounded-xl font-medium">
-                  ❌ رفض
+                  {t('rejectBtn')}
                 </button>
               </div>
             ) : (
               <div className="space-y-3">
                 <textarea value={rejectNotes} onChange={e => setRejectNotes(e.target.value)}
-                  placeholder="سبب الرفض (10 أحرف على الأقل)..." rows={3}
+                  placeholder={t('rejectPlaceholder')} rows={3}
                   className="w-full bg-white/5 border border-red-500/20 rounded-xl px-4 py-3 text-white text-sm resize-none focus:outline-none" />
                 <div className="flex gap-3">
                   <button onClick={handleReject} disabled={isSubmitting || rejectNotes.length < 10}
                     className="px-6 py-2.5 bg-red-500/20 border border-red-500/30 text-red-400 rounded-xl text-sm disabled:opacity-50">
-                    تأكيد الرفض
+                    {t('confirmRejectBtn')}
                   </button>
                   <button onClick={() => setShowRejectForm(false)}
                     className="px-6 py-2.5 bg-white/5 border border-white/10 text-slate-400 rounded-xl text-sm">
-                    إلغاء
+                    {t('cancelBtn')}
                   </button>
                 </div>
               </div>

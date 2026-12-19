@@ -7,6 +7,7 @@ import { useSession }  from 'next-auth/react'
 import { useRouter }   from 'next/navigation'
 import Navbar          from '@/components/common/Navbar'
 import Link            from 'next/link'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 type View = 'overview' | 'ips' | 'devices'
@@ -21,6 +22,7 @@ export default function IntelligencePage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('adminIntelligence')
 
   const [view,    setView]    = useState<View>('overview')
   const [data,    setData]    = useState<any>(null)
@@ -48,7 +50,7 @@ export default function IntelligencePage() {
   }, [status, session, router, load])
 
   async function banIP(ip: string) {
-    const reason = prompt(`سبب حظر ${ip}:`, 'نشاط مشبوه')
+    const reason = prompt(t('banPrompt', { ip }), t('banDefaultReason'))
     if (!reason) return
     setBanning(ip)
     try {
@@ -58,16 +60,16 @@ export default function IntelligencePage() {
         body: JSON.stringify({ action: 'ban_ip', ipAddress: ip, reason }),
       })
       const json = await res.json()
-      setBanMsg(json.data?.message ?? 'تم')
+      setBanMsg(json.data?.message ?? t('banDone'))
       await load()
     } catch {}
     finally { setBanning(null); setTimeout(() => setBanMsg(''), 3000) }
   }
 
   const TABS: { key: View; label: string; icon: string }[] = [
-    { key: 'overview', label: 'نظرة عامة', icon: '📊' },
-    { key: 'ips',      label: 'عناوين IP',  icon: '🌐' },
-    { key: 'devices',  label: 'الأجهزة',    icon: '📱' },
+    { key: 'overview', label: t('tabOverview'), icon: '📊' },
+    { key: 'ips',      label: t('tabIps'),      icon: '🌐' },
+    { key: 'devices',  label: t('tabDevices'),  icon: '📱' },
   ]
 
   return (
@@ -79,15 +81,15 @@ export default function IntelligencePage() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <Link href="/admin" className="text-slate-500 hover:text-white text-sm">← الإدارة</Link>
+              <Link href="/admin" className="text-slate-500 hover:text-white text-sm">{dir === 'rtl' ? '→' : '←'} {t('backToAdmin')}</Link>
             </div>
-            <h1 className="text-2xl font-bold text-white">🔭 Fraud Intelligence</h1>
-            <p className="text-slate-400 text-sm mt-1">مراقبة IP, الأجهزة, والسلوك المشبوه</p>
+            <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
+            <p className="text-slate-400 text-sm mt-1">{t('subtitle')}</p>
           </div>
           <Link href="/admin/fraud-events"
             className="px-4 py-2 rounded-xl text-sm transition-all"
             style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)', color: '#f87171' }}>
-            🚨 الأحداث
+            {t('eventsBtn')}
           </Link>
         </div>
 
@@ -100,15 +102,15 @@ export default function IntelligencePage() {
 
         {/* Tabs */}
         <div className="flex gap-2 mb-6">
-          {TABS.map(t => (
-            <button key={t.key} onClick={() => setView(t.key)}
+          {TABS.map(tab => (
+            <button key={tab.key} onClick={() => setView(tab.key)}
               className="px-4 py-2 rounded-xl text-sm font-medium transition-all"
               style={{
-                background: view === t.key ? 'rgba(59,130,246,0.15)' : 'rgba(255,255,255,0.04)',
-                border: `1px solid ${view === t.key ? 'rgba(59,130,246,0.35)' : 'rgba(255,255,255,0.08)'}`,
-                color: view === t.key ? '#60a5fa' : '#64748b',
+                background: view === tab.key ? 'rgba(59,130,246,0.15)' : 'rgba(255,255,255,0.04)',
+                border: `1px solid ${view === tab.key ? 'rgba(59,130,246,0.35)' : 'rgba(255,255,255,0.08)'}`,
+                color: view === tab.key ? '#60a5fa' : '#64748b',
               }}>
-              {t.icon} {t.label}
+              {tab.icon} {tab.label}
             </button>
           ))}
         </div>
@@ -126,11 +128,11 @@ export default function IntelligencePage() {
                 {/* IP Stats */}
                 <div className="rounded-2xl p-5 col-span-1"
                   style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <p className="text-slate-400 text-sm mb-3">🌐 عناوين IP</p>
+                  <p className="text-slate-400 text-sm mb-3">{t('ipsTitle')}</p>
                   {[
-                    ['الكلي',     data.ips?.total,    '#94a3b8'],
-                    ['محظورة',   data.ips?.banned,   '#f87171'],
-                    ['عالية الخطر', data.ips?.highRisk, '#f97316'],
+                    [t('totalLabel'),    data.ips?.total,    '#94a3b8'],
+                    [t('bannedLabel'),   data.ips?.banned,   '#f87171'],
+                    [t('highRiskLabel'), data.ips?.highRisk, '#f97316'],
                   ].map(([label, val, color]: any) => (
                     <div key={label} className="flex justify-between items-center py-1">
                       <span className="text-slate-400 text-sm">{label}</span>
@@ -142,10 +144,10 @@ export default function IntelligencePage() {
                 {/* Device Stats */}
                 <div className="rounded-2xl p-5 col-span-1"
                   style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <p className="text-slate-400 text-sm mb-3">📱 الأجهزة</p>
+                  <p className="text-slate-400 text-sm mb-3">{t('devicesTitle')}</p>
                   {[
-                    ['الكلي',     data.devices?.total,  '#94a3b8'],
-                    ['مشتركة',   data.devices?.shared,  '#f59e0b'],
+                    [t('totalLabel'),  data.devices?.total,  '#94a3b8'],
+                    [t('sharedLabel'), data.devices?.shared, '#f59e0b'],
                   ].map(([label, val, color]: any) => (
                     <div key={label} className="flex justify-between items-center py-1">
                       <span className="text-slate-400 text-sm">{label}</span>
@@ -157,10 +159,10 @@ export default function IntelligencePage() {
                 {/* Events Stats */}
                 <div className="rounded-2xl p-5 col-span-1"
                   style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
-                  <p className="text-slate-400 text-sm mb-3">🚨 الأحداث</p>
+                  <p className="text-slate-400 text-sm mb-3">{t('eventsTitle')}</p>
                   {[
-                    ['مفتوحة',   data.events?.open,     '#f59e0b'],
-                    ['حرجة',    data.events?.critical,  '#ef4444'],
+                    [t('openLabel'),     data.events?.open,     '#f59e0b'],
+                    [t('criticalLabel'), data.events?.critical, '#ef4444'],
                   ].map(([label, val, color]: any) => (
                     <div key={label} className="flex justify-between items-center py-1">
                       <span className="text-slate-400 text-sm">{label}</span>
@@ -169,7 +171,7 @@ export default function IntelligencePage() {
                   ))}
                   <Link href="/admin/fraud-events"
                     className="block mt-3 text-xs text-blue-400 hover:text-blue-300 text-center transition-colors">
-                    عرض الأحداث ←
+                    {t('viewEvents')} {dir === 'rtl' ? '←' : '→'}
                   </Link>
                 </div>
               </div>
@@ -177,22 +179,22 @@ export default function IntelligencePage() {
               {/* Quick actions */}
               <div className="rounded-2xl p-5"
                 style={{ background: 'rgba(59,130,246,0.04)', border: '1px solid rgba(59,130,246,0.12)' }}>
-                <p className="text-blue-400 text-sm font-medium mb-3">📋 إجراءات سريعة</p>
+                <p className="text-blue-400 text-sm font-medium mb-3">{t('quickActionsTitle')}</p>
                 <div className="flex gap-3 flex-wrap">
                   <button onClick={() => setView('ips')}
                     className="px-4 py-2 rounded-xl text-sm transition-all"
                     style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
-                    عرض IPs عالية الخطر
+                    {t('viewHighRiskIps')}
                   </button>
                   <button onClick={() => setView('devices')}
                     className="px-4 py-2 rounded-xl text-sm transition-all"
                     style={{ background: 'rgba(245,158,11,0.1)', color: '#fbbf24', border: '1px solid rgba(245,158,11,0.2)' }}>
-                    الأجهزة المشتركة
+                    {t('sharedDevicesBtn')}
                   </button>
                   <Link href="/admin/fraud-events"
                     className="px-4 py-2 rounded-xl text-sm transition-all"
                     style={{ background: 'rgba(168,85,247,0.1)', color: '#c084fc', border: '1px solid rgba(168,85,247,0.2)' }}>
-                    أحداث الاحتيال
+                    {t('fraudEventsBtn')}
                   </Link>
                 </div>
               </div>
@@ -205,7 +207,7 @@ export default function IntelligencePage() {
               {!data?.length ? (
                 <div className="text-center py-20 text-slate-500">
                   <div className="text-4xl mb-3">🌐</div>
-                  <p>لا توجد IPs عالية المخاطرة</p>
+                  <p>{t('emptyIps')}</p>
                 </div>
               ) : (
                 (data as any[]).map((ip: any) => (
@@ -220,25 +222,25 @@ export default function IntelligencePage() {
                         {ip.isBanned && (
                           <span className="text-xs px-2 py-0.5 rounded"
                             style={{ background: 'rgba(239,68,68,0.15)', color: '#f87171' }}>
-                            محظور
+                            {t('bannedBadge')}
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-4 text-sm">
-                        <span className="text-slate-400">{ip.requestCount} طلب</span>
-                        <span className="text-red-400">{ip.failedAttempts} فشل</span>
+                        <span className="text-slate-400">{t('requestsCount', { count: ip.requestCount })}</span>
+                        <span className="text-red-400">{t('failedCount', { count: ip.failedAttempts })}</span>
                         {!ip.isBanned && (
                           <button onClick={() => banIP(ip.ipAddress)}
                             disabled={banning === ip.ipAddress}
                             className="px-3 py-1 rounded-lg text-xs font-medium transition-all disabled:opacity-50"
                             style={{ background: 'rgba(239,68,68,0.1)', color: '#f87171', border: '1px solid rgba(239,68,68,0.2)' }}>
-                            {banning === ip.ipAddress ? '...' : '🚫 حظر'}
+                            {banning === ip.ipAddress ? '...' : t('banBtn')}
                           </button>
                         )}
                       </div>
                     </div>
                     {ip.banReason && (
-                      <p className="text-slate-500 text-xs mt-1 mr-16">سبب الحظر: {ip.banReason}</p>
+                      <p className="text-slate-500 text-xs mt-1 ms-16">{t('banReasonPrefix', { reason: ip.banReason })}</p>
                     )}
                   </div>
                 ))
@@ -252,7 +254,7 @@ export default function IntelligencePage() {
               {!data?.length ? (
                 <div className="text-center py-20 text-slate-500">
                   <div className="text-4xl mb-3">📱</div>
-                  <p>لا توجد أجهزة عالية المخاطرة</p>
+                  <p>{t('emptyDevices')}</p>
                 </div>
               ) : (
                 (data as any[]).map((dev: any) => (
@@ -267,17 +269,17 @@ export default function IntelligencePage() {
                         {dev.linkedUsersCount > 3 && (
                           <span className="text-xs px-2 py-0.5 rounded"
                             style={{ background: 'rgba(245,158,11,0.15)', color: '#fbbf24' }}>
-                            مشترك
+                            {t('sharedBadge')}
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-4 text-sm text-slate-400">
-                        <span>👥 {dev.linkedUsersCount} مستخدم</span>
-                        <span>📊 {dev.totalAttempts} محاولة</span>
+                        <span>{t('usersCount', { count: dev.linkedUsersCount })}</span>
+                        <span>{t('attemptsCount', { count: dev.totalAttempts })}</span>
                       </div>
                     </div>
                     <p className="text-slate-600 text-xs mt-1 font-mono">
-                      آخر ظهور: {new Date(dev.lastSeenAt).toLocaleDateString(dateLocale)}
+                      {t('lastSeen', { date: new Date(dev.lastSeenAt).toLocaleDateString(dateLocale) })}
                     </p>
                   </div>
                 ))

@@ -7,6 +7,7 @@ import { useRouter, useParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import Navbar from '@/components/common/Navbar'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface DoctorDetail {
@@ -65,6 +66,7 @@ export default function DoctorVerifyPage() {
   const params = useParams()
   const doctorId = params.id as string
   const { locale, dir } = useAppLocale()
+  const t = useTranslations('adminDoctorVerify')
 
   const [doctor, setDoctor] = useState<DoctorDetail | null>(null)
   const [documents, setDocuments] = useState<DoctorDocuments | null>(null)
@@ -141,19 +143,19 @@ export default function DoctorVerifyPage() {
       <div className="text-center">
         <div className="text-6xl mb-4">{done === 'approved' ? '✅' : '❌'}</div>
         <h2 className="text-2xl font-bold text-white mb-2">
-          {done === 'approved' ? 'تمت الموافقة على الطبيب' : 'تم رفض طلب الطبيب'}
+          {done === 'approved' ? t('approvedTitle') : t('rejectedTitle')}
         </h2>
         <Link href="/dashboard/admin/pending"
           className="mt-4 inline-block px-6 py-3 bg-primary hover:bg-primary-600 text-white rounded-xl text-sm font-medium transition-all">
-          العودة للطلبات المعلقة
+          {t('backToPending')}
         </Link>
       </div>
     </div>
   )
 
   if (!doctor) return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <p className="text-slate-400">الطبيب غير موجود</p>
+    <div className="min-h-screen bg-background flex items-center justify-center" dir={dir}>
+      <p className="text-slate-400">{t('notFound')}</p>
     </div>
   )
 
@@ -165,35 +167,35 @@ export default function DoctorVerifyPage() {
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-white">مراجعة ملف الطبيب</h1>
+            <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
             <span className="px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-full text-sm">
-              قيد المراجعة
+              {t('statusPending')}
             </span>
           </div>
         </div>
 
         {documents?.sessionId && (
           <div className="mb-5 rounded-2xl p-4 bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-emerald-200 text-sm">🛡️ تتوفر نتائج OCR ومقارنة الوجه ودرجة المخاطرة لهذا الطبيب في نظام التحقق v2.</p>
+            <p className="text-emerald-200 text-sm">{t('v2Banner')}</p>
             <Link href={`/admin/verification-v2/${documents.sessionId}`}
               className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all">
-              فتح ملف التحقق الكامل (v2) →
+              {t('openV2Btn', { arrow: dir === 'rtl' ? '←' : '→' })}
             </Link>
           </div>
         )}
         <div className="space-y-5">
           {/* Basic Info */}
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
-            <h2 className="text-lg font-bold text-white mb-4">المعلومات الأساسية</h2>
+            <h2 className="text-lg font-bold text-white mb-4">{t('basicInfoTitle')}</h2>
             <div className="grid grid-cols-2 gap-4 text-sm">
               {[
-                { label: 'الاسم الكامل', value: doctor.fullName },
-                { label: 'التخصص', value: doctor.specialization },
-                { label: 'التخصص الفرعي', value: doctor.subSpecialization ?? '-' },
-                { label: 'سنوات الخبرة', value: `${doctor.yearsOfExperience} سنة` },
-                { label: 'المدينة', value: doctor.city ?? '-' },
-                { label: 'الدولة', value: doctor.country },
-                { label: 'اللغات', value: doctor.languages.join(', ') },
+                { label: t('fullName'), value: doctor.fullName },
+                { label: t('specialization'), value: doctor.specialization },
+                { label: t('subSpecialization'), value: doctor.subSpecialization ?? '-' },
+                { label: t('yearsOfExperience'), value: t('yearsValue', { count: doctor.yearsOfExperience }) },
+                { label: t('city'), value: doctor.city ?? '-' },
+                { label: t('country'), value: doctor.country },
+                { label: t('languages'), value: doctor.languages.join(', ') },
               ].map((item) => (
                 <div key={item.label}>
                   <p className="text-slate-500 text-xs mb-0.5">{item.label}</p>
@@ -203,7 +205,7 @@ export default function DoctorVerifyPage() {
             </div>
             {doctor.bio && (
               <div className="mt-4 pt-4 border-t border-white/5">
-                <p className="text-slate-500 text-xs mb-1">نبذة</p>
+                <p className="text-slate-500 text-xs mb-1">{t('bioLabel')}</p>
                 <p className="text-slate-300 text-sm leading-relaxed">{doctor.bio}</p>
               </div>
             )}
@@ -211,16 +213,16 @@ export default function DoctorVerifyPage() {
 
           {/* License */}
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
-            <h2 className="text-lg font-bold text-white mb-4">رخصة مزاولة المهنة</h2>
+            <h2 className="text-lg font-bold text-white mb-4">{t('licenseTitle')}</h2>
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-slate-500 text-xs mb-0.5">رقم الرخصة</p>
+                <p className="text-slate-500 text-xs mb-0.5">{t('licenseNumber')}</p>
                 <p className="text-white font-mono font-bold text-lg">{doctor.licenseNumber}</p>
               </div>
               {documents?.license?.url && (
                 <a href={documents.license.url} target="_blank" rel="noopener noreferrer"
                   className="px-4 py-2 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 text-blue-400 rounded-xl text-sm transition-all">
-                  فتح في تبويب جديد ↗
+                  {t('openNewTab')}
                 </a>
               )}
             </div>
@@ -228,12 +230,12 @@ export default function DoctorVerifyPage() {
               <DocumentPreview
                 url={documents.license.url}
                 mimeType={documents.license.mimeType}
-                label="رخصة مزاولة المهنة"
+                label={t('licenseDocLabel')}
               />
             ) : (
               <p className="text-amber-400 text-sm bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3">
-                لم يُرفع ملف رخصة حقيقي بعد — الطبيب يحتاج رفع الرخصة من صفحة التحقق، أو راجع{' '}
-                <Link href="/admin/verification-v2" className="underline text-amber-300">التحقق v2</Link>
+                {t('noLicensePrefix')}{' '}
+                <Link href="/admin/verification-v2" className="underline text-amber-300">{t('verificationV2Link')}</Link>
               </p>
             )}
           </div>
@@ -241,10 +243,10 @@ export default function DoctorVerifyPage() {
           {/* Credentials */}
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
             <h2 className="text-lg font-bold text-white mb-4">
-              الشهادات العلمية ({documents?.credentials.length ?? 0})
+              {t('credentialsTitle', { count: documents?.credentials.length ?? 0 })}
             </h2>
             {!documents?.credentials.length ? (
-              <p className="text-slate-400 text-sm">لا توجد شهادات مرفوعة</p>
+              <p className="text-slate-400 text-sm">{t('noCredentials')}</p>
             ) : (
               <div className="space-y-4">
                 {documents.credentials.map((cred) => (
@@ -259,14 +261,14 @@ export default function DoctorVerifyPage() {
                       {cred.documentUrl && (
                         <a href={cred.documentUrl} target="_blank" rel="noopener noreferrer"
                           className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-lg text-xs transition-all shrink-0">
-                          فتح ↗
+                          {t('openBtn')}
                         </a>
                       )}
                     </div>
                     {cred.documentUrl ? (
                       <DocumentPreview url={cred.documentUrl} mimeType={cred.mimeType} label={cred.title} />
                     ) : (
-                      <p className="text-slate-500 text-xs">لا يوجد ملف مرفق — رابط placeholder فقط</p>
+                      <p className="text-slate-500 text-xs">{t('noAttachment')}</p>
                     )}
                   </div>
                 ))}
@@ -276,39 +278,39 @@ export default function DoctorVerifyPage() {
 
           {/* Action Buttons */}
           <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6">
-            <h2 className="text-lg font-bold text-white mb-4">القرار النهائي</h2>
+            <h2 className="text-lg font-bold text-white mb-4">{t('decisionTitle')}</h2>
 
             {!showRejectForm ? (
               <div className="flex gap-3">
                 <button onClick={handleApprove} disabled={isSubmitting}
                   className="flex-1 py-3 bg-gradient-to-r from-primary to-primary-700 hover:from-primary-400 hover:to-primary-600 shadow-glow-primary">
-                  {isSubmitting ? 'جاري المعالجة...' : '✓ الموافقة على الطبيب'}
+                  {isSubmitting ? t('processing') : t('approveBtn')}
                 </button>
                 <button onClick={() => setShowRejectForm(true)}
                   className="flex-1 py-3 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 font-bold rounded-xl transition-all">
-                  ✗ رفض الطلب
+                  {t('rejectBtn')}
                 </button>
               </div>
             ) : (
               <div className="space-y-3">
                 <label className="block text-sm font-medium text-slate-300 mb-2">
-                  سبب الرفض (مطلوب - 10 أحرف على الأقل)
+                  {t('rejectReasonLabel')}
                 </label>
                 <textarea
                   value={rejectNotes}
                   onChange={(e) => setRejectNotes(e.target.value)}
                   rows={3}
-                  placeholder="اكتب سبب الرفض بوضوح ليتمكن الطبيب من تصحيح طلبه..."
+                  placeholder={t('rejectPlaceholder')}
                   className="w-full bg-white/5 border border-red-500/20 rounded-xl px-4 py-3 text-white text-sm placeholder-slate-500 focus:outline-none resize-none"
                 />
                 <div className="flex gap-3">
                   <button onClick={handleReject} disabled={isSubmitting || rejectNotes.length < 10}
                     className="flex-1 py-3 bg-red-500/20 hover:bg-red-500/30 border border-red-500/30 disabled:opacity-50 text-red-400 font-bold rounded-xl transition-all">
-                    {isSubmitting ? 'جاري الرفض...' : 'تأكيد الرفض'}
+                    {isSubmitting ? t('rejecting') : t('confirmRejectBtn')}
                   </button>
                   <button onClick={() => setShowRejectForm(false)}
                     className="px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl transition-all text-sm">
-                    إلغاء
+                    {t('cancelBtn')}
                   </button>
                 </div>
               </div>
