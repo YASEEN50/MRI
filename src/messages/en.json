@@ -999,7 +999,9 @@
       "empty": "No members match your current filter or search",
       "prev_page": "Previous",
       "next_page": "Next"
-    }
+    },
+    "stats_error": "Unable to load platform statistics right now.",
+    "retry": "Retry"
   },
   "adminPanel": {
     "hub": {
@@ -1040,7 +1042,9 @@
       "action_fraud_events": "Fraud Events",
       "action_suspicious_docs": "Suspicious Documents",
       "action_intelligence": "Risk Intelligence",
-      "action_platform_stats": "Platform Statistics"
+      "action_platform_stats": "Platform Statistics",
+      "stats_error": "Unable to load platform statistics right now.",
+      "retry": "Retry"
     },
     "tasks": {
       "back_to_admin": "Admin Hub",

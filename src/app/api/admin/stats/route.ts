@@ -4,7 +4,7 @@ import { Role } from '@prisma/client'
 import { requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
 import { hasAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 
 export async function GET(_req: NextRequest) {
   try {
@@ -89,10 +89,10 @@ export async function GET(_req: NextRequest) {
       prisma.verificationDocument.count({
         where: { forensicsScore: { gte: 40 } },
       }),
-      db.adminTask.count({
+      prisma.adminTask.count({
         where: {
           assignedTo: auth.context.userId,
-          status: { in: ['OPEN', 'IN_PROGRESS'] },
+          status: { in: ['PENDING', 'IN_PROGRESS'] },
         },
       }),
       prisma.appointment.count({ where: { deletedAt: null } }),

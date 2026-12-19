@@ -999,7 +999,9 @@
       "empty": "لا يوجد أعضاء مطابقون للبحث أو التصفية الحالية",
       "prev_page": "السابق",
       "next_page": "التالي"
-    }
+    },
+    "stats_error": "تعذر تحميل إحصائيات المنصة حالياً.",
+    "retry": "إعادة المحاولة"
   },
   "adminPanel": {
     "hub": {
@@ -1040,7 +1042,9 @@
       "action_fraud_events": "أحداث الاحتيال",
       "action_suspicious_docs": "المستندات المشبوهة",
       "action_intelligence": "استخبارات المخاطر",
-      "action_platform_stats": "إحصائيات المنصة"
+      "action_platform_stats": "إحصائيات المنصة",
+      "stats_error": "تعذر تحميل إحصائيات المنصة حالياً.",
+      "retry": "إعادة المحاولة"
     },
     "tasks": {
       "back_to_admin": "لوحة الإدارة",

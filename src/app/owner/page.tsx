@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useSession } from 'next-auth/react'
@@ -29,6 +29,7 @@ export default function OwnerDashboard() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [finance, setFinance] = useState<FinanceSummary | null>(null)
   const [loading, setLoading] = useState(true)
+  const [statsError, setStatsError] = useState(false)
   const [time, setTime] = useState(new Date())
   const [enteringPreview, setEnteringPreview] = useState<'DOCTOR' | 'FACILITY' | null>(null)
   const [previewErr, setPreviewErr] = useState('')
@@ -55,16 +56,36 @@ export default function OwnerDashboard() {
     }
   }
 
+  const loadDashboardData = useCallback(async () => {
+    setStatsError(false)
+    try {
+      const [sRes, fRes] = await Promise.all([
+        fetch('/api/admin/stats', { cache: 'no-store' }).catch(() => null),
+        fetch('/api/owner/finance', { cache: 'no-store' }).catch(() => null),
+      ])
+      if (sRes && sRes.ok) {
+        const sJson = await sRes.json().catch(() => null)
+        if (sJson?.success && sJson.data) {
+          setStats(sJson.data)
+        } else {
+          setStatsError(true)
+        }
+      } else {
+        setStatsError(true)
+      }
+      if (fRes && fRes.ok) {
+        const fJson = await fRes.json().catch(() => null)
+        if (fJson?.data?.summary) setFinance(fJson.data.summary)
+      }
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
   useEffect(() => {
     if (isLoading || !isAuthenticated) return
-    Promise.all([
-      fetch('/api/admin/stats').then((r) => r.json()).catch(() => null),
-      fetch('/api/owner/finance').then((r) => r.json()).catch(() => null),
-    ]).then(([sJson, fJson]) => {
-      if (sJson?.data) setStats(sJson.data)
-      if (fJson?.data?.summary) setFinance(fJson.data.summary)
-    }).finally(() => setLoading(false))
-  }, [isLoading, isAuthenticated])
+    void loadDashboardData()
+  }, [isLoading, isAuthenticated, loadDashboardData])
 
   useEffect(() => {
     const t = setInterval(() => setTime(new Date()), 1000)
@@ -147,6 +168,19 @@ export default function OwnerDashboard() {
 
         {previewErr && <div className="mb-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-sm">{previewErr}</div>}
 
+        {statsError && (
+          <div className="mb-4 px-4 py-3 rounded-xl bg-red-500/10 border border-red-500/25 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-red-300 text-sm">{to('stats_error')}</p>
+            <button
+              type="button"
+              onClick={() => void loadDashboardData()}
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/20 hover:bg-red-500/30 text-red-200 transition-colors"
+            >
+              {to('retry')}
+            </button>
+          </div>
+        )}
+
         <div className="rounded-2xl p-5 mb-6 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-indigo-500/10 border border-emerald-500/25">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2"><span className="text-xl">💎</span><h2 className="text-white font-semibold text-sm sm:text-base">{to('treasury_title')}</h2></div>
@@ -180,7 +214,7 @@ export default function OwnerDashboard() {
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
           {statCards.map((c) => {
-            const inner = (<><div className="text-2xl mb-3">{c.icon}</div><p className="text-2xl font-bold text-white">{c.value.toLocaleString(dateLocale)}</p><p className="text-xs font-semibold mt-0.5 mb-1" style={{ color: c.clr }}>{c.label}</p><p className="text-xs text-slate-500">{c.sub}</p></>)
+            const inner = (<><div className="text-2xl mb-3">{c.icon}</div><p className="text-2xl font-bold text-white tabular-nums" dir="ltr">{c.value.toLocaleString('en-US')}</p><p className="text-xs font-semibold mt-0.5 mb-1" style={{ color: c.clr }}>{c.label}</p><p className="text-xs text-slate-500">{c.sub}</p></>)
             const cls = `rounded-2xl p-4 transition-all hover:scale-[1.02] ${c.href ? 'cursor-pointer' : 'cursor-default'}`
             const style = { background: `${c.clr}12`, border: `1px solid ${c.clr}28` }
             return c.href ? <Link key={c.label} href={c.href} className={cls} style={style}>{inner}</Link> : <div key={c.label} className={cls} style={style}>{inner}</div>

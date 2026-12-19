@@ -999,7 +999,9 @@
       "empty": "未找到匹配的成员",
       "prev_page": "上一页",
       "next_page": "下一页"
-    }
+    },
+    "stats_error": "暂时无法加载平台统计数据。",
+    "retry": "重试"
   },
   "adminPanel": {
     "hub": {
@@ -1040,7 +1042,9 @@
       "action_fraud_events": "欺诈事件",
       "action_suspicious_docs": "可疑证件",
       "action_intelligence": "风险情报",
-      "action_platform_stats": "平台统计"
+      "action_platform_stats": "平台统计",
+      "stats_error": "暂时无法加载平台统计数据。",
+      "retry": "重试"
     },
     "tasks": {
       "back_to_admin": "管理中心",

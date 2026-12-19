@@ -999,7 +999,9 @@
       "empty": "Участники не найдены",
       "prev_page": "Назад",
       "next_page": "Далее"
-    }
+    },
+    "stats_error": "Не удалось загрузить статистику платформы.",
+    "retry": "Повторить"
   },
   "adminPanel": {
     "hub": {
@@ -1040,7 +1042,9 @@
       "action_fraud_events": "События мошенничества",
       "action_suspicious_docs": "Подозрительные документы",
       "action_intelligence": "Анализ рисков",
-      "action_platform_stats": "Статистика платформы"
+      "action_platform_stats": "Статистика платформы",
+      "stats_error": "Не удалось загрузить статистику платформы.",
+      "retry": "Повторить"
     },
     "tasks": {
       "back_to_admin": "Панель админа",

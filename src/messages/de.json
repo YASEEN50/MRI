@@ -999,7 +999,9 @@
       "empty": "Keine passenden Mitglieder gefunden",
       "prev_page": "Zurück",
       "next_page": "Weiter"
-    }
+    },
+    "stats_error": "Plattformstatistiken konnten derzeit nicht geladen werden.",
+    "retry": "Erneut versuchen"
   },
   "adminPanel": {
     "hub": {
@@ -1040,7 +1042,9 @@
       "action_fraud_events": "Betrugsmeldungen",
       "action_suspicious_docs": "Verdächtige Dokumente",
       "action_intelligence": "Risiko-Analyse",
-      "action_platform_stats": "Plattformstatistiken"
+      "action_platform_stats": "Plattformstatistiken",
+      "stats_error": "Plattformstatistiken konnten derzeit nicht geladen werden.",
+      "retry": "Erneut versuchen"
     },
     "tasks": {
       "back_to_admin": "Admin-Bereich",

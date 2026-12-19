@@ -999,7 +999,9 @@
       "empty": "No se encontraron miembros",
       "prev_page": "Anterior",
       "next_page": "Siguiente"
-    }
+    },
+    "stats_error": "No se pudieron cargar las estadísticas de la plataforma.",
+    "retry": "Reintentar"
   },
   "adminPanel": {
     "hub": {
@@ -1040,7 +1042,9 @@
       "action_fraud_events": "Eventos de fraude",
       "action_suspicious_docs": "Documentos sospechosos",
       "action_intelligence": "Inteligencia de riesgos",
-      "action_platform_stats": "Estadísticas generales"
+      "action_platform_stats": "Estadísticas generales",
+      "stats_error": "No se pudieron cargar las estadísticas de la plataforma.",
+      "retry": "Reintentar"
     },
     "tasks": {
       "back_to_admin": "Panel Admin",

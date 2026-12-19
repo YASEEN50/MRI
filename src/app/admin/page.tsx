@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -46,9 +46,38 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<AdminStats | null>(null)
   const [permissions, setPermissions] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [statsError, setStatsError] = useState(false)
 
   const role = session?.user?.role
   const isOwner = role === 'OWNER'
+
+  const loadDashboard = useCallback(async () => {
+    setStatsError(false)
+    try {
+      const [sRes, pRes] = await Promise.all([
+        fetch('/api/admin/stats', { cache: 'no-store' }).catch(() => null),
+        fetch('/api/admin/permissions', { cache: 'no-store' }).catch(() => null),
+      ])
+      if (sRes && sRes.ok) {
+        const sJson = await sRes.json().catch(() => null)
+        if (sJson?.success && sJson.data) {
+          setStats(sJson.data)
+        } else {
+          setStatsError(true)
+        }
+      } else {
+        setStatsError(true)
+      }
+      if (pRes && pRes.ok) {
+        const pJson = await pRes.json().catch(() => null)
+        if (pJson?.success && Array.isArray(pJson.data?.permissions)) {
+          setPermissions(pJson.data.permissions)
+        }
+      }
+    } finally {
+      setIsLoading(false)
+    }
+  }, [])
 
   useEffect(() => {
     if (status === 'unauthenticated') {
@@ -61,18 +90,8 @@ export default function AdminDashboard() {
     }
     if (!session) return
 
-    Promise.all([
-      fetch('/api/admin/stats', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
-      fetch('/api/admin/permissions', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
-    ])
-      .then(([sJson, pJson]) => {
-        if (sJson?.success && sJson.data) setStats(sJson.data)
-        if (pJson?.success && Array.isArray(pJson.data?.permissions)) {
-          setPermissions(pJson.data.permissions)
-        }
-      })
-      .finally(() => setIsLoading(false))
-  }, [session, status, router])
+    void loadDashboard()
+  }, [session, status, router, loadDashboard])
 
   if (isLoading) {
     return (
@@ -215,6 +234,19 @@ export default function AdminDashboard() {
             )}
           </div>
         </div>
+
+        {statsError && (
+          <div className="px-4 py-3 rounded-2xl bg-red-500/10 border border-red-500/30 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-red-300 text-sm">{t('stats_error')}</p>
+            <button
+              type="button"
+              onClick={() => void loadDashboard()}
+              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-red-500/20 hover:bg-red-500/30 text-red-200 transition-colors"
+            >
+              {t('retry')}
+            </button>
+          </div>
+        )}
 
         {(stats?.myOpenTasks ?? 0) > 0 && (
           <Link

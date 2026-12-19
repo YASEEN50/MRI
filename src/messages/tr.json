@@ -999,7 +999,9 @@
       "empty": "Eşleşen üye bulunamadı",
       "prev_page": "Önceki",
       "next_page": "Sonraki"
-    }
+    },
+    "stats_error": "Platform istatistikleri şu anda yüklenemedi.",
+    "retry": "Tekrar dene"
   },
   "adminPanel": {
     "hub": {
@@ -1040,7 +1042,9 @@
       "action_fraud_events": "Sahtecilik Olayları",
       "action_suspicious_docs": "Şüpheli Belgeler",
       "action_intelligence": "Risk İstihbaratı",
-      "action_platform_stats": "Platform İstatistikleri"
+      "action_platform_stats": "Platform İstatistikleri",
+      "stats_error": "Platform istatistikleri şu anda yüklenemedi.",
+      "retry": "Tekrar dene"
     },
     "tasks": {
       "back_to_admin": "Yönetim Merkezi",
