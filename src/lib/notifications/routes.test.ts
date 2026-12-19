@@ -70,4 +70,40 @@ describe('notificationActionPath', () => {
     expect(notificationActionPath('VERIFICATION_ASSIGNED', { sessionId: 'sess-9' }, 'ADMIN')).toBe('/admin/verification-v2/sess-9')
     expect(notificationActionPath('VERIFICATION_ASSIGNED', {}, 'ADMIN')).toBe('/admin/verification-v2')
   })
+
+  it('deep-links pending doctor, facility, risk alert, and withdrawal reviews instead of /owner', () => {
+    expect(
+      notificationActionPath('DOCTOR_PENDING_REVIEW', { doctorId: 'doc-1', sessionId: 'sess-1' }, 'OWNER'),
+    ).toBe('/admin/verification-v2/sess-1')
+    expect(
+      notificationActionPath('DOCTOR_PENDING_REVIEW', { doctorId: 'doc-2', sessionId: null }, 'OWNER'),
+    ).toBe('/admin/doctors/doc-2/verify')
+    expect(
+      notificationActionPath('DOCTOR_PENDING_REVIEW', null, 'OWNER'),
+    ).toBe('/dashboard/admin/pending')
+    expect(
+      notificationActionPath('FACILITY_PENDING_REVIEW', { facilityId: 'fac-1' }, 'OWNER'),
+    ).toBe('/admin/facilities/fac-1/verify')
+    expect(
+      notificationActionPath('FACILITY_PENDING_REVIEW', null, 'ADMIN'),
+    ).toBe('/dashboard/admin/pending')
+    expect(
+      notificationActionPath('VERIFICATION_RISK_ALERT', { doctorId: 'doc-3', sessionId: 'sess-3' }, 'OWNER'),
+    ).toBe('/admin/verification-v2/sess-3')
+    expect(
+      notificationActionPath('PUBLICATION_PENDING_REVIEW', null, 'OWNER'),
+    ).toBe('/admin/publications')
+    expect(
+      notificationActionPath('PAID_AD_PENDING_REVIEW', null, 'OWNER'),
+    ).toBe('/owner/ads')
+    expect(
+      notificationActionPath('WITHDRAWAL_REQUESTED', { withdrawalId: 'w-1' }, 'OWNER'),
+    ).toBe('/owner/withdrawals')
+    expect(
+      notificationActionPath('WITHDRAWAL_REQUESTED', { withdrawalId: 'w-1' }, 'ADMIN'),
+    ).toBe('/admin/withdrawals')
+    expect(
+      notificationActionPath('WITHDRAWAL_REQUESTED', { withdrawalId: 'w-1' }, 'DOCTOR'),
+    ).toBe('/dashboard/doctor/withdrawals')
+  })
 })

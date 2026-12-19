@@ -131,7 +131,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute top-full mt-2 w-80 bg-surface-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50 end-0">
+        <div className="absolute top-full mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50 end-0">
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
             <h3 className="font-semibold text-white text-sm">{t('ui.title')}</h3>
             {unread > 0 && (

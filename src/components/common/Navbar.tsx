@@ -201,7 +201,11 @@ export default function Navbar(_props: NavbarProps) {
                   : ts('ownerBtn')}
               </button>
             )}
-            {isLoggedIn && <NotificationBell />}
+            {isLoggedIn && (
+              <div className="hidden md:block">
+                <NotificationBell />
+              </div>
+            )}
 
             <div className="relative">
               <button

@@ -6,15 +6,31 @@ function dashboardAppointmentsPath(role?: string): string {
   return '/dashboard/client/appointments'
 }
 
-function adminVerificationPath(role?: string): string {
-  if (role === 'OWNER') return '/owner'
-  return '/dashboard/admin/verification'
+function adminPendingQueuePath(): string {
+  return '/dashboard/admin/pending'
 }
 
 function instantConsultIdFromData(d: Record<string, unknown>): string | null {
   if (typeof d.requestId === 'string') return d.requestId
   if (typeof d.instantConsultId === 'string') return d.instantConsultId
   return null
+}
+
+function doctorReviewPath(d: Record<string, unknown> | null): string {
+  if (d && typeof d.sessionId === 'string' && d.sessionId.trim()) {
+    return `/admin/verification-v2/${d.sessionId}`
+  }
+  if (d && typeof d.doctorId === 'string' && d.doctorId.trim()) {
+    return `/admin/doctors/${d.doctorId}/verify`
+  }
+  return adminPendingQueuePath()
+}
+
+function facilityReviewPath(d: Record<string, unknown> | null): string {
+  if (d && typeof d.facilityId === 'string' && d.facilityId.trim()) {
+    return `/admin/facilities/${d.facilityId}/verify`
+  }
+  return adminPendingQueuePath()
 }
 
 /** Deep-link targets for in-app notifications */
@@ -49,8 +65,39 @@ export function notificationActionPath(
   }
 
   if (type === 'VERIFICATION_ASSIGNED') {
-    if (d && typeof d.sessionId === 'string') return `/admin/verification-v2/${d.sessionId}`
+    if (d && typeof d.sessionId === 'string' && d.sessionId.trim()) {
+      return `/admin/verification-v2/${d.sessionId}`
+    }
     return '/admin/verification-v2'
+  }
+
+  if (type === 'DOCTOR_PENDING_REVIEW') {
+    return doctorReviewPath(d)
+  }
+
+  if (type === 'FACILITY_PENDING_REVIEW') {
+    return facilityReviewPath(d)
+  }
+
+  if (type === 'VERIFICATION_RISK_ALERT') {
+    if (d && (typeof d.sessionId === 'string' || typeof d.doctorId === 'string')) {
+      return doctorReviewPath(d)
+    }
+    return '/admin/verification-v2'
+  }
+
+  if (type === 'PUBLICATION_PENDING_REVIEW') {
+    return '/admin/publications'
+  }
+
+  if (type === 'PAID_AD_PENDING_REVIEW') {
+    return role === 'OWNER' ? '/owner/ads' : '/admin/ads'
+  }
+
+  if (type === 'WITHDRAWAL_REQUESTED') {
+    if (role === 'OWNER') return '/owner/withdrawals'
+    if (role === 'ADMIN') return '/admin/withdrawals'
+    return '/dashboard/doctor/withdrawals'
   }
 
   if (!d) return null
@@ -127,28 +174,12 @@ export function notificationActionPath(
     return '/dashboard/support'
   }
 
-  if (type === 'PAID_AD_PENDING_REVIEW') {
-    return role === 'OWNER' ? '/owner/ads' : '/admin/ads'
-  }
-
-  if (type === 'PUBLICATION_PENDING_REVIEW') {
-    return '/admin/publications'
-  }
-
-  if (
-    type === 'DOCTOR_PENDING_REVIEW' ||
-    type === 'FACILITY_PENDING_REVIEW' ||
-    type === 'VERIFICATION_RISK_ALERT'
-  ) {
-    return adminVerificationPath(role)
-  }
-
   if (type === 'PUBLICATION_SUBMITTED') {
-    return role === 'DOCTOR' ? '/dashboard/doctor/publications' : adminVerificationPath(role)
+    return role === 'DOCTOR' ? '/dashboard/doctor/publications' : '/admin/publications'
   }
 
   if (type === 'VERIFICATION_SUBMITTED') {
-    return role === 'DOCTOR' ? '/profile' : adminVerificationPath(role)
+    return role === 'DOCTOR' ? '/profile' : doctorReviewPath(d)
   }
 
   if (type === 'PAID_AD_SUBMITTED') {
@@ -193,9 +224,10 @@ export function notificationActionPath(
     return role === 'DOCTOR' ? '/dashboard/doctor/premio' : '/dashboard/client/appointments'
   }
 
-  if (type === 'WITHDRAWAL_REQUESTED' || type === 'WITHDRAWAL_COMPLETED' || type === 'WITHDRAWAL_REJECTED') {
+  if (type === 'WITHDRAWAL_COMPLETED' || type === 'WITHDRAWAL_REJECTED') {
     return '/dashboard/doctor/withdrawals'
   }
+
   if (type === 'MEDICAL_RECORD_ISSUED') {
     if (typeof d.recordId === 'string') return `/dashboard/client/medical-records?rx=${d.recordId}`
     return '/dashboard/client/medical-records'
