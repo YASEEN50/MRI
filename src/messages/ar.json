@@ -1070,7 +1070,9 @@
       "complete_btn": "إكمال المهمة",
       "notes_placeholder": "أضف ملاحظات التنفيذ أو النتيجة (اختياري)...",
       "update_success": "✅ تم تحديث حالة المهمة",
-      "update_error": "❌ تعذّر تحديث المهمة"
+      "update_error": "❌ تعذّر تحديث المهمة",
+      "filter_pending": "مفتوحة",
+      "status_pending": "جديدة"
     },
     "ads": {
       "back_to_admin": "لوحة الإدارة",

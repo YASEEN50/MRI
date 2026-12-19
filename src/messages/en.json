@@ -1070,7 +1070,9 @@
       "complete_btn": "Mark Complete",
       "notes_placeholder": "Add progress or resolution notes (optional)...",
       "update_success": "✅ Task status updated",
-      "update_error": "❌ Could not update task"
+      "update_error": "❌ Could not update task",
+      "filter_pending": "Open",
+      "status_pending": "Open"
     },
     "ads": {
       "back_to_admin": "Admin Hub",

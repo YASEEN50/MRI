@@ -1,7 +1,7 @@
 // src/app/api/admin/tasks/[id]/route.ts
 import { NextRequest } from 'next/server'
 import { requireOwnerAuth, requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
@@ -24,7 +24,7 @@ export async function PATCH(
     const parsed   = UpdateSchema.safeParse(body)
     if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
 
-    const task = await db.adminTask.findUnique({ where: { id } })
+    const task = await prisma.adminTask.findUnique({ where: { id } })
     if (!task) return ok({ error: true, message: 'المهمة غير موجودة' })
 
     // الأدمن يمكنه فقط تحديث مهامه
@@ -32,7 +32,7 @@ export async function PATCH(
       return ok({ error: true, message: 'غير مصرح' })
     }
 
-    await db.adminTask.update({
+    await prisma.adminTask.update({
       where: { id },
       data: {
         ...(parsed.data.status && { status: parsed.data.status }),
@@ -57,7 +57,7 @@ export async function DELETE(
     if (!auth.success) return fromAppError(auth.error)
 
     const { id } = await params
-    await db.adminTask.delete({ where: { id } })
+    await prisma.adminTask.delete({ where: { id } })
     return ok({ message: 'تم حذف المهمة' })
   } catch (err) {
     console.error('[DELETE /api/admin/tasks/[id]]', err)

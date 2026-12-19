@@ -1070,7 +1070,9 @@
       "complete_btn": "Completar",
       "notes_placeholder": "Añade notas de seguimiento (opcional)...",
       "update_success": "✅ Tarea actualizada",
-      "update_error": "❌ No se pudo actualizar la tarea"
+      "update_error": "❌ No se pudo actualizar la tarea",
+      "filter_pending": "Abiertas",
+      "status_pending": "Abierta"
     },
     "ads": {
       "back_to_admin": "Panel Admin",

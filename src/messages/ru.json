@@ -1070,7 +1070,9 @@
       "complete_btn": "Завершить",
       "notes_placeholder": "Добавьте заметку (необязательно)...",
       "update_success": "✅ Задача обновлена",
-      "update_error": "❌ Не удалось обновить задачу"
+      "update_error": "❌ Не удалось обновить задачу",
+      "filter_pending": "Открытые",
+      "status_pending": "Открыта"
     },
     "ads": {
       "back_to_admin": "Панель админа",

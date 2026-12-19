@@ -1070,7 +1070,9 @@
       "complete_btn": "标记完成",
       "notes_placeholder": "添加处理说明（可选）...",
       "update_success": "✅ 任务状态已更新",
-      "update_error": "❌ 更新任务失败"
+      "update_error": "❌ 更新任务失败",
+      "filter_pending": "待开始",
+      "status_pending": "待开始"
     },
     "ads": {
       "back_to_admin": "管理中心",

@@ -1070,7 +1070,9 @@
       "complete_btn": "Tamamla",
       "notes_placeholder": "İlerleme veya sonuç notu ekleyin (isteğe bağlı)...",
       "update_success": "✅ Görev güncellendi",
-      "update_error": "❌ Görev güncellenemedi"
+      "update_error": "❌ Görev güncellenemedi",
+      "filter_pending": "Açık",
+      "status_pending": "Açık"
     },
     "ads": {
       "back_to_admin": "Yönetim Merkezi",

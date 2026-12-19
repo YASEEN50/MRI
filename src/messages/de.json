@@ -1070,7 +1070,9 @@
       "complete_btn": "Abschließen",
       "notes_placeholder": "Notizen hinzufügen (optional)...",
       "update_success": "✅ Aufgabe aktualisiert",
-      "update_error": "❌ Aufgabe konnte nicht aktualisiert werden"
+      "update_error": "❌ Aufgabe konnte nicht aktualisiert werden",
+      "filter_pending": "Offen",
+      "status_pending": "Offen"
     },
     "ads": {
       "back_to_admin": "Admin-Bereich",

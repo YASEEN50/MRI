@@ -2,9 +2,9 @@
 import { NextRequest } from 'next/server'
 import { requireOwnerAuth, requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
 import { hasAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { prisma, db } from '@/lib/prisma'
-import { ok, created, fromAppError, serverError } from '@/lib/api-response'
-import { Role } from '@prisma/client'
+import { prisma } from '@/lib/prisma'
+import { ok, created, badRequest, fromAppError, serverError } from '@/lib/api-response'
+import { Prisma, Role, TaskStatus } from '@prisma/client'
 import { UnauthorizedError } from '@/core/errors'
 import { z } from 'zod'
 
@@ -36,11 +36,17 @@ export async function GET(req: NextRequest) {
 
     const mine = mineParam === 'true' || !canViewAll
 
-    const where: Record<string, unknown> = {}
-    if (status && status !== 'ALL') where.status = status
+    const where: Prisma.AdminTaskWhereInput = {}
+    if (status && status !== 'ALL') {
+      const normalized = status === 'OPEN' ? TaskStatus.PENDING : status
+      if (!Object.values(TaskStatus).includes(normalized as TaskStatus)) {
+        return badRequest('Invalid task status filter')
+      }
+      where.status = normalized as TaskStatus
+    }
     if (mine) where.assignedTo = userId
 
-    const tasks = await db.adminTask.findMany({
+    const tasks = await prisma.adminTask.findMany({
       where,
       orderBy: [
         { priority: 'desc' },
@@ -79,7 +85,7 @@ export async function POST(req: NextRequest) {
       return ok({ error: true, message: 'المستخدم المحدد ليس مديراً' })
     }
 
-    const task = await db.adminTask.create({
+    const task = await prisma.adminTask.create({
       data: {
         assignedTo:  parsed.data.assignedTo,
         assignedBy:  auth.context.userId,

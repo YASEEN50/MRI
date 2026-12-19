@@ -14,7 +14,7 @@ interface AdminTaskRow {
   description?: string | null
   category: string
   priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT'
-  status: 'OPEN' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'
+  status: 'PENDING' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'
   notes?: string | null
   dueDate?: string | null
   completedAt?: string | null
@@ -30,7 +30,7 @@ const PRIORITY_BADGE: Record<string, string> = {
 }
 
 const STATUS_BADGE: Record<string, string> = {
-  OPEN: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  PENDING: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
   IN_PROGRESS: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
   COMPLETED: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   CANCELLED: 'bg-slate-500/15 text-slate-400 border-slate-500/30',
@@ -43,7 +43,7 @@ export default function AdminTasksPage() {
   const t = useTranslations('adminPanel.tasks')
 
   const [tasks, setTasks] = useState<AdminTaskRow[]>([])
-  const [filter, setFilter] = useState<'ALL' | 'OPEN' | 'IN_PROGRESS' | 'COMPLETED'>('ALL')
+  const [filter, setFilter] = useState<'ALL' | 'PENDING' | 'IN_PROGRESS' | 'COMPLETED'>('ALL')
   const [loading, setLoading] = useState(true)
   const [busyId, setBusyId] = useState<string | null>(null)
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({})
@@ -119,7 +119,7 @@ export default function AdminTasksPage() {
             <p className="text-slate-400 text-sm mt-1">{t('subtitle')}</p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {(['ALL', 'OPEN', 'IN_PROGRESS', 'COMPLETED'] as const).map((st) => (
+            {(['ALL', 'PENDING', 'IN_PROGRESS', 'COMPLETED'] as const).map((st) => (
               <button
                 key={st}
                 type="button"
@@ -170,7 +170,7 @@ export default function AdminTasksPage() {
                           {t(`priority_${task.priority.toLowerCase()}`)}
                         </span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_BADGE[task.status] ?? STATUS_BADGE.OPEN}`}
+                          className={`px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_BADGE[task.status] ?? STATUS_BADGE.PENDING}`}
                         >
                           {t(`status_${task.status.toLowerCase()}`)}
                         </span>
@@ -199,7 +199,7 @@ export default function AdminTasksPage() {
 
                     {!isClosed && (
                       <div className="flex flex-wrap gap-2 shrink-0">
-                        {task.status === 'OPEN' && (
+                        {task.status === 'PENDING' && (
                           <button
                             type="button"
                             disabled={busyId === task.id}
