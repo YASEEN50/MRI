@@ -624,7 +624,26 @@
       "deleteAria": "Bildirimi sil",
       "markAllRead": "Tümünü okundu işaretle",
       "title": "Bildirimler",
-      "empty": "Bildirim yok"
+      "empty": "Bildirim yok",
+      "viewAll": "Tüm bildirimleri görüntüle",
+      "pageTitle": "Bildirimler",
+      "pageSubtitle": "Randevu, mesaj, ödeme ve doğrulama uyarılarınızın tamamını tek yerde inceleyin.",
+      "filterAll": "Tümü",
+      "filterUnread": "Okunmamış",
+      "emptyUnread": "Şu anda okunmamış bildiriminiz yok.",
+      "emptyAllHint": "Yeni uyarılar geldiğinde burada görünecektir.",
+      "markReadAria": "Okundu olarak işaretle",
+      "loadMore": "Daha fazla yükle",
+      "loading": "Bildirimler yükleniyor...",
+      "errorLoad": "Bildirimler yüklenemedi. Lütfen tekrar deneyin.",
+      "retry": "Tekrar dene",
+      "clearRead": "Okunanları temizle",
+      "clearReadConfirm": "Silmeyi onayla",
+      "cancel": "İptal",
+      "signInRequired": "Bildirimlerinizi görüntülemek için lütfen giriş yapın.",
+      "signInButton": "Giriş yap",
+      "totalLabel": "{count} bildirim",
+      "openAction": "Aç"
     },
     "items": {
       "APPOINTMENT_BOOKED": {

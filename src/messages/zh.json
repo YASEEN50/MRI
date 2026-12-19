@@ -624,7 +624,26 @@
       "deleteAria": "删除通知",
       "markAllRead": "全部标为已读",
       "title": "通知",
-      "empty": "暂无通知"
+      "empty": "暂无通知",
+      "viewAll": "查看全部通知",
+      "pageTitle": "通知中心",
+      "pageSubtitle": "在一处查看所有预约、消息、付款和认证提醒。",
+      "filterAll": "全部",
+      "filterUnread": "未读",
+      "emptyUnread": "目前没有未读通知。",
+      "emptyAllHint": "收到新提醒后会立即显示在这里。",
+      "markReadAria": "标记为已读",
+      "loadMore": "加载更多",
+      "loading": "正在加载通知...",
+      "errorLoad": "无法加载通知，请重试。",
+      "retry": "重试",
+      "clearRead": "清除已读",
+      "clearReadConfirm": "确认清除已读",
+      "cancel": "取消",
+      "signInRequired": "请先登录以查看您的通知记录。",
+      "signInButton": "登录",
+      "totalLabel": "共 {count} 条通知",
+      "openAction": "打开"
     },
     "items": {
       "APPOINTMENT_BOOKED": {

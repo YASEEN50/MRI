@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { resolveBackHref } from '@/lib/navigation/breadcrumbs'
+import { buildNavigationTrail, resolveBackHref } from '@/lib/navigation/breadcrumbs'
 
 describe('resolveBackHref', () => {
   it('returns home from role dashboard landing pages', () => {
@@ -37,5 +37,11 @@ describe('resolveBackHref', () => {
   it('supports support tickets for all roles', () => {
     expect(resolveBackHref('/dashboard/support', 'DOCTOR')).toBe('/')
     expect(resolveBackHref('/dashboard/support/ticket-id', 'CLIENT')).toBe('/dashboard/support')
+  })
+
+  it('returns home and localized label for /notifications', () => {
+    expect(resolveBackHref('/notifications', 'CLIENT')).toBe('/')
+    const trail = buildNavigationTrail('/notifications', 'ar', 'CLIENT')
+    expect(trail?.crumbs.at(-1)?.label).toBe('الإشعارات')
   })
 })

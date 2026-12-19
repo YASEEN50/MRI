@@ -624,7 +624,26 @@
       "deleteAria": "Benachrichtigung löschen",
       "markAllRead": "Alle als gelesen markieren",
       "title": "Benachrichtigungen",
-      "empty": "Keine Benachrichtigungen"
+      "empty": "Keine Benachrichtigungen",
+      "viewAll": "Alle Benachrichtigungen anzeigen",
+      "pageTitle": "Benachrichtigungen",
+      "pageSubtitle": "Alle Hinweise zu Terminen, Nachrichten, Zahlungen und Verifizierungen an einem Ort.",
+      "filterAll": "Alle",
+      "filterUnread": "Ungelesen",
+      "emptyUnread": "Du hast derzeit keine ungelesenen Benachrichtigungen.",
+      "emptyAllHint": "Neue Hinweise erscheinen hier, sobald sie eintreffen.",
+      "markReadAria": "Als gelesen markieren",
+      "loadMore": "Mehr laden",
+      "loading": "Benachrichtigungen werden geladen...",
+      "errorLoad": "Benachrichtigungen konnten nicht geladen werden. Bitte versuche es erneut.",
+      "retry": "Erneut versuchen",
+      "clearRead": "Gelesene löschen",
+      "clearReadConfirm": "Löschen bestätigen",
+      "cancel": "Abbrechen",
+      "signInRequired": "Bitte melde dich an, um deine Benachrichtigungen anzusehen.",
+      "signInButton": "Anmelden",
+      "totalLabel": "{count} Benachrichtigungen",
+      "openAction": "Öffnen"
     },
     "items": {
       "APPOINTMENT_BOOKED": {

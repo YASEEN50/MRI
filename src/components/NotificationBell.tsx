@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { notificationActionPath } from '@/lib/notifications/routes'
@@ -188,6 +189,16 @@ export default function NotificationBell() {
                 )
               })
             )}
+          </div>
+
+          <div className="border-t border-white/5 px-4 py-2.5 bg-black/10">
+            <Link
+              href="/notifications"
+              onClick={() => setOpen(false)}
+              className="block w-full text-center text-xs font-medium text-accent hover:text-white transition-colors"
+            >
+              {t('ui.viewAll')}
+            </Link>
           </div>
         </div>
       )}

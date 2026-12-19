@@ -77,6 +77,7 @@ const SEGMENT_LABELS: Record<string, { ar: string; en: string }> = {
   tasks: { ar: 'مهامي', en: 'My tasks' },
   advertise: { ar: 'إعلان مدفوع', en: 'Advertise' },
   support: { ar: 'الدعم', en: 'Support' },
+  notifications: { ar: 'الإشعارات', en: 'Notifications' },
   unauthorized: { ar: 'غير مصرح', en: 'Unauthorized' },
 }
 

@@ -624,7 +624,26 @@
       "deleteAria": "Supprimer la notification",
       "markAllRead": "Tout marquer comme lu",
       "title": "Notifications",
-      "empty": "Aucune notification"
+      "empty": "Aucune notification",
+      "viewAll": "Voir toutes les notifications",
+      "pageTitle": "Notifications",
+      "pageSubtitle": "Consultez toutes vos alertes de rendez-vous, messages, paiements et vérifications au même endroit.",
+      "filterAll": "Toutes",
+      "filterUnread": "Non lues",
+      "emptyUnread": "Vous n’avez aucune notification non lue pour le moment.",
+      "emptyAllHint": "Les nouvelles alertes apparaîtront ici dès leur arrivée.",
+      "markReadAria": "Marquer comme lu",
+      "loadMore": "Charger plus",
+      "loading": "Chargement des notifications...",
+      "errorLoad": "Impossible de charger les notifications. Veuillez réessayer.",
+      "retry": "Réessayer",
+      "clearRead": "Effacer les lues",
+      "clearReadConfirm": "Confirmer la suppression",
+      "cancel": "Annuler",
+      "signInRequired": "Veuillez vous connecter pour consulter vos notifications.",
+      "signInButton": "Se connecter",
+      "totalLabel": "{count} notifications",
+      "openAction": "Ouvrir"
     },
     "items": {
       "APPOINTMENT_BOOKED": {

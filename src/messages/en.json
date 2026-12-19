@@ -624,7 +624,26 @@
       "deleteAria": "Delete notification",
       "markAllRead": "Mark all as read",
       "title": "Notifications",
-      "empty": "No notifications"
+      "empty": "No notifications",
+      "viewAll": "View all notifications",
+      "pageTitle": "Notifications",
+      "pageSubtitle": "Review all your appointment, message, payment, and verification alerts in one place.",
+      "filterAll": "All",
+      "filterUnread": "Unread",
+      "emptyUnread": "You have no unread notifications right now.",
+      "emptyAllHint": "New alerts will appear here as soon as they arrive.",
+      "markReadAria": "Mark as read",
+      "loadMore": "Load more",
+      "loading": "Loading notifications...",
+      "errorLoad": "Unable to load notifications. Please try again.",
+      "retry": "Retry",
+      "clearRead": "Clear read",
+      "clearReadConfirm": "Confirm clear read",
+      "cancel": "Cancel",
+      "signInRequired": "Please sign in to view your notifications.",
+      "signInButton": "Sign in",
+      "totalLabel": "{count} notifications",
+      "openAction": "Open"
     },
     "items": {
       "APPOINTMENT_BOOKED": {

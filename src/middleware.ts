@@ -20,7 +20,7 @@ const ApprovalStatus = {
 } as const
 
 const ONBOARDING_PATHS = ['/select-role', '/onboarding']
-const PROFILE_EXEMPT_PATHS = ['/select-role', '/onboarding', '/owner', '/admin']
+const PROFILE_EXEMPT_PATHS = ['/select-role', '/onboarding', '/owner', '/admin', '/notifications']
 
 const PI_FRAME_CSP =
   "frame-ancestors 'self' https://minepi.com https://*.minepi.com https://sandbox.minepi.com https://*.pi.network https://pinet.com https://*.pinet.com"
@@ -57,7 +57,7 @@ function isPiRequest(req: NextRequest): boolean {
 }
 
 function isProtectedPath(pathname: string): boolean {
-  const prefixes = ['/owner', '/admin', '/doctor', '/facility', '/select-role', '/onboarding', '/dashboard', '/profile']
+  const prefixes = ['/owner', '/admin', '/doctor', '/facility', '/select-role', '/onboarding', '/dashboard', '/profile', '/notifications']
   return prefixes.some(p => pathname === p || pathname.startsWith(`${p}/`))
 }
 
@@ -221,5 +221,7 @@ export const config = {
     '/dashboard/:path*',
     '/profile',
     '/profile/:path*',
+    '/notifications',
+    '/notifications/:path*',
   ],
 }
