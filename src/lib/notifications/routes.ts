@@ -36,6 +36,23 @@ export function notificationActionPath(
     return '/dashboard/doctor/instant-consult'
   }
 
+  if (type === 'AI_VERIFICATION_COMPLETE') {
+    return role === 'DOCTOR' ? '/profile' : '/doctor/pending'
+  }
+
+  if (type === 'FACILITY_DOCTOR_APPROVED') {
+    return '/dashboard/facility/overview'
+  }
+
+  if (type === 'PUBLICATION_APPROVED' || type === 'PUBLICATION_REJECTED') {
+    return '/dashboard/doctor/publications'
+  }
+
+  if (type === 'VERIFICATION_ASSIGNED') {
+    if (d && typeof d.sessionId === 'string') return `/admin/verification-v2/${d.sessionId}`
+    return '/admin/verification-v2'
+  }
+
   if (!d) return null
 
   const consultId = instantConsultIdFromData(d)

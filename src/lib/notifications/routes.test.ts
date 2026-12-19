@@ -61,4 +61,13 @@ describe('notificationActionPath', () => {
     expect(notificationActionPath('SUPPORT_TICKET_STATUS', { ticketId: 't-5' }, 'DOCTOR')).toBe('/dashboard/support/t-5')
     expect(notificationActionPath('SUPPORT_TICKET_NEW', {}, 'OWNER')).toBe('/dashboard/support')
   })
+
+  it('routes AI verification, facility doctor, publication review, and assignment notifications', () => {
+    expect(notificationActionPath('AI_VERIFICATION_COMPLETE', null, 'DOCTOR')).toBe('/profile')
+    expect(notificationActionPath('FACILITY_DOCTOR_APPROVED', null, 'FACILITY')).toBe('/dashboard/facility/overview')
+    expect(notificationActionPath('PUBLICATION_APPROVED', null, 'DOCTOR')).toBe('/dashboard/doctor/publications')
+    expect(notificationActionPath('PUBLICATION_REJECTED', null, 'DOCTOR')).toBe('/dashboard/doctor/publications')
+    expect(notificationActionPath('VERIFICATION_ASSIGNED', { sessionId: 'sess-9' }, 'ADMIN')).toBe('/admin/verification-v2/sess-9')
+    expect(notificationActionPath('VERIFICATION_ASSIGNED', {}, 'ADMIN')).toBe('/admin/verification-v2')
+  })
 })

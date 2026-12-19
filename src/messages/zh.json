@@ -618,7 +618,248 @@
     "push_enable_title": "Enable Pi notifications",
     "push_enable_body": "Get instant alerts for appointments, messages, and referrals inside Pi Browser.",
     "push_enable_button": "Enable notifications",
-    "push_dismiss": "Later"
+    "push_dismiss": "Later",
+    "ui": {
+      "bellAria": "通知",
+      "deleteAria": "删除通知",
+      "markAllRead": "全部标为已读",
+      "title": "通知",
+      "empty": "暂无通知"
+    },
+    "items": {
+      "APPOINTMENT_BOOKED": {
+        "title": "新预约已预订",
+        "body": "您的日程中有新的预约。"
+      },
+      "APPOINTMENT_CONFIRMED": {
+        "title": "预约已确认",
+        "body": "您的医疗预约已确认。"
+      },
+      "APPOINTMENT_CANCELLED": {
+        "title": "预约已取消",
+        "body": "您的一项医疗预约已取消。"
+      },
+      "APPOINTMENT_REMINDER": {
+        "title": "预约提醒",
+        "body": "您有一项即将开始的医疗预约。"
+      },
+      "APPOINTMENT_REFUNDED": {
+        "title": "预约已退款",
+        "body": "已取消预约的退款已处理完成。"
+      },
+      "REVIEW_REQUESTED": {
+        "title": "评价本次体验",
+        "body": "请为最近的医疗咨询留下评价。"
+      },
+      "REVIEW_RECEIVED": {
+        "title": "收到新评价",
+        "body": "您的主页收到了一条新评价。"
+      },
+      "PAYMENT_COMPLETED": {
+        "title": "支付已完成",
+        "body": "您的付款已成功确认。"
+      },
+      "DOCTOR_PAYMENT_SETTLED": {
+        "title": "款项已结算",
+        "body": "您的收入已计入账户余额。"
+      },
+      "CHAT_MESSAGE": {
+        "title": "新消息",
+        "body": "您的医疗聊天中有新消息。"
+      },
+      "CHAT_CLOSED": {
+        "title": "会话已关闭",
+        "body": "本次医疗聊天会话已结束。"
+      },
+      "DOCTOR_APPROVED": {
+        "title": "账号已认证",
+        "body": "恭喜！您的申请已通过，现在可以接诊患者。"
+      },
+      "DOCTOR_REJECTED": {
+        "title": "认证未通过",
+        "body": "您的认证申请已被拒绝，请查看审核备注。"
+      },
+      "DOCTOR_PENDING_REVIEW": {
+        "title": "新医生待审核",
+        "body": "一位医生已完成自动核验，等待管理员批准。"
+      },
+      "AI_VERIFICATION_COMPLETE": {
+        "title": "自动核验完成",
+        "body": "您的文件已处理完毕，现已进入人工审核队列。"
+      },
+      "FACILITY_DOCTOR_APPROVED": {
+        "title": "机构医生已获批",
+        "body": "一位医生已完成认证，可在您的机构执业。"
+      },
+      "FACILITY_PENDING_REVIEW": {
+        "title": "新机构待审核",
+        "body": "有新的医疗机构申请等待管理员审核。"
+      },
+      "FACILITY_APPROVED": {
+        "title": "机构已获批",
+        "body": "您的医疗机构已成功获批。"
+      },
+      "FACILITY_REJECTED": {
+        "title": "机构申请被拒绝",
+        "body": "您的机构申请已被拒绝，请查看备注。"
+      },
+      "AI_APPROVED": {
+        "title": "自动核验通过",
+        "body": "您的文件已通过初步自动核验。"
+      },
+      "AI_REJECTED": {
+        "title": "自动核验未通过",
+        "body": "您的认证材料需要人工复核或更新。"
+      },
+      "VERIFIED": {
+        "title": "账号已认证",
+        "body": "您的医疗账号已完成认证。"
+      },
+      "REJECTED": {
+        "title": "申请已拒绝",
+        "body": "申请已被拒绝，请查看原因后重试。"
+      },
+      "VERIFICATION_SUBMITTED": {
+        "title": "认证已提交",
+        "body": "已收到您的认证材料，正在处理中。"
+      },
+      "VERIFICATION_RISK_ALERT": {
+        "title": "认证风险警报",
+        "body": "一项认证申请需要管理员紧急审核。"
+      },
+      "VERIFICATION_ASSIGNED": {
+        "title": "已指派认证审核",
+        "body": "一项医生认证审核任务已指派给您。"
+      },
+      "REFERRAL_RECEIVED": {
+        "title": "收到新转诊",
+        "body": "您收到了一条新的医疗转诊。"
+      },
+      "REFERRAL_ACCEPTED": {
+        "title": "转诊已接受",
+        "body": "您发出的医疗转诊已被接受。"
+      },
+      "REFERRAL_REWARD": {
+        "title": "推荐奖励",
+        "body": "一笔推荐奖励已发放至您的账户。"
+      },
+      "REFERRAL_CANCELLED": {
+        "title": "转诊已取消",
+        "body": "一项医疗转诊已取消。"
+      },
+      "INSTANT_CONSULT_REQUEST": {
+        "title": "即时咨询请求",
+        "body": "有新的即时咨询请求等待您回复。"
+      },
+      "INSTANT_CONSULT_ACCEPTED": {
+        "title": "即时咨询已接受",
+        "body": "医生已接受您的即时咨询请求。"
+      },
+      "INSTANT_CONSULT_PENDING": {
+        "title": "即时咨询待处理",
+        "body": "您的即时咨询请求正在等待医生回复。"
+      },
+      "INSTANT_CONSULT_REJECTED": {
+        "title": "即时咨询已拒绝",
+        "body": "医生拒绝了您的即时咨询请求。"
+      },
+      "INSTANT_CONSULT_REFUNDED": {
+        "title": "咨询费用已退回",
+        "body": "即时咨询费用已退还至您的账户。"
+      },
+      "INSTANT_CONSULT_CANCELLED": {
+        "title": "咨询已取消",
+        "body": "即时咨询请求已取消。"
+      },
+      "SUPPORT_TICKET_NEW": {
+        "title": "新客服工单",
+        "body": "已创建一条新的客服工单。"
+      },
+      "SUPPORT_TICKET_REPLY": {
+        "title": "客服有新回复",
+        "body": "您的客服工单收到了新回复。"
+      },
+      "SUPPORT_TICKET_USER_REPLY": {
+        "title": "用户有新回复",
+        "body": "用户在客服工单中发布了新回复。"
+      },
+      "SUPPORT_TICKET_ASSIGNED": {
+        "title": "工单已指派给您",
+        "body": "一条客服工单已指派给您处理。"
+      },
+      "SUPPORT_TICKET_STATUS": {
+        "title": "工单状态已更新",
+        "body": "一条客服工单的状态已发生变化。"
+      },
+      "PAID_AD_SUBMITTED": {
+        "title": "已收到广告申请",
+        "body": "您的付费广告申请正在审核中。"
+      },
+      "PAID_AD_PENDING_REVIEW": {
+        "title": "付费广告待审核",
+        "body": "有新的付费广告申请等待管理员审核。"
+      },
+      "PUBLICATION_SUBMITTED": {
+        "title": "文章已提交",
+        "body": "您的医学文章已提交，等待审核批准。"
+      },
+      "PUBLICATION_PENDING_REVIEW": {
+        "title": "新文章待审核",
+        "body": "一位医生提交了新的医学文章等待审核。"
+      },
+      "PUBLICATION_APPROVED": {
+        "title": "文章已获批",
+        "body": "您的医学文章通过审核并已发布。"
+      },
+      "PUBLICATION_REJECTED": {
+        "title": "文章已拒绝",
+        "body": "您的医学文章未通过审核，可修改后重新提交。"
+      },
+      "ACCOUNT_SUSPENDED": {
+        "title": "账号已暂停",
+        "body": "您的账号已被管理员暂时冻结。"
+      },
+      "ACCOUNT_RESTORED": {
+        "title": "账号已恢复",
+        "body": "您的账号已成功重新启用。"
+      },
+      "ADMIN_ASSIGNED": {
+        "title": "已分配管理员角色",
+        "body": "您的管理权限已更新。"
+      },
+      "PERMISSIONS_UPDATED": {
+        "title": "权限已更新",
+        "body": "您的管理员权限已修改。"
+      },
+      "TASK_ASSIGNED": {
+        "title": "已指派新任务",
+        "body": "一项新的管理任务已指派给您。"
+      },
+      "PREMIO_ACTIVATED": {
+        "title": "Premio 套餐已激活",
+        "body": "您的 Premio 订阅已成功激活。"
+      },
+      "PREMIO_GRANTED": {
+        "title": "已获赠 Premio 套餐",
+        "body": "您的账号已获得 Premio 套餐。"
+      },
+      "WITHDRAWAL_REQUESTED": {
+        "title": "已收到提现申请",
+        "body": "您的提现申请正在审核中。"
+      },
+      "WITHDRAWAL_COMPLETED": {
+        "title": "提现已完成",
+        "body": "提现款项已成功转入您的钱包。"
+      },
+      "WITHDRAWAL_REJECTED": {
+        "title": "提现已拒绝",
+        "body": "您的提现申请已被拒绝，请在提现页面查看详情。"
+      },
+      "MEDICAL_RECORD_ISSUED": {
+        "title": "新医疗记录",
+        "body": "已为您签发新的处方或医疗记录。"
+      }
+    }
   },
   "owner": {
     "title": "所有者控制台",

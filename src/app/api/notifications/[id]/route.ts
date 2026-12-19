@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, notFound, fromAppError, serverError } from '@/lib/api-response'
 
 export async function PATCH(
   _req: NextRequest,
@@ -21,7 +21,7 @@ export async function PATCH(
 
     // التحقق من الملكية
     if (!notification || notification.userId !== auth.context.userId) {
-      return ok({ error: true, message: 'الإشعار غير موجود' })
+      return notFound('Notification not found')
     }
 
     await prisma.notification.update({
@@ -29,7 +29,7 @@ export async function PATCH(
       data:  { isRead: true, readAt: new Date() },
     })
 
-    return ok({ message: 'تم تحديث الإشعار' })
+    return ok({ message: 'Notification updated' })
   } catch (err) {
     console.error('[PATCH /api/notifications/[id]]', err)
     return serverError()
@@ -51,11 +51,11 @@ export async function DELETE(
     })
 
     if (!notification || notification.userId !== auth.context.userId) {
-      return ok({ error: true, message: 'الإشعار غير موجود' })
+      return notFound('Notification not found')
     }
 
     await prisma.notification.delete({ where: { id } })
-    return ok({ message: 'تم حذف الإشعار' })
+    return ok({ message: 'Notification deleted' })
   } catch (err) {
     console.error('[DELETE /api/notifications/[id]]', err)
     return serverError()

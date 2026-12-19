@@ -618,7 +618,248 @@
     "push_enable_title": "Enable Pi notifications",
     "push_enable_body": "Get instant alerts for appointments, messages, and referrals inside Pi Browser.",
     "push_enable_button": "Enable notifications",
-    "push_dismiss": "Later"
+    "push_dismiss": "Later",
+    "ui": {
+      "bellAria": "Benachrichtigungen",
+      "deleteAria": "Benachrichtigung löschen",
+      "markAllRead": "Alle als gelesen markieren",
+      "title": "Benachrichtigungen",
+      "empty": "Keine Benachrichtigungen"
+    },
+    "items": {
+      "APPOINTMENT_BOOKED": {
+        "title": "Neuer Termin gebucht",
+        "body": "Ein neuer Termin wurde in deinem Kalender gebucht."
+      },
+      "APPOINTMENT_CONFIRMED": {
+        "title": "Termin bestätigt",
+        "body": "Dein Arzttermin wurde bestätigt."
+      },
+      "APPOINTMENT_CANCELLED": {
+        "title": "Termin storniert",
+        "body": "Einer deiner Arzttermine wurde storniert."
+      },
+      "APPOINTMENT_REMINDER": {
+        "title": "Terminerinnerung",
+        "body": "Du hast bald einen medizinischen Termin."
+      },
+      "APPOINTMENT_REFUNDED": {
+        "title": "Termin erstattet",
+        "body": "Die Rückerstattung für den stornierten Termin wurde bearbeitet."
+      },
+      "REVIEW_REQUESTED": {
+        "title": "Erfahrung bewerten",
+        "body": "Teile deine Bewertung zur letzten Beratung."
+      },
+      "REVIEW_RECEIVED": {
+        "title": "Neue Bewertung erhalten",
+        "body": "Du hast eine neue Bewertung erhalten."
+      },
+      "PAYMENT_COMPLETED": {
+        "title": "Zahlung abgeschlossen",
+        "body": "Deine Zahlung wurde erfolgreich bestätigt."
+      },
+      "DOCTOR_PAYMENT_SETTLED": {
+        "title": "Auszahlung verbucht",
+        "body": "Deine Einnahmen wurden deinem Guthaben gutgeschrieben."
+      },
+      "CHAT_MESSAGE": {
+        "title": "Neue Nachricht",
+        "body": "Du hast eine neue Nachricht im medizinischen Chat."
+      },
+      "CHAT_CLOSED": {
+        "title": "Chat geschlossen",
+        "body": "Die medizinische Chat-Sitzung wurde beendet."
+      },
+      "DOCTOR_APPROVED": {
+        "title": "Konto verifiziert",
+        "body": "Glückwunsch! Dein Antrag wurde genehmigt, du kannst Patienten annehmen."
+      },
+      "DOCTOR_REJECTED": {
+        "title": "Verifizierung abgelehnt",
+        "body": "Dein Verifizierungsantrag wurde abgelehnt. Prüfe die Hinweise."
+      },
+      "DOCTOR_PENDING_REVIEW": {
+        "title": "Neuer Arzt wartet auf Prüfung",
+        "body": "Ein Arzt hat die automatische Prüfung abgeschlossen und wartet auf Freigabe."
+      },
+      "AI_VERIFICATION_COMPLETE": {
+        "title": "Auto-Prüfung abgeschlossen",
+        "body": "Deine Dokumente wurden verarbeitet und werden nun manuell geprüft."
+      },
+      "FACILITY_DOCTOR_APPROVED": {
+        "title": "Arzt in deiner Einrichtung bestätigt",
+        "body": "Ein Arzt wurde verifiziert und kann in deiner Einrichtung tätig sein."
+      },
+      "FACILITY_PENDING_REVIEW": {
+        "title": "Neue Einrichtung zur Prüfung",
+        "body": "Ein neuer Einrichtungsantrag wartet auf Admin-Prüfung."
+      },
+      "FACILITY_APPROVED": {
+        "title": "Einrichtung genehmigt",
+        "body": "Deine medizinische Einrichtung wurde erfolgreich genehmigt."
+      },
+      "FACILITY_REJECTED": {
+        "title": "Einrichtungsantrag abgelehnt",
+        "body": "Der Antrag deiner Einrichtung wurde abgelehnt."
+      },
+      "AI_APPROVED": {
+        "title": "Auto-Prüfung bestanden",
+        "body": "Deine Dokumente haben die erste automatische Prüfung bestanden."
+      },
+      "AI_REJECTED": {
+        "title": "Auto-Prüfung nicht bestanden",
+        "body": "Deine Akte muss geprüft und aktualisiert werden."
+      },
+      "VERIFIED": {
+        "title": "Konto verifiziert",
+        "body": "Dein medizinisches Konto wurde verifiziert."
+      },
+      "REJECTED": {
+        "title": "Antrag abgelehnt",
+        "body": "Der Antrag wurde abgelehnt. Prüfe den Grund und versuche es erneut."
+      },
+      "VERIFICATION_SUBMITTED": {
+        "title": "Verifizierung eingereicht",
+        "body": "Deine Dokumente wurden empfangen und werden verarbeitet."
+      },
+      "VERIFICATION_RISK_ALERT": {
+        "title": "Risikowarnung bei Prüfung",
+        "body": "Ein Verifizierungsantrag benötigt dringend Admin-Prüfung."
+      },
+      "VERIFICATION_ASSIGNED": {
+        "title": "Prüfung zugewiesen",
+        "body": "Eine Verifizierungsprüfung wurde dir zugewiesen."
+      },
+      "REFERRAL_RECEIVED": {
+        "title": "Neue Empfehlung",
+        "body": "Du hast eine neue medizinische Überweisung erhalten."
+      },
+      "REFERRAL_ACCEPTED": {
+        "title": "Empfehlung angenommen",
+        "body": "Deine medizinische Überweisung wurde angenommen."
+      },
+      "REFERRAL_REWARD": {
+        "title": "Empfehlungsprämie",
+        "body": "Eine Prämie wurde deinem Konto gutgeschrieben."
+      },
+      "REFERRAL_CANCELLED": {
+        "title": "Empfehlung storniert",
+        "body": "Eine medizinische Überweisung wurde storniert."
+      },
+      "INSTANT_CONSULT_REQUEST": {
+        "title": "Sofortberatungs-Anfrage",
+        "body": "Eine neue Sofortberatung wartet auf deine Antwort."
+      },
+      "INSTANT_CONSULT_ACCEPTED": {
+        "title": "Sofortberatung angenommen",
+        "body": "Der Arzt hat deine Anfrage angenommen."
+      },
+      "INSTANT_CONSULT_PENDING": {
+        "title": "Sofortberatung ausstehend",
+        "body": "Deine Anfrage wartet auf eine Antwort des Arztes."
+      },
+      "INSTANT_CONSULT_REJECTED": {
+        "title": "Sofortberatung abgelehnt",
+        "body": "Der Arzt hat deine Anfrage abgelehnt."
+      },
+      "INSTANT_CONSULT_REFUNDED": {
+        "title": "Beratung erstattet",
+        "body": "Die Gebühr für die Sofortberatung wurde erstattet."
+      },
+      "INSTANT_CONSULT_CANCELLED": {
+        "title": "Beratung storniert",
+        "body": "Die Sofortberatungs-Anfrage wurde storniert."
+      },
+      "SUPPORT_TICKET_NEW": {
+        "title": "Neues Support-Ticket",
+        "body": "Ein neues Support-Ticket wurde eröffnet."
+      },
+      "SUPPORT_TICKET_REPLY": {
+        "title": "Neue Support-Antwort",
+        "body": "Du hast eine Antwort auf dein Support-Ticket erhalten."
+      },
+      "SUPPORT_TICKET_USER_REPLY": {
+        "title": "Neue Nutzerantwort",
+        "body": "Ein Nutzer hat auf ein Support-Ticket geantwortet."
+      },
+      "SUPPORT_TICKET_ASSIGNED": {
+        "title": "Ticket zugewiesen",
+        "body": "Ein Support-Ticket wurde dir zugewiesen."
+      },
+      "SUPPORT_TICKET_STATUS": {
+        "title": "Ticketstatus aktualisiert",
+        "body": "Der Status eines Support-Tickets hat sich geändert."
+      },
+      "PAID_AD_SUBMITTED": {
+        "title": "Werbeanfrage erhalten",
+        "body": "Deine Anfrage für bezahlte Werbung wird geprüft."
+      },
+      "PAID_AD_PENDING_REVIEW": {
+        "title": "Werbung zur Prüfung",
+        "body": "Eine neue Werbeanfrage wartet auf Admin-Prüfung."
+      },
+      "PUBLICATION_SUBMITTED": {
+        "title": "Artikel eingereicht",
+        "body": "Dein medizinischer Artikel wartet auf Freigabe."
+      },
+      "PUBLICATION_PENDING_REVIEW": {
+        "title": "Neuer Artikel zur Prüfung",
+        "body": "Ein Arzt hat einen neuen Artikel eingereicht."
+      },
+      "PUBLICATION_APPROVED": {
+        "title": "Artikel genehmigt",
+        "body": "Dein medizinischer Artikel wurde veröffentlicht."
+      },
+      "PUBLICATION_REJECTED": {
+        "title": "Artikel abgelehnt",
+        "body": "Dein Artikel wurde abgelehnt. Du kannst ihn überarbeiten."
+      },
+      "ACCOUNT_SUSPENDED": {
+        "title": "Konto gesperrt",
+        "body": "Dein Konto wurde vorübergehend gesperrt."
+      },
+      "ACCOUNT_RESTORED": {
+        "title": "Konto wiederhergestellt",
+        "body": "Dein Konto wurde erfolgreich reaktiviert."
+      },
+      "ADMIN_ASSIGNED": {
+        "title": "Admin-Rolle zugewiesen",
+        "body": "Deine Administratorrechte wurden aktualisiert."
+      },
+      "PERMISSIONS_UPDATED": {
+        "title": "Berechtigungen aktualisiert",
+        "body": "Deine administrativen Berechtigungen wurden geändert."
+      },
+      "TASK_ASSIGNED": {
+        "title": "Neue Aufgabe zugewiesen",
+        "body": "Dir wurde eine neue Verwaltungsaufgabe zugewiesen."
+      },
+      "PREMIO_ACTIVATED": {
+        "title": "Premio-Tarif aktiviert",
+        "body": "Dein Premio-Abonnement ist jetzt aktiv."
+      },
+      "PREMIO_GRANTED": {
+        "title": "Premio-Tarif gewährt",
+        "body": "Deinem Konto wurde ein Premio-Tarif gewährt."
+      },
+      "WITHDRAWAL_REQUESTED": {
+        "title": "Auszahlung beantragt",
+        "body": "Dein Auszahlungsantrag wird geprüft."
+      },
+      "WITHDRAWAL_COMPLETED": {
+        "title": "Auszahlung abgeschlossen",
+        "body": "Deine Auszahlung wurde erfolgreich gesendet."
+      },
+      "WITHDRAWAL_REJECTED": {
+        "title": "Auszahlung abgelehnt",
+        "body": "Dein Auszahlungsantrag wurde abgelehnt."
+      },
+      "MEDICAL_RECORD_ISSUED": {
+        "title": "Neuer medizinischer Eintrag",
+        "body": "Ein neues Rezept oder eine Akte wurde für dich erstellt."
+      }
+    }
   },
   "owner": {
     "title": "Eigentümer-Kontrollzentrum",

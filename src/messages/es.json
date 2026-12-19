@@ -618,7 +618,248 @@
     "push_enable_title": "Activar notificaciones Pi",
     "push_enable_body": "Get instant alerts for appointments, messages, and referrals inside Pi Browser.",
     "push_enable_button": "Activar",
-    "push_dismiss": "Más tarde"
+    "push_dismiss": "Más tarde",
+    "ui": {
+      "bellAria": "Notificaciones",
+      "deleteAria": "Eliminar notificación",
+      "markAllRead": "Marcar todo como leído",
+      "title": "Notificaciones",
+      "empty": "Sin notificaciones"
+    },
+    "items": {
+      "APPOINTMENT_BOOKED": {
+        "title": "Nueva cita reservada",
+        "body": "Se ha reservado una nueva cita en tu agenda."
+      },
+      "APPOINTMENT_CONFIRMED": {
+        "title": "Cita confirmada",
+        "body": "Tu cita médica ha sido confirmada."
+      },
+      "APPOINTMENT_CANCELLED": {
+        "title": "Cita cancelada",
+        "body": "Una de tus citas médicas fue cancelada."
+      },
+      "APPOINTMENT_REMINDER": {
+        "title": "Recordatorio de cita",
+        "body": "Tienes una cita médica próxima."
+      },
+      "APPOINTMENT_REFUNDED": {
+        "title": "Cita reembolsada",
+        "body": "Se ha procesado el reembolso de la cita cancelada."
+      },
+      "REVIEW_REQUESTED": {
+        "title": "Valora tu experiencia",
+        "body": "Comparte tu opinión sobre tu consulta reciente."
+      },
+      "REVIEW_RECEIVED": {
+        "title": "Nueva reseña recibida",
+        "body": "Has recibido una nueva reseña en tu perfil."
+      },
+      "PAYMENT_COMPLETED": {
+        "title": "Pago completado",
+        "body": "Tu pago se ha confirmado correctamente."
+      },
+      "DOCTOR_PAYMENT_SETTLED": {
+        "title": "Pago liquidado",
+        "body": "Tus ingresos se han añadido a tu saldo."
+      },
+      "CHAT_MESSAGE": {
+        "title": "Nuevo mensaje",
+        "body": "Tienes un nuevo mensaje en el chat médico."
+      },
+      "CHAT_CLOSED": {
+        "title": "Chat cerrado",
+        "body": "La sesión de chat médico ha finalizado."
+      },
+      "DOCTOR_APPROVED": {
+        "title": "Cuenta verificada",
+        "body": "¡Felicidades! Tu solicitud fue aprobada y ya puedes atender pacientes."
+      },
+      "DOCTOR_REJECTED": {
+        "title": "Verificación rechazada",
+        "body": "Tu solicitud de verificación fue rechazada. Revisa las notas."
+      },
+      "DOCTOR_PENDING_REVIEW": {
+        "title": "Nuevo médico pendiente",
+        "body": "Un médico completó la verificación automática y espera aprobación."
+      },
+      "AI_VERIFICATION_COMPLETE": {
+        "title": "Verificación automática completa",
+        "body": "Tus documentos fueron procesados y pasaron a revisión humana."
+      },
+      "FACILITY_DOCTOR_APPROVED": {
+        "title": "Médico aprobado en tu centro",
+        "body": "Un médico ha sido verificado y puede ejercer en tu centro."
+      },
+      "FACILITY_PENDING_REVIEW": {
+        "title": "Nuevo centro pendiente",
+        "body": "Una nueva solicitud de centro médico espera revisión."
+      },
+      "FACILITY_APPROVED": {
+        "title": "Centro aprobado",
+        "body": "Tu centro médico ha sido aprobado correctamente."
+      },
+      "FACILITY_REJECTED": {
+        "title": "Solicitud de centro rechazada",
+        "body": "La solicitud de tu centro fue rechazada."
+      },
+      "AI_APPROVED": {
+        "title": "Control automático superado",
+        "body": "Tus documentos superaron el control automático inicial."
+      },
+      "AI_REJECTED": {
+        "title": "Control automático fallido",
+        "body": "Tu expediente necesita revisión y actualización de documentos."
+      },
+      "VERIFIED": {
+        "title": "Cuenta verificada",
+        "body": "Tu cuenta médica ha sido verificada."
+      },
+      "REJECTED": {
+        "title": "Solicitud rechazada",
+        "body": "La solicitud fue rechazada. Revisa el motivo e inténtalo de nuevo."
+      },
+      "VERIFICATION_SUBMITTED": {
+        "title": "Verificación enviada",
+        "body": "Tus documentos fueron recibidos y están en proceso."
+      },
+      "VERIFICATION_RISK_ALERT": {
+        "title": "Alerta de riesgo",
+        "body": "Una solicitud de verificación requiere revisión urgente."
+      },
+      "VERIFICATION_ASSIGNED": {
+        "title": "Verificación asignada",
+        "body": "Se te ha asignado la revisión de un médico."
+      },
+      "REFERRAL_RECEIVED": {
+        "title": "Nueva derivación",
+        "body": "Has recibido una nueva derivación médica."
+      },
+      "REFERRAL_ACCEPTED": {
+        "title": "Derivación aceptada",
+        "body": "Tu derivación médica fue aceptada."
+      },
+      "REFERRAL_REWARD": {
+        "title": "Recompensa de referido",
+        "body": "Se ha acreditado una recompensa en tu cuenta."
+      },
+      "REFERRAL_CANCELLED": {
+        "title": "Derivación cancelada",
+        "body": "Se ha cancelado una derivación médica."
+      },
+      "INSTANT_CONSULT_REQUEST": {
+        "title": "Solicitud de consulta inmediata",
+        "body": "Tienes una nueva solicitud de consulta inmediata."
+      },
+      "INSTANT_CONSULT_ACCEPTED": {
+        "title": "Consulta inmediata aceptada",
+        "body": "El médico aceptó tu solicitud."
+      },
+      "INSTANT_CONSULT_PENDING": {
+        "title": "Consulta inmediata pendiente",
+        "body": "Tu solicitud espera respuesta del médico."
+      },
+      "INSTANT_CONSULT_REJECTED": {
+        "title": "Consulta inmediata rechazada",
+        "body": "El médico rechazó tu solicitud."
+      },
+      "INSTANT_CONSULT_REFUNDED": {
+        "title": "Consulta reembolsada",
+        "body": "Se ha reembolsado el importe de la consulta inmediata."
+      },
+      "INSTANT_CONSULT_CANCELLED": {
+        "title": "Consulta cancelada",
+        "body": "La solicitud de consulta inmediata fue cancelada."
+      },
+      "SUPPORT_TICKET_NEW": {
+        "title": "Nuevo ticket de soporte",
+        "body": "Se ha abierto un nuevo ticket de soporte."
+      },
+      "SUPPORT_TICKET_REPLY": {
+        "title": "Nueva respuesta de soporte",
+        "body": "Has recibido una respuesta en tu ticket."
+      },
+      "SUPPORT_TICKET_USER_REPLY": {
+        "title": "Nueva respuesta del usuario",
+        "body": "Un usuario respondió en un ticket de soporte."
+      },
+      "SUPPORT_TICKET_ASSIGNED": {
+        "title": "Ticket asignado",
+        "body": "Se te ha asignado un ticket de soporte."
+      },
+      "SUPPORT_TICKET_STATUS": {
+        "title": "Estado del ticket actualizado",
+        "body": "Ha cambiado el estado de un ticket de soporte."
+      },
+      "PAID_AD_SUBMITTED": {
+        "title": "Solicitud de anuncio recibida",
+        "body": "Tu solicitud de anuncio de pago está en revisión."
+      },
+      "PAID_AD_PENDING_REVIEW": {
+        "title": "Anuncio de pago pendiente",
+        "body": "Hay una nueva solicitud de anuncio esperando revisión."
+      },
+      "PUBLICATION_SUBMITTED": {
+        "title": "Artículo enviado",
+        "body": "Tu artículo médico espera aprobación."
+      },
+      "PUBLICATION_PENDING_REVIEW": {
+        "title": "Nuevo artículo pendiente",
+        "body": "Un médico ha enviado un nuevo artículo para revisión."
+      },
+      "PUBLICATION_APPROVED": {
+        "title": "Artículo aprobado",
+        "body": "Tu artículo médico ha sido publicado tras revisión."
+      },
+      "PUBLICATION_REJECTED": {
+        "title": "Artículo rechazado",
+        "body": "Tu artículo fue rechazado. Puedes editarlo y reenviarlo."
+      },
+      "ACCOUNT_SUSPENDED": {
+        "title": "Cuenta suspendida",
+        "body": "Tu cuenta ha sido suspendida temporalmente."
+      },
+      "ACCOUNT_RESTORED": {
+        "title": "Cuenta restaurada",
+        "body": "Tu cuenta ha sido reactivada correctamente."
+      },
+      "ADMIN_ASSIGNED": {
+        "title": "Rol de administrador asignado",
+        "body": "Se han actualizado los permisos de administración."
+      },
+      "PERMISSIONS_UPDATED": {
+        "title": "Permisos actualizados",
+        "body": "Se han actualizado tus permisos administrativos."
+      },
+      "TASK_ASSIGNED": {
+        "title": "Nueva tarea asignada",
+        "body": "Se te ha asignado una nueva tarea administrativa."
+      },
+      "PREMIO_ACTIVATED": {
+        "title": "Plan Premio activado",
+        "body": "Tu suscripción Premio se ha activado correctamente."
+      },
+      "PREMIO_GRANTED": {
+        "title": "Plan Premio otorgado",
+        "body": "Se ha otorgado un plan Premio a tu cuenta."
+      },
+      "WITHDRAWAL_REQUESTED": {
+        "title": "Solicitud de retiro recibida",
+        "body": "Tu solicitud de retiro está en revisión."
+      },
+      "WITHDRAWAL_COMPLETED": {
+        "title": "Retiro completado",
+        "body": "Tu pago se ha enviado correctamente a tu cartera."
+      },
+      "WITHDRAWAL_REJECTED": {
+        "title": "Retiro rechazado",
+        "body": "Tu solicitud de retiro fue rechazada. Revisa la página de retiros."
+      },
+      "MEDICAL_RECORD_ISSUED": {
+        "title": "Nuevo registro médico",
+        "body": "Se ha emitido una nueva receta o historial médico para ti."
+      }
+    }
   },
   "owner": {
     "title": "Panel del Propietario",

@@ -3,8 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import { isPiBrowser } from '@/lib/pi/pi-auth-client'
 import { notificationActionPath } from '@/lib/notifications/routes'
+import { localizeNotification } from '@/lib/notifications/localize'
 import {
   isPushEnabledByUser,
   isPushSupported,
@@ -26,6 +29,8 @@ interface FeedNotification {
 
 export function usePiPushNotifications() {
   const { data: session, status } = useSession()
+  const { locale, dir } = useAppLocale()
+  const t = useTranslations('notifications')
   const router = useRouter()
   const [inPi, setInPi] = useState(false)
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>('default')
@@ -52,10 +57,13 @@ export function usePiPushNotifications() {
       saveSeenPushIds(seenRef.current)
 
       try {
-        const notification = new Notification(n.title, {
-          body: n.body,
+        const localized = localizeNotification(n, t, (k) => t.has(k))
+        const notification = new Notification(localized.title, {
+          body: localized.body,
           tag: n.id,
-          icon: '/favicon.ico',
+          icon: '/favicon.svg',
+          lang: locale,
+          dir: dir === 'rtl' ? 'rtl' : 'ltr',
           data: { id: n.id, type: n.type, payload: n.data },
         })
 
@@ -69,7 +77,7 @@ export function usePiPushNotifications() {
         /* Pi Browser may block in some contexts */
       }
     },
-    [router, session?.user?.role],
+    [router, session?.user?.role, t, locale, dir],
   )
 
   const poll = useCallback(async () => {
@@ -97,7 +105,11 @@ export function usePiPushNotifications() {
         return
       }
 
-      items.filter(n => !seenRef.current.has(n.id)).forEach(showBrowserNotification)
+      const fresh = items.filter(n => !seenRef.current.has(n.id))
+      if (fresh.length > 0) {
+        fresh.forEach(showBrowserNotification)
+        window.dispatchEvent(new CustomEvent('mri:notifications-updated'))
+      }
       sinceRef.current = latestAt
     } catch {
       /* ignore poll errors */

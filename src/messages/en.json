@@ -618,7 +618,248 @@
     "push_enable_title": "Enable Pi notifications",
     "push_enable_body": "Get instant alerts for appointments, messages, and referrals inside Pi Browser.",
     "push_enable_button": "Enable notifications",
-    "push_dismiss": "Later"
+    "push_dismiss": "Later",
+    "ui": {
+      "bellAria": "Notifications",
+      "deleteAria": "Delete notification",
+      "markAllRead": "Mark all as read",
+      "title": "Notifications",
+      "empty": "No notifications"
+    },
+    "items": {
+      "APPOINTMENT_BOOKED": {
+        "title": "New Appointment Booked",
+        "body": "A new appointment has been booked on your schedule."
+      },
+      "APPOINTMENT_CONFIRMED": {
+        "title": "Appointment Confirmed",
+        "body": "Your medical appointment has been confirmed."
+      },
+      "APPOINTMENT_CANCELLED": {
+        "title": "Appointment Cancelled",
+        "body": "One of your medical appointments was cancelled."
+      },
+      "APPOINTMENT_REMINDER": {
+        "title": "Appointment Reminder",
+        "body": "You have an upcoming medical appointment."
+      },
+      "APPOINTMENT_REFUNDED": {
+        "title": "Appointment Refunded",
+        "body": "Your refund for the cancelled appointment has been processed."
+      },
+      "REVIEW_REQUESTED": {
+        "title": "Rate Your Experience",
+        "body": "Please share your review of your recent consultation."
+      },
+      "REVIEW_RECEIVED": {
+        "title": "New Review Received",
+        "body": "You received a new review on your profile."
+      },
+      "PAYMENT_COMPLETED": {
+        "title": "Payment Completed",
+        "body": "Your payment has been confirmed successfully."
+      },
+      "DOCTOR_PAYMENT_SETTLED": {
+        "title": "Payout Settled",
+        "body": "Your earnings have been added to your balance."
+      },
+      "CHAT_MESSAGE": {
+        "title": "New Message",
+        "body": "You have a new message in your medical chat."
+      },
+      "CHAT_CLOSED": {
+        "title": "Chat Closed",
+        "body": "The medical chat session has been closed."
+      },
+      "DOCTOR_APPROVED": {
+        "title": "Account Verified",
+        "body": "Congratulations! Your request was approved and you can now accept patients."
+      },
+      "DOCTOR_REJECTED": {
+        "title": "Verification Rejected",
+        "body": "Your verification request was rejected. Review the notes for details."
+      },
+      "DOCTOR_PENDING_REVIEW": {
+        "title": "New Doctor Pending Review",
+        "body": "A doctor completed automated checks and needs admin approval."
+      },
+      "AI_VERIFICATION_COMPLETE": {
+        "title": "Automated Verification Complete",
+        "body": "Your documents were processed and are now queued for human review."
+      },
+      "FACILITY_DOCTOR_APPROVED": {
+        "title": "Doctor Approved at Your Facility",
+        "body": "A doctor has been verified and can practice at your facility."
+      },
+      "FACILITY_PENDING_REVIEW": {
+        "title": "New Facility Pending Review",
+        "body": "A new medical facility application is awaiting admin review."
+      },
+      "FACILITY_APPROVED": {
+        "title": "Facility Approved",
+        "body": "Your medical facility has been approved successfully."
+      },
+      "FACILITY_REJECTED": {
+        "title": "Facility Application Rejected",
+        "body": "Your facility application was rejected. Review the notes for details."
+      },
+      "AI_APPROVED": {
+        "title": "Automated Check Passed",
+        "body": "Your documents passed the initial automated check."
+      },
+      "AI_REJECTED": {
+        "title": "Automated Check Failed",
+        "body": "Your verification file needs review and updated documents."
+      },
+      "VERIFIED": {
+        "title": "Account Verified",
+        "body": "Your medical account has been verified."
+      },
+      "REJECTED": {
+        "title": "Request Rejected",
+        "body": "The request was rejected. Please review the reason and try again."
+      },
+      "VERIFICATION_SUBMITTED": {
+        "title": "Verification Submitted",
+        "body": "Your verification documents were received and are being processed."
+      },
+      "VERIFICATION_RISK_ALERT": {
+        "title": "Verification Risk Alert",
+        "body": "A verification request needs urgent admin review."
+      },
+      "VERIFICATION_ASSIGNED": {
+        "title": "Verification Assigned to You",
+        "body": "A doctor verification review has been assigned to you."
+      },
+      "REFERRAL_RECEIVED": {
+        "title": "New Referral",
+        "body": "You received a new medical referral."
+      },
+      "REFERRAL_ACCEPTED": {
+        "title": "Referral Accepted",
+        "body": "Your medical referral has been accepted."
+      },
+      "REFERRAL_REWARD": {
+        "title": "Referral Reward",
+        "body": "A referral reward has been credited to your account."
+      },
+      "REFERRAL_CANCELLED": {
+        "title": "Referral Cancelled",
+        "body": "A medical referral was cancelled."
+      },
+      "INSTANT_CONSULT_REQUEST": {
+        "title": "Instant Consult Request",
+        "body": "You have a new instant consultation request waiting for your response."
+      },
+      "INSTANT_CONSULT_ACCEPTED": {
+        "title": "Instant Consult Accepted",
+        "body": "The doctor accepted your instant consultation request."
+      },
+      "INSTANT_CONSULT_PENDING": {
+        "title": "Instant Consult Pending",
+        "body": "Your instant consultation request is awaiting a doctor response."
+      },
+      "INSTANT_CONSULT_REJECTED": {
+        "title": "Instant Consult Declined",
+        "body": "The doctor declined your instant consultation request."
+      },
+      "INSTANT_CONSULT_REFUNDED": {
+        "title": "Consultation Refunded",
+        "body": "Your instant consultation fee has been refunded."
+      },
+      "INSTANT_CONSULT_CANCELLED": {
+        "title": "Instant Consult Cancelled",
+        "body": "The instant consultation request was cancelled."
+      },
+      "SUPPORT_TICKET_NEW": {
+        "title": "New Support Ticket",
+        "body": "A new support ticket has been opened."
+      },
+      "SUPPORT_TICKET_REPLY": {
+        "title": "New Support Reply",
+        "body": "You received a new reply on your support ticket."
+      },
+      "SUPPORT_TICKET_USER_REPLY": {
+        "title": "New User Reply",
+        "body": "A user posted a new reply on a support ticket."
+      },
+      "SUPPORT_TICKET_ASSIGNED": {
+        "title": "Ticket Assigned to You",
+        "body": "A support ticket has been assigned to you."
+      },
+      "SUPPORT_TICKET_STATUS": {
+        "title": "Ticket Status Updated",
+        "body": "The status of a support ticket has changed."
+      },
+      "PAID_AD_SUBMITTED": {
+        "title": "Ad Request Received",
+        "body": "Your paid ad request was received and is under review."
+      },
+      "PAID_AD_PENDING_REVIEW": {
+        "title": "Paid Ad Pending Review",
+        "body": "A new paid ad request is awaiting admin review."
+      },
+      "PUBLICATION_SUBMITTED": {
+        "title": "Publication Submitted",
+        "body": "Your medical article was submitted and awaits approval."
+      },
+      "PUBLICATION_PENDING_REVIEW": {
+        "title": "New Publication Pending Review",
+        "body": "A doctor submitted a new medical article for review."
+      },
+      "PUBLICATION_APPROVED": {
+        "title": "Publication Approved",
+        "body": "Your medical article has been published after review."
+      },
+      "PUBLICATION_REJECTED": {
+        "title": "Publication Rejected",
+        "body": "Your medical article was rejected. You can edit and resubmit it."
+      },
+      "ACCOUNT_SUSPENDED": {
+        "title": "Account Suspended",
+        "body": "Your account has been temporarily suspended by administration."
+      },
+      "ACCOUNT_RESTORED": {
+        "title": "Account Restored",
+        "body": "Your account has been reactivated successfully."
+      },
+      "ADMIN_ASSIGNED": {
+        "title": "Admin Role Assigned",
+        "body": "Admin privileges on your account have been updated."
+      },
+      "PERMISSIONS_UPDATED": {
+        "title": "Permissions Updated",
+        "body": "Your administrative permissions have been updated."
+      },
+      "TASK_ASSIGNED": {
+        "title": "New Task Assigned",
+        "body": "A new administrative task has been assigned to you."
+      },
+      "PREMIO_ACTIVATED": {
+        "title": "Premio Plan Activated",
+        "body": "Your Premio subscription has been activated successfully."
+      },
+      "PREMIO_GRANTED": {
+        "title": "Premio Plan Granted",
+        "body": "A Premio plan has been granted to your account."
+      },
+      "WITHDRAWAL_REQUESTED": {
+        "title": "Withdrawal Requested",
+        "body": "Your payout withdrawal request is under review."
+      },
+      "WITHDRAWAL_COMPLETED": {
+        "title": "Withdrawal Completed",
+        "body": "Your payout has been sent to your wallet successfully."
+      },
+      "WITHDRAWAL_REJECTED": {
+        "title": "Withdrawal Rejected",
+        "body": "Your withdrawal request was rejected. Check the withdrawals page for details."
+      },
+      "MEDICAL_RECORD_ISSUED": {
+        "title": "New Medical Record",
+        "body": "A new prescription or medical record has been issued for you."
+      }
+    }
   },
   "owner": {
     "title": "Owner Command Dashboard",

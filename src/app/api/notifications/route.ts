@@ -13,21 +13,26 @@ export async function GET(req: NextRequest) {
     const sinceRaw = req.nextUrl.searchParams.get('since')
     const since = sinceRaw ? new Date(sinceRaw) : null
 
-    const notifications = await prisma.notification.findMany({
-      where: {
-        userId: auth.context.userId,
-        ...(since && !Number.isNaN(since.getTime()) ? { createdAt: { gt: since } } : {}),
-      },
-      orderBy: { createdAt: 'desc' },
-      take: limit,
-    })
+    const [notifications, unreadCount] = await Promise.all([
+      prisma.notification.findMany({
+        where: {
+          userId: auth.context.userId,
+          ...(since && !Number.isNaN(since.getTime()) ? { createdAt: { gt: since } } : {}),
+        },
+        orderBy: { createdAt: 'desc' },
+        take: limit,
+      }),
+      prisma.notification.count({
+        where: { userId: auth.context.userId, isRead: false },
+      }),
+    ])
 
     const latestAt =
       notifications.length > 0
         ? notifications.reduce((a, b) => (a.createdAt > b.createdAt ? a : b)).createdAt.toISOString()
         : since?.toISOString() ?? null
 
-    return ok(notifications, { total: notifications.length, latestAt })
+    return ok(notifications, { total: notifications.length, unreadCount, latestAt })
   } catch (err) {
     console.error('[GET /api/notifications]', err)
     return serverError()
@@ -44,7 +49,7 @@ export async function PATCH(_req: NextRequest) {
       data: { isRead: true, readAt: new Date() },
     })
 
-    return ok({ message: 'تم تحديث الإشعارات' })
+    return ok({ message: 'Notifications updated' })
   } catch (err) {
     console.error('[PATCH /api/notifications]', err)
     return serverError()

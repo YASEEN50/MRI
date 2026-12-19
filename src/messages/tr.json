@@ -618,7 +618,248 @@
     "push_enable_title": "Enable Pi notifications",
     "push_enable_body": "Get instant alerts for appointments, messages, and referrals inside Pi Browser.",
     "push_enable_button": "Enable notifications",
-    "push_dismiss": "Later"
+    "push_dismiss": "Later",
+    "ui": {
+      "bellAria": "Bildirimler",
+      "deleteAria": "Bildirimi sil",
+      "markAllRead": "Tümünü okundu işaretle",
+      "title": "Bildirimler",
+      "empty": "Bildirim yok"
+    },
+    "items": {
+      "APPOINTMENT_BOOKED": {
+        "title": "Yeni Randevu Alındı",
+        "body": "Takviminize yeni bir randevu eklendi."
+      },
+      "APPOINTMENT_CONFIRMED": {
+        "title": "Randevu Onaylandı",
+        "body": "Tıbbi randevunuz onaylandı."
+      },
+      "APPOINTMENT_CANCELLED": {
+        "title": "Randevu İptal Edildi",
+        "body": "Tıbbi randevularınızdan biri iptal edildi."
+      },
+      "APPOINTMENT_REMINDER": {
+        "title": "Randevu Hatırlatması",
+        "body": "Yaklaşan bir tıbbi randevunuz var."
+      },
+      "APPOINTMENT_REFUNDED": {
+        "title": "Randevu İadesi Yapıldı",
+        "body": "İptal edilen randevunun iadesi işlendi."
+      },
+      "REVIEW_REQUESTED": {
+        "title": "Deneyiminizi Değerlendirin",
+        "body": "Son görüşmeniz için değerlendirmenizi paylaşın."
+      },
+      "REVIEW_RECEIVED": {
+        "title": "Yeni Değerlendirme",
+        "body": "Profilinize yeni bir değerlendirme yapıldı."
+      },
+      "PAYMENT_COMPLETED": {
+        "title": "Ödeme Tamamlandı",
+        "body": "Ödemeniz başarıyla onaylandı."
+      },
+      "DOCTOR_PAYMENT_SETTLED": {
+        "title": "Ödeme Aktarıldı",
+        "body": "Kazancınız bakiyenize eklendi."
+      },
+      "CHAT_MESSAGE": {
+        "title": "Yeni Mesaj",
+        "body": "Tıbbi sohbetinizde yeni bir mesajınız var."
+      },
+      "CHAT_CLOSED": {
+        "title": "Sohbet Kapatıldı",
+        "body": "Tıbbi sohbet oturumu sonlandırıldı."
+      },
+      "DOCTOR_APPROVED": {
+        "title": "Hesap Doğrulandı",
+        "body": "Tebrikler! Başvurunuz onaylandı, hasta kabul edebilirsiniz."
+      },
+      "DOCTOR_REJECTED": {
+        "title": "Doğrulama Reddedildi",
+        "body": "Doğrulama talebiniz reddedildi. Detaylar için notları inceleyin."
+      },
+      "DOCTOR_PENDING_REVIEW": {
+        "title": "Yeni Doktor İncelemede",
+        "body": "Bir doktor otomatik doğrulamayı tamamladı ve onay bekliyor."
+      },
+      "AI_VERIFICATION_COMPLETE": {
+        "title": "Otomatik Doğrulama Tamamlandı",
+        "body": "Belgeleriniz işlendi ve manuel inceleme sırasına alındı."
+      },
+      "FACILITY_DOCTOR_APPROVED": {
+        "title": "Tesisinizde Doktor Onaylandı",
+        "body": "Bir doktor doğrulandı ve tesisinizde çalışabilir."
+      },
+      "FACILITY_PENDING_REVIEW": {
+        "title": "Yeni Tesis İncelemede",
+        "body": "Yeni bir sağlık tesisi başvurusu onay bekliyor."
+      },
+      "FACILITY_APPROVED": {
+        "title": "Tesis Onaylandı",
+        "body": "Sağlık tesisiniz başarıyla onaylandı."
+      },
+      "FACILITY_REJECTED": {
+        "title": "Tesis Başvurusu Reddedildi",
+        "body": "Tesis başvurunuz reddedildi."
+      },
+      "AI_APPROVED": {
+        "title": "Otomatik Kontrol Başarılı",
+        "body": "Belgeleriniz ilk otomatik kontrolden geçti."
+      },
+      "AI_REJECTED": {
+        "title": "Otomatik Kontrol Başarısız",
+        "body": "Dosyanızın incelenmesi ve belgelerin güncellenmesi gerekiyor."
+      },
+      "VERIFIED": {
+        "title": "Hesap Doğrulandı",
+        "body": "Tıbbi hesabınız doğrulandı."
+      },
+      "REJECTED": {
+        "title": "Talep Reddedildi",
+        "body": "Talep reddedildi. Nedeni inceleyip tekrar deneyin."
+      },
+      "VERIFICATION_SUBMITTED": {
+        "title": "Doğrulama Gönderildi",
+        "body": "Belgeleriniz alındı ve işleniyor."
+      },
+      "VERIFICATION_RISK_ALERT": {
+        "title": "Doğrulama Risk Uyarısı",
+        "body": "Bir doğrulama talebi acil inceleme gerektiriyor."
+      },
+      "VERIFICATION_ASSIGNED": {
+        "title": "Doğrulama Size Atandı",
+        "body": "Bir doktor doğrulama incelemesi size atandı."
+      },
+      "REFERRAL_RECEIVED": {
+        "title": "Yeni Yönlendirme",
+        "body": "Yeni bir tıbbi yönlendirme aldınız."
+      },
+      "REFERRAL_ACCEPTED": {
+        "title": "Yönlendirme Kabul Edildi",
+        "body": "Tıbbi yönlendirmeniz kabul edildi."
+      },
+      "REFERRAL_REWARD": {
+        "title": "Yönlendirme Ödülü",
+        "body": "Hesabınıza yönlendirme ödülü tanımlandı."
+      },
+      "REFERRAL_CANCELLED": {
+        "title": "Yönlendirme İptal Edildi",
+        "body": "Bir tıbbi yönlendirme iptal edildi."
+      },
+      "INSTANT_CONSULT_REQUEST": {
+        "title": "Anlık Danışma Talebi",
+        "body": "Yanıtınızı bekleyen yeni bir anlık danışma talebi var."
+      },
+      "INSTANT_CONSULT_ACCEPTED": {
+        "title": "Anlık Danışma Kabul Edildi",
+        "body": "Doktor talebinizi kabul etti."
+      },
+      "INSTANT_CONSULT_PENDING": {
+        "title": "Anlık Danışma Beklemede",
+        "body": "Talebiniz doktor yanıtı bekliyor."
+      },
+      "INSTANT_CONSULT_REJECTED": {
+        "title": "Anlık Danışma Reddedildi",
+        "body": "Doktor talebinizi reddetti."
+      },
+      "INSTANT_CONSULT_REFUNDED": {
+        "title": "Danışma İadesi Yapıldı",
+        "body": "Anlık danışma ücretiniz iade edildi."
+      },
+      "INSTANT_CONSULT_CANCELLED": {
+        "title": "Danışma İptal Edildi",
+        "body": "Anlık danışma talebi iptal edildi."
+      },
+      "SUPPORT_TICKET_NEW": {
+        "title": "Yeni Destek Talebi",
+        "body": "Yeni bir destek bileti açıldı."
+      },
+      "SUPPORT_TICKET_REPLY": {
+        "title": "Yeni Destek Yanıtı",
+        "body": "Destek biletinize yeni bir yanıt geldi."
+      },
+      "SUPPORT_TICKET_USER_REPLY": {
+        "title": "Yeni Kullanıcı Yanıtı",
+        "body": "Kullanıcı destek biletine yanıt verdi."
+      },
+      "SUPPORT_TICKET_ASSIGNED": {
+        "title": "Destek Talebi Atandı",
+        "body": "Bir destek bileti size atandı."
+      },
+      "SUPPORT_TICKET_STATUS": {
+        "title": "Talep Durumu Güncellendi",
+        "body": "Bir destek biletinin durumu değişti."
+      },
+      "PAID_AD_SUBMITTED": {
+        "title": "Reklam Talebi Alındı",
+        "body": "Ücretli reklam talebiniz inceleniyor."
+      },
+      "PAID_AD_PENDING_REVIEW": {
+        "title": "Ücretli Reklam İncelemede",
+        "body": "Yeni bir ücretli reklam talebi onay bekliyor."
+      },
+      "PUBLICATION_SUBMITTED": {
+        "title": "Makale Gönderildi",
+        "body": "Tıbbi makaleniz onay bekliyor."
+      },
+      "PUBLICATION_PENDING_REVIEW": {
+        "title": "Yeni Makale İncelemede",
+        "body": "Bir doktor inceleme için yeni bir makale gönderdi."
+      },
+      "PUBLICATION_APPROVED": {
+        "title": "Makaleniz Onaylandı",
+        "body": "Tıbbi makaleniz onaylandıktan sonra yayımlandı."
+      },
+      "PUBLICATION_REJECTED": {
+        "title": "Makale Reddedildi",
+        "body": "Makaleniz reddedildi. Düzenleyip yeniden gönderebilirsiniz."
+      },
+      "ACCOUNT_SUSPENDED": {
+        "title": "Hesap Askıya Alındı",
+        "body": "Hesabınız yönetim tarafından geçici olarak askıya alındı."
+      },
+      "ACCOUNT_RESTORED": {
+        "title": "Hesap Yeniden Açıldı",
+        "body": "Hesabınız başarıyla yeniden etkinleştirildi."
+      },
+      "ADMIN_ASSIGNED": {
+        "title": "Yönetici Rolü Atandı",
+        "body": "Hesabınızdaki yönetici yetkileri güncellendi."
+      },
+      "PERMISSIONS_UPDATED": {
+        "title": "Yetkiler Güncellendi",
+        "body": "Yönetici yetkileriniz değiştirildi."
+      },
+      "TASK_ASSIGNED": {
+        "title": "Yeni Görev Atandı",
+        "body": "Size yeni bir yönetim görevi atandı."
+      },
+      "PREMIO_ACTIVATED": {
+        "title": "Premio Planı Etkinleşti",
+        "body": "Premio aboneliğiniz başarıyla etkinleştirildi."
+      },
+      "PREMIO_GRANTED": {
+        "title": "Premio Planı Tanımlandı",
+        "body": "Hesabınıza Premio planı tanımlandı."
+      },
+      "WITHDRAWAL_REQUESTED": {
+        "title": "Çekim Talebi Alındı",
+        "body": "Çekim talebiniz inceleniyor."
+      },
+      "WITHDRAWAL_COMPLETED": {
+        "title": "Çekim Tamamlandı",
+        "body": "Ödemeniz cüzdanınıza başarıyla gönderildi."
+      },
+      "WITHDRAWAL_REJECTED": {
+        "title": "Çekim Reddedildi",
+        "body": "Çekim talebiniz reddedildi."
+      },
+      "MEDICAL_RECORD_ISSUED": {
+        "title": "Yeni Tıbbi Kayıt",
+        "body": "Hesabınız için yeni bir reçete veya tıbbi kayıt oluşturuldu."
+      }
+    }
   },
   "owner": {
     "title": "Platform Sahibi Paneli",
