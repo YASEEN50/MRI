@@ -3679,5 +3679,24 @@
     "step1Label": "第 1 步（共 3 步）— 上传执业许可证",
     "step2Label": "第 2 步（共 3 步）— 上传学历证书",
     "step3Label": "第 3 步（共 3 步）— 身份核验"
+  },
+  "mobileNav": {
+    "ariaLabel": "快捷导航",
+    "home": "首页",
+    "doctors": "医生",
+    "consult": "急诊",
+    "appointments": "预约",
+    "schedule": "日程",
+    "instant": "即时",
+    "messages": "消息",
+    "overview": "概览",
+    "staff": "医生",
+    "queue": "审核",
+    "adminPanel": "管理",
+    "tasks": "任务",
+    "ownerPanel": "拥有者",
+    "users": "成员",
+    "finance": "财务",
+    "notifications": "通知"
   }
 }

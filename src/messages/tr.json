@@ -3679,5 +3679,24 @@
     "step1Label": "Adım 1 / 3 — Mesleki ruhsatı yükleyin",
     "step2Label": "Adım 2 / 3 — Akademik belgeleri yükleyin",
     "step3Label": "Adım 3 / 3 — Kimlik doğrulama"
+  },
+  "mobileNav": {
+    "ariaLabel": "Hızlı gezinme",
+    "home": "Ana Sayfa",
+    "doctors": "Doktorlar",
+    "consult": "Hızlı",
+    "appointments": "Randevu",
+    "schedule": "Takvim",
+    "instant": "Anlık",
+    "messages": "Mesajlar",
+    "overview": "Özet",
+    "staff": "Doktorlar",
+    "queue": "Talepler",
+    "adminPanel": "Yönetim",
+    "tasks": "Görevler",
+    "ownerPanel": "Sahip",
+    "users": "Üyeler",
+    "finance": "Finans",
+    "notifications": "Bildirim"
   }
 }

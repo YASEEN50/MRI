@@ -3679,5 +3679,24 @@
     "step1Label": "Step 1 of 3 — Upload practice license",
     "step2Label": "Step 2 of 3 — Upload academic credentials",
     "step3Label": "Step 3 of 3 — Verify identity"
+  },
+  "mobileNav": {
+    "ariaLabel": "Quick navigation",
+    "home": "Home",
+    "doctors": "Doctors",
+    "consult": "Consult",
+    "appointments": "Bookings",
+    "schedule": "Schedule",
+    "instant": "Instant",
+    "messages": "Messages",
+    "overview": "Overview",
+    "staff": "Doctors",
+    "queue": "Queue",
+    "adminPanel": "Admin",
+    "tasks": "Tasks",
+    "ownerPanel": "Owner",
+    "users": "Users",
+    "finance": "Finance",
+    "notifications": "Alerts"
   }
 }

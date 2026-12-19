@@ -3679,5 +3679,24 @@
     "step1Label": "Шаг 1 из 3 — Загрузите лицензию",
     "step2Label": "Шаг 2 из 3 — Загрузите дипломы",
     "step3Label": "Шаг 3 из 3 — Подтвердите личность"
+  },
+  "mobileNav": {
+    "ariaLabel": "Быстрая навигация",
+    "home": "Главная",
+    "doctors": "Врачи",
+    "consult": "Срочно",
+    "appointments": "Записи",
+    "schedule": "График",
+    "instant": "Срочно",
+    "messages": "Чаты",
+    "overview": "Обзор",
+    "staff": "Врачи",
+    "queue": "Заявки",
+    "adminPanel": "Админ",
+    "tasks": "Задачи",
+    "ownerPanel": "Владелец",
+    "users": "Люди",
+    "finance": "Финансы",
+    "notifications": "Сигналы"
   }
 }

@@ -3679,5 +3679,24 @@
     "step1Label": "Schritt 1 von 3 — Approbation hochladen",
     "step2Label": "Schritt 2 von 3 — Zeugnisse hochladen",
     "step3Label": "Schritt 3 von 3 — Identität prüfen"
+  },
+  "mobileNav": {
+    "ariaLabel": "Schnellnavigation",
+    "home": "Start",
+    "doctors": "Ärzte",
+    "consult": "Sofort",
+    "appointments": "Termine",
+    "schedule": "Plan",
+    "instant": "Sofort",
+    "messages": "Chats",
+    "overview": "Übersicht",
+    "staff": "Ärzte",
+    "queue": "Anträge",
+    "adminPanel": "Admin",
+    "tasks": "Aufgaben",
+    "ownerPanel": "Eigner",
+    "users": "Nutzer",
+    "finance": "Finanzen",
+    "notifications": "Hinweise"
   }
 }

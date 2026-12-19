@@ -1,5 +1,5 @@
 // src/app/layout.tsx
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Suspense } from 'react'
 import { getLocale, getMessages } from 'next-intl/server'
 import { ClientLocaleProvider } from '@/components/i18n/ClientLocaleProvider'
@@ -9,6 +9,7 @@ import ScrollRestoration from '@/components/common/ScrollRestoration'
 import { PiAuthProvider } from '@/components/auth/PiAuthProvider'
 import { PiSdkScript } from '@/components/auth/PiSdkScript'
 import { PiPushProvider } from '@/components/notifications/PiPushProvider'
+import MobileBottomNav from '@/components/common/MobileBottomNav'
 import { PI_BROWSER_REDIRECT_SCRIPT } from '@/lib/pi/pi-browser-redirect-script'
 import { resolveAppBaseUrl } from '@/lib/seo/base-url'
 import './globals.css'
@@ -26,6 +27,10 @@ const inter = Inter({
   variable: '--font-inter',
   display: 'swap',
 })
+
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(resolveAppBaseUrl()),
@@ -78,6 +83,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <ScrollRestoration />
               </Suspense>
               {children}
+              <MobileBottomNav />
               <PiPushProvider />
             </PiAuthProvider>
           </SessionProvider>

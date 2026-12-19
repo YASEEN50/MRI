@@ -3679,5 +3679,24 @@
     "step1Label": "Paso 1 de 3 — Suba su licencia médica",
     "step2Label": "Paso 2 de 3 — Suba sus títulos académicos",
     "step3Label": "Paso 3 de 3 — Verificación de identidad"
+  },
+  "mobileNav": {
+    "ariaLabel": "Navegación rápida",
+    "home": "Inicio",
+    "doctors": "Médicos",
+    "consult": "Consulta",
+    "appointments": "Citas",
+    "schedule": "Agenda",
+    "instant": "Urgente",
+    "messages": "Chats",
+    "overview": "Resumen",
+    "staff": "Médicos",
+    "queue": "Cola",
+    "adminPanel": "Admin",
+    "tasks": "Tareas",
+    "ownerPanel": "Dueño",
+    "users": "Usuarios",
+    "finance": "Finanzas",
+    "notifications": "Alertas"
   }
 }

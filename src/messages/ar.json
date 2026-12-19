@@ -3679,5 +3679,24 @@
     "step1Label": "الخطوة 1 من 3 — ارفع رخصة المزاولة",
     "step2Label": "الخطوة 2 من 3 — ارفع شهاداتك العلمية",
     "step3Label": "الخطوة 3 من 3 — التحقق من الهوية"
+  },
+  "mobileNav": {
+    "ariaLabel": "التنقل السريع",
+    "home": "الرئيسية",
+    "doctors": "الأطباء",
+    "consult": "فورية",
+    "appointments": "مواعيدي",
+    "schedule": "الجدول",
+    "instant": "فورية",
+    "messages": "المحادثات",
+    "overview": "لوحتي",
+    "staff": "الأطباء",
+    "queue": "الطلبات",
+    "adminPanel": "الإدارة",
+    "tasks": "مهامي",
+    "ownerPanel": "المالك",
+    "users": "الأعضاء",
+    "finance": "المالية",
+    "notifications": "الإشعارات"
   }
 }

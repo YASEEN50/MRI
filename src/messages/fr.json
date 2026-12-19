@@ -3679,5 +3679,24 @@
     "step1Label": "Étape 1 sur 3 — Téléversez votre licence",
     "step2Label": "Étape 2 sur 3 — Téléversez vos diplômes",
     "step3Label": "Étape 3 sur 3 — Vérification d'identité"
+  },
+  "mobileNav": {
+    "ariaLabel": "Navigation rapide",
+    "home": "Accueil",
+    "doctors": "Médecins",
+    "consult": "Urgence",
+    "appointments": "RDV",
+    "schedule": "Agenda",
+    "instant": "Instant",
+    "messages": "Messages",
+    "overview": "Aperçu",
+    "staff": "Médecins",
+    "queue": "File",
+    "adminPanel": "Admin",
+    "tasks": "Tâches",
+    "ownerPanel": "Proprio",
+    "users": "Membres",
+    "finance": "Finances",
+    "notifications": "Alertes"
   }
 }

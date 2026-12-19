@@ -17,7 +17,7 @@ export function PiPushProvider() {
     return (
       <div
         role="status"
-        className="fixed bottom-4 left-4 right-4 z-[100] mx-auto max-w-md rounded-xl border border-teal-500/30 bg-slate-900/95 p-4 shadow-lg backdrop-blur sm:left-auto sm:right-4"
+        className="fixed bottom-20 left-4 right-4 z-[100] mx-auto max-w-md rounded-xl border border-teal-500/30 bg-slate-900/95 p-4 shadow-lg backdrop-blur md:bottom-4 sm:left-auto sm:right-4"
       >
         <p className="text-sm font-medium text-slate-100">{t('push_enable_title')}</p>
         <p className="mt-1 text-xs text-slate-400">{t('push_enable_body')}</p>
