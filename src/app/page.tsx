@@ -16,7 +16,7 @@ import HomeFeaturedFacilities from '@/components/home/HomeFeaturedFacilities'
 import HomePublicationsSection from '@/components/home/HomePublicationsSection'
 import HomeAdsSection from '@/components/home/HomeAdsSection'
 import HomeConsultBanner from '@/components/home/HomeConsultBanner'
-import HomeQuickJump from '@/components/home/HomeQuickJump'
+import HomeExploreTabs from '@/components/home/HomeExploreTabs'
 import {
   HomeAdsSkeleton,
   HomeCardRowSkeleton,
@@ -54,9 +54,11 @@ export default async function HomePage() {
   const t = await getTranslations()
   const locale = await getLocale() as 'ar' | 'en'
   const session = await getServerSession(authOptions)
+
   if (!session?.user) {
     redirect('/login')
   }
+
   const role = session.user.role as Role
 
   let stats = { doctors: 0, facilities: 0, appointments: 0 }
@@ -75,51 +77,16 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar locale={locale} />
-
       <HomeHero locale={locale} role={role} />
 
       <HomeReveal>
-        <HomeSection bordered>
+        <HomeSection bordered className="py-6 sm:py-8">
           <HomeServicesStrip role={role} />
         </HomeSection>
       </HomeReveal>
 
       <HomeReveal>
-        <HomeSection bordered className="py-6">
-          <HomeQuickJump />
-        </HomeSection>
-      </HomeReveal>
-
-      <HomeReveal>
-        <HomeSection bordered className="py-8">
-          <HomeStatsGrid stats={statItems} />
-        </HomeSection>
-      </HomeReveal>
-
-      <HomeReveal>
-        <HomeSection bordered className="py-8">
-          <HomeConsultBanner role={role} />
-        </HomeSection>
-      </HomeReveal>
-
-      <HomeReveal>
-        <HomeSection bordered id="featured-doctors" className="scroll-mt-20">
-          <Suspense fallback={<HomeCardRowSkeleton count={3} />}>
-            <HomeFeaturedDoctors />
-          </Suspense>
-        </HomeSection>
-      </HomeReveal>
-
-      <HomeReveal>
-        <HomeSection bordered id="featured-facilities" className="scroll-mt-20">
-          <Suspense fallback={<HomeCardRowSkeleton count={4} />}>
-            <HomeFeaturedFacilities />
-          </Suspense>
-        </HomeSection>
-      </HomeReveal>
-
-      <HomeReveal>
-        <HomeSection bordered id="specialties" className="scroll-mt-20">
+        <HomeSection bordered id="specialties" className="py-6 sm:py-8 scroll-mt-20">
           <Suspense fallback={<HomeSpecialtiesSkeleton />}>
             <HomeSpecialtiesStrip />
           </Suspense>
@@ -127,18 +94,50 @@ export default async function HomePage() {
       </HomeReveal>
 
       <HomeReveal>
-        <HomeSection bordered id="publications" className="scroll-mt-20">
-          <Suspense fallback={<HomePublicationsSkeleton />}>
-            <HomePublicationsSection />
+        <HomeSection bordered id="explore" className="py-8 sm:py-10 scroll-mt-20">
+          <HomeExploreTabs
+            doctorsNode={
+              <div id="featured-doctors">
+                <Suspense fallback={<HomeCardRowSkeleton count={3} />}>
+                  <HomeFeaturedDoctors />
+                </Suspense>
+              </div>
+            }
+            facilitiesNode={
+              <div id="featured-facilities">
+                <Suspense fallback={<HomeCardRowSkeleton count={4} />}>
+                  <HomeFeaturedFacilities />
+                </Suspense>
+              </div>
+            }
+            publicationsNode={
+              <div id="publications">
+                <Suspense fallback={<HomePublicationsSkeleton />}>
+                  <HomePublicationsSection />
+                </Suspense>
+              </div>
+            }
+          />
+        </HomeSection>
+      </HomeReveal>
+
+      <HomeReveal>
+        <HomeSection bordered className="py-6 sm:py-8">
+          <HomeConsultBanner role={role} />
+        </HomeSection>
+      </HomeReveal>
+
+      <HomeReveal>
+        <HomeSection bordered id="ads" className="py-6 sm:py-8">
+          <Suspense fallback={<HomeAdsSkeleton />}>
+            <HomeAdsSection />
           </Suspense>
         </HomeSection>
       </HomeReveal>
 
       <HomeReveal>
-        <HomeSection bordered id="ads" className="pb-14">
-          <Suspense fallback={<HomeAdsSkeleton />}>
-            <HomeAdsSection />
-          </Suspense>
+        <HomeSection bordered className="py-8 pb-12">
+          <HomeStatsGrid stats={statItems} />
         </HomeSection>
       </HomeReveal>
 
