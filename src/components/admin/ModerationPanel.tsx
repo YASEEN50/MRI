@@ -3,21 +3,20 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
 
-const REASON_LABELS: Record<string,string> = {
-  INAPPROPRIATE_CONTENT: 'محتوى غير لائق',
-  FAKE_INFORMATION:      'معلومات مضللة',
-  SPAM:                  'بريد عشوائي',
-  HARASSMENT:            'تحرش أو إيذاء',
-  OTHER:                 'أخرى',
-}
-const TYPE_LABELS: Record<string,string> = {
-  PUBLICATION:  'مقال طبي', REVIEW: 'تقييم',
-  CHAT_MESSAGE: 'رسالة',   PROFILE: 'ملف شخصي',
-}
+const REASON_KEYS = new Set([
+  'INAPPROPRIATE_CONTENT', 'FAKE_INFORMATION', 'SPAM', 'HARASSMENT', 'OTHER',
+])
+const TYPE_KEYS = new Set([
+  'PUBLICATION', 'REVIEW', 'CHAT_MESSAGE', 'PROFILE',
+])
+const STATUS_KEYS = new Set([
+  'PENDING', 'REVIEWED', 'ACTION_TAKEN', 'DISMISSED',
+])
 const STATUS_STYLES: Record<string,string> = {
   PENDING:      'bg-amber-500/10 text-amber-400 border-amber-500/20',
   REVIEWED:     'bg-blue-500/10 text-blue-400 border-blue-500/20',
@@ -29,6 +28,7 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
   const { data: session, status } = useSession()
   const router = useRouter()
   const { locale, dir, dateLocale } = useAppLocale()
+  const t = useTranslations('adminModeration')
   const [reports,  setReports]  = useState<any[]>([])
   const [loading,  setLoading]  = useState(true)
   const [filter,   setFilter]   = useState('PENDING')
@@ -91,21 +91,21 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
         <div className="flex items-center justify-between mb-6">
           <div>
             <div className="flex items-center gap-3 mb-1">
-              <Link href={session?.user?.role === 'OWNER' ? backHref : '/admin'} className="text-slate-500 hover:text-slate-300 text-sm transition-colors">← لوحة التحكم</Link>
+              <Link href={session?.user?.role === 'OWNER' ? backHref : '/admin'} className="text-slate-500 hover:text-slate-300 text-sm transition-colors">{dir === 'rtl' ? '→' : '←'} {t('backToDashboard')}</Link>
               <span className="text-slate-600">/</span>
-              <span className="text-white text-sm">مراقبة المحتوى</span>
+              <span className="text-white text-sm">{t('breadcrumb')}</span>
             </div>
-            <h1 className="text-2xl font-bold text-white">مراقبة المحتوى</h1>
-            <p className="text-slate-400 text-sm mt-0.5">مراجعة تقارير المحتوى المخالف</p>
+            <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
+            <p className="text-slate-400 text-sm mt-0.5">{t('subtitle')}</p>
           </div>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-4 mb-6">
           {[
-            { label: 'بانتظار المراجعة', value: stats.pending,      clr: '#f59e0b', icon: '⚠️' },
-            { label: 'تمت المراجعة',     value: stats.reviewed,     clr: '#3b82f6', icon: '✅' },
-            { label: 'تم الإجراء',       value: stats.action_taken, clr: '#ef4444', icon: '🚫' },
+            { label: t('statPending'),     value: stats.pending,      clr: '#f59e0b', icon: '⚠️' },
+            { label: t('statReviewed'),    value: stats.reviewed,     clr: '#3b82f6', icon: '✅' },
+            { label: t('statActionTaken'), value: stats.action_taken, clr: '#ef4444', icon: '🚫' },
           ].map(s => (
             <div key={s.label} className="rounded-2xl p-4"
               style={{background:`${s.clr}10`,border:`1px solid ${s.clr}25`}}>
@@ -122,7 +122,7 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
             <button key={f} onClick={() => setFilter(f)}
               className={`px-4 py-2 rounded-xl text-xs font-medium border transition-all
                 ${filter === f ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-400' : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10'}`}>
-              {{PENDING:'معلق',REVIEWED:'تمت المراجعة',ACTION_TAKEN:'تم الإجراء',DISMISSED:'مرفوض'}[f]}
+              {STATUS_KEYS.has(f) ? t(`filterStatus.${f}`) : f}
             </button>
           ))}
         </div>
@@ -137,7 +137,7 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
             ) : reports.length === 0 ? (
               <div className="text-center py-16 rounded-2xl" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
                 <div className="text-4xl mb-2">🎉</div>
-                <p className="text-slate-400 text-sm">لا توجد تقارير معلقة</p>
+                <p className="text-slate-400 text-sm">{t('empty')}</p>
               </div>
             ) : reports.map(r => (
               <div key={r.id}
@@ -155,15 +155,15 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
                   <div className="flex items-center gap-2">
                     <span className="text-lg">{r.contentType === 'PUBLICATION' ? '📝' : r.contentType === 'REVIEW' ? '⭐' : r.contentType === 'CHAT_MESSAGE' ? '💬' : '👤'}</span>
                     <div>
-                      <p className="text-white text-sm font-medium">{TYPE_LABELS[r.contentType] ?? r.contentType}</p>
-                      <p className="text-slate-500 text-xs">{r.reporter?.email ?? r.reporter?.piUsername ?? 'مجهول'}</p>
+                      <p className="text-white text-sm font-medium">{TYPE_KEYS.has(r.contentType) ? t(`types.${r.contentType}`) : r.contentType}</p>
+                      <p className="text-slate-500 text-xs">{r.reporter?.email ?? r.reporter?.piUsername ?? t('anonymous')}</p>
                     </div>
                   </div>
                   <span className={`text-xs px-2 py-1 rounded-full border ${STATUS_STYLES[r.status]}`}>
-                    {({'PENDING':'معلق','REVIEWED':'مراجَع','ACTION_TAKEN':'إجراء','DISMISSED':'مرفوض'} as Record<string,string>)[r.status] ?? r.status}
+                    {STATUS_KEYS.has(r.status) ? t(`badgeStatus.${r.status}`) : r.status}
                   </span>
                 </div>
-                <p className="text-amber-400 text-xs font-medium mb-1">{REASON_LABELS[r.reason] ?? r.reason}</p>
+                <p className="text-amber-400 text-xs font-medium mb-1">{REASON_KEYS.has(r.reason) ? t(`reasons.${r.reason}`) : r.reason}</p>
                 {r.description && <p className="text-slate-400 text-xs line-clamp-2">{r.description}</p>}
                 <p className="text-slate-600 text-xs mt-2">{new Date(r.createdAt).toLocaleDateString(dateLocale)}</p>
               </div>
@@ -174,24 +174,24 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
           <div className="sticky top-6">
             {selected ? (
               <div className="rounded-2xl p-5" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.08)'}}>
-                <h3 className="text-white font-semibold mb-4">معالجة التقرير</h3>
+                <h3 className="text-white font-semibold mb-4">{t('panelTitle')}</h3>
 
                 <div className="space-y-3 mb-4 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">نوع المحتوى</span>
-                    <span className="text-white">{TYPE_LABELS[selected.contentType]}</span>
+                    <span className="text-slate-400">{t('contentTypeLabel')}</span>
+                    <span className="text-white">{TYPE_KEYS.has(selected.contentType) ? t(`types.${selected.contentType}`) : selected.contentType}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">السبب</span>
-                    <span className="text-amber-400">{REASON_LABELS[selected.reason]}</span>
+                    <span className="text-slate-400">{t('reasonLabel')}</span>
+                    <span className="text-amber-400">{REASON_KEYS.has(selected.reason) ? t(`reasons.${selected.reason}`) : selected.reason}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">المُبلِّغ</span>
+                    <span className="text-slate-400">{t('reporterLabel')}</span>
                     <span className="text-white text-xs">{selected.reporter?.email}</span>
                   </div>
                   {selected.description && (
                     <div className="pt-2 border-t border-white/5">
-                      <p className="text-slate-400 text-xs mb-1">التفاصيل</p>
+                      <p className="text-slate-400 text-xs mb-1">{t('detailsLabel')}</p>
                       <p className="text-slate-300 text-xs">{selected.description}</p>
                     </div>
                   )}
@@ -199,12 +199,12 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
 
                 <div className="space-y-3">
                   <div>
-                    <label className="text-slate-300 text-sm mb-2 block">الإجراء</label>
+                    <label className="text-slate-300 text-sm mb-2 block">{t('actionLabel')}</label>
                     <div className="grid grid-cols-3 gap-2">
                       {[
-                        { v:'REVIEWED',     l:'تمت المراجعة', clr:'#3b82f6' },
-                        { v:'ACTION_TAKEN', l:'إجراء تأديبي', clr:'#ef4444' },
-                        { v:'DISMISSED',    l:'رفض التقرير',  clr:'#64748b' },
+                        { v:'REVIEWED',     l:t('actionReviewed'),     clr:'#3b82f6' },
+                        { v:'ACTION_TAKEN', l:t('actionDisciplinary'), clr:'#ef4444' },
+                        { v:'DISMISSED',    l:t('actionDismiss'),      clr:'#64748b' },
                       ].map(opt => (
                         <button key={opt.v}
                           onClick={() => setAction(p => ({...p, status: opt.v}))}
@@ -223,10 +223,10 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
                   {action.status === 'ACTION_TAKEN' && (
                     <>
                       <div>
-                        <label className="text-slate-300 text-sm mb-2 block">الإجراء المتخذ</label>
+                        <label className="text-slate-300 text-sm mb-2 block">{t('actionTakenLabel')}</label>
                         <input value={action.actionTaken}
                           onChange={e => setAction(p => ({...p, actionTaken: e.target.value}))}
-                          placeholder="مثال: تم إخفاء المحتوى، تم تحذير المستخدم..."
+                          placeholder={t('actionTakenPlaceholder')}
                           className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-red-500/50" />
                       </div>
                       <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
@@ -236,7 +236,7 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
                           onChange={e => setAction(p => ({ ...p, freezeUser: e.target.checked }))}
                           className="rounded"
                         />
-                        ⛔ تجميد حساب صاحب المحتوى
+                        {t('freezeUser')}
                       </label>
                       <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
                         <input
@@ -245,30 +245,30 @@ export default function ModerationPanel({ backHref = '/owner' }: { backHref?: st
                           onChange={e => setAction(p => ({ ...p, revokeVerification: e.target.checked }))}
                           className="rounded"
                         />
-                        🚫 إلغاء التوثيق (طبيب/منشأة موثّقة)
+                        {t('revokeVerification')}
                       </label>
                     </>
                   )}
 
                   <div>
-                    <label className="text-slate-300 text-sm mb-2 block">ملاحظات المراجعة</label>
+                    <label className="text-slate-300 text-sm mb-2 block">{t('reviewNotesLabel')}</label>
                     <textarea value={action.reviewNotes}
                       onChange={e => setAction(p => ({...p, reviewNotes: e.target.value}))}
-                      rows={3} placeholder="ملاحظات اختيارية..."
+                      rows={3} placeholder={t('reviewNotesPlaceholder')}
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/50 resize-none" />
                   </div>
 
                   <button onClick={handleAction} disabled={saving}
                     className="w-full py-3 rounded-xl text-sm font-semibold text-white transition-all disabled:opacity-50"
                     style={{background:'linear-gradient(135deg, #10b981, #0891b2)'}}>
-                    {saving ? 'جاري الحفظ...' : 'تأكيد الإجراء'}
+                    {saving ? t('saving') : t('confirmAction')}
                   </button>
                 </div>
               </div>
             ) : (
               <div className="rounded-2xl p-8 text-center" style={{background:'rgba(255,255,255,0.02)',border:'1px solid rgba(255,255,255,0.06)'}}>
                 <div className="text-4xl mb-3">👆</div>
-                <p className="text-slate-400 text-sm">اختر تقريراً من القائمة للمراجعة</p>
+                <p className="text-slate-400 text-sm">{t('selectPrompt')}</p>
               </div>
             )}
           </div>
