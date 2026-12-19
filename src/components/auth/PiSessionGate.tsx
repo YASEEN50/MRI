@@ -1,6 +1,7 @@
 'use client'
 
 import { useSession } from 'next-auth/react'
+import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { isPiBrowser, requestPiCookieAccess } from '@/lib/pi/pi-auth-client'
 
@@ -32,6 +33,7 @@ async function fetchSessionUser(): Promise<boolean> {
  */
 export function PiSessionGate({ children }: { children: React.ReactNode }) {
   const { status, update } = useSession()
+  const t = useTranslations('piSessionGate')
   const [mounted, setMounted] = useState(false)
   const [inPi, setInPi] = useState(false)
   const [bootstrapped, setBootstrapped] = useState(true)
@@ -102,7 +104,7 @@ export function PiSessionGate({ children }: { children: React.ReactNode }) {
     return (
       <div className="min-h-screen bg-[#0a0f1e] flex flex-col items-center justify-center gap-3">
         <div className="animate-spin w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full" />
-        <p className="text-slate-400 text-sm">جاري تحميل الجلسة...</p>
+        <p className="text-slate-400 text-sm">{t('loadingSession')}</p>
       </div>
     )
   }

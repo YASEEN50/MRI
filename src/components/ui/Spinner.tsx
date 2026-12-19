@@ -1,3 +1,6 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/cn'
 
 interface SpinnerProps {
@@ -8,6 +11,7 @@ interface SpinnerProps {
 const sizes = { sm: 'w-4 h-4 border', md: 'w-8 h-8 border-2', lg: 'w-12 h-12 border-2' }
 
 export default function Spinner({ size = 'md', className }: SpinnerProps) {
+  const t = useTranslations('common')
   return (
     <div
       className={cn(
@@ -16,7 +20,7 @@ export default function Spinner({ size = 'md', className }: SpinnerProps) {
         className,
       )}
       role="status"
-      aria-label="جاري التحميل"
+      aria-label={t('loading')}
     />
   )
 }

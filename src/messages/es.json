@@ -3303,5 +3303,115 @@
     "stateOther": "Estado actual: {state}",
     "rejectionReasonPrefix": "Motivo del rechazo: {reason}",
     "defaultDocLabel": "Documento"
+  },
+  "piSessionGate": {
+    "loadingSession": "Cargando sesión..."
+  },
+  "doctorVerificationPanel": {
+    "states": {
+      "PENDING_AI": {
+        "label": "Esperando escaneo automático",
+        "desc": "Su licencia se analizará automáticamente al subirla"
+      },
+      "UNVERIFIED": {
+        "label": "No verificado",
+        "desc": "La verificación aún no ha comenzado"
+      },
+      "LICENSE_UPLOADED": {
+        "label": "Licencia subida",
+        "desc": "Procesando su licencia"
+      },
+      "CREDENTIALS_UPLOADED": {
+        "label": "Títulos subidos",
+        "desc": "Esperando verificación de identidad"
+      },
+      "FACE_SUBMITTED": {
+        "label": "Identidad subida",
+        "desc": "Comparando rostro con documento"
+      },
+      "FRAUD_CHECK": {
+        "label": "Control de seguridad",
+        "desc": "Revisando documentos"
+      },
+      "SCORING": {
+        "label": "Evaluando solicitud",
+        "desc": "Calculando puntuación de riesgo"
+      },
+      "ADMIN_REVIEW": {
+        "label": "En revisión humana",
+        "desc": "Su solicitud está con el equipo de revisión"
+      },
+      "PENDING_HUMAN": {
+        "label": "En revisión humana",
+        "desc": "Su solicitud está con el equipo de revisión"
+      },
+      "APPROVED": {
+        "label": "Verificado ✓",
+        "desc": "Su identidad médica ha sido verificada"
+      },
+      "REJECTED": {
+        "label": "Rechazado",
+        "desc": "La solicitud de verificación fue rechazada"
+      },
+      "REVERIFY_REQUIRED": {
+        "label": "Reverificación requerida",
+        "desc": "Por favor, vuelva a enviar sus documentos"
+      }
+    },
+    "steps": {
+      "license": "Licencia médica",
+      "credentials": "Títulos académicos",
+      "face": "Verificación de identidad",
+      "review": "Revisión del equipo"
+    },
+    "maxSizeError": "Tamaño máximo: 10 MB",
+    "selectLicenseError": "Seleccione la imagen de su licencia médica",
+    "genericError": "Se produjo un error",
+    "connectionError": "Error de conexión",
+    "ocrPollingTitle": "Procesando licencia mediante OCR...",
+    "ocrPollingHint": "Puede tardar uno o dos minutos",
+    "licenseCardTitle": "📋 Licencia de ejercicio médico",
+    "licenseCardDesc": "Suba una imagen clara de su licencia de ejercicio médico. Debe mostrar:",
+    "licenseCardFields": "Nombre — Especialidad — Número de licencia — Fecha de vencimiento",
+    "dropzoneTitle": "Haga clic o arrastre la imagen aquí",
+    "dropzoneHint": "JPG, PNG, PDF — hasta 10 MB",
+    "uploading": "Subiendo...",
+    "uploadLicenseBtn": "Subir licencia {arrow}",
+    "addOneCredentialError": "Añada al menos un título",
+    "credentialsUploadFailed": "Error al subir los títulos, inténtelo de nuevo",
+    "credentialsCardTitle": "🎓 Títulos académicos (opcional, mejora la verificación)",
+    "credentialsCardDesc": "Suba fotos de sus certificados universitarios y especialidades",
+    "credentialTitlePlaceholder": "Título (ej.: Medicina — Universidad — 2015)",
+    "pickCredentialFile": "📁 Elegir archivo del título",
+    "addAnotherCredential": "+ Añadir otro título",
+    "skipCredentials": "Omitir (sin títulos)",
+    "uploadingCredentials": "Subiendo {count} títulos...",
+    "uploadCredentialsBtn": "Subir títulos {arrow}",
+    "selfieRequiredError": "Se requiere una foto selfi",
+    "idDocRequiredError": "Se requiere la imagen de un documento oficial",
+    "facePollingTitle": "Comparando rostro y revisando documentos...",
+    "facePollingHint": "Su solicitud se enviará automáticamente a revisión humana",
+    "faceCardTitle": "🪪 Verificación de identidad",
+    "faceCardUploadPrefix": "Suba una",
+    "faceCardSelfieBold": "foto selfi clara",
+    "faceCardIdBold": "foto de un documento oficial",
+    "faceCardSuffix": "(DNI / pasaporte / residencia). La revisión humana es obligatoria.",
+    "selfieFieldLabel": "Foto personal (selfi)",
+    "idDocFieldLabel": "Documento oficial",
+    "clickToSelect": "Toque para elegir",
+    "submitForReviewBtn": "Enviar a revisión {arrow}",
+    "approvedTitle": "Médico verificado",
+    "approvedDesc": "Su identidad médica ha sido verificada con éxito. Ya puede atender pacientes sin restricciones.",
+    "inReviewTitle": "Su solicitud está en revisión",
+    "inReviewDesc": "Su solicitud ha llegado al equipo de revisión. Suele tardar de 1 a 3 días hábiles.",
+    "rejectedTitle": "Solicitud rechazada",
+    "rejectionReasonPrefix": "Motivo del rechazo: {reason}",
+    "reapplyBtn": "Volver a solicitar",
+    "verifyIdentityTitle": "Verificación de identidad médica",
+    "verifyIdentityDesc": "Requiere 5 documentos: título universitario, licencia médica, Dataflow, documento de identidad y selfi.",
+    "startUploadBtn": "Comenzar subida de documentos {arrow}",
+    "step1Label": "Paso 1 de 3 — Suba su licencia médica",
+    "step2Label": "Paso 2 de 3 — Suba sus títulos académicos",
+    "step3Label": "Paso 3 de 3 — Verificación de identidad"
   }
 }

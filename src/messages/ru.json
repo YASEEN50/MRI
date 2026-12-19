@@ -3303,5 +3303,115 @@
     "stateOther": "Текущий статус: {state}",
     "rejectionReasonPrefix": "Причина отказа: {reason}",
     "defaultDocLabel": "Документ"
+  },
+  "piSessionGate": {
+    "loadingSession": "Загрузка сессии..."
+  },
+  "doctorVerificationPanel": {
+    "states": {
+      "PENDING_AI": {
+        "label": "Ожидает автосканирования",
+        "desc": "Лицензия будет автоматически проверена после загрузки"
+      },
+      "UNVERIFIED": {
+        "label": "Не верифицирован",
+        "desc": "Проверка ещё не начата"
+      },
+      "LICENSE_UPLOADED": {
+        "label": "Лицензия загружена",
+        "desc": "Идёт обработка лицензии"
+      },
+      "CREDENTIALS_UPLOADED": {
+        "label": "Дипломы загружены",
+        "desc": "Ожидается проверка личности"
+      },
+      "FACE_SUBMITTED": {
+        "label": "Удостоверение загружено",
+        "desc": "Идёт сравнение лица"
+      },
+      "FRAUD_CHECK": {
+        "label": "Проверка безопасности",
+        "desc": "Проверка документов"
+      },
+      "SCORING": {
+        "label": "Оценка заявки",
+        "desc": "Расчёт оценки риска"
+      },
+      "ADMIN_REVIEW": {
+        "label": "На ручной проверке",
+        "desc": "Ваша заявка у команды модерации"
+      },
+      "PENDING_HUMAN": {
+        "label": "На ручной проверке",
+        "desc": "Ваша заявка у команды модерации"
+      },
+      "APPROVED": {
+        "label": "Верифицирован ✓",
+        "desc": "Ваша медицинская личность подтверждена"
+      },
+      "REJECTED": {
+        "label": "Отклонено",
+        "desc": "Заявка на верификацию отклонена"
+      },
+      "REVERIFY_REQUIRED": {
+        "label": "Требуется повторная проверка",
+        "desc": "Пожалуйста, повторно отправьте документы"
+      }
+    },
+    "steps": {
+      "license": "Лицензия",
+      "credentials": "Дипломы",
+      "face": "Проверка личности",
+      "review": "Проверка командой"
+    },
+    "maxSizeError": "Максимальный размер файла — 10 МБ",
+    "selectLicenseError": "Выберите изображение медицинской лицензии",
+    "genericError": "Произошла ошибка",
+    "connectionError": "Ошибка соединения",
+    "ocrPollingTitle": "Обработка лицензии через OCR...",
+    "ocrPollingHint": "Это может занять 1–2 минуты",
+    "licenseCardTitle": "📋 Медицинская лицензия",
+    "licenseCardDesc": "Загрузите чёткое фото лицензии. На нём должно быть видно:",
+    "licenseCardFields": "Имя — Специальность — Номер лицензии — Срок действия",
+    "dropzoneTitle": "Нажмите или перетащите изображение сюда",
+    "dropzoneHint": "JPG, PNG, PDF — до 10 МБ",
+    "uploading": "Загрузка...",
+    "uploadLicenseBtn": "Загрузить лицензию {arrow}",
+    "addOneCredentialError": "Добавьте хотя бы один документ",
+    "credentialsUploadFailed": "Не удалось загрузить дипломы, попробуйте снова",
+    "credentialsCardTitle": "🎓 Дипломы и сертификаты (необязательно, ускоряет проверку)",
+    "credentialsCardDesc": "Загрузите фото дипломов и сертификатов о специализации",
+    "credentialTitlePlaceholder": "Название документа (напр.: Диплом врача — 2015)",
+    "pickCredentialFile": "📁 Выбрать файл документа",
+    "addAnotherCredential": "+ Добавить ещё документ",
+    "skipCredentials": "Пропустить (без дипломов)",
+    "uploadingCredentials": "Загрузка {count} документов...",
+    "uploadCredentialsBtn": "Загрузить документы {arrow}",
+    "selfieRequiredError": "Необходимо загрузить селфи",
+    "idDocRequiredError": "Необходимо загрузить фото удостоверения личности",
+    "facePollingTitle": "Сравнение лица и проверка документов...",
+    "facePollingHint": "Заявка автоматически поступит на ручную проверку",
+    "faceCardTitle": "🪪 Проверка личности",
+    "faceCardUploadPrefix": "Загрузите",
+    "faceCardSelfieBold": "чёткое селфи",
+    "faceCardIdBold": "фото официального удостоверения",
+    "faceCardSuffix": "(паспорт / ID / ВНЖ). После этого требуется ручная проверка.",
+    "selfieFieldLabel": "Личное фото (селфи)",
+    "idDocFieldLabel": "Официальный документ",
+    "clickToSelect": "Нажмите для выбора",
+    "submitForReviewBtn": "Отправить на проверку {arrow}",
+    "approvedTitle": "Подтверждённый врач",
+    "approvedDesc": "Ваша медицинская личность успешно подтверждена. Вы можете принимать пациентов без ограничений.",
+    "inReviewTitle": "Ваша заявка на проверке",
+    "inReviewDesc": "Заявка передана команде проверки. Обычно это занимает 1–3 рабочих дня. Вы получите уведомление о решении.",
+    "rejectedTitle": "Заявка отклонена",
+    "rejectionReasonPrefix": "Причина отказа: {reason}",
+    "reapplyBtn": "Подать снова",
+    "verifyIdentityTitle": "Подтверждение медицинской личности",
+    "verifyIdentityDesc": "Нужно 5 документов: диплом, лицензия, Dataflow, удостоверение личности и селфи.",
+    "startUploadBtn": "Начать загрузку документов {arrow}",
+    "step1Label": "Шаг 1 из 3 — Загрузите лицензию",
+    "step2Label": "Шаг 2 из 3 — Загрузите дипломы",
+    "step3Label": "Шаг 3 из 3 — Подтвердите личность"
   }
 }

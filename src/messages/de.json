@@ -3303,5 +3303,115 @@
     "stateOther": "Aktueller Status: {state}",
     "rejectionReasonPrefix": "Ablehnungsgrund: {reason}",
     "defaultDocLabel": "Dokument"
+  },
+  "piSessionGate": {
+    "loadingSession": "Sitzung wird geladen..."
+  },
+  "doctorVerificationPanel": {
+    "states": {
+      "PENDING_AI": {
+        "label": "Wartet auf Auto-Scan",
+        "desc": "Ihre Lizenz wird nach dem Hochladen automatisch analysiert"
+      },
+      "UNVERIFIED": {
+        "label": "Nicht verifiziert",
+        "desc": "Die Verifizierung hat noch nicht begonnen"
+      },
+      "LICENSE_UPLOADED": {
+        "label": "Lizenz hochgeladen",
+        "desc": "Ihre Lizenz wird verarbeitet"
+      },
+      "CREDENTIALS_UPLOADED": {
+        "label": "Zeugnisse hochgeladen",
+        "desc": "Wartet auf Identitätsprüfung"
+      },
+      "FACE_SUBMITTED": {
+        "label": "Ausweis hochgeladen",
+        "desc": "Gesichtsabgleich läuft"
+      },
+      "FRAUD_CHECK": {
+        "label": "Sicherheitsprüfung",
+        "desc": "Dokumente werden geprüft"
+      },
+      "SCORING": {
+        "label": "Antrag wird bewertet",
+        "desc": "Risikowert wird berechnet"
+      },
+      "ADMIN_REVIEW": {
+        "label": "In manueller Prüfung",
+        "desc": "Ihr Antrag liegt beim Prüfteam"
+      },
+      "PENDING_HUMAN": {
+        "label": "In manueller Prüfung",
+        "desc": "Ihr Antrag liegt beim Prüfteam"
+      },
+      "APPROVED": {
+        "label": "Verifiziert ✓",
+        "desc": "Ihre ärztliche Identität wurde bestätigt"
+      },
+      "REJECTED": {
+        "label": "Abgelehnt",
+        "desc": "Der Verifizierungsantrag wurde abgelehnt"
+      },
+      "REVERIFY_REQUIRED": {
+        "label": "Erneute Prüfung nötig",
+        "desc": "Bitte reichen Sie Ihre Dokumente erneut ein"
+      }
+    },
+    "steps": {
+      "license": "Approbation",
+      "credentials": "Zeugnisse",
+      "face": "Identitätsprüfung",
+      "review": "Team-Prüfung"
+    },
+    "maxSizeError": "Maximale Dateigröße: 10 MB",
+    "selectLicenseError": "Bitte wählen Sie ein Bild Ihrer Berufserlaubnis aus",
+    "genericError": "Ein Fehler ist aufgetreten",
+    "connectionError": "Verbindungsfehler",
+    "ocrPollingTitle": "Lizenz wird per OCR verarbeitet...",
+    "ocrPollingHint": "Dies kann 1–2 Minuten dauern",
+    "licenseCardTitle": "📋 Medizinische Berufserlaubnis",
+    "licenseCardDesc": "Laden Sie ein deutliches Foto Ihrer Approbation hoch. Sichtbar sein müssen:",
+    "licenseCardFields": "Name — Fachgebiet — Lizenznummer — Ablaufdatum",
+    "dropzoneTitle": "Klicken oder Bild hierher ziehen",
+    "dropzoneHint": "JPG, PNG, PDF — bis 10 MB",
+    "uploading": "Wird hochgeladen...",
+    "uploadLicenseBtn": "Lizenz hochladen {arrow}",
+    "addOneCredentialError": "Fügen Sie mindestens einen Nachweis hinzu",
+    "credentialsUploadFailed": "Upload fehlgeschlagen, bitte erneut versuchen",
+    "credentialsCardTitle": "🎓 Akademische Nachweise (optional, verbessert Prüfung)",
+    "credentialsCardDesc": "Laden Sie Fotos Ihrer Studien- und Facharztzeugnisse hoch",
+    "credentialTitlePlaceholder": "Titel des Nachweises (z. B. Medizin — Universität — 2015)",
+    "pickCredentialFile": "📁 Datei auswählen",
+    "addAnotherCredential": "+ Weiteren Nachweis hinzufügen",
+    "skipCredentials": "Überspringen (ohne Nachweise)",
+    "uploadingCredentials": "{count} Nachweise werden hochgeladen...",
+    "uploadCredentialsBtn": "Nachweise hochladen {arrow}",
+    "selfieRequiredError": "Ein Selfie-Foto ist erforderlich",
+    "idDocRequiredError": "Ein amtliches Ausweisdokument ist erforderlich",
+    "facePollingTitle": "Gesicht wird verglichen und Dokumente geprüft...",
+    "facePollingHint": "Ihr Antrag wird automatisch zur manuellen Prüfung gesendet",
+    "faceCardTitle": "🪪 Identitätsprüfung",
+    "faceCardUploadPrefix": "Laden Sie ein",
+    "faceCardSelfieBold": "klares Selfie",
+    "faceCardIdBold": "Foto eines amtlichen Ausweises",
+    "faceCardSuffix": "(Personalausweis / Reisepass / Aufenthaltstitel) hoch. Danach erfolgt eine manuelle Prüfung.",
+    "selfieFieldLabel": "Porträtfoto (Selfie)",
+    "idDocFieldLabel": "Amtliches Dokument",
+    "clickToSelect": "Zum Auswählen tippen",
+    "submitForReviewBtn": "Zur Prüfung senden {arrow}",
+    "approvedTitle": "Verifizierter Arzt",
+    "approvedDesc": "Ihre medizinische Identität wurde erfolgreich bestätigt. Sie können nun uneingeschränkt Patienten empfangen.",
+    "inReviewTitle": "Ihr Antrag wird geprüft",
+    "inReviewDesc": "Ihr Antrag ist beim Prüfteam eingegangen. Dies dauert in der Regel 1–3 Werktage.",
+    "rejectedTitle": "Antrag abgelehnt",
+    "rejectionReasonPrefix": "Ablehnungsgrund: {reason}",
+    "reapplyBtn": "Erneut einreichen",
+    "verifyIdentityTitle": "Ärztliche Identitätsprüfung",
+    "verifyIdentityDesc": "Benötigt 5 Dokumente: Hochschulabschluss, Approbation, Dataflow, Ausweis und Selfie.",
+    "startUploadBtn": "Dokumenten-Upload starten {arrow}",
+    "step1Label": "Schritt 1 von 3 — Approbation hochladen",
+    "step2Label": "Schritt 2 von 3 — Zeugnisse hochladen",
+    "step3Label": "Schritt 3 von 3 — Identität prüfen"
   }
 }

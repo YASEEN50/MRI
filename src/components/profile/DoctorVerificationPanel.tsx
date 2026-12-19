@@ -4,6 +4,8 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -42,26 +44,26 @@ function getDeviceId(): string {
   return did
 }
 
-const STATE_INFO: Record<string, { label: string; icon: string; color: string; desc: string }> = {
-  PENDING_AI:           { label: 'بانتظار المسح الآلي', icon: '🤖', color: '#6366f1', desc: 'سيتم تحليل الرخصة آلياً بعد الرفع' },
-  UNVERIFIED:           { label: 'غير موثق',          icon: '⚪', color: '#64748b', desc: 'لم يبدأ التحقق بعد' },
-  LICENSE_UPLOADED:     { label: 'الرخصة مرفوعة',     icon: '📋', color: '#f59e0b', desc: 'جاري معالجة رخصتك' },
-  CREDENTIALS_UPLOADED: { label: 'الشهادات مرفوعة',   icon: '🎓', color: '#f59e0b', desc: 'في انتظار التحقق من الهوية' },
-  FACE_SUBMITTED:       { label: 'الهوية مرفوعة',     icon: '🪪', color: '#3b82f6', desc: 'جاري مقارنة الوجه' },
-  FRAUD_CHECK:          { label: 'فحص أمني',          icon: '🔍', color: '#8b5cf6', desc: 'جاري فحص الوثائق' },
-  SCORING:              { label: 'تقييم الطلب',        icon: '📊', color: '#8b5cf6', desc: 'جاري حساب درجة المخاطرة' },
-  ADMIN_REVIEW:         { label: 'قيد المراجعة البشرية', icon: '⏳', color: '#f59e0b', desc: 'طلبك عند فريق المراجعة' },
-  PENDING_HUMAN:        { label: 'قيد المراجعة البشرية', icon: '⏳', color: '#f59e0b', desc: 'طلبك عند فريق المراجعة' },
-  APPROVED:             { label: 'موثق ✓',             icon: '✅', color: '#10b981', desc: 'تم التحقق من هويتك الطبية' },
-  REJECTED:             { label: 'مرفوض',             icon: '❌', color: '#ef4444', desc: 'تم رفض طلب التحقق' },
-  REVERIFY_REQUIRED:    { label: 'إعادة التحقق مطلوبة', icon: '🔄', color: '#f97316', desc: 'يرجى إعادة تقديم وثائقك' },
+const STATE_META: Record<string, { icon: string; color: string }> = {
+  PENDING_AI:           { icon: '🤖', color: '#6366f1' },
+  UNVERIFIED:           { icon: '⚪', color: '#64748b' },
+  LICENSE_UPLOADED:     { icon: '📋', color: '#f59e0b' },
+  CREDENTIALS_UPLOADED: { icon: '🎓', color: '#f59e0b' },
+  FACE_SUBMITTED:       { icon: '🪪', color: '#3b82f6' },
+  FRAUD_CHECK:          { icon: '🔍', color: '#8b5cf6' },
+  SCORING:              { icon: '📊', color: '#8b5cf6' },
+  ADMIN_REVIEW:         { icon: '⏳', color: '#f59e0b' },
+  PENDING_HUMAN:        { icon: '⏳', color: '#f59e0b' },
+  APPROVED:             { icon: '✅', color: '#10b981' },
+  REJECTED:             { icon: '❌', color: '#ef4444' },
+  REVERIFY_REQUIRED:    { icon: '🔄', color: '#f97316' },
 }
 
 const STEPS = [
-  { key: 'license',     label: 'رخصة المزاولة',     icon: '📋', state: 'LICENSE_UPLOADED' },
-  { key: 'credentials', label: 'الشهادات العلمية',   icon: '🎓', state: 'CREDENTIALS_UPLOADED' },
-  { key: 'face',        label: 'التحقق من الهوية',   icon: '🪪', state: 'FACE_SUBMITTED' },
-  { key: 'review',      label: 'مراجعة الفريق',      icon: '⏳', state: 'ADMIN_REVIEW' },
+  { key: 'license',     icon: '📋', state: 'LICENSE_UPLOADED' },
+  { key: 'credentials', icon: '🎓', state: 'CREDENTIALS_UPLOADED' },
+  { key: 'face',        icon: '🪪', state: 'FACE_SUBMITTED' },
+  { key: 'review',      icon: '⏳', state: 'ADMIN_REVIEW' },
 ]
 
 const ORDERED_STATES: VerifState[] = [
@@ -76,9 +78,11 @@ function stateIndex(s: string) {
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function ProgressBar({ state }: { state: string }) {
+  const t = useTranslations('doctorVerificationPanel')
   const idx = Math.max(stateIndex(state), 0)
   const pct  = Math.min(Math.round((idx / (ORDERED_STATES.length - 1)) * 100), 100)
-  const info = STATE_INFO[state] ?? STATE_INFO['UNVERIFIED']
+  const stateKey = state in STATE_META ? state : 'UNVERIFIED'
+  const info = STATE_META[stateKey]
 
   return (
     <div className="rounded-2xl p-5 mb-5"
@@ -87,8 +91,8 @@ function ProgressBar({ state }: { state: string }) {
         <div className="flex items-center gap-2">
           <span className="text-2xl">{info.icon}</span>
           <div>
-            <p className="text-white font-semibold text-sm">{info.label}</p>
-            <p className="text-slate-400 text-xs">{info.desc}</p>
+            <p className="text-white font-semibold text-sm">{t(`states.${stateKey}.label`)}</p>
+            <p className="text-slate-400 text-xs">{t(`states.${stateKey}.desc`)}</p>
           </div>
         </div>
         <span className="text-lg font-bold" style={{ color: info.color }}>{pct}%</span>
@@ -99,7 +103,7 @@ function ProgressBar({ state }: { state: string }) {
       </div>
       {/* Steps */}
       <div className="flex justify-between mt-3">
-        {STEPS.map((step, i) => {
+        {STEPS.map((step) => {
           const done  = stateIndex(state) > stateIndex(step.state)
           const active = state === step.state ||
             (step.state === 'FACE_SUBMITTED' && ['FACE_SUBMITTED','FRAUD_CHECK','SCORING'].includes(state)) ||
@@ -115,7 +119,7 @@ function ProgressBar({ state }: { state: string }) {
               </div>
               <span className="text-xs text-center leading-tight hidden sm:block"
                 style={{ color: done || active ? info.color : '#475569' }}>
-                {step.label}
+                {t(`steps.${step.key}`)}
               </span>
             </div>
           )
@@ -128,6 +132,8 @@ function ProgressBar({ state }: { state: string }) {
 // ─── License Upload ───────────────────────────────────────────────────────────
 
 function LicenseUpload({ onDone }: { onDone: () => void }) {
+  const t = useTranslations('doctorVerificationPanel')
+  const { dir } = useAppLocale()
   const [file, setFile]       = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   const [loading, setLoading] = useState(false)
@@ -137,7 +143,7 @@ function LicenseUpload({ onDone }: { onDone: () => void }) {
   const pollRef  = useRef<any>(null)
 
   async function pickFile(f: File) {
-    if (f.size > 10 * 1024 * 1024) { setError('الحجم الأقصى 10MB'); return }
+    if (f.size > 10 * 1024 * 1024) { setError(t('maxSizeError')); return }
     setError('')
     setLoading(true)
     let toUse = f
@@ -184,7 +190,7 @@ function LicenseUpload({ onDone }: { onDone: () => void }) {
   useEffect(() => () => clearInterval(pollRef.current), [])
 
   async function submit() {
-    if (!file) { setError('يرجى اختيار صورة رخصة المزاولة'); return }
+    if (!file) { setError(t('selectLicenseError')); return }
     setLoading(true); setError('')
     const fd = new FormData()
     fd.append('file', file)
@@ -195,29 +201,29 @@ function LicenseUpload({ onDone }: { onDone: () => void }) {
         body: fd,
       })
       const data = await res.json()
-      if (data.error || data.data?.error) { setError(data.message ?? data.data?.message ?? 'حدث خطأ'); return }
+      if (data.error || data.data?.error) { setError(data.message ?? data.data?.message ?? t('genericError')); return }
       const jId = data.jobId ?? data.data?.jobId
       if (jId) startPolling(jId)
       else onDone()
-    } catch { setError('خطأ في الاتصال') }
+    } catch { setError(t('connectionError')) }
     finally { setLoading(false) }
   }
 
   if (polling) return (
     <div className="py-10 text-center space-y-3">
       <div className="animate-spin w-10 h-10 border-2 border-amber-500 border-t-transparent rounded-full mx-auto" />
-      <p className="text-white font-medium">جاري معالجة الرخصة بواسطة OCR...</p>
-      <p className="text-slate-500 text-sm">قد يستغرق دقيقة أو دقيقتين</p>
+      <p className="text-white font-medium">{t('ocrPollingTitle')}</p>
+      <p className="text-slate-500 text-sm">{t('ocrPollingHint')}</p>
     </div>
   )
 
   return (
     <div className="space-y-4">
       <div className="rounded-xl p-4" style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)' }}>
-        <p className="text-amber-400 font-semibold text-sm mb-1">📋 رخصة مزاولة المهنة</p>
+        <p className="text-amber-400 font-semibold text-sm mb-1">{t('licenseCardTitle')}</p>
         <p className="text-slate-400 text-xs leading-relaxed">
-          ارفع صورة واضحة لرخصة مزاولة المهنة الصادرة من الهيئة السعودية للتخصصات الصحية.
-          يجب أن تظهر: <span className="text-white">الاسم — التخصص — رقم الترخيص — تاريخ الانتهاء</span>
+          {t('licenseCardDesc')}{' '}
+          <span className="text-white">{t('licenseCardFields')}</span>
         </p>
       </div>
 
@@ -225,7 +231,7 @@ function LicenseUpload({ onDone }: { onDone: () => void }) {
         <div className="relative rounded-xl overflow-hidden" style={{ maxHeight: 200 }}>
           <Image src={preview} alt="preview" width={800} height={200} unoptimized className="w-full object-cover" />
           <button onClick={() => { setFile(null); setPreview('') }}
-            className="absolute top-2 left-2 w-7 h-7 rounded-full bg-red-500/80 text-white text-xs flex items-center justify-center">
+            className="absolute top-2 end-2 w-7 h-7 rounded-full bg-red-500/80 text-white text-xs flex items-center justify-center">
             ✕
           </button>
         </div>
@@ -236,8 +242,8 @@ function LicenseUpload({ onDone }: { onDone: () => void }) {
           onDragOver={e => e.preventDefault()}
           onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) pickFile(f) }}>
           <div className="text-3xl mb-2">📷</div>
-          <p className="text-slate-300 text-sm">انقر أو اسحب الصورة هنا</p>
-          <p className="text-slate-500 text-xs mt-1">JPG, PNG, PDF — حتى 10MB</p>
+          <p className="text-slate-300 text-sm">{t('dropzoneTitle')}</p>
+          <p className="text-slate-500 text-xs mt-1">{t('dropzoneHint')}</p>
         </div>
       )}
 
@@ -249,7 +255,7 @@ function LicenseUpload({ onDone }: { onDone: () => void }) {
       <button onClick={submit} disabled={!file || loading}
         className="w-full py-3 rounded-xl font-semibold text-white transition-all disabled:opacity-40"
         style={{ background: !file || loading ? undefined : 'linear-gradient(135deg,#f59e0b,#d97706)' }}>
-        {loading ? 'جاري الرفع...' : 'رفع الرخصة →'}
+        {loading ? t('uploading') : t('uploadLicenseBtn', { arrow: dir === 'rtl' ? '←' : '→' })}
       </button>
     </div>
   )
@@ -258,6 +264,8 @@ function LicenseUpload({ onDone }: { onDone: () => void }) {
 // ─── Credentials Upload ───────────────────────────────────────────────────────
 
 function CredentialsUpload({ onDone }: { onDone: () => void }) {
+  const t = useTranslations('doctorVerificationPanel')
+  const { dir } = useAppLocale()
   const [entries, setEntries] = useState([{ title: '', file: null as File | null }])
   const [loading, setLoading] = useState(false)
   const [error, setError]     = useState('')
@@ -265,7 +273,7 @@ function CredentialsUpload({ onDone }: { onDone: () => void }) {
 
   async function submit() {
     const valid = entries.filter(e => e.title.trim() && e.file)
-    if (!valid.length) { setError('أضف شهادة واحدة على الأقل'); return }
+    if (!valid.length) { setError(t('addOneCredentialError')); return }
     setLoading(true); setError('')
     let count = 0
     for (const entry of valid) {
@@ -281,27 +289,27 @@ function CredentialsUpload({ onDone }: { onDone: () => void }) {
     setUploaded(count)
     setLoading(false)
     if (count > 0) onDone()
-    else setError('فشل رفع الشهادات، حاول مجدداً')
+    else setError(t('credentialsUploadFailed'))
   }
 
   return (
     <div className="space-y-4">
       <div className="rounded-xl p-4" style={{ background: 'rgba(139,92,246,0.08)', border: '1px solid rgba(139,92,246,0.2)' }}>
-        <p className="text-purple-400 font-semibold text-sm mb-1">🎓 الشهادات العلمية (اختياري لكن يُحسّن التحقق)</p>
-        <p className="text-slate-400 text-xs">ارفع صور شهاداتك الجامعية والتخصصية</p>
+        <p className="text-purple-400 font-semibold text-sm mb-1">{t('credentialsCardTitle')}</p>
+        <p className="text-slate-400 text-xs">{t('credentialsCardDesc')}</p>
       </div>
 
       {entries.map((entry, idx) => (
         <div key={idx} className="rounded-xl p-4 space-y-3"
           style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)' }}>
-          <input value={entry.title} placeholder="عنوان الشهادة (مثال: بكالوريوس طب — جامعة الملك سعود — 2015)"
+          <input value={entry.title} placeholder={t('credentialTitlePlaceholder')}
             className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-purple-500/50"
             onChange={e => setEntries(prev => prev.map((p, i) => i === idx ? { ...p, title: e.target.value } : p))} />
           <div className="flex items-center gap-3">
             <label className="flex-1 cursor-pointer">
               <div className="border border-dashed rounded-lg p-3 text-center text-xs text-slate-400 hover:border-purple-500/40 transition-all"
                 style={{ borderColor: entry.file ? 'rgba(139,92,246,0.4)' : undefined }}>
-                {entry.file ? `✅ ${entry.file.name}` : '📁 اختر ملف الشهادة'}
+                {entry.file ? `✅ ${entry.file.name}` : t('pickCredentialFile')}
               </div>
               <input type="file" accept="image/*,.pdf" className="hidden"
                 onChange={e => {
@@ -320,7 +328,7 @@ function CredentialsUpload({ onDone }: { onDone: () => void }) {
       <button onClick={() => setEntries(prev => [...prev, { title: '', file: null }])}
         className="w-full py-2 rounded-xl text-sm transition-all"
         style={{ background: 'rgba(139,92,246,0.1)', color: '#a78bfa', border: '1px solid rgba(139,92,246,0.2)' }}>
-        + إضافة شهادة أخرى
+        {t('addAnotherCredential')}
       </button>
 
       {error && <p className="text-red-400 text-sm">{error}</p>}
@@ -328,12 +336,12 @@ function CredentialsUpload({ onDone }: { onDone: () => void }) {
       <div className="flex gap-3">
         <button onClick={onDone}
           className="flex-1 py-3 rounded-xl text-sm text-slate-400 border border-white/10 hover:border-white/20 transition-all">
-          تخطي (بدون شهادات)
+          {t('skipCredentials')}
         </button>
         <button onClick={submit} disabled={loading}
           className="flex-1 py-3 rounded-xl font-semibold text-white transition-all disabled:opacity-40"
           style={{ background: 'linear-gradient(135deg,#8b5cf6,#7c3aed)' }}>
-          {loading ? `جاري رفع ${entries.filter(e=>e.file&&e.title).length} شهادات...` : 'رفع الشهادات →'}
+          {loading ? t('uploadingCredentials', { count: entries.filter(e => e.file && e.title).length }) : t('uploadCredentialsBtn', { arrow: dir === 'rtl' ? '←' : '→' })}
         </button>
       </div>
     </div>
@@ -343,6 +351,8 @@ function CredentialsUpload({ onDone }: { onDone: () => void }) {
 // ─── Face Upload ──────────────────────────────────────────────────────────────
 
 function FaceUpload({ onDone }: { onDone: () => void }) {
+  const t = useTranslations('doctorVerificationPanel')
+  const { dir } = useAppLocale()
   const [selfie, setSelfie]   = useState<File | null>(null)
   const [idDoc, setIdDoc]     = useState<File | null>(null)
   const [selfieP, setSelfieP] = useState('')
@@ -380,8 +390,8 @@ function FaceUpload({ onDone }: { onDone: () => void }) {
   useEffect(() => () => clearInterval(pollRef.current), [])
 
   async function submit() {
-    if (!selfie) { setError('الصورة الشخصية مطلوبة'); return }
-    if (!idDoc)  { setError('صورة الوثيقة الرسمية مطلوبة'); return }
+    if (!selfie) { setError(t('selfieRequiredError')); return }
+    if (!idDoc)  { setError(t('idDocRequiredError')); return }
     setLoading(true); setError('')
     const fd = new FormData()
     fd.append('selfie', selfie)
@@ -391,44 +401,43 @@ function FaceUpload({ onDone }: { onDone: () => void }) {
         method: 'POST', headers: { 'x-device-id': getDeviceId() }, body: fd,
       })
       const data = await res.json()
-      if (data.error || data.data?.error) { setError(data.message ?? data.data?.message ?? 'حدث خطأ'); return }
+      if (data.error || data.data?.error) { setError(data.message ?? data.data?.message ?? t('genericError')); return }
       startPolling()
-    } catch { setError('خطأ في الاتصال') }
+    } catch { setError(t('connectionError')) }
     finally { setLoading(false) }
   }
 
   if (polling) return (
     <div className="py-10 text-center space-y-3">
       <div className="animate-spin w-10 h-10 border-2 border-blue-500 border-t-transparent rounded-full mx-auto" />
-      <p className="text-white font-medium">جاري مقارنة الوجه ومراجعة الوثائق...</p>
-      <p className="text-slate-500 text-sm">سيُرسَل طلبك تلقائياً للمراجعة البشرية</p>
+      <p className="text-white font-medium">{t('facePollingTitle')}</p>
+      <p className="text-slate-500 text-sm">{t('facePollingHint')}</p>
     </div>
   )
 
   return (
     <div className="space-y-4">
       <div className="rounded-xl p-4" style={{ background: 'rgba(59,130,246,0.08)', border: '1px solid rgba(59,130,246,0.2)' }}>
-        <p className="text-blue-400 font-semibold text-sm mb-1">🪪 التحقق من الهوية</p>
+        <p className="text-blue-400 font-semibold text-sm mb-1">{t('faceCardTitle')}</p>
         <p className="text-slate-400 text-xs leading-relaxed">
-          ارفع <span className="text-white">صورة شخصية واضحة</span> + <span className="text-white">صورة وثيقة رسمية</span>
-          {' '}(هوية وطنية / جواز سفر / إقامة).
-          المراجعة البشرية إلزامية بعد ذلك.
+          {t('faceCardUploadPrefix')} <span className="text-white">{t('faceCardSelfieBold')}</span> + <span className="text-white">{t('faceCardIdBold')}</span>
+          {' '}{t('faceCardSuffix')}
         </p>
       </div>
 
       <div className="grid grid-cols-2 gap-3">
         {[
-          { label: 'صورة شخصية (سيلفي)', file: selfie, preview: selfieP, setter: setSelfie, prevSetter: setSelfieP, icon: '🤳' },
-          { label: 'وثيقة رسمية',         file: idDoc,  preview: idDocP,  setter: setIdDoc,  prevSetter: setIdDocP,  icon: '🪪' },
-        ].map(({ label, file, preview, setter, prevSetter, icon }) => (
-          <div key={label}>
+          { key: 'selfie', label: t('selfieFieldLabel'), file: selfie, preview: selfieP, setter: setSelfie, prevSetter: setSelfieP, icon: '🤳' },
+          { key: 'id',     label: t('idDocFieldLabel'),  file: idDoc,  preview: idDocP,  setter: setIdDoc,  prevSetter: setIdDocP,  icon: '🪪' },
+        ].map(({ key, label, file, preview, setter, prevSetter, icon }) => (
+          <div key={key}>
             <p className="text-slate-300 text-xs font-medium mb-1.5">{label}</p>
             <label className="cursor-pointer block">
               <div className="relative aspect-square rounded-xl overflow-hidden flex items-center justify-center border-2 border-dashed transition-all"
                 style={{ borderColor: file ? 'rgba(59,130,246,0.5)' : 'rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.03)' }}>
                 {preview
                   ? <Image src={preview} alt="" fill unoptimized className="object-cover" sizes="150px" />
-                  : <div className="text-center"><div className="text-2xl mb-1">{icon}</div><p className="text-slate-500 text-xs">اضغط لاختيار</p></div>
+                  : <div className="text-center"><div className="text-2xl mb-1">{icon}</div><p className="text-slate-500 text-xs">{t('clickToSelect')}</p></div>
                 }
               </div>
               <input type="file" accept="image/*" className="hidden"
@@ -446,7 +455,7 @@ function FaceUpload({ onDone }: { onDone: () => void }) {
       <button onClick={submit} disabled={!selfie || !idDoc || loading}
         className="w-full py-3 rounded-xl font-semibold text-white transition-all disabled:opacity-40"
         style={{ background: !selfie || !idDoc || loading ? undefined : 'linear-gradient(135deg,#3b82f6,#2563eb)' }}>
-        {loading ? 'جاري الرفع...' : 'إرسال للمراجعة →'}
+        {loading ? t('uploading') : t('submitForReviewBtn', { arrow: dir === 'rtl' ? '←' : '→' })}
       </button>
     </div>
   )
@@ -455,6 +464,8 @@ function FaceUpload({ onDone }: { onDone: () => void }) {
 // ─── Main Panel ───────────────────────────────────────────────────────────────
 
 export default function DoctorVerificationPanel() {
+  const t = useTranslations('doctorVerificationPanel')
+  const { dir } = useAppLocale()
   const [state,   setState]   = useState<string>('UNVERIFIED')
   const [view,    setView]    = useState<PanelView>('status')
   const [loading, setLoading] = useState(true)
@@ -492,8 +503,8 @@ export default function DoctorVerificationPanel() {
     <div className="rounded-2xl p-8 text-center"
       style={{ background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.25)' }}>
       <div className="text-5xl mb-3">✅</div>
-      <h3 className="text-emerald-400 text-xl font-bold mb-2">طبيب موثق</h3>
-      <p className="text-slate-400 text-sm">تم التحقق من هويتك الطبية بنجاح. يمكنك الآن استقبال المرضى بدون قيود.</p>
+      <h3 className="text-emerald-400 text-xl font-bold mb-2">{t('approvedTitle')}</h3>
+      <p className="text-slate-400 text-sm">{t('approvedDesc')}</p>
     </div>
   )
 
@@ -504,10 +515,9 @@ export default function DoctorVerificationPanel() {
       <div className="rounded-2xl p-6 text-center"
         style={{ background: 'rgba(245,158,11,0.06)', border: '1px solid rgba(245,158,11,0.2)' }}>
         <div className="text-4xl mb-3">⏳</div>
-        <h3 className="text-amber-400 text-lg font-bold mb-2">طلبك قيد المراجعة</h3>
+        <h3 className="text-amber-400 text-lg font-bold mb-2">{t('inReviewTitle')}</h3>
         <p className="text-slate-400 text-sm leading-relaxed">
-          طلبك وصل لفريق المراجعة البشرية. عادةً يستغرق 1-3 أيام عمل.
-          ستصلك إشعار فور اتخاذ القرار.
+          {t('inReviewDesc')}
         </p>
       </div>
     </div>
@@ -519,13 +529,13 @@ export default function DoctorVerificationPanel() {
       <div className="rounded-2xl p-5 text-center"
         style={{ background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)' }}>
         <div className="text-4xl mb-2">❌</div>
-        <h3 className="text-red-400 text-lg font-bold mb-1">تم رفض الطلب</h3>
-        {rejReason && <p className="text-slate-300 text-sm mt-2 p-3 rounded-xl bg-white/5">سبب الرفض: {rejReason}</p>}
+        <h3 className="text-red-400 text-lg font-bold mb-1">{t('rejectedTitle')}</h3>
+        {rejReason && <p className="text-slate-300 text-sm mt-2 p-3 rounded-xl bg-white/5">{t('rejectionReasonPrefix', { reason: rejReason })}</p>}
       </div>
       <button onClick={() => { setState('REVERIFY_REQUIRED'); setView('license') }}
         className="w-full py-3 rounded-xl font-semibold text-white"
         style={{ background: 'linear-gradient(135deg,#ef4444,#dc2626)' }}>
-        إعادة التقديم
+        {t('reapplyBtn')}
       </button>
     </div>
   )
@@ -536,13 +546,13 @@ export default function DoctorVerificationPanel() {
       <div className="space-y-4">
         <div className="rounded-2xl p-6 text-center mpi-card">
           <div className="text-4xl mb-3">🔐</div>
-          <h3 className="text-white text-lg font-bold mb-2">التحقق من الهوية الطبية</h3>
+          <h3 className="text-white text-lg font-bold mb-2">{t('verifyIdentityTitle')}</h3>
           <p className="text-slate-400 text-sm mb-5 leading-relaxed">
-            يتطلب 5 مستندات: الشهادة الجامعية، رخصة المزاولة، Dataflow، الهوية، والسيلفي.
+            {t('verifyIdentityDesc')}
           </p>
           <a href="/doctor/verify"
             className="inline-block w-full py-3 rounded-xl bg-primary hover:bg-primary-400 text-white font-semibold text-sm transition-all shadow-glow-primary">
-            ابدأ رفع المستندات →
+            {t('startUploadBtn', { arrow: dir === 'rtl' ? '←' : '→' })}
           </a>
         </div>
       </div>
@@ -557,9 +567,9 @@ export default function DoctorVerificationPanel() {
       {/* Step indicator */}
       <div className="rounded-xl px-4 py-3 text-sm"
         style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
-        {view === 'license'     && <span className="text-amber-400">الخطوة 1 من 3 — ارفع رخصة المزاولة</span>}
-        {view === 'credentials' && <span className="text-purple-400">الخطوة 2 من 3 — ارفع شهاداتك العلمية</span>}
-        {view === 'face'        && <span className="text-blue-400">الخطوة 3 من 3 — التحقق من الهوية</span>}
+        {view === 'license'     && <span className="text-amber-400">{t('step1Label')}</span>}
+        {view === 'credentials' && <span className="text-purple-400">{t('step2Label')}</span>}
+        {view === 'face'        && <span className="text-blue-400">{t('step3Label')}</span>}
       </div>
 
       {view === 'license'     && <LicenseUpload     onDone={() => { loadStatus() }} />}

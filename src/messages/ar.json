@@ -3303,5 +3303,115 @@
     "stateOther": "الحالة الحالية: {state}",
     "rejectionReasonPrefix": "سبب الرفض: {reason}",
     "defaultDocLabel": "وثيقة"
+  },
+  "piSessionGate": {
+    "loadingSession": "جاري تحميل الجلسة..."
+  },
+  "doctorVerificationPanel": {
+    "states": {
+      "PENDING_AI": {
+        "label": "بانتظار المسح الآلي",
+        "desc": "سيتم تحليل الرخصة آلياً بعد الرفع"
+      },
+      "UNVERIFIED": {
+        "label": "غير موثق",
+        "desc": "لم يبدأ التحقق بعد"
+      },
+      "LICENSE_UPLOADED": {
+        "label": "الرخصة مرفوعة",
+        "desc": "جاري معالجة رخصتك"
+      },
+      "CREDENTIALS_UPLOADED": {
+        "label": "الشهادات مرفوعة",
+        "desc": "في انتظار التحقق من الهوية"
+      },
+      "FACE_SUBMITTED": {
+        "label": "الهوية مرفوعة",
+        "desc": "جاري مقارنة الوجه"
+      },
+      "FRAUD_CHECK": {
+        "label": "فحص أمني",
+        "desc": "جاري فحص الوثائق"
+      },
+      "SCORING": {
+        "label": "تقييم الطلب",
+        "desc": "جاري حساب درجة المخاطرة"
+      },
+      "ADMIN_REVIEW": {
+        "label": "قيد المراجعة البشرية",
+        "desc": "طلبك عند فريق المراجعة"
+      },
+      "PENDING_HUMAN": {
+        "label": "قيد المراجعة البشرية",
+        "desc": "طلبك عند فريق المراجعة"
+      },
+      "APPROVED": {
+        "label": "موثق ✓",
+        "desc": "تم التحقق من هويتك الطبية"
+      },
+      "REJECTED": {
+        "label": "مرفوض",
+        "desc": "تم رفض طلب التحقق"
+      },
+      "REVERIFY_REQUIRED": {
+        "label": "إعادة التحقق مطلوبة",
+        "desc": "يرجى إعادة تقديم وثائقك"
+      }
+    },
+    "steps": {
+      "license": "رخصة المزاولة",
+      "credentials": "الشهادات العلمية",
+      "face": "التحقق من الهوية",
+      "review": "مراجعة الفريق"
+    },
+    "maxSizeError": "الحجم الأقصى 10MB",
+    "selectLicenseError": "يرجى اختيار صورة رخصة المزاولة",
+    "genericError": "حدث خطأ",
+    "connectionError": "خطأ في الاتصال",
+    "ocrPollingTitle": "جاري معالجة الرخصة بواسطة OCR...",
+    "ocrPollingHint": "قد يستغرق دقيقة أو دقيقتين",
+    "licenseCardTitle": "📋 رخصة مزاولة المهنة",
+    "licenseCardDesc": "ارفع صورة واضحة لرخصة مزاولة المهنة الصادرة من الهيئة السعودية للتخصصات الصحية. يجب أن تظهر:",
+    "licenseCardFields": "الاسم — التخصص — رقم الترخيص — تاريخ الانتهاء",
+    "dropzoneTitle": "انقر أو اسحب الصورة هنا",
+    "dropzoneHint": "JPG, PNG, PDF — حتى 10MB",
+    "uploading": "جاري الرفع...",
+    "uploadLicenseBtn": "رفع الرخصة {arrow}",
+    "addOneCredentialError": "أضف شهادة واحدة على الأقل",
+    "credentialsUploadFailed": "فشل رفع الشهادات، حاول مجدداً",
+    "credentialsCardTitle": "🎓 الشهادات العلمية (اختياري لكن يُحسّن التحقق)",
+    "credentialsCardDesc": "ارفع صور شهاداتك الجامعية والتخصصية",
+    "credentialTitlePlaceholder": "عنوان الشهادة (مثال: بكالوريوس طب — جامعة الملك سعود — 2015)",
+    "pickCredentialFile": "📁 اختر ملف الشهادة",
+    "addAnotherCredential": "+ إضافة شهادة أخرى",
+    "skipCredentials": "تخطي (بدون شهادات)",
+    "uploadingCredentials": "جاري رفع {count} شهادات...",
+    "uploadCredentialsBtn": "رفع الشهادات {arrow}",
+    "selfieRequiredError": "الصورة الشخصية مطلوبة",
+    "idDocRequiredError": "صورة الوثيقة الرسمية مطلوبة",
+    "facePollingTitle": "جاري مقارنة الوجه ومراجعة الوثائق...",
+    "facePollingHint": "سيُرسَل طلبك تلقائياً للمراجعة البشرية",
+    "faceCardTitle": "🪪 التحقق من الهوية",
+    "faceCardUploadPrefix": "ارفع",
+    "faceCardSelfieBold": "صورة شخصية واضحة",
+    "faceCardIdBold": "صورة وثيقة رسمية",
+    "faceCardSuffix": "(هوية وطنية / جواز سفر / إقامة). المراجعة البشرية إلزامية بعد ذلك.",
+    "selfieFieldLabel": "صورة شخصية (سيلفي)",
+    "idDocFieldLabel": "وثيقة رسمية",
+    "clickToSelect": "اضغط لاختيار",
+    "submitForReviewBtn": "إرسال للمراجعة {arrow}",
+    "approvedTitle": "طبيب موثق",
+    "approvedDesc": "تم التحقق من هويتك الطبية بنجاح. يمكنك الآن استقبال المرضى بدون قيود.",
+    "inReviewTitle": "طلبك قيد المراجعة",
+    "inReviewDesc": "طلبك وصل لفريق المراجعة البشرية. عادةً يستغرق 1-3 أيام عمل. سيصلك إشعار فور اتخاذ القرار.",
+    "rejectedTitle": "تم رفض الطلب",
+    "rejectionReasonPrefix": "سبب الرفض: {reason}",
+    "reapplyBtn": "إعادة التقديم",
+    "verifyIdentityTitle": "التحقق من الهوية الطبية",
+    "verifyIdentityDesc": "يتطلب 5 مستندات: الشهادة الجامعية، رخصة المزاولة، Dataflow، الهوية، والسيلفي.",
+    "startUploadBtn": "ابدأ رفع المستندات {arrow}",
+    "step1Label": "الخطوة 1 من 3 — ارفع رخصة المزاولة",
+    "step2Label": "الخطوة 2 من 3 — ارفع شهاداتك العلمية",
+    "step3Label": "الخطوة 3 من 3 — التحقق من الهوية"
   }
 }

@@ -3303,5 +3303,115 @@
     "stateOther": "État actuel : {state}",
     "rejectionReasonPrefix": "Motif du rejet : {reason}",
     "defaultDocLabel": "Document"
+  },
+  "piSessionGate": {
+    "loadingSession": "Chargement de la session..."
+  },
+  "doctorVerificationPanel": {
+    "states": {
+      "PENDING_AI": {
+        "label": "En attente de scan auto",
+        "desc": "Votre licence sera analysée automatiquement après envoi"
+      },
+      "UNVERIFIED": {
+        "label": "Non vérifié",
+        "desc": "La vérification n'a pas encore commencé"
+      },
+      "LICENSE_UPLOADED": {
+        "label": "Licence téléversée",
+        "desc": "Traitement de votre licence en cours"
+      },
+      "CREDENTIALS_UPLOADED": {
+        "label": "Diplômes téléversés",
+        "desc": "En attente de vérification d'identité"
+      },
+      "FACE_SUBMITTED": {
+        "label": "Identité téléversée",
+        "desc": "Comparaison faciale en cours"
+      },
+      "FRAUD_CHECK": {
+        "label": "Contrôle de sécurité",
+        "desc": "Vérification des documents en cours"
+      },
+      "SCORING": {
+        "label": "Évaluation de la demande",
+        "desc": "Calcul du score de risque"
+      },
+      "ADMIN_REVIEW": {
+        "label": "En cours d'examen humain",
+        "desc": "Votre demande est chez l'équipe de révision"
+      },
+      "PENDING_HUMAN": {
+        "label": "En cours d'examen humain",
+        "desc": "Votre demande est chez l'équipe de révision"
+      },
+      "APPROVED": {
+        "label": "Vérifié ✓",
+        "desc": "Votre identité médicale a été vérifiée"
+      },
+      "REJECTED": {
+        "label": "Rejeté",
+        "desc": "La demande de vérification a été rejetée"
+      },
+      "REVERIFY_REQUIRED": {
+        "label": "Nouvelle vérification requise",
+        "desc": "Veuillez soumettre vos documents à nouveau"
+      }
+    },
+    "steps": {
+      "license": "Licence d'exercice",
+      "credentials": "Diplômes",
+      "face": "Vérification d'identité",
+      "review": "Examen de l'équipe"
+    },
+    "maxSizeError": "Taille maximale : 10 Mo",
+    "selectLicenseError": "Veuillez sélectionner l'image de la licence d'exercice",
+    "genericError": "Une erreur est survenue",
+    "connectionError": "Erreur de connexion",
+    "ocrPollingTitle": "Traitement de la licence par OCR...",
+    "ocrPollingHint": "Cela peut prendre une à deux minutes",
+    "licenseCardTitle": "📋 Licence d'exercice médical",
+    "licenseCardDesc": "Téléversez une photo nette de votre licence d'exercice médical. Elle doit afficher :",
+    "licenseCardFields": "Nom — Spécialité — Numéro de licence — Date d'expiration",
+    "dropzoneTitle": "Cliquez ou déposez l'image ici",
+    "dropzoneHint": "JPG, PNG, PDF — jusqu'à 10 Mo",
+    "uploading": "Téléversement...",
+    "uploadLicenseBtn": "Téléverser la licence {arrow}",
+    "addOneCredentialError": "Ajoutez au moins un diplôme",
+    "credentialsUploadFailed": "Échec du téléversement des diplômes, veuillez réessayer",
+    "credentialsCardTitle": "🎓 Diplômes (facultatif mais recommandé)",
+    "credentialsCardDesc": "Téléversez les photos de vos diplômes universitaires et spécialités",
+    "credentialTitlePlaceholder": "Titre du diplôme (ex. : Doctorat en médecine — 2015)",
+    "pickCredentialFile": "📁 Choisir le fichier du diplôme",
+    "addAnotherCredential": "+ Ajouter un autre diplôme",
+    "skipCredentials": "Passer (sans diplômes)",
+    "uploadingCredentials": "Téléversement de {count} diplômes...",
+    "uploadCredentialsBtn": "Téléverser les diplômes {arrow}",
+    "selfieRequiredError": "Le selfie est obligatoire",
+    "idDocRequiredError": "La pièce d'identité officielle est obligatoire",
+    "facePollingTitle": "Comparaison faciale et vérification des documents...",
+    "facePollingHint": "Votre demande sera envoyée automatiquement à un réviseur",
+    "faceCardTitle": "🪪 Vérification d'identité",
+    "faceCardUploadPrefix": "Téléversez un",
+    "faceCardSelfieBold": "selfie net",
+    "faceCardIdBold": "une photo de pièce d'identité officielle",
+    "faceCardSuffix": "(carte d'identité / passeport / titre de séjour). Une révision humaine est obligatoire.",
+    "selfieFieldLabel": "Photo personnelle (selfie)",
+    "idDocFieldLabel": "Document officiel",
+    "clickToSelect": "Cliquer pour choisir",
+    "submitForReviewBtn": "Envoyer pour examen {arrow}",
+    "approvedTitle": "Médecin vérifié",
+    "approvedDesc": "Votre identité médicale a été vérifiée avec succès. Vous pouvez recevoir des patients sans restriction.",
+    "inReviewTitle": "Votre demande est en cours d'examen",
+    "inReviewDesc": "Votre dossier a été transmis à l'équipe de révision. Cela prend généralement 1 à 3 jours ouvrés.",
+    "rejectedTitle": "Demande rejetée",
+    "rejectionReasonPrefix": "Motif du rejet : {reason}",
+    "reapplyBtn": "Soumettre à nouveau",
+    "verifyIdentityTitle": "Vérification d'identité médicale",
+    "verifyIdentityDesc": "Requiert 5 documents : diplôme universitaire, licence d'exercice, Dataflow, pièce d'identité et selfie.",
+    "startUploadBtn": "Commencer le téléversement {arrow}",
+    "step1Label": "Étape 1 sur 3 — Téléversez votre licence",
+    "step2Label": "Étape 2 sur 3 — Téléversez vos diplômes",
+    "step3Label": "Étape 3 sur 3 — Vérification d'identité"
   }
 }

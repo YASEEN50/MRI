@@ -3303,5 +3303,115 @@
     "stateOther": "Mevcut durum: {state}",
     "rejectionReasonPrefix": "Ret nedeni: {reason}",
     "defaultDocLabel": "Belge"
+  },
+  "piSessionGate": {
+    "loadingSession": "Oturum yükleniyor..."
+  },
+  "doctorVerificationPanel": {
+    "states": {
+      "PENDING_AI": {
+        "label": "Otomatik Tarama Bekleniyor",
+        "desc": "Lisansınız yüklendikten sonra otomatik analiz edilecek"
+      },
+      "UNVERIFIED": {
+        "label": "Doğrulanmadı",
+        "desc": "Doğrulama henüz başlamadı"
+      },
+      "LICENSE_UPLOADED": {
+        "label": "Lisans Yüklendi",
+        "desc": "Lisansınız işleniyor"
+      },
+      "CREDENTIALS_UPLOADED": {
+        "label": "Belgeler Yüklendi",
+        "desc": "Kimlik doğrulaması bekleniyor"
+      },
+      "FACE_SUBMITTED": {
+        "label": "Kimlik Yüklendi",
+        "desc": "Yüz karşılaştırması yapılıyor"
+      },
+      "FRAUD_CHECK": {
+        "label": "Güvenlik Kontrolü",
+        "desc": "Belgeler kontrol ediliyor"
+      },
+      "SCORING": {
+        "label": "Talep Değerlendiriliyor",
+        "desc": "Risk skoru hesaplanıyor"
+      },
+      "ADMIN_REVIEW": {
+        "label": "Manuel İncelemede",
+        "desc": "Talebiniz inceleme ekibinde"
+      },
+      "PENDING_HUMAN": {
+        "label": "Manuel İncelemede",
+        "desc": "Talebiniz inceleme ekibinde"
+      },
+      "APPROVED": {
+        "label": "Doğrulandı ✓",
+        "desc": "Tıbbi kimliğiniz doğrulandı"
+      },
+      "REJECTED": {
+        "label": "Reddedildi",
+        "desc": "Doğrulama talebi reddedildi"
+      },
+      "REVERIFY_REQUIRED": {
+        "label": "Yeniden Doğrulama Gerekli",
+        "desc": "Lütfen belgelerinizi yeniden gönderin"
+      }
+    },
+    "steps": {
+      "license": "Mesleki Ruhsat",
+      "credentials": "Akademik Belgeler",
+      "face": "Kimlik Doğrulama",
+      "review": "Ekip İncelemesi"
+    },
+    "maxSizeError": "Maksimum dosya boyutu 10MB",
+    "selectLicenseError": "Lütfen mesleki ruhsat görselini seçin",
+    "genericError": "Bir hata oluştu",
+    "connectionError": "Bağlantı hatası",
+    "ocrPollingTitle": "Lisans OCR ile işleniyor...",
+    "ocrPollingHint": "Bu işlem 1–2 dakika sürebilir",
+    "licenseCardTitle": "📋 Mesleki Ruhsat / Lisans",
+    "licenseCardDesc": "Yetkili sağlık kurumundan alınan ruhsatınızın net fotoğrafını yükleyin. Görünür olması gerekenler:",
+    "licenseCardFields": "Ad — Uzmanlık — Lisans Numarası — Bitiş Tarihi",
+    "dropzoneTitle": "Görseli tıklayın veya buraya sürükleyin",
+    "dropzoneHint": "JPG, PNG, PDF — 10MB’a kadar",
+    "uploading": "Yükleniyor...",
+    "uploadLicenseBtn": "Lisansı Yükle {arrow}",
+    "addOneCredentialError": "En az bir belge ekleyin",
+    "credentialsUploadFailed": "Belgeler yüklenemedi, tekrar deneyin",
+    "credentialsCardTitle": "🎓 Akademik Belgeler (isteğe bağlı, doğrulamayı güçlendirir)",
+    "credentialsCardDesc": "Üniversite ve uzmanlık sertifikalarınızın fotoğraflarını yükleyin",
+    "credentialTitlePlaceholder": "Belge başlığı (örn.: Tıp Fakültesi — 2015)",
+    "pickCredentialFile": "📁 Belge dosyası seçin",
+    "addAnotherCredential": "+ Başka bir belge ekle",
+    "skipCredentials": "Atla (belgesiz)",
+    "uploadingCredentials": "{count} belge yükleniyor...",
+    "uploadCredentialsBtn": "Belgeleri Yükle {arrow}",
+    "selfieRequiredError": "Özçekim fotoğrafı gerekli",
+    "idDocRequiredError": "Resmi kimlik belgesi görseli gerekli",
+    "facePollingTitle": "Yüz karşılaştırılıyor ve belgeler inceleniyor...",
+    "facePollingHint": "Talebiniz otomatik olarak manuel incelemeye gönderilecek",
+    "faceCardTitle": "🪪 Kimlik Doğrulama",
+    "faceCardUploadPrefix": "Lütfen net bir",
+    "faceCardSelfieBold": "özçekim fotoğrafı",
+    "faceCardIdBold": "resmi kimlik belgesi fotoğrafı",
+    "faceCardSuffix": "(kimlik / pasaport / ikamet izni) yükleyin. Ardından manuel inceleme zorunludur.",
+    "selfieFieldLabel": "Kişisel Fotoğraf (Özçekim)",
+    "idDocFieldLabel": "Resmi Belge",
+    "clickToSelect": "Seçmek için dokunun",
+    "submitForReviewBtn": "İncelemeye Gönder {arrow}",
+    "approvedTitle": "Doğrulanmış Doktor",
+    "approvedDesc": "Tıbbi kimliğiniz başarıyla doğrulandı. Artık kısıtlama olmadan hasta kabul edebilirsiniz.",
+    "inReviewTitle": "Talebiniz İnceleniyor",
+    "inReviewDesc": "Talebiniz inceleme ekibine ulaştı. Genellikle 1–3 iş günü sürer. Karar verildiğinde bildirim alacaksınız.",
+    "rejectedTitle": "Talep Reddedildi",
+    "rejectionReasonPrefix": "Ret nedeni: {reason}",
+    "reapplyBtn": "Yeniden Başvur",
+    "verifyIdentityTitle": "Tıbbi Kimlik Doğrulama",
+    "verifyIdentityDesc": "5 belge gereklidir: üniversite diploması, mesleki ruhsat, Dataflow, kimlik belgesi ve özçekim.",
+    "startUploadBtn": "Belgeleri Yüklemeye Başla {arrow}",
+    "step1Label": "Adım 1 / 3 — Mesleki ruhsatı yükleyin",
+    "step2Label": "Adım 2 / 3 — Akademik belgeleri yükleyin",
+    "step3Label": "Adım 3 / 3 — Kimlik doğrulama"
   }
 }

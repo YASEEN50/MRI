@@ -3303,5 +3303,115 @@
     "stateOther": "Current state: {state}",
     "rejectionReasonPrefix": "Rejection reason: {reason}",
     "defaultDocLabel": "Document"
+  },
+  "piSessionGate": {
+    "loadingSession": "Loading session..."
+  },
+  "doctorVerificationPanel": {
+    "states": {
+      "PENDING_AI": {
+        "label": "Awaiting Auto Scan",
+        "desc": "Your license will be analyzed automatically after upload"
+      },
+      "UNVERIFIED": {
+        "label": "Unverified",
+        "desc": "Verification has not started yet"
+      },
+      "LICENSE_UPLOADED": {
+        "label": "License Uploaded",
+        "desc": "Processing your license"
+      },
+      "CREDENTIALS_UPLOADED": {
+        "label": "Credentials Uploaded",
+        "desc": "Waiting for identity verification"
+      },
+      "FACE_SUBMITTED": {
+        "label": "ID Uploaded",
+        "desc": "Comparing face photo with ID"
+      },
+      "FRAUD_CHECK": {
+        "label": "Security Check",
+        "desc": "Checking documents"
+      },
+      "SCORING": {
+        "label": "Evaluating Request",
+        "desc": "Calculating risk score"
+      },
+      "ADMIN_REVIEW": {
+        "label": "Under Human Review",
+        "desc": "Your request is with the review team"
+      },
+      "PENDING_HUMAN": {
+        "label": "Under Human Review",
+        "desc": "Your request is with the review team"
+      },
+      "APPROVED": {
+        "label": "Verified ✓",
+        "desc": "Your medical identity has been verified"
+      },
+      "REJECTED": {
+        "label": "Rejected",
+        "desc": "Verification request was rejected"
+      },
+      "REVERIFY_REQUIRED": {
+        "label": "Re-verification Required",
+        "desc": "Please resubmit your documents"
+      }
+    },
+    "steps": {
+      "license": "Practice License",
+      "credentials": "Academic Credentials",
+      "face": "Identity Verification",
+      "review": "Team Review"
+    },
+    "maxSizeError": "Maximum file size is 10MB",
+    "selectLicenseError": "Please select a practice license image",
+    "genericError": "An error occurred",
+    "connectionError": "Connection error",
+    "ocrPollingTitle": "Processing license with OCR...",
+    "ocrPollingHint": "This may take a minute or two",
+    "licenseCardTitle": "📋 Medical Practice License",
+    "licenseCardDesc": "Upload a clear photo of your medical practice license issued by the health authority. It must show:",
+    "licenseCardFields": "Name — Specialty — License Number — Expiry Date",
+    "dropzoneTitle": "Click or drag the image here",
+    "dropzoneHint": "JPG, PNG, PDF — up to 10MB",
+    "uploading": "Uploading...",
+    "uploadLicenseBtn": "Upload License {arrow}",
+    "addOneCredentialError": "Add at least one credential",
+    "credentialsUploadFailed": "Failed to upload credentials, please try again",
+    "credentialsCardTitle": "🎓 Academic Credentials (optional, improves verification)",
+    "credentialsCardDesc": "Upload photos of your university and specialty certificates",
+    "credentialTitlePlaceholder": "Credential title (e.g. MD — King Saud University — 2015)",
+    "pickCredentialFile": "📁 Choose credential file",
+    "addAnotherCredential": "+ Add another credential",
+    "skipCredentials": "Skip (without credentials)",
+    "uploadingCredentials": "Uploading {count} credentials...",
+    "uploadCredentialsBtn": "Upload Credentials {arrow}",
+    "selfieRequiredError": "Selfie photo is required",
+    "idDocRequiredError": "Official ID document image is required",
+    "facePollingTitle": "Comparing face and reviewing documents...",
+    "facePollingHint": "Your request will be sent automatically for human review",
+    "faceCardTitle": "🪪 Identity Verification",
+    "faceCardUploadPrefix": "Upload a",
+    "faceCardSelfieBold": "clear selfie photo",
+    "faceCardIdBold": "photo of an official ID document",
+    "faceCardSuffix": "(national ID / passport / residency). Human review is mandatory afterward.",
+    "selfieFieldLabel": "Personal Photo (Selfie)",
+    "idDocFieldLabel": "Official ID Document",
+    "clickToSelect": "Click to select",
+    "submitForReviewBtn": "Submit for Review {arrow}",
+    "approvedTitle": "Verified Doctor",
+    "approvedDesc": "Your medical identity has been successfully verified. You can now receive patients without restrictions.",
+    "inReviewTitle": "Your Request Is Under Review",
+    "inReviewDesc": "Your request has reached the human review team. It usually takes 1–3 business days. You will receive a notification once a decision is made.",
+    "rejectedTitle": "Request Rejected",
+    "rejectionReasonPrefix": "Rejection reason: {reason}",
+    "reapplyBtn": "Reapply",
+    "verifyIdentityTitle": "Medical Identity Verification",
+    "verifyIdentityDesc": "Requires 5 documents: university degree, practice license, Dataflow report, ID document, and selfie.",
+    "startUploadBtn": "Start Uploading Documents {arrow}",
+    "step1Label": "Step 1 of 3 — Upload practice license",
+    "step2Label": "Step 2 of 3 — Upload academic credentials",
+    "step3Label": "Step 3 of 3 — Verify identity"
   }
 }
