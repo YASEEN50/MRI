@@ -17,6 +17,15 @@ import {
   saveSeenPushIds,
   setPushEnabledByUser,
 } from '@/lib/notifications/push-config'
+import {
+  emitPushStateChanged,
+  ensureWebPushSubscription,
+  fetchWebPushStatus,
+  isWebPushBrowserSupported,
+  registerNotificationServiceWorker,
+  unsubscribeWebPush,
+  WEB_PUSH_STATE_EVENT,
+} from '@/lib/notifications/web-push-client'
 
 interface FeedNotification {
   id: string
@@ -27,7 +36,12 @@ interface FeedNotification {
   data?: unknown
 }
 
-export function usePiPushNotifications() {
+export interface UsePiPushOptions {
+  enablePolling?: boolean
+}
+
+export function usePiPushNotifications(options: UsePiPushOptions = {}) {
+  const { enablePolling = true } = options
   const { data: session, status } = useSession()
   const { locale, dir } = useAppLocale()
   const t = useTranslations('notifications')
@@ -35,18 +49,74 @@ export function usePiPushNotifications() {
   const [inPi, setInPi] = useState(false)
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>('default')
   const [pushEnabled, setPushEnabled] = useState(true)
+  const [webPushSupported, setWebPushSupported] = useState(false)
+  const [webPushConfigured, setWebPushConfigured] = useState(false)
+  const [webPushSubscribed, setWebPushSubscribed] = useState(false)
+  const [webPushPublicKey, setWebPushPublicKey] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
   const sinceRef = useRef<string | null>(null)
   const seenRef = useRef<Set<string>>(loadSeenPushIds())
 
-  useEffect(() => {
+  const syncLocalState = useCallback(() => {
     setInPi(isPiBrowser())
     setPushEnabled(isPushEnabledByUser())
+    setWebPushSupported(isWebPushBrowserSupported())
     if (isPushSupported()) {
       setPermission(Notification.permission)
     } else {
       setPermission('unsupported')
     }
   }, [])
+
+  useEffect(() => {
+    syncLocalState()
+    const onStateChange = () => syncLocalState()
+    window.addEventListener(WEB_PUSH_STATE_EVENT, onStateChange)
+    return () => window.removeEventListener(WEB_PUSH_STATE_EVENT, onStateChange)
+  }, [syncLocalState])
+
+  // Register Service Worker, inspect VAPID configuration, and sync subscription when granted
+  useEffect(() => {
+    if (status !== 'authenticated' || !webPushSupported) return
+    let cancelled = false
+
+    const initWebPush = async () => {
+      await registerNotificationServiceWorker()
+      const serverStatus = await fetchWebPushStatus()
+      if (cancelled || !serverStatus) return
+
+      setWebPushConfigured(serverStatus.configured)
+      setWebPushPublicKey(serverStatus.publicKey)
+      setWebPushSubscribed(serverStatus.subscribed)
+
+      if (
+        serverStatus.configured &&
+        serverStatus.publicKey &&
+        isPushEnabledByUser() &&
+        isPushSupported() &&
+        Notification.permission === 'granted'
+      ) {
+        const result = await ensureWebPushSubscription(serverStatus.publicKey)
+        if (!cancelled) {
+          setWebPushSubscribed(result.status === 'subscribed')
+        }
+      }
+    }
+
+    void initWebPush()
+
+    const onSwMessage = (event: MessageEvent) => {
+      if (event.data?.type === 'NOTIFICATION_RECEIVED') {
+        window.dispatchEvent(new CustomEvent('mri:notifications-updated'))
+      }
+    }
+    navigator.serviceWorker.addEventListener('message', onSwMessage)
+
+    return () => {
+      cancelled = true
+      navigator.serviceWorker.removeEventListener('message', onSwMessage)
+    }
+  }, [status, webPushSupported])
 
   const showBrowserNotification = useCallback(
     (n: FeedNotification) => {
@@ -81,7 +151,7 @@ export function usePiPushNotifications() {
   )
 
   const poll = useCallback(async () => {
-    if (status !== 'authenticated' || !inPi || !pushEnabled) return
+    if (!enablePolling || status !== 'authenticated' || !inPi || !pushEnabled) return
     if (!isPushSupported() || Notification.permission !== 'granted') return
 
     try {
@@ -99,13 +169,13 @@ export function usePiPushNotifications() {
       ).createdAt
 
       if (!hadSince) {
-        items.forEach(n => seenRef.current.add(n.id))
+        items.forEach((n) => seenRef.current.add(n.id))
         saveSeenPushIds(seenRef.current)
         sinceRef.current = latestAt
         return
       }
 
-      const fresh = items.filter(n => !seenRef.current.has(n.id))
+      const fresh = items.filter((n) => !seenRef.current.has(n.id))
       if (fresh.length > 0) {
         fresh.forEach(showBrowserNotification)
         window.dispatchEvent(new CustomEvent('mri:notifications-updated'))
@@ -114,10 +184,10 @@ export function usePiPushNotifications() {
     } catch {
       /* ignore poll errors */
     }
-  }, [status, inPi, pushEnabled, showBrowserNotification])
+  }, [enablePolling, status, inPi, pushEnabled, showBrowserNotification])
 
   useEffect(() => {
-    if (status !== 'authenticated' || !inPi || !pushEnabled) return
+    if (!enablePolling || status !== 'authenticated' || !inPi || !pushEnabled) return
     if (!isPushSupported() || Notification.permission !== 'granted') return
 
     let intervalId: number | undefined
@@ -141,25 +211,43 @@ export function usePiPushNotifications() {
       if (intervalId) clearInterval(intervalId)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [status, inPi, pushEnabled, poll])
+  }, [enablePolling, status, inPi, pushEnabled, poll])
 
   async function requestPermission(): Promise<boolean> {
     if (!isPushSupported()) return false
-    const result = await Notification.requestPermission()
-    setPermission(result)
-    if (result === 'granted') {
-      setPushEnabledByUser(true)
-      setPushEnabled(true)
-      sinceRef.current = null
-      seenRef.current = loadSeenPushIds()
-      void poll()
+    setBusy(true)
+    try {
+      const result = Notification.permission === 'granted'
+        ? 'granted'
+        : await Notification.requestPermission()
+      setPermission(result)
+      if (result === 'granted') {
+        setPushEnabledByUser(true)
+        setPushEnabled(true)
+        sinceRef.current = null
+        seenRef.current = loadSeenPushIds()
+
+        if (webPushSupported && webPushConfigured) {
+          const subResult = await ensureWebPushSubscription(webPushPublicKey ?? undefined)
+          setWebPushSubscribed(subResult.status === 'subscribed')
+        }
+        emitPushStateChanged()
+        if (inPi && enablePolling) void poll()
+      }
+      return result === 'granted'
+    } finally {
+      setBusy(false)
     }
-    return result === 'granted'
   }
 
   function disablePush() {
     setPushEnabledByUser(false)
     setPushEnabled(false)
+    setWebPushSubscribed(false)
+    if (webPushSupported) {
+      void unsubscribeWebPush()
+    }
+    emitPushStateChanged()
   }
 
   return {
@@ -167,7 +255,15 @@ export function usePiPushNotifications() {
     permission,
     pushEnabled,
     pushSupported: permission !== 'unsupported',
-    canPrompt: inPi && permission === 'default' && pushEnabled,
+    webPushSupported,
+    webPushConfigured,
+    webPushSubscribed,
+    busy,
+    canPrompt:
+      status === 'authenticated' &&
+      (inPi || webPushConfigured) &&
+      permission === 'default' &&
+      pushEnabled,
     requestPermission,
     disablePush,
   }

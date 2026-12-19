@@ -878,6 +878,15 @@
         "title": "Nuevo registro médico",
         "body": "Se ha emitido una nueva receta o historial médico para ti."
       }
+    },
+    "webPush": {
+      "enableTitle": "Activar notificaciones en segundo plano",
+      "enableBody": "Recibe alertas instantáneas de citas, mensajes y solicitudes incluso con la aplicación cerrada.",
+      "enableButton": "Activar notificaciones",
+      "dismiss": "Más tarde",
+      "activeLabel": "Alertas push activas",
+      "enableLabel": "Activar alertas push",
+      "deniedHint": "Las notificaciones están bloqueadas en el navegador"
     }
   },
   "owner": {

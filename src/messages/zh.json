@@ -878,6 +878,15 @@
         "title": "新医疗记录",
         "body": "已为您签发新的处方或医疗记录。"
       }
+    },
+    "webPush": {
+      "enableTitle": "启用后台通知",
+      "enableBody": "即使应用已关闭，也可即时接收预约、消息和申请提醒。",
+      "enableButton": "启用通知",
+      "dismiss": "稍后",
+      "activeLabel": "推送提醒已开启",
+      "enableLabel": "开启推送提醒",
+      "deniedHint": "浏览器设置已阻止通知"
     }
   },
   "owner": {

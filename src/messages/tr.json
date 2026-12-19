@@ -878,6 +878,15 @@
         "title": "Yeni Tıbbi Kayıt",
         "body": "Hesabınız için yeni bir reçete veya tıbbi kayıt oluşturuldu."
       }
+    },
+    "webPush": {
+      "enableTitle": "Arka plan bildirimlerini etkinleştir",
+      "enableBody": "Uygulama kapalıyken bile randevu, mesaj ve talepler için anında uyarılar alın.",
+      "enableButton": "Bildirimleri etkinleştir",
+      "dismiss": "Daha sonra",
+      "activeLabel": "Cihaz bildirimleri açık",
+      "enableLabel": "Cihaz bildirimlerini aç",
+      "deniedHint": "Bildirimler tarayıcı ayarlarında engellendi"
     }
   },
   "owner": {

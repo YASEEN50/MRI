@@ -878,6 +878,15 @@
         "title": "Neuer medizinischer Eintrag",
         "body": "Ein neues Rezept oder eine Akte wurde für dich erstellt."
       }
+    },
+    "webPush": {
+      "enableTitle": "Hintergrund-Benachrichtigungen aktivieren",
+      "enableBody": "Erhalten Sie sofortige Hinweise zu Terminen, Nachrichten und Anfragen, auch wenn die App geschlossen ist.",
+      "enableButton": "Benachrichtigungen aktivieren",
+      "dismiss": "Später",
+      "activeLabel": "Push-Hinweise aktiv",
+      "enableLabel": "Push-Hinweise aktivieren",
+      "deniedHint": "Benachrichtigungen sind im Browser blockiert"
     }
   },
   "owner": {

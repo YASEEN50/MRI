@@ -7,6 +7,7 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { usePiPushNotifications } from '@/hooks/usePiPushNotifications'
 import { notificationActionPath } from '@/lib/notifications/routes'
 import { getNotificationIcon, localizeNotification } from '@/lib/notifications/localize'
 
@@ -33,6 +34,7 @@ export default function NotificationsPage() {
   const { dateLocale } = useAppLocale()
   const t = useTranslations('notifications')
   const router = useRouter()
+  const push = usePiPushNotifications({ enablePolling: false })
 
   const [filter, setFilter] = useState<FilterMode>('all')
   const [items, setItems] = useState<NotificationItem[]>([])
@@ -181,6 +183,31 @@ export default function NotificationsPage() {
           </div>
           {status === 'authenticated' && (
             <div className="flex flex-wrap items-center gap-2">
+              {(push.webPushConfigured || push.inPi) && push.pushSupported && (
+                push.permission === 'denied' ? (
+                  <span className="px-3 py-2 rounded-xl text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                    {t('webPush.deniedHint')}
+                  </span>
+                ) : push.permission === 'granted' && push.pushEnabled ? (
+                  <button
+                    type="button"
+                    disabled={push.busy}
+                    onClick={push.disablePush}
+                    className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-teal-500/15 text-teal-300 border border-teal-500/30 hover:bg-teal-500/25 disabled:opacity-50 transition-colors"
+                  >
+                    {t('webPush.activeLabel')}
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={push.busy}
+                    onClick={() => void push.requestPermission()}
+                    className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white/5 text-slate-200 border border-white/15 hover:border-teal-500/40 hover:text-teal-300 disabled:opacity-50 transition-colors"
+                  >
+                    {t('webPush.enableLabel')}
+                  </button>
+                )
+              )}
               {unreadCount > 0 && (
                 <button
                   type="button"

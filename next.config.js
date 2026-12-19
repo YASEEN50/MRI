@@ -60,6 +60,15 @@ const nextConfig = {
       { source: '/pi-shell.css', headers: piHeaders },
       { source: '/pi-auth.js', headers: piHeaders },
       { source: '/pi-login.css', headers: piHeaders },
+      {
+        source: '/sw.js',
+        headers: [
+          { key: 'Content-Type', value: 'application/javascript; charset=utf-8' },
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Service-Worker-Allowed', value: '/' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+        ],
+      },
       { source: '/appointments/:id/video', headers: videoCallHeaders },
       { source: '/consult-now/:id/video', headers: videoCallHeaders },
       {

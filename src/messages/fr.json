@@ -878,6 +878,15 @@
         "title": "Nouveau dossier médical",
         "body": "Une nouvelle ordonnance ou fiche médicale a été émise."
       }
+    },
+    "webPush": {
+      "enableTitle": "Activer les notifications en arrière-plan",
+      "enableBody": "Recevez des alertes instantanées pour les rendez-vous, messages et demandes même lorsque l’application est fermée.",
+      "enableButton": "Activer les notifications",
+      "dismiss": "Plus tard",
+      "activeLabel": "Alertes push activées",
+      "enableLabel": "Activer les alertes push",
+      "deniedHint": "Les notifications sont bloquées dans le navigateur"
     }
   },
   "owner": {

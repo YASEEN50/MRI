@@ -878,6 +878,15 @@
         "title": "New Medical Record",
         "body": "A new prescription or medical record has been issued for you."
       }
+    },
+    "webPush": {
+      "enableTitle": "Enable background notifications",
+      "enableBody": "Get instant alerts for appointments, messages, and requests even when the app is closed.",
+      "enableButton": "Enable notifications",
+      "dismiss": "Later",
+      "activeLabel": "Push alerts on",
+      "enableLabel": "Enable push alerts",
+      "deniedHint": "Notifications are blocked in browser settings"
     }
   },
   "owner": {
