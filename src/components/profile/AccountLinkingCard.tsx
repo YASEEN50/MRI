@@ -33,7 +33,7 @@ export default function AccountLinkingCard({
       })
       const data = await res.json()
       if (!data.success || data.data?.error) {
-        throw new Error(data.data?.message || t('linkError'))
+        throw new Error(data.error?.message || data.data?.message || t('linkError'))
       }
       await update({ refreshProfile: true })
       setMessage({ type: 'success', text: data.data?.message ?? t('linkSuccess') })

@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 import { requireOwnerAuth, requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ALL_ADMIN_PERMISSIONS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, ActivityType } from '@prisma/client'
 import { UnauthorizedError } from '@/core/errors'
 import { z } from 'zod'
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
 
     const body   = await req.json()
     const parsed = PermSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { adminId, permissions: rawPermissions } = parsed.data
 
@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
       select: { role: true },
     })
     if (!admin || admin.role !== Role.ADMIN) {
-      return ok({ error: true, message: 'المستخدم ليس مديراً' })
+      return fail('المستخدم ليس مديراً', { code: 'FORBIDDEN', status: 403 })
     }
 
     // حذف القديم وإنشاء الجديد

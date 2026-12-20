@@ -94,7 +94,7 @@ export default function AdminTasksPage() {
       })
       const json = await res.json()
       if (!res.ok || !json.success || json.data?.error) {
-        setBanner(json.data?.message ?? t('update_error'))
+        setBanner(json.error?.message ?? json.data?.message ?? t('update_error'))
         return
       }
       setBanner(t('update_success'))

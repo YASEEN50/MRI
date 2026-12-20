@@ -69,7 +69,7 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
     })
     const data = await res.json()
     if (!data.success || data.data?.error) {
-      setMsg(`❌ ${data.data?.message ?? t('failedFallback')}`)
+      setMsg(`❌ ${data.error?.message ?? data.data?.message ?? t('failedFallback')}`)
     } else {
       setMsg(t('confirmedMsg'))
     }

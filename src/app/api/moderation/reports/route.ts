@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma, db } from '@/lib/prisma'
-import { ok, created, fromAppError, serverError } from '@/lib/api-response'
+import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { z } from 'zod'
 import { validateReportTarget } from '@/lib/moderation/validate-report-target'
 import { parsePagination } from '@/lib/api-pagination'
@@ -56,10 +56,10 @@ export async function POST(req: NextRequest) {
 
     const body   = await req.json()
     const parsed = ReportSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const targetCheck = await validateReportTarget(parsed.data.contentType, parsed.data.contentId)
-    if (!targetCheck.ok) return ok({ error: true, message: targetCheck.message })
+    if (!targetCheck.ok) return fail(targetCheck.message, { code: 'BAD_REQUEST', status: 400 })
 
     // التحقق من عدم التكرار
     const existing = await db.contentReport.findFirst({
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
         status:      'PENDING',
       },
     })
-    if (existing) return ok({ error: true, message: 'أرسلت تقريراً لهذا المحتوى مسبقاً' })
+    if (existing) return fail('أرسلت تقريراً لهذا المحتوى مسبقاً', { code: 'BAD_REQUEST', status: 400 })
 
     const report = await db.contentReport.create({
       data: {

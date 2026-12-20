@@ -42,8 +42,8 @@ export default function AppointmentVideoPage() {
     fetch(`/api/appointments/${id}/video`)
       .then((r) => r.json())
       .then((d) => {
-        if (d.data?.error) {
-          setSession({ canJoin: false, error: true, message: d.data.message })
+        if (d.success === false || d.data?.error) {
+          setSession({ canJoin: false, error: true, message: d.error?.message ?? d.data?.message ?? tv('load_error') })
         } else {
           setSession(d.data)
         }

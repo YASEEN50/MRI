@@ -4,7 +4,7 @@
 import { NextRequest }   from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role }          from '@prisma/client'
 
 // GET — قائمة FraudEvents
@@ -69,7 +69,7 @@ export async function PATCH(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const { id } = await req.json()
-    if (!id) return ok({ error: true, message: 'id مطلوب' })
+    if (!id) return fail('id مطلوب', { code: 'BAD_REQUEST', status: 400 })
 
     await prisma.fraudEvent.update({
       where: { id },

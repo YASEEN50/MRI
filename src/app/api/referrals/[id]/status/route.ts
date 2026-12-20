@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { Role, ReferralStatus } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { canTransition, serializeReferral } from '@/lib/referrals/serialize'
@@ -29,11 +29,11 @@ export async function PUT(
       where: { userId: auth.context.userId },
       select: { id: true },
     })
-    if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+    if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const body = await req.json()
     const parsed = UpdateSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { status, resultNotes } = parsed.data
     const referral = await prisma.referral.findUnique({
@@ -43,27 +43,27 @@ export async function PUT(
         toDoctor: { select: { id: true, firstName: true, lastName: true, specialization: true, userId: true } },
       },
     })
-    if (!referral) return ok({ error: true, message: 'الإحالة غير موجودة' })
+    if (!referral) return fail('الإحالة غير موجودة', { code: 'NOT_FOUND', status: 404 })
 
     const isSender = referral.fromDoctorId === doctor.id
     const isReceiver = referral.toDoctorId === doctor.id
     if (!isSender && !isReceiver) {
-      return ok({ error: true, message: 'غير مصرح بتعديل هذه الإحالة' })
+      return fail('غير مصرح بتعديل هذه الإحالة', { code: 'FORBIDDEN', status: 403 })
     }
 
     const nextStatus = status as ReferralStatus
     if (!canTransition(referral.status, nextStatus)) {
-      return ok({ error: true, message: 'انتقال حالة غير مسموح' })
+      return fail('انتقال حالة غير مسموح', { code: 'FORBIDDEN', status: 403 })
     }
 
     if (nextStatus === ReferralStatus.ACCEPTED && !isReceiver) {
-      return ok({ error: true, message: 'فقط الطبيب المستلم يمكنه قبول الإحالة' })
+      return fail('فقط الطبيب المستلم يمكنه قبول الإحالة', { code: 'BAD_REQUEST', status: 400 })
     }
     if (nextStatus === ReferralStatus.COMPLETED && !isReceiver) {
-      return ok({ error: true, message: 'فقط الطبيب المستلم يمكنه إتمام الإحالة' })
+      return fail('فقط الطبيب المستلم يمكنه إتمام الإحالة', { code: 'BAD_REQUEST', status: 400 })
     }
     if (nextStatus === ReferralStatus.CANCELLED && referral.status === ReferralStatus.COMPLETED) {
-      return ok({ error: true, message: 'لا يمكن إلغاء إحالة مكتملة' })
+      return fail('لا يمكن إلغاء إحالة مكتملة', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const updated = await prisma.referral.update({

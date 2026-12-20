@@ -58,7 +58,7 @@ export default function SelectRolePage() {
       })
       const data = await res.json()
       if (!res.ok || data.data?.error) {
-        setError(data.data?.message || t('genericError'))
+        setError(data.error?.message || data.data?.message || t('genericError'))
         return
       }
       await update({ role: selected, isProfileComplete: false })

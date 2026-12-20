@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { getChatRoomForUser } from '@/lib/chat/access'
 import { validateFileBuffer } from '@/lib/verification/file-validator'
 import type { AllowedMimeType } from '@/core/interfaces/services/file-storage.interface'
@@ -21,27 +21,27 @@ export async function POST(
     if (!auth.success) return fromAppError(auth.error)
 
     const blocked = productionStorageBlockedMessage()
-    if (blocked) return ok({ error: true, message: blocked })
+    if (blocked) return fail(blocked, { code: 'BAD_REQUEST', status: 400 })
 
     const { roomId } = await params
     const room = await getChatRoomForUser(roomId, auth.context.userId, auth.context.role)
     if (!room || room.status !== 'ACTIVE') {
-      return ok({ error: true, message: 'الغرفة غير متاحة' })
+      return fail('الغرفة غير متاحة', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const form = await req.formData()
     const file = form.get('file')
     if (!(file instanceof File)) {
-      return ok({ error: true, message: 'لم يُرفَع ملف' })
+      return fail('لم يُرفَع ملف', { code: 'BAD_REQUEST', status: 400 })
     }
     if (file.size > MAX_BYTES) {
-      return ok({ error: true, message: 'الحد الأقصى 5 ميجابايت' })
+      return fail('الحد الأقصى 5 ميجابايت', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const buffer = Buffer.from(await file.arrayBuffer())
     const validation = validateFileBuffer(buffer)
     if (!validation.valid || !validation.mimeType || !ALLOWED.has(validation.mimeType)) {
-      return ok({ error: true, message: validation.error ?? 'نوع الملف غير مدعوم (jpg, png, pdf)' })
+      return fail(validation.error ?? 'نوع الملف غير مدعوم (jpg, png, pdf)', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const mimeType = validation.mimeType as AllowedMimeType

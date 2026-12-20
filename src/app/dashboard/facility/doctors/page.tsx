@@ -106,7 +106,7 @@ export default function FacilityDoctorsPage() {
       })
       const data = await res.json()
       if (!res.ok || data.data?.error) {
-        setFeedback({ type: 'error', text: data.data?.message ?? tf('doctors_link_error') })
+        setFeedback({ type: 'error', text: data.error?.message ?? data.data?.message ?? tf('doctors_link_error') })
         return
       }
       setFeedback({ type: 'success', text: tf('doctors_linked_ok') })

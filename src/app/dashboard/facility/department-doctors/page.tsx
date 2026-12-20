@@ -121,7 +121,7 @@ function DepartmentDoctorsContent() {
       })
       const data = await res.json()
       if (!data.success || data.data?.error) {
-        setError(data.data?.message ?? tf('dept_doctors_assign_error'))
+        setError(data.error?.message ?? data.data?.message ?? tf('dept_doctors_assign_error'))
         return
       }
       setMessage(tf('dept_doctors_assigned'))

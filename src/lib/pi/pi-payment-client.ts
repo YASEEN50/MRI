@@ -148,8 +148,8 @@ export async function payForInstantConsult(
     method: 'POST',
   })
   const creditData = await creditRes.json()
-  if (creditData.data?.error) {
-    throw new Error(creditData.data.message ?? 'تعذر تطبيق رصيد المنصة')
+  if (!creditRes.ok || creditData.success === false || creditData.data?.error) {
+    throw new Error(creditData.error?.message ?? creditData.data?.message ?? 'تعذر تطبيق رصيد المنصة')
   }
 
   const piRemaining = Number(creditData.data?.piRemaining ?? fee)

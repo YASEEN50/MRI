@@ -43,8 +43,8 @@ export default function InstantConsultVideoPage() {
     fetch(`/api/instant-consult/${id}/video`)
       .then((r) => r.json())
       .then((d) => {
-        if (d.data?.error) {
-          setVideoSession({ canJoin: false, error: true, message: d.data.message })
+        if (d.success === false || d.data?.error) {
+          setVideoSession({ canJoin: false, error: true, message: d.error?.message ?? d.data?.message ?? tv('loadError') })
         } else {
           setVideoSession(d.data)
         }

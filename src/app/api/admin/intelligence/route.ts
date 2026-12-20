@@ -4,7 +4,7 @@
 import { NextRequest }   from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role }          from '@prisma/client'
 
 export async function GET(req: NextRequest) {
@@ -80,7 +80,7 @@ export async function PATCH(req: NextRequest) {
       return ok({ message: `تم حظر IP: ${ipAddress}` })
     }
 
-    return ok({ error: true, message: 'action غير معروف' })
+    return fail('action غير معروف', { code: 'BAD_REQUEST', status: 400 })
   } catch (err) {
     console.error('[PATCH /api/admin/intelligence]', err)
     return serverError()

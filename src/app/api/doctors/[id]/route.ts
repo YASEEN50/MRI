@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { getServerSession } from 'next-auth'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { NotFoundError } from '@/core/errors'
 import { prisma } from '@/lib/prisma'
 import { authOptions } from '@/lib/auth'
@@ -116,7 +116,7 @@ export async function PUT(
       where: { id, userId: auth.context.userId, deletedAt: null },
       select: { id: true },
     })
-    if (!owned) return ok({ error: true, message: 'غير مصرح بتعديل هذا الملف' })
+    if (!owned) return fail('غير مصرح بتعديل هذا الملف', { code: 'FORBIDDEN', status: 403 })
 
     const updated = await prisma.doctorProfile.update({
       where: { id: owned.id },

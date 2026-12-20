@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { ok, fromAppError, serverError, fromZodError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fromZodError, fail } from '@/lib/api-response'
 import {
   listAdminWithdrawals,
   processWithdrawalByAdmin,
@@ -37,10 +37,10 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) return fromZodError(parsed.error)
 
     if (parsed.data.action === 'reject' && !parsed.data.rejectionReason?.trim()) {
-      return ok({ error: true, message: 'سبب الرفض مطلوب' })
+      return fail('سبب الرفض مطلوب', { code: 'BAD_REQUEST', status: 400 })
     }
     if (parsed.data.action === 'complete' && !parsed.data.txHash?.trim()) {
-      return ok({ error: true, message: 'txid مطلوب لإتمام التحويل' })
+      return fail('txid مطلوب لإتمام التحويل', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const result = await processWithdrawalByAdmin(
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
       },
     )
 
-    if (!result.ok) return ok({ error: true, message: result.message })
+    if (!result.ok) return fail(result.message, { code: 'BAD_REQUEST', status: 400 })
 
     return ok({
       status: result.status,

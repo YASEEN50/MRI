@@ -4,7 +4,7 @@
 
 import { NextRequest } from 'next/server'
 import { requireAuth }  from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError } from '@/lib/api-response'
+import { fromAppError, fail } from '@/lib/api-response'
 import { Role }         from '@prisma/client'
 
 export async function POST(req: NextRequest) {
@@ -13,9 +13,5 @@ export async function POST(req: NextRequest) {
 
   // Client-side OCR is no longer accepted for security reasons.
   // Doctor must upload the actual file via /api/doctor/upload-license
-  return ok({
-    error:   true,
-    message: 'يرجى استخدام نظام الرفع الجديد. ارفع صورة الرخصة مباشرة عبر نموذج الرفع.',
-    redirect: '/api/doctor/upload-license',
-  })
+  return fail('يرجى استخدام نظام الرفع الجديد. ارفع صورة الرخصة مباشرة عبر نموذج الرفع.', { status: 410, code: 'GONE', extra: { redirect: '/api/doctor/upload-license' } })
 }

@@ -70,7 +70,7 @@ export default function DoctorWithdrawalsPage() {
     })
     const data = await res.json()
     if (!data.success || data.data?.error) {
-      setMessage({ type: 'err', text: `❌ ${data.data?.message ?? t('requestFailed')}` })
+      setMessage({ type: 'err', text: `❌ ${data.error?.message ?? data.data?.message ?? t('requestFailed')}` })
     } else {
       setMessage({ type: 'ok', text: `✅ ${data.data.message ?? t('requestSent')}` })
       setAmount('')

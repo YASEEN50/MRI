@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
 import type { Prisma } from '@prisma/client'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { readBufferByKey } from '@/lib/storage/production-storage'
 import { OcrService } from '@/lib/verification/ocr.service'
 import { getFaceService } from '@/lib/verification/face.service'
@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const parsed = Schema.safeParse(await req.json().catch(() => null))
-    if (!parsed.success) return ok({ error: true, message: 'sessionId غير صالح' })
+    if (!parsed.success) return fail('sessionId غير صالح', { code: 'BAD_REQUEST', status: 400 })
 
     const { sessionId } = parsed.data
     const session = await prisma.verificationSession.findUnique({
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
         faceVerifications: { orderBy: { createdAt: 'desc' }, take: 1 },
       },
     })
-    if (!session) return ok({ error: true, message: 'الجلسة غير موجودة' })
+    if (!session) return fail('الجلسة غير موجودة', { code: 'NOT_FOUND', status: 404 })
 
     const doctorName = session.doctor
       ? `${session.doctor.firstName} ${session.doctor.lastName}`.trim()

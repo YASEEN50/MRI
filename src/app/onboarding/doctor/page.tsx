@@ -183,7 +183,7 @@ export default function DoctorOnboardingPage() {
       })
       const data = await res.json()
       if (!res.ok || data.data?.error) {
-        setError(data.data?.message || t('common.errorGeneric'))
+        setError(data.error?.message || data.data?.message || t('common.errorGeneric'))
         return
       }
       await update({ isProfileComplete: true })

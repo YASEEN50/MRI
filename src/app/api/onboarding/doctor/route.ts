@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma, db } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import {
   createPendingAiVerificationSession,
   logVerificationPhase,
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     const parsed = Schema.safeParse(body)
     if (!parsed.success) {
       console.error('[onboarding/doctor] validation error:', parsed.error.flatten())
-      return ok({ error: true, message: 'بيانات غير صحيحة: ' + parsed.error.issues[0]?.message })
+      return fail('بيانات غير صحيحة: ' + parsed.error.issues[0]?.message, { code: 'BAD_REQUEST', status: 400 })
     }
 
     const data   = parsed.data
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
       select: { id: true, approvalStatus: true },
     })
     if (existingProfile?.approvalStatus === ApprovalStatus.APPROVED) {
-      return ok({ error: true, message: 'حسابك معتمد — لا يمكن إعادة تقديم طلب التحقق' })
+      return fail('حسابك معتمد — لا يمكن إعادة تقديم طلب التحقق', { code: 'BAD_REQUEST', status: 400 })
     }
 
     // تحقق أن licenseNumber غير مستخدم
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
       where: { licenseNumber: data.licenseNumber, userId: { not: userId } },
       select: { id: true },
     })
-    if (existingLicense) return ok({ error: true, message: 'رقم الترخيص مستخدم مسبقاً' })
+    if (existingLicense) return fail('رقم الترخيص مستخدم مسبقاً', { code: 'BAD_REQUEST', status: 400 })
 
     // إنشاء أو تحديث الملف
     const doctor = await prisma.doctorProfile.upsert({

@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 
@@ -41,7 +41,7 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { paymentPolicy, depositPercentage, paymentDeadlineHours, consultationFee } = parsed.data
 
@@ -49,14 +49,14 @@ export async function POST(req: NextRequest) {
       where: { userId: auth.context.userId },
       select: { id: true, paymentPolicy: true },
     })
-    if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+    if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     if (paymentPolicy && paymentPolicy !== doctor.paymentPolicy) {
       const pendingCount = await prisma.appointment.count({
         where: { doctorId: doctor.id, status: { in: ['PENDING', 'CONFIRMED'] }, deletedAt: null },
       })
       if (pendingCount > 0) {
-        return ok({ error: true, message: `لا يمكن تغيير سياسة الدفع - لديك ${pendingCount} موعد قيد الانتظار` })
+        return fail(`لا يمكن تغيير سياسة الدفع - لديك ${pendingCount} موعد قيد الانتظار`, { code: 'CONFLICT', status: 409 })
       }
     }
 

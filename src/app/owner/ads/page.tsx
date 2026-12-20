@@ -60,7 +60,7 @@ export default function OwnerAdsPage() {
       ])
       const sData = await sRes.json()
       const aData = await aRes.json()
-      if (sData.data && !sData.data.error) setSettings(sData.data)
+      if (sRes.ok && sData.success !== false && sData.data && !sData.data.error) setSettings(sData.data)
       setAds(aData.data ?? [])
     } catch {}
     finally { setLoading(false) }
@@ -85,7 +85,7 @@ export default function OwnerAdsPage() {
         body: JSON.stringify(settings),
       })
       const data = await res.json()
-      setMsg(data.data?.error ? t('saveFailed') : t('saveSuccess'))
+      setMsg(!res.ok || data.success === false || data.data?.error ? t('saveFailed') : t('saveSuccess'))
     } catch {
       setMsg(t('connectionError'))
     } finally {
@@ -106,8 +106,8 @@ export default function OwnerAdsPage() {
       }),
     })
     const data = await res.json()
-    if (data.data?.error) {
-      setMsg(`❌ ${data.data.message ?? t('operationFailed')}`)
+    if (!res.ok || data.success === false || data.data?.error) {
+      setMsg(`❌ ${data.error?.message ?? data.data?.message ?? t('operationFailed')}`)
       return
     }
     setRejectId(null)

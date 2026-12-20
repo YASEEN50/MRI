@@ -4,7 +4,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma, db } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import {
   ensureLegacyHumanQueue,
   logVerificationPhase,
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
       where:  { userId },
       select: { id: true },
     })
-    if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+    if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     // جلب الـ session النشطة (v2)
     const session = await db.verificationSession.findFirst({
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     }).catch(() => null)
 
     if (!session) {
-      return ok({ error: true, message: 'لم تبدأ عملية التحقق بعد. يجب رفع رخصة المزاولة أولاً' })
+      return fail('لم تبدأ عملية التحقق بعد. يجب رفع رخصة المزاولة أولاً', { code: 'BAD_REQUEST', status: 400 })
     }
 
     // التحقق من اكتمال الخطوات الأساسية
@@ -45,21 +45,21 @@ export async function POST(req: NextRequest) {
     const hasIdDoc   = session.documents.some((d: any) => d.docType === 'ID_DOCUMENT' && d.isProcessed)
 
     if (!hasLicense) {
-      return ok({ error: true, message: 'يجب رفع رخصة المزاولة وانتظار معالجتها أولاً' })
+      return fail('يجب رفع رخصة المزاولة وانتظار معالجتها أولاً', { code: 'BAD_REQUEST', status: 400 })
     }
     if (!hasSelfie || !hasIdDoc) {
-      return ok({ error: true, message: 'يجب إتمام خطوة التحقق من الوجه أولاً' })
+      return fail('يجب إتمام خطوة التحقق من الوجه أولاً', { code: 'BAD_REQUEST', status: 400 })
     }
 
     // منع الإرسال المكرر
     if (isHumanReviewSessionState(session.currentState)) {
-      return ok({ error: true, message: 'طلبك قيد المراجعة بالفعل' })
+      return fail('طلبك قيد المراجعة بالفعل', { code: 'CONFLICT', status: 409 })
     }
     if (session.currentState === 'APPROVED') {
-      return ok({ error: true, message: 'تم قبول طلبك مسبقاً' })
+      return fail('تم قبول طلبك مسبقاً', { code: 'BAD_REQUEST', status: 400 })
     }
     if (session.currentState === 'REJECTED') {
-      return ok({ error: true, message: 'تم رفض طلبك. يرجى التواصل مع الدعم' })
+      return fail('تم رفض طلبك. يرجى التواصل مع الدعم', { code: 'BAD_REQUEST', status: 400 })
     }
 
     // تقدم الـ session → pending_human (PENDING_HUMAN)

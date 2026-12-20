@@ -3,7 +3,7 @@ import { PaidAdStatus } from '@prisma/client'
 import { z } from 'zod'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 
 const ReviewSchema = z.object({
   id: z.string().uuid(),
@@ -43,14 +43,14 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json()
     const parsed = ReviewSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     if (parsed.data.action === 'reject' && !parsed.data.rejectionReason?.trim()) {
-      return ok({ error: true, message: 'يجب كتابة سبب الرفض' })
+      return fail('يجب كتابة سبب الرفض', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const existing = await prisma.paidAdvertisement.findUnique({ where: { id: parsed.data.id } })
-    if (!existing) return ok({ error: true, message: 'الإعلان غير موجود' })
+    if (!existing) return fail('الإعلان غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const now = new Date()
     const durationDays = parsed.data.durationDays ?? existing.durationDays ?? 30
@@ -58,10 +58,10 @@ export async function POST(req: NextRequest) {
 
     if (parsed.data.action === 'approve') {
       if (existing.status !== PaidAdStatus.PENDING_REVIEW) {
-        return ok({ error: true, message: 'الإعلان ليس بانتظار المراجعة' })
+        return fail('الإعلان ليس بانتظار المراجعة', { code: 'CONFLICT', status: 409 })
       }
       if (!existing.paidAt) {
-        return ok({ error: true, message: 'لم يتم دفع هذا الإعلان بعد' })
+        return fail('لم يتم دفع هذا الإعلان بعد', { code: 'BAD_REQUEST', status: 400 })
       }
 
       const endsAt = new Date(now)

@@ -58,7 +58,7 @@ export default function GivePremioPage() {
         setMessage({ type: 'success', text: t('grantSuccess', { email: selectedUser.email }) })
         setSelectedUser(null); setSearchEmail(''); setSearchResults([]); setNotes('')
       } else {
-        setMessage({ type: 'error', text: data.data?.message || t('errorGeneric') })
+        setMessage({ type: 'error', text: data.error?.message || data.data?.message || t('errorGeneric') })
       }
     } catch { setMessage({ type: 'error', text: t('connectionError') }) }
     finally { setIsSaving(false) }

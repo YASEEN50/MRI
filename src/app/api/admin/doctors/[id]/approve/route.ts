@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { Role, ApprovalStatus } from '@prisma/client'
 import { requireDoctorDecisionPermission } from '@/lib/admin/permissions'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import {
@@ -22,7 +22,7 @@ export async function POST(
     const { id } = await params
     const body = await req.json()
     const parsed = ActionSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const auth = await requireDoctorDecisionPermission(parsed.data.action)
     if (!auth.success) return fromAppError(auth.error)

@@ -71,7 +71,7 @@ export default function AssignAdminPage() {
         setSelectedUser(null); setSearchValue(''); setSearchResults([]); setReason('')
         fetchAdmins()
       } else {
-        setMessage({ type: 'error', text: data.data?.message || tx('errorGeneric') })
+        setMessage({ type: 'error', text: data.error?.message || data.data?.message || tx('errorGeneric') })
       }
     } catch { setMessage({ type: 'error', text: tx('connectionError') }) }
     finally { setIsSaving(false) }
@@ -90,7 +90,7 @@ export default function AssignAdminPage() {
         setMessage({ type: 'success', text: data.data?.message || tx('removeSuccess') })
         fetchAdmins()
       } else {
-        setMessage({ type: 'error', text: data.data?.message || tx('errorGeneric') })
+        setMessage({ type: 'error', text: data.error?.message || data.data?.message || tx('errorGeneric') })
       }
     } catch { setMessage({ type: 'error', text: tx('connectionError') }) }
   }

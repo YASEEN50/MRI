@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireOwnerAuth, requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
 
@@ -22,14 +22,14 @@ export async function PATCH(
     const { id }   = await params
     const body     = await req.json()
     const parsed   = UpdateSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const task = await prisma.adminTask.findUnique({ where: { id } })
-    if (!task) return ok({ error: true, message: 'المهمة غير موجودة' })
+    if (!task) return fail('المهمة غير موجودة', { code: 'NOT_FOUND', status: 404 })
 
     // الأدمن يمكنه فقط تحديث مهامه
     if (auth.context.role === Role.ADMIN && task.assignedTo !== auth.context.userId) {
-      return ok({ error: true, message: 'غير مصرح' })
+      return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
     }
 
     await prisma.adminTask.update({

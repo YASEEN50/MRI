@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { canActAsPatient, isAppointmentOwner } from '@/lib/client/patient-access'
 import { appointmentVideoFields } from '@/lib/appointments/online-video'
@@ -60,14 +60,14 @@ export async function GET(
       },
     })
 
-    if (!appointment) return ok({ error: true, message: 'الموعد غير موجود' })
+    if (!appointment) return fail('الموعد غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const allowed = await canViewAppointment(
       appointment,
       auth.context.role,
       auth.context.userId,
     )
-    if (!allowed) return ok({ error: true, message: 'غير مصرح' })
+    if (!allowed) return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
 
     return ok({
       id:           appointment.id,

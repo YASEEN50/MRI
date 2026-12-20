@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { requireAuth, requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, created, fromAppError, serverError } from '@/lib/api-response'
+import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { canActAsPatient } from '@/lib/client/patient-access'
@@ -157,16 +157,16 @@ export async function POST(req: NextRequest) {
 
     const body   = await req.json()
     const parsed = CreateSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { doctorId, facilityId, type, scheduledAt, duration, reason, notes } = parsed.data
 
     if (type === 'ONLINE' && !isOnlineBookingEnabled()) {
-      return ok({ error: true, message: 'الاستشارات عن بعد غير متاحة حالياً — يرجى اختيار موعد حضوري' })
+      return fail('الاستشارات عن بعد غير متاحة حالياً — يرجى اختيار موعد حضوري', { code: 'BAD_REQUEST', status: 400 })
     }
 
     if (!doctorId && !facilityId) {
-      return ok({ error: true, message: 'يجب تحديد طبيب أو منشأة' })
+      return fail('يجب تحديد طبيب أو منشأة', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const scheduledDate = new Date(scheduledAt)
@@ -185,15 +185,15 @@ export async function POST(req: NextRequest) {
         },
         select: { id: true, userId: true, consultationFee: true, paymentPolicy: true, depositPercentage: true },
       })
-      if (!doctor) return ok({ error: true, message: 'الطبيب غير متاح للحجز' })
+      if (!doctor) return fail('الطبيب غير متاح للحجز', { code: 'BAD_REQUEST', status: 400 })
       if (doctor.userId === auth.context.userId) {
-        return ok({ error: true, message: 'لا يمكنك حجز موعد مع نفسك — يمكنك الحجز لدى طبيب آخر' })
+        return fail('لا يمكنك حجز موعد مع نفسك — يمكنك الحجز لدى طبيب آخر', { code: 'FORBIDDEN', status: 403 })
       }
 
       doctorPayment = { paymentPolicy: doctor.paymentPolicy, depositPercentage: doctor.depositPercentage }
 
       const listed = await doctorHasActivePremioByProfileId(doctorId)
-      if (!listed) return ok({ error: true, message: 'هذا الطبيب غير متاح للحجز حالياً' })
+      if (!listed) return fail('هذا الطبيب غير متاح للحجز حالياً', { code: 'BAD_REQUEST', status: 400 })
 
       if (doctor.consultationFee != null) {
         resolvedFee = Number(doctor.consultationFee)
@@ -205,9 +205,9 @@ export async function POST(req: NextRequest) {
         where: { id: facilityId, deletedAt: null, approvalStatus: 'APPROVED' },
         select: { id: true, userId: true },
       })
-      if (!facility) return ok({ error: true, message: 'المنشأة غير متاحة للحجز' })
+      if (!facility) return fail('المنشأة غير متاحة للحجز', { code: 'BAD_REQUEST', status: 400 })
       if (facility.userId === auth.context.userId) {
-        return ok({ error: true, message: 'لا يمكنك حجز موعد في منشأتك الخاصة' })
+        return fail('لا يمكنك حجز موعد في منشأتك الخاصة', { code: 'FORBIDDEN', status: 403 })
       }
     }
 
@@ -217,7 +217,7 @@ export async function POST(req: NextRequest) {
       doctorId,
       facilityId,
     })
-    if (!slotCheck.ok) return ok({ error: true, message: slotCheck.message })
+    if (!slotCheck.ok) return fail(slotCheck.message, { code: 'BAD_REQUEST', status: 400 })
 
     let appointment
     try {
@@ -242,7 +242,7 @@ export async function POST(req: NextRequest) {
       )
     } catch (err) {
       const message = err instanceof Error ? err.message : 'فشل حجز الموعد'
-      return ok({ error: true, message })
+      return fail(message, { code: 'BAD_REQUEST', status: 400 })
     }
 
     createRemindersForAppointment(appointment.id).catch(console.error)

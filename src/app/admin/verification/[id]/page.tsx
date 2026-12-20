@@ -54,7 +54,7 @@ export default function VerificationDetailPage() {
         body:    JSON.stringify({ verificationId: id, decision, notes }),
       })
       const d = await res.json()
-      if (d.data?.error) { setError(d.data.message); return }
+      if (!res.ok || d.success === false || d.data?.error) { setError(d.error?.message ?? d.data?.message ?? t('connectionError')); return }
       setDone(true)
     } catch {
       setError(t('connectionError'))

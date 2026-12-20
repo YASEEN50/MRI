@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, PublicationStatus } from '@prisma/client'
 import { notifyAdminsPublicationPendingReview } from '@/lib/notifications/service'
 
@@ -27,7 +27,7 @@ export async function GET(
     })
 
     if (!pub || pub.status !== PublicationStatus.PUBLISHED) {
-      return ok({ error: true, message: 'المنشور غير موجود' })
+      return fail('المنشور غير موجود', { code: 'NOT_FOUND', status: 404 })
     }
 
     await prisma.publication.update({
@@ -79,7 +79,7 @@ export async function PATCH(
     })
 
     const pub = await prisma.publication.findFirst({ where: { id, deletedAt: null } })
-    if (!pub || pub.doctorId !== doctor?.id) return ok({ error: true, message: 'غير مصرح' })
+    if (!pub || pub.doctorId !== doctor?.id) return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
 
     const updateData: Record<string, unknown> = {
       ...(body.title    && { title:   body.title }),

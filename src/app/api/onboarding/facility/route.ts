@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { ApprovalStatus, FacilityType, Role } from '@prisma/client'
 import { z } from 'zod'
 
@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
 
     const body   = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const data   = parsed.data
     const userId = auth.context.userId
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
       select: { approvalStatus: true },
     })
     if (existingProfile?.approvalStatus === ApprovalStatus.APPROVED) {
-      return ok({ error: true, message: 'حساب المنشأة معتمد — لا يمكن إعادة تقديم طلب التحقق' })
+      return fail('حساب المنشأة معتمد — لا يمكن إعادة تقديم طلب التحقق', { code: 'BAD_REQUEST', status: 400 })
     }
 
     // تحقق أن licenseNumber غير مستخدم
@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
       where: { licenseNumber: data.licenseNumber, userId: { not: userId } },
       select: { id: true },
     })
-    if (existingLicense) return ok({ error: true, message: 'رقم الترخيص مستخدم مسبقاً' })
+    if (existingLicense) return fail('رقم الترخيص مستخدم مسبقاً', { code: 'BAD_REQUEST', status: 400 })
 
     await prisma.facilityProfile.upsert({
       where: { userId },

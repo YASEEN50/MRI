@@ -4,7 +4,7 @@
 import { NextRequest }    from 'next/server'
 import { requireOwnerAuth }    from '@/infrastructure/auth/providers/role-guard'
 import { db }             from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, ActivityType } from '@prisma/client'
 import { DEFAULT_CONFIG, loadConfigFromDB, seedRiskEngineConfig } from '@/lib/risk-engine'
 import { z }              from 'zod'
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
 
     const body   = await req.json()
     const parsed = UpdateSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { rule, weight } = parsed.data
     const key = `risk_engine.weight.${rule}`

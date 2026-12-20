@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
 
@@ -29,7 +29,7 @@ export async function PUT(req: NextRequest) {
 
     const body   = await req.json()
     const parsed = ConfigSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const updates = Object.entries(parsed.data)
     await Promise.all(updates.map(([key, value]) =>

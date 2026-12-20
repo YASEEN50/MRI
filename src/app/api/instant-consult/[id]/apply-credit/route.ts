@@ -1,5 +1,5 @@
 import { requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { applyCreditToInstantConsult } from '@/lib/payment/client-credit'
 import { Role } from '@prisma/client'
 
@@ -13,7 +13,7 @@ export async function POST(
 
     const { id } = await params
     const result = await applyCreditToInstantConsult(id, auth.context.userId)
-    if (!result.ok) return ok({ error: true, message: result.message })
+    if (!result.ok) return fail(result.message, { code: 'BAD_REQUEST', status: 400 })
 
     return ok({
       creditUsed: result.creditUsed,

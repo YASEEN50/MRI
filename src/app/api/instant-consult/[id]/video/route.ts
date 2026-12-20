@@ -1,6 +1,6 @@
 import { Role } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import {
   buildInstantConsultEmbedUrl,
@@ -27,7 +27,7 @@ export async function GET(
         doctor: { select: { userId: true, firstName: true, lastName: true } },
       },
     })
-    if (!consult) return ok({ error: true, message: 'الطلب غير موجود' })
+    if (!consult) return fail('الطلب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     if (!consult.doctor) {
       return ok({ canJoin: false, reason: 'no_doctor' })
@@ -37,7 +37,7 @@ export async function GET(
       canActAsPatient(auth.context.role) &&
       consult.client.userId === auth.context.userId
     const isDoctor = consult.doctor.userId === auth.context.userId
-    if (!isClient && !isDoctor) return ok({ error: true, message: 'غير مصرح' })
+    if (!isClient && !isDoctor) return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
 
     const access = canAccessInstantConsultVideo({
       status: consult.status,

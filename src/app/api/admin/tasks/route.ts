@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 import { requireOwnerAuth, requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
 import { hasAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, created, badRequest, fromAppError, serverError } from '@/lib/api-response'
+import { ok, created, badRequest, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Prisma, Role, TaskStatus } from '@prisma/client'
 import { UnauthorizedError } from '@/core/errors'
 import { z } from 'zod'
@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
 
     const body   = await req.json()
     const parsed = CreateSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     // التحقق أن المُعيَّن أدمن
     const admin = await prisma.user.findUnique({
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
       select: { role: true },
     })
     if (!admin || admin.role !== Role.ADMIN) {
-      return ok({ error: true, message: 'المستخدم المحدد ليس مديراً' })
+      return fail('المستخدم المحدد ليس مديراً', { code: 'FORBIDDEN', status: 403 })
     }
 
     const task = await prisma.adminTask.create({

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
-import { fromAppError, ok, serverError } from '@/lib/api-response'
+import { fromAppError, ok, serverError, fail } from '@/lib/api-response'
 import { requireFacilityProfile } from '@/lib/facility/require-facility-profile'
 import { validateFileBuffer } from '@/lib/verification/file-validator'
 import { StorageError } from '@/core/errors'
@@ -80,7 +80,7 @@ export async function DELETE(req: NextRequest) {
 
     const kind = req.nextUrl.searchParams.get('kind') as MediaKind | null
     if (!kind || !MEDIA_KINDS.includes(kind)) {
-      return ok({ error: true, message: 'نوع الصورة غير صالح' })
+      return fail('نوع الصورة غير صالح', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const field = kind === 'logo' ? 'logoUrl' : 'coverUrl'

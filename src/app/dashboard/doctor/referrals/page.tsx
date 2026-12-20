@@ -95,7 +95,7 @@ export default function DoctorReferralsPage() {
       body: JSON.stringify({ status, resultNotes }),
     })
     const data = await res.json()
-    if (data.data?.error) setErr(data.data.message)
+    if (!res.ok || data.success === false || data.data?.error) setErr(data.error?.message ?? data.data?.message ?? tc('error'))
     else void fetchReferrals()
   }
 

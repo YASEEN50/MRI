@@ -52,7 +52,7 @@ export default function AdminSettingsPage() {
         body:    JSON.stringify(config),
       })
       const data = await res.json()
-      setMessage(data.data?.error ? data.data.message : t('saveSuccess'))
+      setMessage(!res.ok || data.success === false || data.data?.error ? (data.error?.message ?? data.data?.message ?? t('errorGeneric')) : t('saveSuccess'))
     } catch {
       setMessage(t('errorGeneric'))
     } finally {

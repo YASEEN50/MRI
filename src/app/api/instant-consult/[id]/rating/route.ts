@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { InstantConsultStatus, Role } from '@prisma/client'
 import { requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 
 export async function GET(
@@ -18,7 +18,7 @@ export async function GET(
       where: { userId: auth.context.userId },
       select: { id: true },
     })
-    if (!profile) return ok({ error: true, message: 'الملف الشخصي غير موجود' })
+    if (!profile) return fail('الملف الشخصي غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const consult = await prisma.instantConsultRequest.findFirst({
       where: { id, clientId: profile.id },
@@ -27,7 +27,7 @@ export async function GET(
         doctor: { select: { id: true, firstName: true, lastName: true } },
       },
     })
-    if (!consult) return ok({ error: true, message: 'الاستشارة غير موجودة' })
+    if (!consult) return fail('الاستشارة غير موجودة', { code: 'NOT_FOUND', status: 404 })
 
     const doctorName = consult.doctor
       ? `د. ${consult.doctor.firstName} ${consult.doctor.lastName}`

@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError, fromZodError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fromZodError, fail } from '@/lib/api-response'
 import {
   listDoctorWithdrawals,
   requestDoctorWithdrawal,
@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) return fromZodError(parsed.error)
 
     const result = await requestDoctorWithdrawal(auth.context.userId, parsed.data.amount)
-    if (!result.ok) return ok({ error: true, message: result.message })
+    if (!result.ok) return fail(result.message, { code: 'BAD_REQUEST', status: 400 })
 
     return ok({ id: result.id, message: 'تم إرسال طلب السحب — بانتظار موافقة الإدارة' })
   } catch (err) {

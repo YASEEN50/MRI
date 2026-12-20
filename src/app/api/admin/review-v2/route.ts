@@ -4,7 +4,7 @@
 import { NextRequest }  from 'next/server'
 import { requireVerificationReviewPermission, requireAdminPermission, ADMIN_PERMISSION_KEYS, hasAdminPermission } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, ApprovalStatus, ActivityType, type Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { requireEnv } from '@/lib/env'
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   try {
     const body   = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const auth = await requireVerificationReviewPermission(parsed.data.decision)
     if (!auth.success) return fromAppError(auth.error)
@@ -58,15 +58,12 @@ export async function POST(req: NextRequest) {
         },
       },
     })
-    if (!session) return ok({ error: true, message: 'الجلسة غير موجودة' })
-    if (!session.isActive) return ok({ error: true, message: 'هذه الجلسة غير نشطة' })
+    if (!session) return fail('الجلسة غير موجودة', { code: 'NOT_FOUND', status: 404 })
+    if (!session.isActive) return fail('هذه الجلسة غير نشطة', { code: 'BAD_REQUEST', status: 400 })
 
     // التأكد أن الطلب في مرحلة المراجعة البشرية
     if (!isHumanReviewSessionState(session.currentState)) {
-      return ok({
-        error:   true,
-        message: `الطلب في مرحلة "${session.currentState}" وليس في مرحلة المراجعة`,
-      })
+      return fail(`الطلب في مرحلة "${session.currentState}" وليس في مرحلة المراجعة`, { code: 'CONFLICT', status: 409 })
     }
 
     const newState     = isApprove ? 'APPROVED' : 'REJECTED'
@@ -176,7 +173,7 @@ export async function GET(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const sessionId = req.nextUrl.searchParams.get('sessionId')
-    if (!sessionId) return ok({ error: true, message: 'sessionId مطلوب' })
+    if (!sessionId) return fail('sessionId مطلوب', { code: 'BAD_REQUEST', status: 400 })
 
     const session = await prisma.verificationSession.findUnique({
       where:   { id: sessionId },
@@ -247,7 +244,7 @@ export async function GET(req: NextRequest) {
       },
     })
 
-    if (!session) return ok({ error: true, message: 'الجلسة غير موجودة' })
+    if (!session) return fail('الجلسة غير موجودة', { code: 'NOT_FOUND', status: 404 })
 
     // استلام تلقائي عند فتح الطلب (إذا غير مُسنَد)
     let assignee = session.assignedTo
@@ -399,7 +396,7 @@ export async function PATCH(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const parsed = AssignSchema.safeParse(await req.json().catch(() => null))
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { sessionId, assignedToId } = parsed.data
 
@@ -410,9 +407,9 @@ export async function PATCH(req: NextRequest) {
         doctor: { select: { firstName: true, lastName: true } },
       },
     })
-    if (!session) return ok({ error: true, message: 'الجلسة غير موجودة' })
+    if (!session) return fail('الجلسة غير موجودة', { code: 'NOT_FOUND', status: 404 })
     if (!isHumanReviewSessionState(session.currentState)) {
-      return ok({ error: true, message: 'لا يمكن إسناد طلب ليس في مرحلة المراجعة البشرية' })
+      return fail('لا يمكن إسناد طلب ليس في مرحلة المراجعة البشرية', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const isOwner = auth.context.role === Role.OWNER
@@ -424,12 +421,12 @@ export async function PATCH(req: NextRequest) {
 
     if (assignedToId === null) {
       if (!isOwner && session.assignedToId !== auth.context.userId) {
-        return ok({ error: true, message: 'لا يمكنك تحرير إسناد مراجع آخر' })
+        return fail('لا يمكنك تحرير إسناد مراجع آخر', { code: 'FORBIDDEN', status: 403 })
       }
     } else if (assignedToId === auth.context.userId) {
       // استلام يدوي — مسموح لأي مراجع
     } else if (!canAssignOthers) {
-      return ok({ error: true, message: 'لا تملك صلاحية إسناد طلب لمراجع آخر' })
+      return fail('لا تملك صلاحية إسناد طلب لمراجع آخر', { code: 'FORBIDDEN', status: 403 })
     }
 
     if (assignedToId) {
@@ -437,7 +434,7 @@ export async function PATCH(req: NextRequest) {
         where: { id: assignedToId, role: { in: [Role.ADMIN, Role.OWNER] }, isActive: true },
         select: { id: true, email: true },
       })
-      if (!reviewer) return ok({ error: true, message: 'المراجع غير موجود' })
+      if (!reviewer) return fail('المراجع غير موجود', { code: 'NOT_FOUND', status: 404 })
     }
 
     await prisma.verificationSession.update({

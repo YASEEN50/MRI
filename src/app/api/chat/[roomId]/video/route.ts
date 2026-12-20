@@ -1,5 +1,5 @@
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { getChatRoomForUser } from '@/lib/chat/access'
 import {
@@ -19,7 +19,7 @@ export async function GET(
 
     const { roomId } = await params
     const room = await getChatRoomForUser(roomId, auth.context.userId, auth.context.role)
-    if (!room) return ok({ error: true, message: 'غير مصرح' })
+    if (!room) return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
 
     const consult = await prisma.instantConsultRequest.findFirst({
       where: { chatRoomId: roomId },

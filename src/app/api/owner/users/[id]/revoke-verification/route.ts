@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { revokeVerificationForUser } from '@/lib/owner/account-enforcement'
 
 const Schema = z.object({
@@ -20,10 +20,10 @@ export async function POST(
     const { id } = await params
     const body = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'سبب إلغاء التوثيق مطلوب' })
+    if (!parsed.success) return fail('سبب إلغاء التوثيق مطلوب', { code: 'BAD_REQUEST', status: 400 })
 
     const result = await revokeVerificationForUser(id, auth.context.userId, parsed.data.reason)
-    if (!result.ok) return ok({ error: true, message: result.message })
+    if (!result.ok) return fail(result.message, { code: 'BAD_REQUEST', status: 400 })
 
     return ok({ message: 'تم إلغاء التوثيق' })
   } catch (err) {

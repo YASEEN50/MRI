@@ -209,8 +209,8 @@ export default function ConsultNowPage() {
         body: JSON.stringify({ broadcast: true, specialization, reason: reason || undefined }),
       })
       const data = await res.json()
-      if (!data.success || data.data?.error) {
-        setError(data.data?.message ?? t('errors.createRequestFailed'))
+      if (!res.ok || !data.success || data.data?.error) {
+        setError(data.error?.message ?? data.data?.message ?? t('errors.createRequestFailed'))
         return
       }
 
@@ -255,8 +255,8 @@ export default function ConsultNowPage() {
         body: JSON.stringify({ doctorId: doctor.id, reason: reason || undefined }),
       })
       const data = await res.json()
-      if (!data.success || data.data?.error) {
-        setError(data.data?.message ?? t('errors.createRequestFailed'))
+      if (!res.ok || !data.success || data.data?.error) {
+        setError(data.error?.message ?? data.data?.message ?? t('errors.createRequestFailed'))
         setPhase('browse')
         setPayingDoctorId(null)
         return

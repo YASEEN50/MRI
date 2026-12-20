@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { InstantConsultStatus, Role } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { refundInstantConsultPayment } from '@/lib/payment/instant-consult-escrow'
 import { buildInstantConsultRefundMessage } from '@/lib/payment/instant-consult-refund-split'
@@ -19,7 +19,7 @@ export async function POST(
       where: { userId: auth.context.userId },
       select: { id: true, specialization: true },
     })
-    if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+    if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const broadcastDismiss = await prisma.instantConsultRequest.findFirst({
       where: {
@@ -44,7 +44,7 @@ export async function POST(
     const request = await prisma.instantConsultRequest.findFirst({
       where: { id, doctorId: doctor.id, status: InstantConsultStatus.PENDING },
     })
-    if (!request) return ok({ error: true, message: 'الطلب غير موجود' })
+    if (!request) return fail('الطلب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     await prisma.instantConsultRequest.update({
       where: { id },

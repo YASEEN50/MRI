@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 import { randomUUID } from 'crypto'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma, db } from '@/lib/prisma'
-import { ok, created, fromAppError, serverError } from '@/lib/api-response'
+import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
 import { validateFileBuffer } from '@/lib/verification/file-validator'
@@ -184,7 +184,7 @@ export async function POST(req: NextRequest) {
         clientId: String(formData.get('clientId') ?? '') || undefined,
       }
       const result = CreateJsonSchema.safeParse(raw)
-      if (!result.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+      if (!result.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
       parsed = result.data
 
       const file = formData.get('file') as File | null
@@ -192,22 +192,19 @@ export async function POST(req: NextRequest) {
         fileBuffer = Buffer.from(await file.arrayBuffer())
         const validation = validateFileBuffer(fileBuffer)
         if (!validation.valid || !validation.mimeType) {
-          return ok({ error: true, message: validation.error ?? 'ملف غير صالح' })
+          return fail(validation.error ?? 'ملف غير صالح', { code: 'BAD_REQUEST', status: 400 })
         }
         fileMime = validation.mimeType as AllowedMimeType
       }
     } else {
       const body = await req.json()
       const result = CreateJsonSchema.safeParse(body)
-      if (!result.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+      if (!result.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
       parsed = result.data
     }
 
     if (parsed.isShared && !parsed.shareConsent) {
-      return ok({
-        error: true,
-        message: 'يجب الموافقة على مشاركة السجل الطبي مع الأطباء المعالجين',
-      })
+      return fail('يجب الموافقة على مشاركة السجل الطبي مع الأطباء المعالجين', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const { userId, role } = auth.context
@@ -217,12 +214,12 @@ export async function POST(req: NextRequest) {
 
     if (role === Role.DOCTOR && !asPatient && parsed.clientId) {
       const doctor = await prisma.doctorProfile.findUnique({ where: { userId }, select: { id: true } })
-      if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+      if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
       doctorId = doctor.id
       clientId = parsed.clientId
       const hasRelationship = await assertDoctorPatientRelationship(doctor.id, clientId)
       if (!hasRelationship) {
-        return ok({ error: true, message: 'لا يوجد موعد مؤكد مع هذا المريض' })
+        return fail('لا يوجد موعد مؤكد مع هذا المريض', { code: 'BAD_REQUEST', status: 400 })
       }
       if (parsed.appointmentId) {
         const validAppt = await validateAppointmentForMedicalRecord({
@@ -231,7 +228,7 @@ export async function POST(req: NextRequest) {
           clientProfileId: clientId,
         })
         if (!validAppt) {
-          return ok({ error: true, message: 'الموعد المحدد غير صالح لهذا المريض' })
+          return fail('الموعد المحدد غير صالح لهذا المريض', { code: 'BAD_REQUEST', status: 400 })
         }
       }
     } else if (canActAsPatient(role) && (asPatient || !parsed.clientId)) {
@@ -239,14 +236,14 @@ export async function POST(req: NextRequest) {
       clientId = profile.id
     } else if (role === Role.DOCTOR) {
       const doctor = await prisma.doctorProfile.findUnique({ where: { userId }, select: { id: true } })
-      if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+      if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
       doctorId = doctor.id
       clientId = parsed.clientId ?? null
-      if (!clientId) return ok({ error: true, message: 'يجب تحديد المريض' })
+      if (!clientId) return fail('يجب تحديد المريض', { code: 'BAD_REQUEST', status: 400 })
 
       const hasRelationship = await assertDoctorPatientRelationship(doctor.id, clientId)
       if (!hasRelationship) {
-        return ok({ error: true, message: 'لا يوجد موعد مؤكد مع هذا المريض' })
+        return fail('لا يوجد موعد مؤكد مع هذا المريض', { code: 'BAD_REQUEST', status: 400 })
       }
 
       if (parsed.appointmentId) {
@@ -256,7 +253,7 @@ export async function POST(req: NextRequest) {
           clientProfileId: clientId,
         })
         if (!validAppt) {
-          return ok({ error: true, message: 'الموعد المحدد غير صالح لهذا المريض' })
+          return fail('الموعد المحدد غير صالح لهذا المريض', { code: 'BAD_REQUEST', status: 400 })
         }
       }
     }

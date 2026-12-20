@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { DayOfWeek } from '@prisma/client'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { requireFacilityProfile } from '@/lib/facility/require-facility-profile'
 import { validateFacilityAvailabilitySlots } from '@/lib/facility/availability-validation'
 
@@ -50,12 +50,12 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const parsed = Schema.safeParse(body)
     if (!parsed.success) {
-      return ok({ error: true, message: 'بيانات غير صحيحة' })
+      return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const validationError = validateFacilityAvailabilitySlots(parsed.data)
     if (validationError) {
-      return ok({ error: true, message: validationError })
+      return fail(validationError, { code: 'BAD_REQUEST', status: 400 })
     }
 
     await prisma.$transaction([

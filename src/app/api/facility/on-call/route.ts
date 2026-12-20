@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { OnCallShiftType } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
-import { ok, created, fromAppError, serverError, fromZodError } from '@/lib/api-response'
+import { ok, created, fromAppError, serverError, fromZodError, fail } from '@/lib/api-response'
 import { NotFoundError } from '@/core/errors'
 import { requireFacilityProfile, isDoctorInFacility, isDoctorAssignedToDepartment } from '@/lib/facility/require-facility-profile'
 import { validateOnCallWindow } from '@/lib/facility/on-call-validation'
@@ -92,21 +92,21 @@ export async function POST(req: NextRequest) {
     const startsAt = new Date(parsed.data.startsAt)
     const endsAt = new Date(parsed.data.endsAt)
     const windowError = validateOnCallWindow(startsAt, endsAt)
-    if (windowError) return ok({ error: true, message: windowError })
+    if (windowError) return fail(windowError, { code: 'BAD_REQUEST', status: 400 })
 
     const department = await prisma.facilityDepartment.findFirst({
       where: { id: parsed.data.departmentId, facilityId: auth.facilityId, isActive: true },
     })
-    if (!department) return ok({ error: true, message: 'القسم غير موجود أو غير نشط' })
+    if (!department) return fail('القسم غير موجود أو غير نشط', { code: 'NOT_FOUND', status: 404 })
 
     const linked = await isDoctorInFacility(auth.facilityId, parsed.data.doctorId)
     if (!linked) {
-      return ok({ error: true, message: 'الطبيب غير مرتبط بمنشأتك' })
+      return fail('الطبيب غير مرتبط بمنشأتك', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const assigned = await isDoctorAssignedToDepartment(parsed.data.departmentId, parsed.data.doctorId)
     if (!assigned) {
-      return ok({ error: true, message: 'الطبيب غير معيّن لهذا القسم — اربطه من صفحة أطباء الأقسام' })
+      return fail('الطبيب غير معيّن لهذا القسم — اربطه من صفحة أطباء الأقسام', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const shift = await prisma.onCallShift.create({

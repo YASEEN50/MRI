@@ -3,7 +3,7 @@ import { z } from 'zod'
 import { AdPlan, PaidAdPlacement, PaidAdStatus } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
-import { created, ok, fromAppError, serverError } from '@/lib/api-response'
+import { created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { getAdSettings } from '@/lib/ads/settings'
 import { adPlanDurationDays, adPlanPrice } from '@/lib/ads/pricing'
 
@@ -26,12 +26,12 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const parsed = RequestSchema.safeParse(body)
     if (!parsed.success) {
-      return ok({ error: true, message: 'يرجى التحقق من البيانات المدخلة' })
+      return fail('يرجى التحقق من البيانات المدخلة', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const settings = await getAdSettings()
     if (!settings.isAcceptingRequests) {
-      return ok({ error: true, message: 'استقبال طلبات الإعلان متوقف حالياً' })
+      return fail('استقبال طلبات الإعلان متوقف حالياً', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const pricePi = adPlanPrice(settings, parsed.data.adPlan)

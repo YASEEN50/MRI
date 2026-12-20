@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { ALL_ADMIN_PERMISSIONS, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
@@ -32,16 +32,16 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json()
     const parsed = AssignSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { userId, reason, preset = 'OPERATIONAL', permissions } = parsed.data
     const user = await prisma.user.findFirst({
       where: { id: userId, deletedAt: null },
       select: { id: true, email: true, role: true, piUsername: true },
     })
-    if (!user) return ok({ error: true, message: 'المستخدم غير موجود' })
-    if (user.role === Role.OWNER) return ok({ error: true, message: 'لا يمكن تعديل صلاحيات المالك' })
-    if (user.role === Role.ADMIN) return ok({ error: true, message: 'المستخدم أدمن بالفعل' })
+    if (!user) return fail('المستخدم غير موجود', { code: 'NOT_FOUND', status: 404 })
+    if (user.role === Role.OWNER) return fail('لا يمكن تعديل صلاحيات المالك', { code: 'BAD_REQUEST', status: 400 })
+    if (user.role === Role.ADMIN) return fail('المستخدم أدمن بالفعل', { code: 'CONFLICT', status: 409 })
 
     const validKeys = new Set<string>(ALL_ADMIN_PERMISSIONS.map((p) => p.key))
     const chosenPermissions = Array.isArray(permissions) && permissions.length > 0
@@ -97,7 +97,7 @@ export async function DELETE(req: NextRequest) {
 
     const body = await req.json()
     const parsed = AssignSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { userId, reason } = parsed.data
     const user = await prisma.user.findFirst({
@@ -108,9 +108,9 @@ export async function DELETE(req: NextRequest) {
         facilityProfile: { select: { id: true, deletedAt: true } },
       },
     })
-    if (!user) return ok({ error: true, message: 'المستخدم غير موجود' })
-    if (user.role === Role.OWNER) return ok({ error: true, message: 'لا يمكن تعديل صلاحيات المالك' })
-    if (user.role !== Role.ADMIN) return ok({ error: true, message: 'المستخدم ليس أدمن' })
+    if (!user) return fail('المستخدم غير موجود', { code: 'NOT_FOUND', status: 404 })
+    if (user.role === Role.OWNER) return fail('لا يمكن تعديل صلاحيات المالك', { code: 'BAD_REQUEST', status: 400 })
+    if (user.role !== Role.ADMIN) return fail('المستخدم ليس أدمن', { code: 'BAD_REQUEST', status: 400 })
     const restoredRole =
       user.doctorProfile && !user.doctorProfile.deletedAt
         ? Role.DOCTOR

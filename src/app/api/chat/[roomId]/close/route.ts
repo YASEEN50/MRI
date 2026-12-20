@@ -1,6 +1,6 @@
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { PATIENT_CAPABLE_ROLES } from '@/lib/client/patient-access'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { closeChatRoom } from '@/lib/chat/close-room'
 import { Role } from '@prisma/client'
 
@@ -15,7 +15,7 @@ export async function POST(
     const { roomId } = await params
     const result = await closeChatRoom(roomId, auth.context.userId, auth.context.role)
 
-    if (!result.ok) return ok({ error: true, message: result.message })
+    if (!result.ok) return fail(result.message, { code: 'BAD_REQUEST', status: 400 })
 
     return ok({ closed: true })
   } catch (err) {

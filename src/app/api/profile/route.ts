@@ -137,7 +137,7 @@ export async function POST(req: NextRequest) {
 
     if (role === Role.DOCTOR) {
       const profile = await prisma.doctorProfile.findUnique({ where: { userId } })
-      if (!profile) return ok({ error: true, message: 'الملف الشخصي غير موجود' })
+      if (!profile) return fail('الملف الشخصي غير موجود', { code: 'NOT_FOUND', status: 404 })
 
       await prisma.doctorProfile.update({
         where: { userId },
@@ -156,7 +156,7 @@ export async function POST(req: NextRequest) {
       return ok({ message: 'تم تحديث الملف الشخصي' })
     }
 
-    return ok({ error: true, message: 'غير مدعوم لهذا النوع من الحسابات' })
+    return fail('غير مدعوم لهذا النوع من الحسابات', { code: 'BAD_REQUEST', status: 400 })
   } catch (err) {
     console.error('[POST /api/profile]', err)
     return serverError()

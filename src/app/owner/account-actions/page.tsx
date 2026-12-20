@@ -96,7 +96,7 @@ export default function OwnerAccountActionsPage() {
         setReason('')
         await handleSearch({ preserveSelectedId: selected.id })
       } else {
-        setMessage({ type: 'error', text: data.data?.message || t('errorGeneric') })
+        setMessage({ type: 'error', text: data.error?.message || data.data?.message || t('errorGeneric') })
       }
     } catch {
       setMessage({ type: 'error', text: t('connectionError') })

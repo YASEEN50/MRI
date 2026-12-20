@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { ok, serverError } from '@/lib/api-response'
+import { ok, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { getAvailableSlots } from '@/lib/appointments/booking'
 import { parseDateOnly } from '@/lib/appointments/slots'
@@ -14,7 +14,7 @@ export async function GET(
     const date = req.nextUrl.searchParams.get('date') ?? ''
 
     if (!parseDateOnly(date)) {
-      return ok({ error: true, message: 'تاريخ غير صالح (YYYY-MM-DD)' })
+      return fail('تاريخ غير صالح (YYYY-MM-DD)', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const doctor = await prisma.doctorProfile.findFirst({
@@ -26,10 +26,10 @@ export async function GET(
       },
       select: { id: true },
     })
-    if (!doctor) return ok({ error: true, message: 'الطبيب غير متاح' })
+    if (!doctor) return fail('الطبيب غير متاح', { code: 'BAD_REQUEST', status: 400 })
 
     const listed = await doctorHasActivePremioByProfileId(doctorId)
-    if (!listed) return ok({ error: true, message: 'الطبيب غير متاح للحجز حالياً' })
+    if (!listed) return fail('الطبيب غير متاح للحجز حالياً', { code: 'BAD_REQUEST', status: 400 })
 
     const slots = await getAvailableSlots({ date, doctorId })
     return ok(slots)

@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { Role, ApprovalStatus, ReferralStatus } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, created, fromAppError, serverError } from '@/lib/api-response'
+import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { serializeReferrals } from '@/lib/referrals/serialize'
@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const doctor = await getDoctorProfile(auth.context.userId)
-    if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+    if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const direction = req.nextUrl.searchParams.get('direction') ?? 'all'
     const statusParam = req.nextUrl.searchParams.get('status')
@@ -70,24 +70,24 @@ export async function POST(req: NextRequest) {
 
     const doctor = await getDoctorProfile(auth.context.userId)
     if (!doctor || doctor.approvalStatus !== ApprovalStatus.APPROVED) {
-      return ok({ error: true, message: 'يجب أن يكون حسابك معتمداً لإرسال إحالات' })
+      return fail('يجب أن يكون حسابك معتمداً لإرسال إحالات', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const body = await req.json()
     const parsed = CreateSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { toDoctorId, clientId, reason, notes, appointmentId } = parsed.data
 
     if (toDoctorId === doctor.id) {
-      return ok({ error: true, message: 'لا يمكنك الإحالة إلى نفسك' })
+      return fail('لا يمكنك الإحالة إلى نفسك', { code: 'FORBIDDEN', status: 403 })
     }
 
     const toDoctor = await prisma.doctorProfile.findFirst({
       where: { id: toDoctorId, approvalStatus: ApprovalStatus.APPROVED, deletedAt: null },
       select: { id: true },
     })
-    if (!toDoctor) return ok({ error: true, message: 'الطبيب المستهدف غير متاح' })
+    if (!toDoctor) return fail('الطبيب المستهدف غير متاح', { code: 'BAD_REQUEST', status: 400 })
 
     const hasClientRelation = await prisma.appointment.findFirst({
       where: {
@@ -99,7 +99,7 @@ export async function POST(req: NextRequest) {
       select: { id: true },
     })
     if (!hasClientRelation) {
-      return ok({ error: true, message: 'يمكنك إحالة مرضى لديك موعد مؤكد أو مكتمل معهم فقط' })
+      return fail('يمكنك إحالة مرضى لديك موعد مؤكد أو مكتمل معهم فقط', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const duplicate = await prisma.referral.findFirst({
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
         status: { in: ['PENDING', 'ACCEPTED'] },
       },
     })
-    if (duplicate) return ok({ error: true, message: 'توجد إحالة نشطة لهذا المريض مع نفس الطبيب' })
+    if (duplicate) return fail('توجد إحالة نشطة لهذا المريض مع نفس الطبيب', { code: 'BAD_REQUEST', status: 400 })
 
     const referral = await prisma.referral.create({
       data: {

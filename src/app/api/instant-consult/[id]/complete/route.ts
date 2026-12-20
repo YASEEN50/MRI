@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { InstantConsultStatus, Role } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { canActAsPatient, getClientProfileId } from '@/lib/client/patient-access'
 import { notifyInstantConsultReviewRequested } from '@/lib/reviews/notifications'
@@ -47,7 +47,7 @@ export async function POST(
 
     if (canActAsPatient(auth.context.role)) {
       const profileId = await getClientProfileId(auth.context.userId)
-      if (!profileId) return ok({ error: true, message: 'غير مصرح' })
+      if (!profileId) return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
 
       const request = await prisma.instantConsultRequest.findFirst({
         where: {
@@ -56,7 +56,7 @@ export async function POST(
           status: { in: [InstantConsultStatus.AWAITING_PAYMENT, InstantConsultStatus.PENDING] },
         },
       })
-      if (!request) return ok({ error: true, message: 'لا يمكن إلغاء هذا الطلب' })
+      if (!request) return fail('لا يمكن إلغاء هذا الطلب', { code: 'BAD_REQUEST', status: 400 })
 
       await prisma.instantConsultRequest.update({
         where: { id },
@@ -87,7 +87,7 @@ export async function POST(
       return ok({ cancelled: true })
     }
 
-    return ok({ error: true, message: 'غير مصرح' })
+    return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
   } catch (err) {
     console.error('[POST /api/instant-consult/[id]/complete]', err)
     return serverError()

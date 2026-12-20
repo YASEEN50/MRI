@@ -69,7 +69,7 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
     })
     const data = await res.json()
     if (!data.success || data.data?.error) {
-      setMsg(`❌ ${data.data?.message ?? t('failedFallback')}`)
+      setMsg(`❌ ${data.error?.message ?? data.data?.message ?? t('failedFallback')}`)
     } else if (action === 'start') {
       setMsg(
         t('startMsg', {

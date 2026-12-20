@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { ok, fromAppError, serverError, fromZodError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fromZodError, fail } from '@/lib/api-response'
 import {
   completePatientRefundByAdmin,
   listPendingPatientRefunds,
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
       parsed.data.transactionId,
       parsed.data.txHash,
     )
-    if (!result.ok) return ok({ error: true, message: result.message })
+    if (!result.ok) return fail(result.message, { code: 'BAD_REQUEST', status: 400 })
 
     return ok({ completed: true })
   } catch (err) {

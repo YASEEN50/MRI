@@ -201,7 +201,7 @@ function LicenseUpload({ onDone }: { onDone: () => void }) {
         body: fd,
       })
       const data = await res.json()
-      if (data.error || data.data?.error) { setError(data.message ?? data.data?.message ?? t('genericError')); return }
+      if (!res.ok || data.success === false || data.error || data.data?.error) { setError(data.error?.message ?? data.message ?? data.data?.message ?? t('genericError')); return }
       const jId = data.jobId ?? data.data?.jobId
       if (jId) startPolling(jId)
       else onDone()
@@ -283,7 +283,7 @@ function CredentialsUpload({ onDone }: { onDone: () => void }) {
       try {
         const res = await fetch('/api/doctor/upload-credentials', { method: 'POST', body: fd })
         const data = await res.json()
-        if (!data.error && !data.data?.error) count++
+        if (res.ok && data.success !== false && !data.error && !data.data?.error) count++
       } catch {}
     }
     setUploaded(count)
@@ -401,7 +401,7 @@ function FaceUpload({ onDone }: { onDone: () => void }) {
         method: 'POST', headers: { 'x-device-id': getDeviceId() }, body: fd,
       })
       const data = await res.json()
-      if (data.error || data.data?.error) { setError(data.message ?? data.data?.message ?? t('genericError')); return }
+      if (!res.ok || data.success === false || data.error || data.data?.error) { setError(data.error?.message ?? data.message ?? data.data?.message ?? t('genericError')); return }
       startPolling()
     } catch { setError(t('connectionError')) }
     finally { setLoading(false) }

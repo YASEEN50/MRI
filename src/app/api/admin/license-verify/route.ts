@@ -2,7 +2,7 @@
 
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import {
   isSaudiLicenseApiConfigured,
   verifySaudiMedicalLicense,
@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     const holderName    = req.nextUrl.searchParams.get('holderName') ?? undefined
 
     if (!licenseNumber?.trim()) {
-      return ok({ error: true, message: 'licenseNumber مطلوب' })
+      return fail('licenseNumber مطلوب', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const result = await verifySaudiMedicalLicense({

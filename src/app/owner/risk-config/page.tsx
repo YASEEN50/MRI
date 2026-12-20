@@ -105,8 +105,8 @@ export default function RiskConfigPage() {
         body: JSON.stringify({ rule, weight }),
       })
       const data = await res.json()
-      if (data.data?.error) {
-        setMsg({ type: 'err', text: data.data.message })
+      if (!res.ok || data.success === false || data.data?.error) {
+        setMsg({ type: 'err', text: data.error?.message ?? data.data?.message ?? t('savedMsg') })
       } else {
         setMsg({ type: 'ok', text: data.data?.message ?? t('savedMsg') })
         setWeights(prev => prev.map(w =>

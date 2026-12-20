@@ -58,8 +58,8 @@ export default function DoctorAvailabilityPage() {
         body:    JSON.stringify(slots.filter(s => s.isActive)),
       })
       const data = await res.json()
-      if (data.data?.error) {
-        setMessage({ type: 'error', text: data.data.message })
+      if (!res.ok || data.success === false || data.data?.error) {
+        setMessage({ type: 'error', text: data.error?.message ?? data.data?.message ?? t('common.error') })
       } else {
         setMessage({ type: 'success', text: tdoc('availability_saved') })
       }

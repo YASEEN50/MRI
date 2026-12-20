@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
-import { ok, created, fromAppError, serverError, fromZodError } from '@/lib/api-response'
+import { ok, created, fromAppError, serverError, fromZodError, fail } from '@/lib/api-response'
 import { NotFoundError } from '@/core/errors'
 import {
   requireFacilityProfile,
@@ -82,7 +82,7 @@ export async function POST(
 
     const linked = await isDoctorInFacility(auth.facilityId, parsed.data.doctorId)
     if (!linked) {
-      return ok({ error: true, message: 'الطبيب غير مرتبط بمنشأتك' })
+      return fail('الطبيب غير مرتبط بمنشأتك', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const assignment = await prisma.departmentDoctorAssignment.upsert({

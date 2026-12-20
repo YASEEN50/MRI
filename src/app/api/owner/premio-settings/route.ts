@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 
@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const existing = await prisma.premioSettings.findFirst()
     let settings

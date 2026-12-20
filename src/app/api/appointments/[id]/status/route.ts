@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { Role, AppointmentStatus } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { cancelRemindersForAppointment } from '@/lib/cron/reminders.service'
 import { canFacilityManageAppointment } from '@/lib/facility/appointment-scope'
@@ -62,21 +62,21 @@ export async function PUT(
 
     const body = await req.json()
     const parsed = UpdateStatusSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { status, cancelReason, doctorNotes } = parsed.data
     const { role, userId } = auth.context
 
     const appointment = await prisma.appointment.findUnique({ where: { id } })
     if (!appointment || appointment.deletedAt) {
-      return ok({ error: true, message: 'الموعد غير موجود' })
+      return fail('الموعد غير موجود', { code: 'NOT_FOUND', status: 404 })
     }
 
     const actingRole = await resolveAppointmentActorRole(appointment, role, userId)
-    if (!actingRole) return ok({ error: true, message: 'غير مصرح بتعديل هذا الموعد' })
+    if (!actingRole) return fail('غير مصرح بتعديل هذا الموعد', { code: 'FORBIDDEN', status: 403 })
 
     if (status === AppointmentStatus.CONFIRMED && actingRole === Role.CLIENT) {
-      return ok({ error: true, message: 'فقط الطبيب أو المنشأة يمكنهم تأكيد الموعد' })
+      return fail('فقط الطبيب أو المنشأة يمكنهم تأكيد الموعد', { code: 'BAD_REQUEST', status: 400 })
     }
 
     if (
@@ -84,15 +84,15 @@ export async function PUT(
       actingRole === Role.CLIENT &&
       !isAppointmentOwner(userId, appointment.clientId)
     ) {
-      return ok({ error: true, message: 'لا يمكنك إلغاء موعد لا يخصك' })
+      return fail('لا يمكنك إلغاء موعد لا يخصك', { code: 'FORBIDDEN', status: 403 })
     }
 
     if (!canTransitionAppointmentStatus(appointment.status, status, actingRole)) {
-      return ok({ error: true, message: 'لا يمكن تغيير حالة الموعد بهذا الشكل' })
+      return fail('لا يمكن تغيير حالة الموعد بهذا الشكل', { code: 'BAD_REQUEST', status: 400 })
     }
 
     if (doctorNotes && !canSetDoctorNotes(actingRole)) {
-      return ok({ error: true, message: 'ملاحظات الطبيب للطبيب أو المنشأة فقط' })
+      return fail('ملاحظات الطبيب للطبيب أو المنشأة فقط', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const claimed = await prisma.appointment.updateMany({
@@ -106,7 +106,7 @@ export async function PUT(
       },
     })
     if (claimed.count === 0) {
-      return ok({ error: true, message: 'تم تحديث حالة الموعد مسبقاً، يرجى تحديث الصفحة' })
+      return fail('تم تحديث حالة الموعد مسبقاً، يرجى تحديث الصفحة', { code: 'BAD_REQUEST', status: 400 })
     }
 
     if (status === AppointmentStatus.CANCELLED) {

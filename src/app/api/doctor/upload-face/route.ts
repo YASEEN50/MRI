@@ -5,7 +5,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma, db } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, ActivityType } from '@prisma/client'
 import { getVerificationConfig } from '@/lib/verification/config.service'
 import { getFileStorage } from '@/infrastructure/storage/storage.factory'
@@ -25,13 +25,13 @@ export async function POST(req: NextRequest) {
     const config = await getVerificationConfig()
     const body   = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { faceMatchScore, selfieBase64, idImageBase64 } = parsed.data
     const userId = auth.context.userId
 
     const doctor = await prisma.doctorProfile.findUnique({ where: { userId } })
-    if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+    if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     // حفظ الصور
     const storage = getFileStorage()

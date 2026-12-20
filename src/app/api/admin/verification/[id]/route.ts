@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 
 export async function GET(
@@ -28,7 +28,7 @@ export async function GET(
       },
     })
 
-    if (!verification) return ok({ error: true, message: 'الطلب غير موجود' })
+    if (!verification) return fail('الطلب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     // تعيين الطلب لهذا المشرف إذا لم يكن معيناً
     if (verification.queueEntry && !verification.queueEntry.assignedTo) {

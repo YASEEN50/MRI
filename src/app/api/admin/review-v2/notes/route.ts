@@ -3,7 +3,7 @@
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { ActivityType } from '@prisma/client'
 import { z } from 'zod'
 
@@ -18,7 +18,7 @@ export async function GET(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const sessionId = req.nextUrl.searchParams.get('sessionId')
-    if (!sessionId) return ok({ error: true, message: 'sessionId مطلوب' })
+    if (!sessionId) return fail('sessionId مطلوب', { code: 'BAD_REQUEST', status: 400 })
 
     const notes = await prisma.verificationSessionNote.findMany({
       where:   { sessionId },
@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const parsed = PostSchema.safeParse(await req.json().catch(() => null))
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { sessionId, body } = parsed.data
 
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
       where:  { id: sessionId },
       select: { id: true, doctorId: true },
     })
-    if (!session) return ok({ error: true, message: 'الجلسة غير موجودة' })
+    if (!session) return fail('الجلسة غير موجودة', { code: 'NOT_FOUND', status: 404 })
 
     const note = await prisma.verificationSessionNote.create({
       data: {

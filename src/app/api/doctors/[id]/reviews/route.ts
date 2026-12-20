@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, created, fromAppError, serverError } from '@/lib/api-response'
+import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { NotFoundError } from '@/core/errors'
 import { prisma } from '@/lib/prisma'
 import { createDoctorReview } from '@/lib/reviews/create-review'
@@ -74,7 +74,7 @@ export async function POST(
 
     const body = await req.json()
     const parsed = AddReviewSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const result = await createDoctorReview({
       clientUserId:  auth.context.userId,

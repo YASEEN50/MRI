@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireVerificationReviewPermission } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, ActivityType, ApprovalStatus } from '@prisma/client'
 import { sendVerificationNotification } from '@/lib/verification/decision.service'
 import { z } from 'zod'
@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   try {
     const body   = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const auth = await requireVerificationReviewPermission(parsed.data.decision)
     if (!auth.success) return fromAppError(auth.error)
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       where:   { id: verificationId },
       include: { doctor: { include: { user: true } }, certificates: { take: 1 } },
     })
-    if (!verification) return ok({ error: true, message: 'الطلب غير موجود' })
+    if (!verification) return fail('الطلب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const isApprove = decision === 'APPROVE'
 

@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, DayOfWeek } from '@prisma/client'
 import { z } from 'zod'
 
@@ -55,13 +55,13 @@ export async function POST(req: NextRequest) {
 
     const body   = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const doctor = await prisma.doctorProfile.findUnique({
       where: { userId: auth.context.userId },
       select: { id: true },
     })
-    if (!doctor) return ok({ error: true, message: 'ملف الطبيب غير موجود' })
+    if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     // حذف الأوقات القديمة وإنشاء الجديدة في transaction
     await prisma.$transaction([

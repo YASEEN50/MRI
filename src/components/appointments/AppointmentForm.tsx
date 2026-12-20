@@ -97,9 +97,9 @@ export default function AppointmentForm({
     try {
       const res = await fetch(`${slotsUrl}?date=${selectedDate}`, { cache: 'no-store' })
       const data = await res.json()
-      if (data.data?.error) {
+      if (!res.ok || data.success === false || data.data?.error) {
         setSlots([])
-        setError(data.data.message ?? tf('slotsUnavailable'))
+        setError(data.error?.message ?? data.data?.message ?? tf('slotsUnavailable'))
         return
       }
       setError('')
@@ -159,8 +159,8 @@ export default function AppointmentForm({
 
       const data = await res.json()
 
-      if (data.data?.error) {
-        setError(data.data.message ?? tf('genericError'))
+      if (data.success === false || data.data?.error) {
+        setError(data.error?.message ?? data.data?.message ?? tf('genericError'))
         return
       }
 

@@ -138,7 +138,7 @@ export default function FacilityOnCallPage() {
       })
       const data = await res.json()
       if (!data.success || data.data?.error) {
-        setError(data.data?.message ?? tf('on_call_save_error'))
+        setError(data.error?.message ?? data.data?.message ?? tf('on_call_save_error'))
         return
       }
       setNotes('')

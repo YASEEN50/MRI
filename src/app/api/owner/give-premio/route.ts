@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 
@@ -19,11 +19,11 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json()
     const parsed = Schema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { userId, type, notes } = parsed.data
     const user = await prisma.user.findFirst({ where: { id: userId, deletedAt: null }, select: { id: true, email: true, role: true } })
-    if (!user) return ok({ error: true, message: 'المستخدم غير موجود' })
+    if (!user) return fail('المستخدم غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const now = new Date()
     let expiryDate: Date | null = null

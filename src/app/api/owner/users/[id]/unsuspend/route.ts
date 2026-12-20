@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { unsuspendUserAccount } from '@/lib/owner/account-enforcement'
 
 const Schema = z.object({
@@ -26,7 +26,7 @@ export async function POST(
       auth.context.userId,
       parsed.success ? parsed.data.notes : undefined,
     )
-    if (!result.ok) return ok({ error: true, message: result.message })
+    if (!result.ok) return fail(result.message, { code: 'BAD_REQUEST', status: 400 })
 
     return ok({ message: 'تم إلغاء تجميد الحساب' })
   } catch (err) {

@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server'
-import { ok, serverError } from '@/lib/api-response'
+import { ok, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { getAvailableSlots } from '@/lib/appointments/booking'
 import { parseDateOnly } from '@/lib/appointments/slots'
@@ -13,14 +13,14 @@ export async function GET(
     const date = req.nextUrl.searchParams.get('date') ?? ''
 
     if (!parseDateOnly(date)) {
-      return ok({ error: true, message: 'تاريخ غير صالح (YYYY-MM-DD)' })
+      return fail('تاريخ غير صالح (YYYY-MM-DD)', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const facility = await prisma.facilityProfile.findFirst({
       where: { id: facilityId, deletedAt: null, approvalStatus: 'APPROVED' },
       select: { id: true },
     })
-    if (!facility) return ok({ error: true, message: 'المنشأة غير متاحة' })
+    if (!facility) return fail('المنشأة غير متاحة', { code: 'BAD_REQUEST', status: 400 })
 
     const slots = await getAvailableSlots({ date, facilityId })
     return ok(slots)

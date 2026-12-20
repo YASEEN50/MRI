@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server'
 import { Role, InstantConsultStatus, AdPlan, PaymentPolicy, AppointmentStatus, PaidAdStatus } from '@prisma/client'
 import { canActAsPatient } from '@/lib/client/patient-access'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { enforcePaymentRateLimit } from '@/lib/enforce-api-rate-limit'
 import { findTransactionByPiPaymentId } from '@/lib/payment/complete-payment'
 import { prisma } from '@/lib/prisma'
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
     if (limited) return limited
 
     if (!getPiNetworkApiKey()) {
-      return ok({ error: true, message: PI_PAYMENTS_NOT_CONFIGURED_MSG })
+      return fail(PI_PAYMENTS_NOT_CONFIGURED_MSG, { code: 'BAD_REQUEST', status: 400 })
     }
 
     const auth = await requireAuth()
@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json()
     const parsed = ApproveSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const { paymentId, purpose, amount, planType, appointmentId, instantConsultId, adId, adPlan, paymentType } = parsed.data
 
@@ -68,12 +68,12 @@ export async function POST(req: NextRequest) {
 
     if (purpose === 'PREMIO') {
       if (auth.context.role !== Role.DOCTOR && auth.context.role !== Role.FACILITY) {
-        return ok({ error: true, message: 'غير مصرح' })
+        return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
       }
-      if (!planType) return ok({ error: true, message: 'نوع الخطة مطلوب' })
+      if (!planType) return fail('نوع الخطة مطلوب', { code: 'BAD_REQUEST', status: 400 })
 
       const settings = await prisma.premioSettings.findFirst()
-      if (!settings) return ok({ error: true, message: 'لم يتم تعيين أسعار البريميو' })
+      if (!settings) return fail('لم يتم تعيين أسعار البريميو', { code: 'BAD_REQUEST', status: 400 })
 
       const expected =
         planType === 'MONTHLY' ? Number(settings.monthlyPrice) :
@@ -81,7 +81,7 @@ export async function POST(req: NextRequest) {
         Number(settings.lifetimePrice)
 
       if (Math.abs(expected - amount) > 0.0001) {
-        return ok({ error: true, message: 'مبلغ الدفع لا يطابق سعر الخطة' })
+        return fail('مبلغ الدفع لا يطابق سعر الخطة', { code: 'BAD_REQUEST', status: 400 })
       }
 
       meta.planType = planType
@@ -89,20 +89,20 @@ export async function POST(req: NextRequest) {
 
     if (purpose === 'APPOINTMENT') {
       if (!canActAsPatient(auth.context.role)) {
-        return ok({ error: true, message: 'غير مصرح' })
+        return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
       }
       if (!appointmentId || !paymentType) {
-        return ok({ error: true, message: 'بيانات الموعد ناقصة' })
+        return fail('بيانات الموعد ناقصة', { code: 'BAD_REQUEST', status: 400 })
       }
 
       const appointment = await prisma.appointment.findFirst({
         where: { id: appointmentId, clientId: auth.context.userId, deletedAt: null },
         include: { doctor: { select: { id: true, depositPercentage: true, consultationFee: true, paymentPolicy: true } } },
       })
-      if (!appointment) return ok({ error: true, message: 'الموعد غير موجود' })
-      if (appointment.isPaid) return ok({ error: true, message: 'تم دفع هذا الموعد مسبقاً' })
+      if (!appointment) return fail('الموعد غير موجود', { code: 'NOT_FOUND', status: 404 })
+      if (appointment.isPaid) return fail('تم دفع هذا الموعد مسبقاً', { code: 'BAD_REQUEST', status: 400 })
       if (paymentType === 'DEPOSIT' && appointment.isDepositPaid) {
-        return ok({ error: true, message: 'تم دفع العربون مسبقاً' })
+        return fail('تم دفع العربون مسبقاً', { code: 'BAD_REQUEST', status: 400 })
       }
 
       const doctorPolicy = appointment.doctor?.paymentPolicy ?? PaymentPolicy.PAY_ON_SERVICE
@@ -112,11 +112,11 @@ export async function POST(req: NextRequest) {
         !appointment.isDepositPaid &&
         appointment.status !== AppointmentStatus.COMPLETED
       ) {
-        return ok({ error: true, message: 'سياسة «دفع بعد الخدمة» — الدفع متاح بعد إتمام الموعد' })
+        return fail('سياسة «دفع بعد الخدمة» — الدفع متاح بعد إتمام الموعد', { code: 'BAD_REQUEST', status: 400 })
       }
 
       const fee = Number(appointment.fee ?? appointment.doctor?.consultationFee ?? 0)
-      if (fee <= 0) return ok({ error: true, message: 'لم يتم تحديد رسوم الموعد' })
+      if (fee <= 0) return fail('لم يتم تحديد رسوم الموعد', { code: 'BAD_REQUEST', status: 400 })
 
       let expected = fee
       if (paymentType === 'DEPOSIT' && appointment.doctor) {
@@ -130,7 +130,7 @@ export async function POST(req: NextRequest) {
       }
 
       if (Math.abs(expected - amount) > 0.0001) {
-        return ok({ error: true, message: 'مبلغ الدفع لا يطابق رسوم الموعد' })
+        return fail('مبلغ الدفع لا يطابق رسوم الموعد', { code: 'BAD_REQUEST', status: 400 })
       }
 
       doctorId = appointment.doctorId ?? undefined
@@ -141,17 +141,17 @@ export async function POST(req: NextRequest) {
 
     if (purpose === 'INSTANT_CONSULT') {
       if (!canActAsPatient(auth.context.role)) {
-        return ok({ error: true, message: 'غير مصرح' })
+        return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
       }
       if (!instantConsultId) {
-        return ok({ error: true, message: 'معرف الاستشارة الفورية مطلوب' })
+        return fail('معرف الاستشارة الفورية مطلوب', { code: 'BAD_REQUEST', status: 400 })
       }
 
       const profile = await prisma.clientProfile.findUnique({
         where: { userId: auth.context.userId },
         select: { id: true },
       })
-      if (!profile) return ok({ error: true, message: 'ملف المريض غير موجود' })
+      if (!profile) return fail('ملف المريض غير موجود', { code: 'NOT_FOUND', status: 404 })
 
       const consult = await prisma.instantConsultRequest.findFirst({
         where: {
@@ -160,12 +160,12 @@ export async function POST(req: NextRequest) {
           status: InstantConsultStatus.AWAITING_PAYMENT,
         },
       })
-      if (!consult) return ok({ error: true, message: 'طلب الاستشارة غير موجود' })
+      if (!consult) return fail('طلب الاستشارة غير موجود', { code: 'NOT_FOUND', status: 404 })
 
       const expected =
         Number(consult.fee) - Number(consult.creditApplied ?? 0)
       if (Math.abs(expected - amount) > 0.0001) {
-        return ok({ error: true, message: 'مبلغ الدفع لا يطابق رسوم الاستشارة' })
+        return fail('مبلغ الدفع لا يطابق رسوم الاستشارة', { code: 'BAD_REQUEST', status: 400 })
       }
 
       doctorId = consult.doctorId ?? undefined
@@ -176,7 +176,7 @@ export async function POST(req: NextRequest) {
 
     if (purpose === 'PAID_AD') {
       if (!adId || !adPlan) {
-        return ok({ error: true, message: 'بيانات الإعلان ناقصة' })
+        return fail('بيانات الإعلان ناقصة', { code: 'BAD_REQUEST', status: 400 })
       }
 
       const ad = await prisma.paidAdvertisement.findFirst({
@@ -186,12 +186,12 @@ export async function POST(req: NextRequest) {
           status: PaidAdStatus.PENDING_PAYMENT,
         },
       })
-      if (!ad) return ok({ error: true, message: 'طلب الإعلان غير موجود أو مدفوع مسبقاً' })
+      if (!ad) return fail('طلب الإعلان غير موجود أو مدفوع مسبقاً', { code: 'NOT_FOUND', status: 404 })
 
       const settings = await getAdSettings()
       const expected = adPlanPrice(settings, adPlan)
       if (Math.abs(expected - amount) > 0.0001) {
-        return ok({ error: true, message: 'مبلغ الدفع لا يطابق سعر الإعلان' })
+        return fail('مبلغ الدفع لا يطابق سعر الإعلان', { code: 'BAD_REQUEST', status: 400 })
       }
 
       transactionType = 'PAID_AD'

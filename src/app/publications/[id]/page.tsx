@@ -22,7 +22,7 @@ export default function PublicationDetailPage() {
     fetch(`/api/publications/${params.id}`)
       .then(r => r.json())
       .then(d => {
-        if (d.data?.error) { router.push('/publications'); return }
+        if (d.success === false || d.data?.error) { router.push('/publications'); return }
         setPub(d.data)
       })
       .catch(() => router.push('/publications'))

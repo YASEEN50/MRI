@@ -115,8 +115,8 @@ export default function VerificationDetailPage() {
         body: JSON.stringify({ sessionId, decision, notes: notes.trim() || undefined }),
       })
       const d = await res.json()
-      if (d.data?.error || d.error) {
-        setResult({ type: 'error', msg: d.data?.message ?? d.error?.message ?? t('genericError') })
+      if (!res.ok || d.success === false || d.data?.error || d.error) {
+        setResult({ type: 'error', msg: d.error?.message ?? d.data?.message ?? t('genericError') })
       } else {
         setResult({ type: 'success', msg: d.data?.message ?? t('decisionSuccess') })
         setTimeout(() => router.push('/admin/verification-v2'), 2000)
@@ -152,8 +152,8 @@ export default function VerificationDetailPage() {
         body: JSON.stringify({ sessionId, assignedToId }),
       })
       const d = await res.json()
-      if (!d.data?.error) await loadData()
-      else setResult({ type: 'error', msg: d.data?.message ?? t('assignFailed') })
+      if (res.ok && d.success !== false && !d.data?.error) await loadData()
+      else setResult({ type: 'error', msg: d.error?.message ?? d.data?.message ?? t('assignFailed') })
     } catch { setResult({ type: 'error', msg: t('assignError') }) }
     finally { setAssigning(false) }
   }
@@ -167,7 +167,7 @@ export default function VerificationDetailPage() {
         body: JSON.stringify({ sessionId }),
       })
       const d = await res.json()
-      if (d.data?.error) { setResult({ type: 'error', msg: d.data.message }); return }
+      if (!res.ok || d.success === false || d.data?.error) { setResult({ type: 'error', msg: d.error?.message ?? d.data?.message ?? t('recheckFailed') }); return }
       const warns = (d.data?.warnings ?? []) as string[]
       setResult({
         type: 'success',

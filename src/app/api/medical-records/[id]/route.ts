@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { db } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
 import { canAccessMedicalRecord } from '@/lib/medical-records/access'
@@ -60,10 +60,10 @@ export async function GET(
         },
       },
     })
-    if (!record) return ok({ error: true, message: 'السجل غير موجود' })
+    if (!record) return fail('السجل غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const allowed = await canAccessMedicalRecord(auth.context, record)
-    if (!allowed) return ok({ error: true, message: 'غير مصرح' })
+    if (!allowed) return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
 
     await writeMedicalRecordAudit({
       actorId: auth.context.userId,
@@ -121,22 +121,19 @@ export async function PATCH(
 
     const { id } = await params
     const record = await db.medicalRecord.findFirst({ where: { id, deletedAt: null } })
-    if (!record) return ok({ error: true, message: 'السجل غير موجود' })
+    if (!record) return fail('السجل غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const myProfileId = await getClientProfileId(auth.context.userId)
     if (!myProfileId || record.clientId !== myProfileId || !canActAsPatient(auth.context.role)) {
-      return ok({ error: true, message: 'غير مصرح' })
+      return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
     }
 
     const body = await req.json()
     const parsed = UpdateSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     if (parsed.data.isShared === true && !parsed.data.shareConsent) {
-      return ok({
-        error: true,
-        message: 'يجب الموافقة على مشاركة السجل الطبي مع الأطباء المعالجين',
-      })
+      return fail('يجب الموافقة على مشاركة السجل الطبي مع الأطباء المعالجين', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const wasShared = record.isShared
@@ -183,11 +180,11 @@ export async function DELETE(
 
     const { id } = await params
     const record = await db.medicalRecord.findFirst({ where: { id, deletedAt: null } })
-    if (!record) return ok({ error: true, message: 'السجل غير موجود' })
+    if (!record) return fail('السجل غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const myProfileId = await getClientProfileId(auth.context.userId)
     if (!myProfileId || record.clientId !== myProfileId || !canActAsPatient(auth.context.role)) {
-      return ok({ error: true, message: 'غير مصرح' })
+      return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
     }
 
     await db.medicalRecord.update({ where: { id }, data: { deletedAt: new Date() } })

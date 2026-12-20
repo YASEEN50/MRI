@@ -104,7 +104,7 @@ export default function AdminDetailPage() {
         body:    JSON.stringify({ adminId, permissions }),
       })
       const data = await res.json()
-      setMsg(data.data?.error ? '❌ ' + data.data.message : tx('permissionsSaved'))
+      setMsg(!res.ok || data.success === false || data.data?.error ? '❌ ' + (data.error?.message ?? data.data?.message ?? tx('permissionsSaved')) : tx('permissionsSaved'))
       setTimeout(() => setMsg(''), 3000)
     } catch {}
     finally { setSaving(false) }

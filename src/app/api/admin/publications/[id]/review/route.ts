@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { requireAdminPermissionAny, PUBLICATION_REVIEW_PERMISSIONS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
-import { ok, fromAppError, serverError } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { PublicationStatus } from '@prisma/client'
 import { z } from 'zod'
 import {
@@ -25,7 +25,7 @@ export async function POST(
     const { id } = await params
     const body   = await req.json()
     const parsed = ReviewSchema.safeParse(body)
-    if (!parsed.success) return ok({ error: true, message: 'بيانات غير صحيحة' })
+    if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
     const pub = await prisma.publication.findFirst({
       where: { id, deletedAt: null },
@@ -33,9 +33,9 @@ export async function POST(
         doctor: { select: { userId: true } },
       },
     })
-    if (!pub) return ok({ error: true, message: 'المنشور غير موجود' })
+    if (!pub) return fail('المنشور غير موجود', { code: 'NOT_FOUND', status: 404 })
     if (pub.status !== PublicationStatus.PENDING_REVIEW) {
-      return ok({ error: true, message: 'المنشور ليس بانتظار المراجعة' })
+      return fail('المنشور ليس بانتظار المراجعة', { code: 'CONFLICT', status: 409 })
     }
 
     const isApprove = parsed.data.action === 'approve'
