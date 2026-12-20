@@ -1010,7 +1010,10 @@
       "next_page": "Next"
     },
     "stats_error": "Unable to load platform statistics right now.",
-    "retry": "Retry"
+    "retry": "Retry",
+    "fraud_intelligence": "Fraud Intelligence",
+    "finance_error": "Unable to load the financial summary right now.",
+    "refresh": "Refresh"
   },
   "adminPanel": {
     "hub": {
@@ -1053,7 +1056,9 @@
       "action_intelligence": "Risk Intelligence",
       "action_platform_stats": "Platform Statistics",
       "stats_error": "Unable to load platform statistics right now.",
-      "retry": "Retry"
+      "retry": "Retry",
+      "refresh": "Refresh",
+      "card_pending_refunds": "Pending Refunds"
     },
     "tasks": {
       "back_to_admin": "Admin Hub",

@@ -1010,7 +1010,10 @@
       "next_page": "التالي"
     },
     "stats_error": "تعذر تحميل إحصائيات المنصة حالياً.",
-    "retry": "إعادة المحاولة"
+    "retry": "إعادة المحاولة",
+    "fraud_intelligence": "استخبارات الاحتيال",
+    "finance_error": "تعذر تحميل ملخص الخزينة المالية حالياً.",
+    "refresh": "تحديث"
   },
   "adminPanel": {
     "hub": {
@@ -1053,7 +1056,9 @@
       "action_intelligence": "استخبارات المخاطر",
       "action_platform_stats": "إحصائيات المنصة",
       "stats_error": "تعذر تحميل إحصائيات المنصة حالياً.",
-      "retry": "إعادة المحاولة"
+      "retry": "إعادة المحاولة",
+      "refresh": "تحديث",
+      "card_pending_refunds": "طلبات استرداد معلقة"
     },
     "tasks": {
       "back_to_admin": "لوحة الإدارة",

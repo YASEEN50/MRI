@@ -1010,7 +1010,10 @@
       "next_page": "Weiter"
     },
     "stats_error": "Plattformstatistiken konnten derzeit nicht geladen werden.",
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "fraud_intelligence": "Betrugsanalyse",
+    "finance_error": "Die Finanzübersicht konnte derzeit nicht geladen werden.",
+    "refresh": "Aktualisieren"
   },
   "adminPanel": {
     "hub": {
@@ -1053,7 +1056,9 @@
       "action_intelligence": "Risiko-Analyse",
       "action_platform_stats": "Plattformstatistiken",
       "stats_error": "Plattformstatistiken konnten derzeit nicht geladen werden.",
-      "retry": "Erneut versuchen"
+      "retry": "Erneut versuchen",
+      "refresh": "Aktualisieren",
+      "card_pending_refunds": "Ausstehende Erstattungen"
     },
     "tasks": {
       "back_to_admin": "Admin-Bereich",

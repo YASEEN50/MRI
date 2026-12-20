@@ -1010,7 +1010,10 @@
       "next_page": "Siguiente"
     },
     "stats_error": "No se pudieron cargar las estadísticas de la plataforma.",
-    "retry": "Reintentar"
+    "retry": "Reintentar",
+    "fraud_intelligence": "Inteligencia antifraude",
+    "finance_error": "No se pudo cargar el resumen financiero en este momento.",
+    "refresh": "Actualizar"
   },
   "adminPanel": {
     "hub": {
@@ -1053,7 +1056,9 @@
       "action_intelligence": "Inteligencia de riesgos",
       "action_platform_stats": "Estadísticas generales",
       "stats_error": "No se pudieron cargar las estadísticas de la plataforma.",
-      "retry": "Reintentar"
+      "retry": "Reintentar",
+      "refresh": "Actualizar",
+      "card_pending_refunds": "Reembolsos pendientes"
     },
     "tasks": {
       "back_to_admin": "Panel Admin",

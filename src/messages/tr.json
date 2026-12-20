@@ -1010,7 +1010,10 @@
       "next_page": "Sonraki"
     },
     "stats_error": "Platform istatistikleri şu anda yüklenemedi.",
-    "retry": "Tekrar dene"
+    "retry": "Tekrar dene",
+    "fraud_intelligence": "Dolandırıcılık Analizi",
+    "finance_error": "Finansal özet şu anda yüklenemedi.",
+    "refresh": "Yenile"
   },
   "adminPanel": {
     "hub": {
@@ -1053,7 +1056,9 @@
       "action_intelligence": "Risk İstihbaratı",
       "action_platform_stats": "Platform İstatistikleri",
       "stats_error": "Platform istatistikleri şu anda yüklenemedi.",
-      "retry": "Tekrar dene"
+      "retry": "Tekrar dene",
+      "refresh": "Yenile",
+      "card_pending_refunds": "Bekleyen İadeler"
     },
     "tasks": {
       "back_to_admin": "Yönetim Merkezi",

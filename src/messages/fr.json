@@ -1010,7 +1010,10 @@
       "next_page": "Suivant"
     },
     "stats_error": "Impossible de charger les statistiques de la plateforme.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "fraud_intelligence": "Analyse de fraude",
+    "finance_error": "Impossible de charger le résumé financier pour le moment.",
+    "refresh": "Actualiser"
   },
   "adminPanel": {
     "hub": {
@@ -1053,7 +1056,9 @@
       "action_intelligence": "Intelligence des risques",
       "action_platform_stats": "Statistiques plateforme",
       "stats_error": "Impossible de charger les statistiques de la plateforme.",
-      "retry": "Réessayer"
+      "retry": "Réessayer",
+      "refresh": "Actualiser",
+      "card_pending_refunds": "Remboursements en attente"
     },
     "tasks": {
       "back_to_admin": "Espace Admin",
