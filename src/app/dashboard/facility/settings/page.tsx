@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
@@ -56,13 +56,7 @@ export default function FacilitySettingsPage() {
   const logoInputRef = useRef<HTMLInputElement>(null)
   const coverInputRef = useRef<HTMLInputElement>(null)
 
-  useEffect(() => {
-    if (status === 'unauthenticated') { router.push('/login'); return }
-    if (session && session.user.role !== 'FACILITY') { router.push('/unauthorized'); return }
-    void load()
-  }, [session, status, router])
-
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true)
     try {
       const res = await fetch('/api/facility/profile')
@@ -86,7 +80,13 @@ export default function FacilitySettingsPage() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [tf])
+
+  useEffect(() => {
+    if (status === 'unauthenticated') { router.push('/login'); return }
+    if (session && session.user.role !== 'FACILITY') { router.push('/unauthorized'); return }
+    void load()
+  }, [session, status, router, load])
 
   async function saveProfile(e: React.FormEvent) {
     e.preventDefault()

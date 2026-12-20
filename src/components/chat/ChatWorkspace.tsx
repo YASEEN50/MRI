@@ -56,9 +56,10 @@ export default function ChatWorkspace({ variant = 'client' }: ChatWorkspaceProps
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
+  const activeId = active?.id
   useEffect(() => {
-    if (active) setMobileChatOpen(true)
-  }, [active?.id])
+    if (activeId) setMobileChatOpen(true)
+  }, [activeId])
 
   useEffect(() => {
     if (!active?.id) {

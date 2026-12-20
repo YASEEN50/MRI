@@ -121,18 +121,21 @@ export function useChat(options: { as?: 'patient' | 'provider' } = {}) {
     void fetchRooms(false, roomFilter)
   }, [status, router, fetchRooms, roomFilter])
 
+  const activeId = active?.id
+  const activeStatus = active?.status
+
   useEffect(() => {
-    if (!active) {
+    if (!activeId) {
       activeRoomIdRef.current = null
       latestMessageAtRef.current = null
       setMessages([])
       return
     }
 
-    activeRoomIdRef.current = active.id
+    activeRoomIdRef.current = activeId
     latestMessageAtRef.current = null
-    void fetchMessages(active.id)
-  }, [active?.id, fetchMessages])
+    void fetchMessages(activeId)
+  }, [activeId, fetchMessages])
 
   useEffect(() => {
     if (active?.id) return
@@ -141,12 +144,12 @@ export function useChat(options: { as?: 'patient' | 'provider' } = {}) {
 
   // SSE — live messages for active rooms
   useEffect(() => {
-    if (status !== 'authenticated' || !active || active.status === 'CLOSED') {
+    if (status !== 'authenticated' || !activeId || activeStatus === 'CLOSED') {
       sseConnectedRef.current = false
       return
     }
 
-    const roomId = active.id
+    const roomId = activeId
     const since = latestMessageAtRef.current ?? ''
     const es = new EventSource(
       `/api/chat/${roomId}/stream?since=${encodeURIComponent(since)}`,
@@ -179,12 +182,12 @@ export function useChat(options: { as?: 'patient' | 'provider' } = {}) {
       sseConnectedRef.current = false
       es.close()
     }
-  }, [status, active?.id, active?.status, fetchRooms])
+  }, [status, activeId, activeStatus, fetchRooms])
 
   // Fallback polling when SSE unavailable
   useEffect(() => {
-    if (status !== 'authenticated' || !active) return
-    if (active.status === 'CLOSED') return
+    if (status !== 'authenticated' || !activeId) return
+    if (activeStatus === 'CLOSED') return
 
     const pollMessages = () => {
       if (document.hidden || sseConnectedRef.current) return
@@ -214,7 +217,7 @@ export function useChat(options: { as?: 'patient' | 'provider' } = {}) {
       window.clearInterval(roomsTimer)
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [status, active?.id, active?.status, fetchMessages, fetchRooms])
+  }, [status, activeId, activeStatus, fetchMessages, fetchRooms])
 
   const sendMessage = useCallback(async (opts?: { fileUrl?: string; fileType?: string; content?: string }) => {
     const text = (opts?.content ?? input).trim()
