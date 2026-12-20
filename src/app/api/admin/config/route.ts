@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
@@ -12,7 +12,7 @@ export async function GET() {
     const auth = await requireAdminPermission(ADMIN_PERMISSION_KEYS.canViewAnalytics)
     if (!auth.success) return fromAppError(auth.error)
 
-    const configs = await db.systemConfig.findMany({ orderBy: { key: 'asc' } })
+    const configs = await prisma.systemConfig.findMany({ orderBy: { key: 'asc' } })
     return ok(Object.fromEntries(configs.map((c: { key: string; value: string }) => [c.key, c.value])))
   } catch (err) {
     console.error('[GET /api/admin/config]', err)
@@ -33,7 +33,7 @@ export async function PUT(req: NextRequest) {
 
     const updates = Object.entries(parsed.data)
     await Promise.all(updates.map(([key, value]) =>
-      db.systemConfig.upsert({
+      prisma.systemConfig.upsert({
         where:  { key },
         update: { value },
         create: { key, value },

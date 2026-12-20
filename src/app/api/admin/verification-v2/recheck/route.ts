@@ -1,7 +1,8 @@
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db, prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
+import type { Prisma } from '@prisma/client'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { readBufferByKey } from '@/lib/storage/production-storage'
 import { OcrService } from '@/lib/verification/ocr.service'
@@ -24,7 +25,7 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) return ok({ error: true, message: 'sessionId غير صالح' })
 
     const { sessionId } = parsed.data
-    const session = await db.verificationSession.findUnique({
+    const session = await prisma.verificationSession.findUnique({
       where: { id: sessionId },
       include: {
         doctor: { select: { id: true, firstName: true, lastName: true } },
@@ -93,7 +94,7 @@ export async function POST(req: NextRequest) {
           readBufferByKey(idDoc.storageKey, idDoc.storageBucket),
         ])
         const faceRes = await getFaceService().compare(selfieBuf, idBuf)
-        await db.faceVerification.create({
+        await prisma.faceVerification.create({
           data: {
             sessionId,
             doctorId: session.doctorId,
@@ -103,10 +104,10 @@ export async function POST(req: NextRequest) {
             confidence: faceRes.confidence,
             facesDetected: faceRes.facesDetected,
             serviceUsed: faceRes.serviceUsed,
-            rawResponse: faceRes.details ?? {},
+            rawResponse: (faceRes.details ?? {}) as Prisma.InputJsonValue,
           },
         })
-        await db.verificationDocument.updateMany({
+        await prisma.verificationDocument.updateMany({
           where: { id: { in: [selfieDoc.id, idDoc.id] } },
           data: { isProcessed: true },
         })

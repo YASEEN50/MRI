@@ -3,9 +3,9 @@
 
 import { NextRequest }  from 'next/server'
 import { requireVerificationReviewPermission, requireAdminPermission, ADMIN_PERMISSION_KEYS, hasAdminPermission } from '@/lib/admin/permissions'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
-import { Role, ApprovalStatus, ActivityType } from '@prisma/client'
+import { Role, ApprovalStatus, ActivityType, type Prisma } from '@prisma/client'
 import { z } from 'zod'
 import { requireEnv } from '@/lib/env'
 import { getVerificationProviderStatus, compareLicenseValues } from '@/lib/verification/pipeline-helpers'
@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
     const isApprove  = decision === 'APPROVE'
 
     // جلب الـ session مع بيانات الطبيب
-    const session = await db.verificationSession.findUnique({
+    const session = await prisma.verificationSession.findUnique({
       where:   { id: sessionId },
       include: {
         doctor: {
@@ -178,7 +178,7 @@ export async function GET(req: NextRequest) {
     const sessionId = req.nextUrl.searchParams.get('sessionId')
     if (!sessionId) return ok({ error: true, message: 'sessionId مطلوب' })
 
-    const session = await db.verificationSession.findUnique({
+    const session = await prisma.verificationSession.findUnique({
       where:   { id: sessionId },
       include: {
         doctor: {
@@ -254,7 +254,7 @@ export async function GET(req: NextRequest) {
     let assignedAt = session.assignedAt
     if (isHumanReviewSessionState(session.currentState) && !session.assignedToId) {
       const now = new Date()
-      await db.verificationSession.update({
+      await prisma.verificationSession.update({
         where: { id: sessionId },
         data:  {
           assignedToId: auth.context.userId,
@@ -263,7 +263,7 @@ export async function GET(req: NextRequest) {
         },
       })
       assignedAt = now
-      assignee = await db.user.findUnique({
+      assignee = await prisma.user.findUnique({
         where:  { id: auth.context.userId },
         select: {
           id: true,
@@ -403,7 +403,7 @@ export async function PATCH(req: NextRequest) {
 
     const { sessionId, assignedToId } = parsed.data
 
-    const session = await db.verificationSession.findUnique({
+    const session = await prisma.verificationSession.findUnique({
       where:  { id: sessionId },
       select: {
         id: true, currentState: true, assignedToId: true,
@@ -433,14 +433,14 @@ export async function PATCH(req: NextRequest) {
     }
 
     if (assignedToId) {
-      const reviewer = await db.user.findFirst({
+      const reviewer = await prisma.user.findFirst({
         where: { id: assignedToId, role: { in: [Role.ADMIN, Role.OWNER] }, isActive: true },
         select: { id: true, email: true },
       })
       if (!reviewer) return ok({ error: true, message: 'المراجع غير موجود' })
     }
 
-    await db.verificationSession.update({
+    await prisma.verificationSession.update({
       where: { id: sessionId },
       data:  {
         assignedToId,
@@ -460,7 +460,7 @@ export async function PATCH(req: NextRequest) {
     }).catch(() => {})
 
     if (assignedToId && assignedToId !== auth.context.userId) {
-      const assigner = await db.user.findUnique({
+      const assigner = await prisma.user.findUnique({
         where:  { id: auth.context.userId },
         select: { email: true },
       })
@@ -500,7 +500,7 @@ async function writeAuditLog(params: {
       .update([id, params.actorId, params.action, params.targetId, timestamp.toISOString()].join('|'))
       .digest('hex')
 
-    await db.auditLog.create({
+    await prisma.auditLog.create({
       data: {
         id,
         actorId:       params.actorId,
@@ -508,7 +508,7 @@ async function writeAuditLog(params: {
         action:        params.action,
         targetType:    params.targetType,
         targetId:      params.targetId,
-        payload:       params.payload,
+        payload:       params.payload as Prisma.InputJsonValue,
         ipAddress:     params.ip,
         hmacSignature: hmac,
         createdAt:     timestamp,

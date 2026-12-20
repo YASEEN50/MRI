@@ -23,7 +23,7 @@ export interface ReviewReportData {
   } | null
   faceVerification: {
     matchScore: number
-    confidence: number
+    confidence: string
     facesDetected: boolean
   } | null
   documents: Array<{

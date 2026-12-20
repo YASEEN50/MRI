@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireOwnerAuth, requirePrivilegedAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ALL_ADMIN_PERMISSIONS } from '@/lib/admin/permissions'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role, ActivityType } from '@prisma/client'
 import { UnauthorizedError } from '@/core/errors'
@@ -28,7 +28,7 @@ export async function GET(req: NextRequest) {
       return fromAppError(new UnauthorizedError('لا يمكنك عرض صلاحيات مدير آخر'))
     }
 
-    const perms = await db.adminPermission.findMany({
+    const perms = await prisma.adminPermission.findMany({
       where: { adminId, granted: true },
       select: { permission: true },
     })
@@ -69,8 +69,8 @@ export async function POST(req: NextRequest) {
 
     // حذف القديم وإنشاء الجديد
     await prisma.$transaction([
-      db.adminPermission.deleteMany({ where: { adminId } }),
-      db.adminPermission.createMany({
+      prisma.adminPermission.deleteMany({ where: { adminId } }),
+      prisma.adminPermission.createMany({
         data: permissions.map((perm: string) => ({
           adminId,
           permission: perm,

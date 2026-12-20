@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import {
   buildVerificationV2Where,
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
     const isTerminal = isTerminalVerificationState(statusParam)
 
     const [sessions, total] = await Promise.all([
-      db.verificationSession.findMany({
+      prisma.verificationSession.findMany({
         where,
         orderBy: isTerminal
           ? [{ completedAt: 'desc' }, { updatedAt: 'desc' }]
@@ -78,7 +78,7 @@ export async function GET(req: NextRequest) {
           _count: { select: { internalNotes: true } },
         },
       }),
-      db.verificationSession.count({ where }),
+      prisma.verificationSession.count({ where }),
     ])
 
     const formatted = sessions.map((s: any) => ({

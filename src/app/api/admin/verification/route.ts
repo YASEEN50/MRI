@@ -6,7 +6,7 @@
 
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 
@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
     const sessionFilter = resolveSessionFilter(status)
 
     const [sessions, total] = await Promise.all([
-      db.verificationSession.findMany({
+      prisma.verificationSession.findMany({
         where: sessionFilter,
         skip,
         take:  limit,
@@ -73,7 +73,7 @@ export async function GET(req: NextRequest) {
           },
         },
       }),
-      db.verificationSession.count({ where: sessionFilter }),
+      prisma.verificationSession.count({ where: sessionFilter }),
     ])
 
     console.log('[admin/verification] v2 sessions', JSON.stringify({

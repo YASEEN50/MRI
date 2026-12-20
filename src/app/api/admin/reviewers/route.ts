@@ -1,7 +1,7 @@
 // GET — قائمة المراجعين (ADMIN + OWNER) لإسناد طلبات التحقق
 
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 
@@ -10,7 +10,7 @@ export async function GET() {
     const auth = await requireAdminPermission(ADMIN_PERMISSION_KEYS.canViewVerification)
     if (!auth.success) return fromAppError(auth.error)
 
-    const reviewers = await db.user.findMany({
+    const reviewers = await prisma.user.findMany({
       where: {
         role: { in: [Role.ADMIN, Role.OWNER] },
         isActive: true,

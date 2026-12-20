@@ -3,7 +3,7 @@
 
 import { NextRequest }   from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db }            from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role }          from '@prisma/client'
 
@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
     }
 
     const [events, total, stats] = await Promise.all([
-      db.fraudEvent.findMany({
+      prisma.fraudEvent.findMany({
         where,
         orderBy: [{ severity: 'asc' }, { createdAt: 'desc' }],
         skip,
@@ -38,21 +38,21 @@ export async function GET(req: NextRequest) {
           resolved: true, metadata: true, createdAt: true,
         },
       }),
-      db.fraudEvent.count({ where }),
+      prisma.fraudEvent.count({ where }),
       // إحصائيات سريعة
-      db.fraudEvent.groupBy({
+      prisma.fraudEvent.groupBy({
         by:      ['type'],
         where:   { resolved: false },
-        _count:  { _all: true },
-        orderBy: { _count: { _all: 'desc' } },
+        _count:  { id: true },
+        orderBy: { _count: { id: 'desc' } },
       }).catch(() => []),
     ])
 
     return ok({
       events,
-      stats: stats.map((s: any) => ({
+      stats: stats.map((s) => ({
         type:  s.type,
-        count: s._count._all,
+        count: s._count.id,
       })),
     }, { total, page, limit })
 
@@ -71,7 +71,7 @@ export async function PATCH(req: NextRequest) {
     const { id } = await req.json()
     if (!id) return ok({ error: true, message: 'id مطلوب' })
 
-    await db.fraudEvent.update({
+    await prisma.fraudEvent.update({
       where: { id },
       data: {
         resolved:   true,

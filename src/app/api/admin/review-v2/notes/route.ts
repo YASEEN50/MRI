@@ -2,7 +2,7 @@
 
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { ActivityType } from '@prisma/client'
 import { z } from 'zod'
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
     const sessionId = req.nextUrl.searchParams.get('sessionId')
     if (!sessionId) return ok({ error: true, message: 'sessionId مطلوب' })
 
-    const notes = await db.verificationSessionNote.findMany({
+    const notes = await prisma.verificationSessionNote.findMany({
       where:   { sessionId },
       orderBy: { createdAt: 'asc' },
       select: {
@@ -62,13 +62,13 @@ export async function POST(req: NextRequest) {
 
     const { sessionId, body } = parsed.data
 
-    const session = await db.verificationSession.findUnique({
+    const session = await prisma.verificationSession.findUnique({
       where:  { id: sessionId },
       select: { id: true, doctorId: true },
     })
     if (!session) return ok({ error: true, message: 'الجلسة غير موجودة' })
 
-    const note = await db.verificationSessionNote.create({
+    const note = await prisma.verificationSessionNote.create({
       data: {
         sessionId,
         authorId: auth.context.userId,

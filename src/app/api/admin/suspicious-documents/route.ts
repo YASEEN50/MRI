@@ -2,7 +2,7 @@
 
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 
 const DOC_TYPE_LABELS: Record<string, string> = {
@@ -36,7 +36,7 @@ export async function GET(req: NextRequest) {
     }
 
     const [documents, total, stats] = await Promise.all([
-      db.verificationDocument.findMany({
+      prisma.verificationDocument.findMany({
         where,
         orderBy: [{ forensicsScore: 'desc' }, { createdAt: 'desc' }],
         skip,
@@ -66,12 +66,12 @@ export async function GET(req: NextRequest) {
           },
         },
       }),
-      db.verificationDocument.count({ where }),
-      db.verificationDocument.groupBy({
+      prisma.verificationDocument.count({ where }),
+      prisma.verificationDocument.groupBy({
         by: ['docType'],
         where: { forensicsScore: { gte: minScore } },
-        _count: { _all: true },
-        orderBy: { _count: { _all: 'desc' } },
+        _count: { id: true },
+        orderBy: { _count: { id: 'desc' } },
       }).catch(() => []),
     ])
 
@@ -100,7 +100,7 @@ export async function GET(req: NextRequest) {
       })),
       stats: stats.map((s: (typeof stats)[number]) => ({
         docType: s.docType,
-        count:   s._count._all,
+        count:   s._count.id,
       })),
     }, { total, page, limit })
   } catch (err) {

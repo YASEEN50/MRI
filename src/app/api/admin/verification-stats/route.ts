@@ -1,7 +1,7 @@
 // GET — إحصائيات التحقق v2 للأدmin
 
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 
 export async function GET() {
@@ -22,33 +22,33 @@ export async function GET() {
       avgScoreAgg,
       myAssigned,
     ] = await Promise.all([
-      db.verificationSession.count({
+      prisma.verificationSession.count({
         where: { currentState: humanStates, isActive: true },
       }),
-      db.verificationSession.count({
+      prisma.verificationSession.count({
         where: { currentState: humanStates, isActive: true, assignedToId: null },
       }),
-      db.verificationSession.count({
+      prisma.verificationSession.count({
         where: {
           currentState: humanStates,
           isActive: true,
           score: { riskLevel: 'HIGH' },
         },
       }),
-      db.verificationDocument.count({
+      prisma.verificationDocument.count({
         where: { forensicsScore: { gte: 40 } },
       }),
-      db.verificationSession.count({
+      prisma.verificationSession.count({
         where: { currentState: 'APPROVED', completedAt: { gte: weekAgo } },
       }),
-      db.verificationSession.count({
+      prisma.verificationSession.count({
         where: { currentState: 'REJECTED', completedAt: { gte: weekAgo } },
       }),
-      db.verificationScore.aggregate({
+      prisma.verificationScore.aggregate({
         where: { session: { currentState: humanStates, isActive: true } },
         _avg: { finalScore: true },
       }),
-      db.verificationSession.count({
+      prisma.verificationSession.count({
         where: {
           currentState: humanStates,
           isActive: true,

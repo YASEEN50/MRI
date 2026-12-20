@@ -2,7 +2,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { fromAppError, serverError } from '@/lib/api-response'
 import {
   docTypeLabel,
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: 'sessionId مطلوب' }, { status: 400 })
     }
 
-    const session = await db.verificationSession.findUnique({
+    const session = await prisma.verificationSession.findUnique({
       where: { id: sessionId },
       include: {
         doctor: {
@@ -115,7 +115,7 @@ export async function GET(req: NextRequest) {
       }),
       fraudFlags: session.fraudChecks.map((f: (typeof session.fraudChecks)[number]) => ({
         type:       f.checkType,
-        similarity: f.similarityScore,
+        similarity: f.similarityScore !== null ? Number(f.similarityScore) : null,
         flags:      (f.riskFlags as string[]) ?? [],
       })),
       internalNotes: session.internalNotes.map((n: (typeof session.internalNotes)[number]) => ({

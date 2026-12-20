@@ -3,7 +3,7 @@
 
 import { NextRequest }   from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { db }            from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role }          from '@prisma/client'
 
@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     const view = req.nextUrl.searchParams.get('view') ?? 'overview'
 
     if (view === 'ips') {
-      const ips = await db.iPReputation.findMany({
+      const ips = await prisma.iPReputation.findMany({
         where:   { riskLevel: { in: ['HIGH', 'MEDIUM'] } },
         orderBy: [{ riskLevel: 'asc' }, { requestCount: 'desc' }],
         take:    50,
@@ -29,7 +29,7 @@ export async function GET(req: NextRequest) {
     }
 
     if (view === 'devices') {
-      const devices = await db.deviceFingerprint.findMany({
+      const devices = await prisma.deviceFingerprint.findMany({
         where:   { riskLevel: { in: ['HIGH', 'MEDIUM'] } },
         orderBy: [{ linkedUsersCount: 'desc' }, { totalAttempts: 'desc' }],
         take:    50,
@@ -45,13 +45,13 @@ export async function GET(req: NextRequest) {
     // Overview — إحصائيات عامة
     const [totalIPs, bannedIPs, highRiskIPs, totalDevices, sharedDevices,
            openEvents, criticalEvents] = await Promise.all([
-      db.iPReputation.count(),
-      db.iPReputation.count({ where: { isBanned: true } }),
-      db.iPReputation.count({ where: { riskLevel: 'HIGH' } }),
-      db.deviceFingerprint.count(),
-      db.deviceFingerprint.count({ where: { linkedUsersCount: { gt: 3 } } }),
-      db.fraudEvent.count({ where: { resolved: false } }),
-      db.fraudEvent.count({ where: { resolved: false, severity: 'CRITICAL' } }),
+      prisma.iPReputation.count(),
+      prisma.iPReputation.count({ where: { isBanned: true } }),
+      prisma.iPReputation.count({ where: { riskLevel: 'HIGH' } }),
+      prisma.deviceFingerprint.count(),
+      prisma.deviceFingerprint.count({ where: { linkedUsersCount: { gt: 3 } } }),
+      prisma.fraudEvent.count({ where: { resolved: false } }),
+      prisma.fraudEvent.count({ where: { resolved: false, severity: 'CRITICAL' } }),
     ])
 
     return ok({

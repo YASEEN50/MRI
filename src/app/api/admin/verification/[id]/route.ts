@@ -1,7 +1,7 @@
 // src/app/api/admin/verification/[id]/route.ts
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 
@@ -15,7 +15,7 @@ export async function GET(
 
     const { id } = await params
 
-    const verification = await db.doctorVerification.findUnique({
+    const verification = await prisma.doctorVerification.findUnique({
       where:   { id },
       include: {
         doctor: {
@@ -32,7 +32,7 @@ export async function GET(
 
     // تعيين الطلب لهذا المشرف إذا لم يكن معيناً
     if (verification.queueEntry && !verification.queueEntry.assignedTo) {
-      await db.verificationQueue.update({
+      await prisma.verificationQueue.update({
         where: { verificationId: id },
         data:  { assignedTo: auth.context.userId, status: 'IN_REVIEW' },
       })

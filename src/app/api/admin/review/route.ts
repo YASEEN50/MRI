@@ -1,7 +1,7 @@
 // src/app/api/admin/review/route.ts
 import { NextRequest } from 'next/server'
 import { requireVerificationReviewPermission } from '@/lib/admin/permissions'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role, ActivityType, ApprovalStatus } from '@prisma/client'
 import { sendVerificationNotification } from '@/lib/verification/decision.service'
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     const reviewerId = auth.context.userId
     const ip         = req.headers.get('x-forwarded-for') ?? undefined
 
-    const verification = await db.doctorVerification.findUnique({
+    const verification = await prisma.doctorVerification.findUnique({
       where:   { id: verificationId },
       include: { doctor: { include: { user: true } }, certificates: { take: 1 } },
     })
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
 
     await prisma.$transaction([
       // تحديث حالة التحقق
-      db.doctorVerification.update({
+      prisma.doctorVerification.update({
         where: { id: verificationId },
         data: {
           verificationStatus: isApprove ? 'VERIFIED' : 'REJECTED',
@@ -55,13 +55,13 @@ export async function POST(req: NextRequest) {
         },
       }),
       // تحديث قائمة الانتظار
-      db.verificationQueue.updateMany({
+      prisma.verificationQueue.updateMany({
         where: { verificationId },
         data:  { status: 'COMPLETED', assignedTo: reviewerId },
       }),
       // تحديث الشهادة
       ...(verification.certificates[0] ? [
-        db.doctorCertificate.update({
+        prisma.doctorCertificate.update({
           where: { id: verification.certificates[0].id },
           data: {
             humanStatus:  isApprove ? 'MATCHED' : 'NOT_MATCHED',
