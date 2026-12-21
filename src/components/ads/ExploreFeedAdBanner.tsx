@@ -55,7 +55,7 @@ export default function ExploreFeedAdBanner({ ads }: { ads: TopAdBannerItem[] })
         onClick={handleDismiss}
         aria-label={t('adCloseLabel')}
         title={t('adCloseLabel')}
-        className="absolute top-2.5 end-2.5 z-20 w-7 h-7 rounded-full bg-slate-950/65 border border-white/15 text-white/80 hover:text-white hover:bg-slate-900 flex items-center justify-center transition-colors"
+        className="absolute top-2.5 end-2.5 z-20 w-8 h-8 rounded-full bg-slate-950/75 border border-white/30 text-white hover:bg-slate-900 hover:border-white/50 shadow-md flex items-center justify-center transition-colors"
       >
         <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
           <line x1="18" y1="6" x2="6" y2="18" />

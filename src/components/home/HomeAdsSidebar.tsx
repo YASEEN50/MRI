@@ -2,9 +2,7 @@ import Link from 'next/link'
 import { getTranslations } from 'next-intl/server'
 import { getLocaleMeta } from '@/i18n/locales'
 import HomeIcon from '@/components/home/HomeIcon'
-import AdMediaDisplay from '@/components/ads/AdMediaDisplay'
-import AdImpressionTracker from '@/components/ads/AdImpressionTracker'
-import { getBannerThemeClasses } from '@/lib/ads/media'
+import DismissibleSidebarAds from '@/components/ads/DismissibleSidebarAds'
 import type { HomeSidebarAd } from '@/lib/home/get-home-ads'
 
 interface HomeAdsSidebarProps {
@@ -44,45 +42,12 @@ export default async function HomeAdsSidebar({ ads, locale, variant = 'sidebar' 
           </Link>
         </div>
       ) : (
-        <div className={isSection ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4' : 'space-y-4'}>
-          {ads.map((ad) => {
-            const theme = getBannerThemeClasses(ad.bannerTheme)
-            return (
-              <div
-                key={ad.id}
-                className={`mpi-card block overflow-hidden border ${theme.cardBorder} transition-all duration-300 group`}
-              >
-                <AdImpressionTracker adId={ad.id} />
-                {ad.imageUrl && (
-                  <AdMediaDisplay
-                    title={ad.title}
-                    imageUrl={ad.imageUrl}
-                    aspectClassName="aspect-[16/9]"
-                  />
-                )}
-                <a
-                  href={`/api/ads/${ad.id}/click`}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="block p-4"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${theme.badge}`}>
-                      {t('sponsoredTag')}
-                    </span>
-                    <span className="text-[11px] text-slate-400 truncate">{ad.advertiserName}</span>
-                  </div>
-                  <h3 className="text-white font-semibold text-sm mb-1 line-clamp-2 group-hover:text-amber-300 transition-colors">
-                    {ad.title}
-                  </h3>
-                  {ad.description && (
-                    <p className="text-slate-400 text-xs line-clamp-2 leading-relaxed">{ad.description}</p>
-                  )}
-                </a>
-              </div>
-            )
-          })}
-        </div>
+        <DismissibleSidebarAds
+          ads={ads}
+          variant={variant}
+          sponsoredLabel={t('sponsoredTag')}
+          closeLabel={t('adCloseLabel')}
+        />
       )}
 
       <Link

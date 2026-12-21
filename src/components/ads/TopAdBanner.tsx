@@ -185,7 +185,7 @@ export default function TopAdBanner({ ads, rotationSec = 7 }: TopAdBannerProps) 
               onClick={handleDismiss}
               aria-label={t('adCloseLabel')}
               title={t('adCloseLabel')}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/80 hover:text-white hover:bg-white/15 transition-colors"
+              className="relative z-10 w-8 h-8 rounded-full bg-black/30 border border-white/30 flex items-center justify-center text-white hover:bg-black/50 hover:border-white/50 transition-colors shrink-0"
             >
               <svg
                 className="w-4 h-4"
