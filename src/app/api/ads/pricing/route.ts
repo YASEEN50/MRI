@@ -9,6 +9,12 @@ export async function GET() {
       sidebarMonthlyPricePi: settings.sidebarMonthlyPricePi,
       defaultDurationDays: settings.defaultDurationDays,
       isAcceptingRequests: settings.isAcceptingRequests,
+      topBannerMultiplier: settings.topBannerMultiplier,
+      exploreFeedMultiplier: settings.exploreFeedMultiplier,
+      boostMultiplier: settings.boostMultiplier,
+      premiumBoostMultiplier: settings.premiumBoostMultiplier,
+      topBannerRotationSec: settings.topBannerRotationSec,
+      dailyEstimatedImpressions: settings.dailyEstimatedImpressions,
     })
   } catch (err) {
     console.error('[GET /api/ads/pricing]', err)

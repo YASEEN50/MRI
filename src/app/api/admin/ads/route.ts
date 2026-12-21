@@ -4,10 +4,11 @@ import { z } from 'zod'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
 import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
+import { safeDeleteAdMedia } from '@/lib/ads/ads-server'
 
 const ReviewSchema = z.object({
   id: z.string().uuid(),
-  action: z.enum(['approve', 'reject', 'pause']),
+  action: z.enum(['approve', 'reject', 'pause', 'resume', 'delete']),
   rejectionReason: z.string().min(5).max(500).optional(),
   durationDays: z.number().int().min(1).max(365).optional(),
   pricePi: z.number().min(0).optional(),
@@ -28,6 +29,10 @@ export async function GET() {
         ...ad,
         pricePi: ad.pricePi != null ? Number(ad.pricePi) : null,
         paidAt: ad.paidAt?.toISOString() ?? null,
+        startsAt: ad.startsAt?.toISOString() ?? null,
+        endsAt: ad.endsAt?.toISOString() ?? null,
+        createdAt: ad.createdAt.toISOString(),
+        updatedAt: ad.updatedAt.toISOString(),
       })),
     )
   } catch (err) {
@@ -83,6 +88,17 @@ export async function POST(req: NextRequest) {
       return ok({ id: ad.id, status: ad.status })
     }
 
+    if (parsed.data.action === 'resume') {
+      if (existing.status !== PaidAdStatus.PAUSED) {
+        return fail('الإعلان ليس متوقفاً مؤقتاً', { code: 'CONFLICT', status: 409 })
+      }
+      const ad = await prisma.paidAdvertisement.update({
+        where: { id: parsed.data.id },
+        data: { status: PaidAdStatus.ACTIVE },
+      })
+      return ok({ id: ad.id, status: ad.status })
+    }
+
     if (parsed.data.action === 'reject') {
       const ad = await prisma.paidAdvertisement.update({
         where: { id: parsed.data.id },
@@ -94,6 +110,12 @@ export async function POST(req: NextRequest) {
         },
       })
       return ok({ id: ad.id, status: ad.status })
+    }
+
+    if (parsed.data.action === 'delete') {
+      await prisma.paidAdvertisement.delete({ where: { id: parsed.data.id } })
+      await safeDeleteAdMedia(existing.mediaKey)
+      return ok({ id: parsed.data.id, deleted: true })
     }
 
     const ad = await prisma.paidAdvertisement.update({

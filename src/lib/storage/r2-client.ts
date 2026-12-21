@@ -8,6 +8,7 @@ import {
   type PutObjectCommandInput,
 } from '@aws-sdk/client-s3'
 import { S3Client } from '@aws-sdk/client-s3'
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { Readable } from 'stream'
 import { StorageError } from '@/core/errors'
 
@@ -170,5 +171,29 @@ export async function downloadFile(key: string): Promise<Buffer> {
     if (err instanceof StorageError) throw err
     console.error('[R2Client] downloadFile error:', err)
     throw new StorageError('فشل قراءة الملف من R2')
+  }
+}
+
+/** Generate a short-lived presigned PUT URL for direct browser uploads to R2. */
+export async function getPresignedUploadUrl(input: {
+  key: string
+  contentType: string
+  expiresInSeconds?: number
+}): Promise<{ uploadUrl: string; publicUrl: string; key: string }> {
+  const key = input.key.replace(/^\/+/, '')
+  const bucket = getR2BucketName()
+  const client = getR2Client()
+  const command = new PutObjectCommand({
+    Bucket: bucket,
+    Key: key,
+    ContentType: input.contentType,
+  })
+  const uploadUrl = await getSignedUrl(client, command, {
+    expiresIn: input.expiresInSeconds ?? 300,
+  })
+  return {
+    key,
+    uploadUrl,
+    publicUrl: `${getR2PublicUrl()}/${key}`,
   }
 }

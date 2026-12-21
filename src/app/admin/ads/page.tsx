@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
+import AdMediaDisplay from '@/components/ads/AdMediaDisplay'
 import { useAppLocale } from '@/hooks/useAppLocale'
 
 interface AdRow {
@@ -17,6 +18,14 @@ interface AdRow {
   advertiserEmail?: string | null
   advertiserPhone?: string | null
   imageUrl?: string | null
+  mediaType?: string | null
+  videoUrl?: string | null
+  posterUrl?: string | null
+  bannerTheme?: string | null
+  placement?: string | null
+  boostTier?: string | null
+  priorityWeight?: number | null
+  impressionCount?: number | null
   status: string
   pricePi?: number | null
   durationDays?: number | null
@@ -84,7 +93,7 @@ export default function AdminAdsPage() {
 
   async function reviewAd(
     id: string,
-    action: 'approve' | 'reject' | 'pause',
+    action: 'approve' | 'reject' | 'pause' | 'resume',
     extra?: { rejectionReason?: string },
   ) {
     setBusyId(id)
@@ -102,8 +111,16 @@ export default function AdminAdsPage() {
       }
       setRejectId(null)
       setRejectReason('')
-      setMsg(t(`action_${action}_done`))
-      await loadAds()
+      const doneKey =
+        action === 'approve'
+          ? 'action_approve_done'
+          : action === 'reject'
+            ? 'action_reject_done'
+            : action === 'resume'
+              ? 'action_resume_done'
+              : 'action_pause_done'
+      setMsg(t(doneKey))
+      void loadAds()
     } catch {
       setMsg(t('action_error'))
     } finally {
@@ -111,16 +128,16 @@ export default function AdminAdsPage() {
     }
   }
 
-  const visible = filter === 'ALL' ? ads : ads.filter((a) => a.status === filter)
+  const visible = ads.filter((a) => (filter === 'ALL' ? true : a.status === filter))
 
   return (
-    <div className="min-h-screen bg-slate-950" dir={dir}>
+    <div className="min-h-screen bg-background" dir={dir}>
       <Navbar locale={locale} />
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 md:pb-10 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <Link href="/admin" className="text-slate-400 hover:text-white text-sm mb-2 inline-block">
-              ← {t('back_to_admin')}
+            <Link href="/admin" className="text-xs text-slate-400 hover:text-white inline-block mb-1">
+              {dir === 'rtl' ? '→' : '←'} {t('back_to_admin')}
             </Link>
             <h1 className="text-2xl font-bold text-white">{t('title')}</h1>
             <p className="text-slate-400 text-sm mt-1">{t('subtitle')}</p>
@@ -135,26 +152,28 @@ export default function AdminAdsPage() {
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-6">
-          {(['PENDING_REVIEW', 'ACTIVE', 'PAUSED', 'REJECTED', 'ALL'] as const).map((st) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => setFilter(st)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all ${
-                filter === st
-                  ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
-                  : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'
-              }`}
-            >
-              {t(`status_${st.toLowerCase()}`)} (
-              {st === 'ALL' ? ads.length : ads.filter((a) => a.status === st).length})
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-2">
+          {(['PENDING_REVIEW', 'ACTIVE', 'PAUSED', 'REJECTED', 'ALL'] as const).map((key) => {
+            const count = key === 'ALL' ? ads.length : ads.filter((a) => a.status === key).length
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setFilter(key)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
+                  filter === key
+                    ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
+                    : 'bg-white/[0.03] border-white/[0.08] text-slate-300 hover:bg-white/[0.06]'
+                }`}
+              >
+                {t(`status_${key.toLowerCase()}`)} ({count})
+              </button>
+            )
+          })}
         </div>
 
         {msg && (
-          <div className="mb-5 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-sm">
+          <div className="px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-slate-100">
             {msg}
           </div>
         )}
@@ -169,126 +188,164 @@ export default function AdminAdsPage() {
           </div>
         ) : visible.length === 0 ? (
           <div className="text-center py-20 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <div className="text-4xl mb-3">📢</div>
             <p className="text-slate-400 text-sm">{t('empty')}</p>
           </div>
         ) : (
           <div className="space-y-4">
-            {visible.map((ad) => (
-              <div
-                key={ad.id}
-                className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 space-y-4"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div className="space-y-1.5 flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className={`px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_COLORS[ad.status] ?? STATUS_COLORS.PENDING_PAYMENT}`}
-                      >
-                        {t(`status_${ad.status.toLowerCase()}`)}
-                      </span>
-                      {ad.pricePi != null && (
-                        <span className="text-xs text-amber-300 font-mono">
-                          {ad.pricePi} π · {ad.durationDays ?? 30}d
+            {visible.map((ad) => {
+              const impressions = ad.impressionCount ?? 0
+              const ctr = impressions > 0 ? ((ad.clickCount / impressions) * 100).toFixed(1) : '0.0'
+              const hasMedia = Boolean(ad.videoUrl || ad.imageUrl)
+              return (
+                <div
+                  key={ad.id}
+                  className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5 space-y-4"
+                >
+                  <div className="flex flex-col md:flex-row gap-5 items-start">
+                    {hasMedia && (
+                      <div className="w-full md:w-56 shrink-0 rounded-xl overflow-hidden border border-white/10">
+                        <AdMediaDisplay
+                          title={ad.title}
+                          mediaType={ad.mediaType}
+                          imageUrl={ad.imageUrl}
+                          videoUrl={ad.videoUrl}
+                          posterUrl={ad.posterUrl}
+                          aspectClassName="aspect-[16/9]"
+                          autoPlayMuted={false}
+                        />
+                      </div>
+                    )}
+
+                    <div className="space-y-2 flex-1 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full border text-xs font-medium ${STATUS_COLORS[ad.status] ?? STATUS_COLORS.PENDING_PAYMENT}`}
+                        >
+                          {t(`status_${ad.status.toLowerCase()}`)}
                         </span>
-                      )}
-                      {ad.paidAt && (
-                        <span className="text-xs text-emerald-400">✓ {t('paid')}</span>
+                        {ad.placement && (
+                          <span className="px-2 py-0.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300 text-[11px]">
+                            {ad.placement}
+                          </span>
+                        )}
+                        {ad.boostTier && ad.boostTier !== 'STANDARD' && (
+                          <span className="px-2 py-0.5 rounded-full border border-violet-500/30 bg-violet-500/10 text-violet-300 text-[11px]">
+                            {ad.boostTier} · W{ad.priorityWeight ?? 100}
+                          </span>
+                        )}
+                        {ad.pricePi != null && (
+                          <span className="text-xs text-amber-300 font-mono">
+                            {ad.pricePi} π · {ad.durationDays ?? 30}d
+                          </span>
+                        )}
+                        {ad.paidAt && (
+                          <span className="text-xs text-emerald-400">✓ {t('paid')}</span>
+                        )}
+                      </div>
+
+                      <h3 className="text-white font-semibold text-base">{ad.title}</h3>
+                      {ad.description && <p className="text-slate-300 text-sm">{ad.description}</p>}
+
+                      <div className="flex flex-wrap gap-4 text-xs text-slate-400 pt-1 tabular-nums">
+                        <span>{ad.advertiserName}</span>
+                        {ad.advertiserEmail && <span>{ad.advertiserEmail}</span>}
+                        <span>{t('impressions_count', { count: impressions })}</span>
+                        <span>{t('clicks_count', { count: ad.clickCount })}</span>
+                        <span>CTR {ctr}%</span>
+                        <span>{new Date(ad.createdAt).toLocaleDateString(dateLocale)}</span>
+                      </div>
+
+                      <a
+                        href={ad.linkUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs text-sky-400 hover:underline break-all inline-block"
+                      >
+                        {ad.linkUrl}
+                      </a>
+                      {ad.rejectionReason && (
+                        <p className="text-xs text-red-400">{ad.rejectionReason}</p>
                       )}
                     </div>
-                    <h3 className="text-white font-semibold text-base">{ad.title}</h3>
-                    {ad.description && <p className="text-slate-300 text-sm">{ad.description}</p>}
-                    <div className="flex flex-wrap gap-4 text-xs text-slate-400 pt-1">
-                      <span>👤 {ad.advertiserName}</span>
-                      {ad.advertiserEmail && <span>📧 {ad.advertiserEmail}</span>}
-                      <span>🖱️ {ad.clickCount}</span>
-                      <span>📅 {new Date(ad.createdAt).toLocaleDateString(dateLocale)}</span>
+
+                    <div className="flex flex-wrap gap-2 shrink-0">
+                      {ad.status === 'PENDING_REVIEW' && (
+                        <>
+                          <button
+                            type="button"
+                            disabled={busyId === ad.id}
+                            onClick={() => void reviewAd(ad.id, 'approve')}
+                            className="px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/30 disabled:opacity-50"
+                          >
+                            {t('approve')}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={busyId === ad.id}
+                            onClick={() => setRejectId(rejectId === ad.id ? null : ad.id)}
+                            className="px-3.5 py-2 rounded-xl text-xs font-medium bg-red-500/15 border border-red-500/30 text-red-400 hover:bg-red-500/25 disabled:opacity-50"
+                          >
+                            {t('reject')}
+                          </button>
+                        </>
+                      )}
+                      {ad.status === 'ACTIVE' && (
+                        <button
+                          type="button"
+                          disabled={busyId === ad.id}
+                          onClick={() => void reviewAd(ad.id, 'pause')}
+                          className="px-3.5 py-2 rounded-xl text-xs font-medium bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-500/25 disabled:opacity-50"
+                        >
+                          {t('pause')}
+                        </button>
+                      )}
+                      {ad.status === 'PAUSED' && (
+                        <button
+                          type="button"
+                          disabled={busyId === ad.id}
+                          onClick={() => void reviewAd(ad.id, 'resume')}
+                          className="px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50"
+                        >
+                          {t('resume')}
+                        </button>
+                      )}
                     </div>
-                    <a
-                      href={ad.linkUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-xs text-sky-400 hover:underline break-all inline-block"
-                    >
-                      🔗 {ad.linkUrl}
-                    </a>
-                    {ad.rejectionReason && (
-                      <p className="text-xs text-red-400">{ad.rejectionReason}</p>
-                    )}
                   </div>
 
-                  <div className="flex flex-wrap gap-2 shrink-0">
-                    {ad.status === 'PENDING_REVIEW' && (
-                      <>
+                  {rejectId === ad.id && (
+                    <div className="pt-2 space-y-2 border-t border-white/[0.06]">
+                      <textarea
+                        rows={2}
+                        value={rejectReason}
+                        onChange={(e) => setRejectReason(e.target.value)}
+                        placeholder={t('reject_placeholder')}
+                        className="w-full rounded-xl bg-white/[0.04] border border-red-500/30 px-3 py-2 text-sm text-white placeholder-slate-500"
+                      />
+                      <div className="flex gap-2">
                         <button
                           type="button"
-                          disabled={busyId === ad.id}
-                          onClick={() => void reviewAd(ad.id, 'approve')}
-                          className="px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500/20 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-500/30 disabled:opacity-50"
+                          disabled={busyId === ad.id || rejectReason.trim().length < 5}
+                          onClick={() => void reviewAd(ad.id, 'reject', { rejectionReason: rejectReason })}
+                          className="px-4 py-2 rounded-xl text-xs font-medium bg-red-500/20 border border-red-500/35 text-red-300 disabled:opacity-50"
                         >
-                          ✅ {t('approve')}
+                          {t('confirm_reject')}
                         </button>
                         <button
                           type="button"
-                          disabled={busyId === ad.id}
-                          onClick={() => setRejectId(rejectId === ad.id ? null : ad.id)}
-                          className="px-3.5 py-2 rounded-xl text-xs font-medium bg-red-500/15 border border-red-500/30 text-red-400 hover:bg-red-500/25 disabled:opacity-50"
+                          onClick={() => setRejectId(null)}
+                          className="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white"
                         >
-                          ❌ {t('reject')}
+                          {t('cancel')}
                         </button>
-                      </>
-                    )}
-                    {ad.status === 'ACTIVE' && (
-                      <button
-                        type="button"
-                        disabled={busyId === ad.id}
-                        onClick={() => void reviewAd(ad.id, 'pause')}
-                        className="px-3.5 py-2 rounded-xl text-xs font-medium bg-amber-500/15 border border-amber-500/30 text-amber-300 hover:bg-amber-500/25 disabled:opacity-50"
-                      >
-                        ⏸ {t('pause')}
-                      </button>
-                    )}
-                  </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
-
-                {rejectId === ad.id && (
-                  <div className="p-4 rounded-xl bg-red-500/5 border border-red-500/20 space-y-3">
-                    <textarea
-                      rows={2}
-                      value={rejectReason}
-                      onChange={(e) => setRejectReason(e.target.value)}
-                      placeholder={t('reject_placeholder')}
-                      className="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-white text-sm resize-none focus:outline-none focus:border-red-500/40"
-                    />
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        disabled={busyId === ad.id || !rejectReason.trim()}
-                        onClick={() =>
-                          void reviewAd(ad.id, 'reject', { rejectionReason: rejectReason.trim() })
-                        }
-                        className="px-4 py-2 rounded-xl bg-red-500/20 border border-red-500/30 text-red-300 text-xs font-medium disabled:opacity-50"
-                      >
-                        {t('confirm_reject')}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setRejectId(null)
-                          setRejectReason('')
-                        }}
-                        className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-400 text-xs"
-                      >
-                        {t('cancel')}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
+              )
+            })}
           </div>
         )}
-      </div>
+      </main>
     </div>
   )
 }

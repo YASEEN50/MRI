@@ -1,36 +1,31 @@
 import { NextRequest } from 'next/server'
-import { PaidAdPlacement, PaidAdStatus } from '@prisma/client'
-import { prisma } from '@/lib/prisma'
+import { PaidAdPlacement } from '@prisma/client'
+import { getActiveAdsByPlacement } from '@/lib/ads/ads-server'
+import { getAdSettings } from '@/lib/ads/settings'
 import { ok, serverError } from '@/lib/api-response'
+
+const ALLOWED_PLACEMENTS = new Set<string>(Object.values(PaidAdPlacement))
 
 export async function GET(req: NextRequest) {
   try {
-    const placement = (req.nextUrl.searchParams.get('placement') ?? 'HOME_SIDEBAR') as PaidAdPlacement
-    const limit = Number(req.nextUrl.searchParams.get('limit') ?? 4)
-    const now = new Date()
+    const rawPlacement = req.nextUrl.searchParams.get('placement') ?? 'HOME_SIDEBAR'
+    const placement = ALLOWED_PLACEMENTS.has(rawPlacement)
+      ? (rawPlacement as PaidAdPlacement)
+      : PaidAdPlacement.HOME_SIDEBAR
 
-    const ads = await prisma.paidAdvertisement.findMany({
-      where: {
-        placement,
-        status: PaidAdStatus.ACTIVE,
-        AND: [
-          { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
-          { OR: [{ endsAt: null }, { endsAt: { gte: now } }] },
-        ],
-      },
-      orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
-      take: limit,
-      select: {
-        id: true,
-        title: true,
-        description: true,
-        imageUrl: true,
-        linkUrl: true,
-        advertiserName: true,
-      },
-    })
+    const rawLimit = Number(req.nextUrl.searchParams.get('limit') ?? 3)
+    const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(12, Math.floor(rawLimit))) : 3
 
-    return ok(ads)
+    const [ads, settings] = await Promise.all([
+      getActiveAdsByPlacement(placement, limit),
+      placement === PaidAdPlacement.TOP_BANNER ? getAdSettings() : Promise.resolve(null),
+    ])
+
+    const response = ok(ads)
+    if (settings) {
+      response.headers.set('X-Ad-Rotation-Sec', String(Math.max(4, Math.min(30, settings.topBannerRotationSec || 7))))
+    }
+    return response
   } catch (err) {
     console.error('[GET /api/ads/active]', err)
     return serverError()

@@ -11,7 +11,7 @@ import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service
 import { splitDoctorPaymentWithConfig, splitPremioPayment } from '@/lib/payment/platform-fee'
 import { getPiNetworkApiKey, PI_PAYMENTS_NOT_CONFIGURED_MSG } from '@/lib/pi/pi-api-key'
 import { getAdSettings } from '@/lib/ads/settings'
-import { adPlanPrice } from '@/lib/ads/pricing'
+import { computeAdQuote } from '@/lib/ads/pricing'
 
 import { z } from 'zod'
 
@@ -189,7 +189,7 @@ export async function POST(req: NextRequest) {
       if (!ad) return fail('طلب الإعلان غير موجود أو مدفوع مسبقاً', { code: 'NOT_FOUND', status: 404 })
 
       const settings = await getAdSettings()
-      const expected = adPlanPrice(settings, adPlan)
+      const expected = computeAdQuote(settings, ad.placement, adPlan, ad.boostTier).pricePi
       if (Math.abs(expected - amount) > 0.0001) {
         return fail('مبلغ الدفع لا يطابق سعر الإعلان', { code: 'BAD_REQUEST', status: 400 })
       }

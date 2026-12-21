@@ -15,6 +15,15 @@ import HomeFeaturedDoctors from '@/components/home/HomeFeaturedDoctors'
 import HomeFeaturedFacilities from '@/components/home/HomeFeaturedFacilities'
 import HomePublicationsSection from '@/components/home/HomePublicationsSection'
 import HomeAdsSection from '@/components/home/HomeAdsSection'
+import HomeAdsSidebar from '@/components/home/HomeAdsSidebar'
+import TopAdBanner from '@/components/ads/TopAdBanner'
+import ExploreFeedAdBanner from '@/components/ads/ExploreFeedAdBanner'
+import {
+  getActiveExploreFeedAds,
+  getActiveHomeSidebarAds,
+  getActiveTopBannerAds,
+} from '@/lib/home/get-home-ads'
+import { getAdSettings } from '@/lib/ads/settings'
 import HomeConsultBanner from '@/components/home/HomeConsultBanner'
 import HomeExploreTabs from '@/components/home/HomeExploreTabs'
 import type { HomeIconName } from '@/components/home/HomeIcon'
@@ -69,6 +78,13 @@ export default async function HomePage() {
     console.error('[HomePage] stats error:', e)
   }
 
+  const [topBannerAds, exploreFeedAds, sidebarAds, adSettings] = await Promise.all([
+    withTimeout(getActiveTopBannerAds(5), 2500).catch(() => []),
+    withTimeout(getActiveExploreFeedAds(2), 2500).catch(() => []),
+    withTimeout(getActiveHomeSidebarAds(3), 2500).catch(() => []),
+    withTimeout(getAdSettings(), 2500).catch(() => null),
+  ])
+
   const statItems: Array<{ value: number; label: string; icon: HomeIconName }> = [
     { value: stats.doctors, label: t('home.stats_doctors'), icon: 'stethoscope' },
     { value: stats.facilities, label: t('home.stats_facilities'), icon: 'hospital' },
@@ -78,6 +94,12 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Navbar locale={locale} />
+      {topBannerAds.length > 0 && (
+        <TopAdBanner
+          ads={topBannerAds}
+          rotationSec={adSettings?.topBannerRotationSec ?? 7}
+        />
+      )}
       <HomeHero locale={locale} role={role} />
 
       <HomeReveal>
@@ -96,29 +118,41 @@ export default async function HomePage() {
 
       <HomeReveal>
         <HomeSection bordered id="explore" className="py-8 sm:py-10 scroll-mt-20">
-          <HomeExploreTabs
-            doctorsNode={
-              <div id="featured-doctors">
-                <Suspense fallback={<HomeCardRowSkeleton count={3} />}>
-                  <HomeFeaturedDoctors />
-                </Suspense>
+          {exploreFeedAds.length > 0 && (
+            <ExploreFeedAdBanner ads={exploreFeedAds} />
+          )}
+          <div className={sidebarAds.length > 0 ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-start' : ''}>
+            <div className={sidebarAds.length > 0 ? 'lg:col-span-8 min-w-0' : ''}>
+              <HomeExploreTabs
+                doctorsNode={
+                  <div id="featured-doctors">
+                    <Suspense fallback={<HomeCardRowSkeleton count={3} />}>
+                      <HomeFeaturedDoctors />
+                    </Suspense>
+                  </div>
+                }
+                facilitiesNode={
+                  <div id="featured-facilities">
+                    <Suspense fallback={<HomeCardRowSkeleton count={4} />}>
+                      <HomeFeaturedFacilities />
+                    </Suspense>
+                  </div>
+                }
+                publicationsNode={
+                  <div id="publications">
+                    <Suspense fallback={<HomePublicationsSkeleton />}>
+                      <HomePublicationsSection />
+                    </Suspense>
+                  </div>
+                }
+              />
+            </div>
+            {sidebarAds.length > 0 && (
+              <div id="ads" className="lg:col-span-4 min-w-0">
+                <HomeAdsSidebar ads={sidebarAds} locale={locale} variant="sidebar" />
               </div>
-            }
-            facilitiesNode={
-              <div id="featured-facilities">
-                <Suspense fallback={<HomeCardRowSkeleton count={4} />}>
-                  <HomeFeaturedFacilities />
-                </Suspense>
-              </div>
-            }
-            publicationsNode={
-              <div id="publications">
-                <Suspense fallback={<HomePublicationsSkeleton />}>
-                  <HomePublicationsSection />
-                </Suspense>
-              </div>
-            }
-          />
+            )}
+          </div>
         </HomeSection>
       </HomeReveal>
 
@@ -128,13 +162,15 @@ export default async function HomePage() {
         </HomeSection>
       </HomeReveal>
 
-      <HomeReveal>
-        <HomeSection bordered id="ads" className="py-6 sm:py-8">
-          <Suspense fallback={<HomeAdsSkeleton />}>
-            <HomeAdsSection />
-          </Suspense>
-        </HomeSection>
-      </HomeReveal>
+      {sidebarAds.length === 0 && (
+        <HomeReveal>
+          <HomeSection bordered id="ads" className="py-6 sm:py-8">
+            <Suspense fallback={<HomeAdsSkeleton />}>
+              <HomeAdsSection variant="section" limit={3} />
+            </Suspense>
+          </HomeSection>
+        </HomeReveal>
+      )}
 
       <HomeReveal>
         <HomeSection bordered className="py-8 pb-12">

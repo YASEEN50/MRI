@@ -105,6 +105,20 @@ enum AdPlan {
 
 enum PaidAdPlacement {
   HOME_SIDEBAR
+  TOP_BANNER
+  EXPLORE_FEED
+}
+
+enum AdMediaType {
+  NONE
+  IMAGE
+  VIDEO
+}
+
+enum AdBoostTier {
+  STANDARD
+  BOOSTED
+  PREMIUM
 }
 
 // أنواع البريميو
@@ -753,6 +767,14 @@ model PaidAdvertisement {
   title           String
   description     String?
   imageUrl        String?
+  mediaType       AdMediaType     @default(NONE)
+  videoUrl        String?
+  mediaKey        String?
+  posterUrl       String?
+  bannerTheme     String          @default("amber")
+  boostTier       AdBoostTier     @default(STANDARD)
+  priorityWeight  Int             @default(100)
+  impressionCount Int             @default(0)
   linkUrl         String
   advertiserName  String
   advertiserEmail String?
@@ -787,8 +809,14 @@ model AdSettings {
   sidebarWeeklyPricePi  Decimal  @default(10) @db.Decimal(10, 4)
   sidebarMonthlyPricePi Decimal  @default(25) @db.Decimal(10, 4)
   defaultDurationDays   Int      @default(30)
-  isAcceptingRequests   Boolean  @default(true)
-  updatedBy             String
+  isAcceptingRequests       Boolean  @default(true)
+  topBannerMultiplier       Decimal  @default(1.6) @db.Decimal(5, 2)
+  exploreFeedMultiplier     Decimal  @default(1.25) @db.Decimal(5, 2)
+  boostMultiplier           Decimal  @default(1.5) @db.Decimal(5, 2)
+  premiumBoostMultiplier    Decimal  @default(2.2) @db.Decimal(5, 2)
+  topBannerRotationSec      Int      @default(7)
+  dailyEstimatedImpressions Int      @default(300)
+  updatedBy                 String
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
 

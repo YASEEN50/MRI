@@ -1112,7 +1112,11 @@
       "action_error": "تعذّر تنفيذ الإجراء",
       "action_approve_done": "✅ تم اعتماد الإعلان ونشره",
       "action_reject_done": "✅ تم رفض الإعلان",
-      "action_pause_done": "✅ تم إيقاف الإعلان مؤقتاً"
+      "action_pause_done": "✅ تم إيقاف الإعلان مؤقتاً",
+      "resume": "استئناف",
+      "action_resume_done": "✅ تم استئناف عرض الإعلان",
+      "impressions_count": "{count} مشاهدة",
+      "clicks_count": "{count} نقرة"
     },
     "doctors": {
       "back_to_admin": "لوحة الإدارة",
@@ -2514,7 +2518,7 @@
   },
   "advertisePage": {
     "title": "إعلان مدفوع في MRI",
-    "subtitle": "اعرض خدماتك أو منتجاتك الطبية في الشريط الجانبي للصفحة الرئيسية. يُراجع كل إعلان قبل النشر بعد الدفع بعملة Pi.",
+    "subtitle": "اختر موضع ظهور إعلانك ومستوى التعزيز، وأضف صورة أو فيديو قصير. كلما زادت الباقة زادت أولوية الظهور والتقدير اليومي للمشاهدات.",
     "chooseDuration": "اختر مدة الإعلان",
     "planWeekly": "أسبوع",
     "planMonthly": "شهر",
@@ -2537,14 +2541,56 @@
       "title": "عنوان الإعلان",
       "linkUrl": "رابط الإعلان (URL)",
       "imageUrl": "رابط صورة الإعلان (اختياري)",
-      "description": "وصف قصير"
+      "description": "وصف قصير",
+      "videoUrl": "رابط فيديو قصير (MP4/WebM)"
     },
     "serviceLabel": "نشر إعلان",
     "paying": "جاري الدفع عبر Pi...",
     "submitWithPrice": "الدفع {price} π وإرسال الطلب",
     "submitDefault": "إرسال طلب الإعلان",
     "inquiryPrefix": "للاستفسار:",
-    "contactLink": "اتصل بنا"
+    "contactLink": "اتصل بنا",
+    "choosePlacement": "1) اختر موضع الظهور",
+    "placementTopBanner": "الشريط العلوي الملوّن",
+    "placementTopBannerDesc": "يظهر أعلى الصفحة الرئيسية مع تدوير هادئ وزر إغلاق × — أعلى نسبة مشاهدة.",
+    "placementExploreFeed": "داخل قسم الاستكشاف",
+    "placementExploreFeedDesc": "بطاقة عريضة مميزة داخل قسم الأطباء والمنشآت والمنشورات مع زر إغلاق ×.",
+    "placementHomeSidebar": "الشريط الجانبي بجانب المنشورات",
+    "placementHomeSidebarDesc": "يظهر بشكل ثابت بجانب منشورات الأطباء على الشاشات الكبيرة وبطاقات منظمة على الجوال.",
+    "chooseBoost": "2) مستوى التعزيز وأولوية الظهور",
+    "boostStandard": "قياسي",
+    "boostStandardDesc": "دوران عادل ضمن إعلانات نفس الموضع.",
+    "boostBoosted": "معزّز",
+    "boostBoostedDesc": "فرصة ظهور أعلى بنسبة 50% في التدوير.",
+    "boostPremium": "ممتاز",
+    "boostPremiumDesc": "أعلى أولوية ظهور متاحة في الموضع.",
+    "estimatedReachShort": "≈ {min}–{max} ظهور",
+    "estimatedReachLabel": "الظهور التقديري للحملة",
+    "impressionsUnit": "مشاهدة",
+    "totalPriceLabel": "التكلفة الإجمالية",
+    "chooseTheme": "3) لون الشريط / الإطار",
+    "theme_amber": "كهرماني دافئ",
+    "theme_emerald": "زمردي طبي",
+    "theme_sky": "أزرق سماوي",
+    "theme_violet": "بنفسجي هادئ",
+    "mediaSectionTitle": "صورة أو مقطع فيديو قصير (اختياري)",
+    "mediaModeUpload": "رفع ملف",
+    "mediaModeUrl": "رابط خارجي",
+    "uploadDropLabel": "اضغط لاختيار صورة أو فيديو قصير",
+    "uploadHints": "الصور: JPG, PNG, WebP حتى 5MB · الفيديو: MP4, WebM حتى 15MB ولمدة أقصاها 20 ثانية",
+    "uploadingMedia": "جاري رفع الملف...",
+    "uploadedImageOk": "تم رفع الصورة بنجاح وجاهزة للمعاينة",
+    "uploadedVideoOk": "تم رفع الفيديو القصير بنجاح وجاهز للمعاينة",
+    "removeMedia": "إزالة",
+    "uploadFailed": "فشل رفع الملف، حاول مرة أخرى",
+    "uploadInvalidType": "صيغة غير مدعومة — استخدم JPG, PNG, WebP أو MP4, WebM",
+    "uploadTooLarge": "حجم الملف يتجاوز الحد المسموح ({mb}MB)",
+    "uploadVideoTooLong": "مدة الفيديو يجب ألا تتجاوز {sec} ثانية",
+    "uploadCorsFallbackHint": "تعذّر الرفع المباشر للفيديو الكبير — فعّل إعدادات CORS على R2 أو ارفع مقطعاً أصغر من 4MB",
+    "livePreviewTitle": "معاينة حية للإعلان قبل الدفع",
+    "previewSponsored": "إعلان ممول",
+    "previewTitlePlaceholder": "عنوان إعلانك يظهر هنا",
+    "previewDescPlaceholder": "وصف مختصر يوضح عرضك أو خدمتك الطبية"
   },
   "legalPages": {
     "about": {
@@ -2637,7 +2683,10 @@
     "chatPatientRecords": "📂 ملف المريض",
     "chatRxReport": "💊 وصفة / تقرير",
     "chatCancel": "إلغاء",
-    "chatRxSaved": "✅ تم إصدار التقرير والوصفة وإشعار المريض"
+    "chatRxSaved": "✅ تم إصدار التقرير والوصفة وإشعار المريض",
+    "adCloseLabel": "إغلاق الإعلان",
+    "adVisitCta": "استكشف",
+    "adPreviewMedia": "معاينة وسائط الإعلان"
   },
   "paymentForm": {
     "consentRequired": "يرجى الموافقة على شروط الدفع عبر Pi",
@@ -2920,7 +2969,13 @@
     "activeTitle": "📢 إعلانات نشطة ({count})",
     "noActive": "لا توجد إعلانات منشورة",
     "clicksCount": "👆 {count} نقرة",
-    "pauseBtn": "إيقاف"
+    "pauseBtn": "إيقاف",
+    "topBannerMultLabel": "مُعامل الشريط العلوي (×)",
+    "exploreFeedMultLabel": "مُعامل قسم الاستكشاف (×)",
+    "boostMultLabel": "مُعامل التعزيز (×)",
+    "premiumBoostMultLabel": "مُعامل الظهور الممتاز (×)",
+    "rotationSecLabel": "مدة تدوير الشريط (ثانية)",
+    "dailyImpressionsLabel": "متوسط المشاهدات اليومية المرجعي"
   },
   "ownerRiskConfig": {
     "backToOwner": "لوحة المالك",

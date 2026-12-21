@@ -1,20 +1,16 @@
-import { prisma } from '@/lib/prisma'
-import { PaidAdPlacement, PaidAdStatus } from '@prisma/client'
+import { PaidAdPlacement } from '@prisma/client'
+import { getActiveAdsByPlacement, type PublicAdItem } from '@/lib/ads/ads-server'
 
-export async function getActiveHomeSidebarAds(limit = 4) {
-  const now = new Date()
-  return prisma.paidAdvertisement.findMany({
-    where: {
-      placement: PaidAdPlacement.HOME_SIDEBAR,
-      status: PaidAdStatus.ACTIVE,
-        AND: [
-          { OR: [{ startsAt: null }, { startsAt: { lte: now } }] },
-          { OR: [{ endsAt: null }, { endsAt: { gte: now } }] },
-        ],
-    },
-    orderBy: [{ sortOrder: 'asc' }, { createdAt: 'desc' }],
-    take: limit,
-  })
+export async function getActiveHomeSidebarAds(limit = 3): Promise<PublicAdItem[]> {
+  return getActiveAdsByPlacement(PaidAdPlacement.HOME_SIDEBAR, limit)
 }
 
-export type HomeSidebarAd = Awaited<ReturnType<typeof getActiveHomeSidebarAds>>[number]
+export async function getActiveTopBannerAds(limit = 5): Promise<PublicAdItem[]> {
+  return getActiveAdsByPlacement(PaidAdPlacement.TOP_BANNER, limit)
+}
+
+export async function getActiveExploreFeedAds(limit = 2): Promise<PublicAdItem[]> {
+  return getActiveAdsByPlacement(PaidAdPlacement.EXPLORE_FEED, limit)
+}
+
+export type HomeSidebarAd = PublicAdItem

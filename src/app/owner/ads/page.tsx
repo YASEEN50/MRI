@@ -5,12 +5,19 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
+import AdMediaDisplay from '@/components/ads/AdMediaDisplay'
 
 interface AdSettings {
   sidebarWeeklyPricePi: number
   sidebarMonthlyPricePi: number
   defaultDurationDays: number
   isAcceptingRequests: boolean
+  topBannerMultiplier: number
+  exploreFeedMultiplier: number
+  boostMultiplier: number
+  premiumBoostMultiplier: number
+  topBannerRotationSec: number
+  dailyEstimatedImpressions: number
 }
 
 interface AdRow {
@@ -22,6 +29,14 @@ interface AdRow {
   advertiserEmail?: string | null
   advertiserPhone?: string | null
   imageUrl?: string | null
+  mediaType?: string | null
+  videoUrl?: string | null
+  posterUrl?: string | null
+  bannerTheme?: string | null
+  placement?: string | null
+  boostTier?: string | null
+  priorityWeight?: number | null
+  impressionCount?: number | null
   status: string
   pricePi?: number | null
   durationDays?: number | null
@@ -43,6 +58,12 @@ export default function OwnerAdsPage() {
     sidebarMonthlyPricePi: 25,
     defaultDurationDays: 30,
     isAcceptingRequests: true,
+    topBannerMultiplier: 1.6,
+    exploreFeedMultiplier: 1.25,
+    boostMultiplier: 1.5,
+    premiumBoostMultiplier: 2.2,
+    topBannerRotationSec: 7,
+    dailyEstimatedImpressions: 300,
   })
   const [ads, setAds] = useState<AdRow[]>([])
   const [loading, setLoading] = useState(true)
@@ -60,10 +81,13 @@ export default function OwnerAdsPage() {
       ])
       const sData = await sRes.json()
       const aData = await aRes.json()
-      if (sRes.ok && sData.success !== false && sData.data && !sData.data.error) setSettings(sData.data)
-      setAds(aData.data ?? [])
-    } catch {}
-    finally { setLoading(false) }
+      if (sRes.ok && sData.success !== false && sData.data && !sData.data.error) {
+        setSettings((prev) => ({ ...prev, ...sData.data }))
+      }
+      setAds(Array.isArray(aData.data) ? aData.data : [])
+    } catch {} finally {
+      setLoading(false)
+    }
   }, [])
 
   useEffect(() => {
@@ -93,17 +117,16 @@ export default function OwnerAdsPage() {
     }
   }
 
-  async function reviewAd(id: string, action: 'approve' | 'reject' | 'pause', extra?: { rejectionReason?: string }) {
+  async function reviewAd(
+    id: string,
+    action: 'approve' | 'reject' | 'pause' | 'resume',
+    extra?: { rejectionReason?: string },
+  ) {
+    // Preserve each ad's actual paid durationDays & pricePi on approval
     const res = await fetch('/api/admin/ads', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        id,
-        action,
-        durationDays: settings.defaultDurationDays,
-        pricePi: settings.sidebarMonthlyPricePi,
-        ...extra,
-      }),
+      body: JSON.stringify({ id, action, ...extra }),
     })
     const data = await res.json()
     if (!res.ok || data.success === false || data.data?.error) {
@@ -112,7 +135,15 @@ export default function OwnerAdsPage() {
     }
     setRejectId(null)
     setRejectReason('')
-    setMsg(action === 'approve' ? t('approvedMsg') : action === 'reject' ? t('rejectedMsg') : t('pausedMsg'))
+    setMsg(
+      action === 'approve'
+        ? t('approvedMsg')
+        : action === 'reject'
+          ? t('rejectedMsg')
+          : action === 'resume'
+            ? t('approvedMsg')
+            : t('pausedMsg'),
+    )
     void loadAll()
   }
 
@@ -140,53 +171,127 @@ export default function OwnerAdsPage() {
         </div>
       )}
 
-      {/* Pricing */}
-      <div className="mpi-card p-6 mb-6 space-y-4">
+      {/* Pricing & Placement Multipliers */}
+      <div className="mpi-card p-6 mb-6 space-y-5">
         <h2 className="text-lg font-bold text-white">{t('pricingTitle')}</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <label className="block">
-            <span className="text-slate-400 text-sm mb-1 block">{t('weeklyPriceLabel')}</span>
+            <span className="text-slate-400 text-xs mb-1 block">{t('weeklyPriceLabel')}</span>
             <input
               type="number"
               min={0}
               step="0.01"
               value={settings.sidebarWeeklyPricePi}
               onChange={(e) => setSettings((s) => ({ ...s, sidebarWeeklyPricePi: parseFloat(e.target.value) || 0 }))}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
             />
           </label>
           <label className="block">
-            <span className="text-slate-400 text-sm mb-1 block">{t('monthlyPriceLabel')}</span>
+            <span className="text-slate-400 text-xs mb-1 block">{t('monthlyPriceLabel')}</span>
             <input
               type="number"
               min={0}
               step="0.01"
               value={settings.sidebarMonthlyPricePi}
               onChange={(e) => setSettings((s) => ({ ...s, sidebarMonthlyPricePi: parseFloat(e.target.value) || 0 }))}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
             />
           </label>
           <label className="block">
-            <span className="text-slate-400 text-sm mb-1 block">{t('defaultDurationLabel')}</span>
+            <span className="text-slate-400 text-xs mb-1 block">{t('defaultDurationLabel')}</span>
             <input
               type="number"
               min={1}
               max={365}
               value={settings.defaultDurationDays}
               onChange={(e) => setSettings((s) => ({ ...s, defaultDurationDays: parseInt(e.target.value, 10) || 30 }))}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
             />
           </label>
-          <label className="flex items-center gap-3 pt-6">
+
+          <label className="block">
+            <span className="text-slate-400 text-xs mb-1 block">{t('topBannerMultLabel')}</span>
             <input
-              type="checkbox"
-              checked={settings.isAcceptingRequests}
-              onChange={(e) => setSettings((s) => ({ ...s, isAcceptingRequests: e.target.checked }))}
-              className="w-4 h-4"
+              type="number"
+              min={0.5}
+              max={10}
+              step="0.05"
+              value={settings.topBannerMultiplier}
+              onChange={(e) => setSettings((s) => ({ ...s, topBannerMultiplier: parseFloat(e.target.value) || 1.6 }))}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
             />
-            <span className="text-slate-300 text-sm">{t('acceptingRequestsLabel')}</span>
+          </label>
+          <label className="block">
+            <span className="text-slate-400 text-xs mb-1 block">{t('exploreFeedMultLabel')}</span>
+            <input
+              type="number"
+              min={0.5}
+              max={10}
+              step="0.05"
+              value={settings.exploreFeedMultiplier}
+              onChange={(e) => setSettings((s) => ({ ...s, exploreFeedMultiplier: parseFloat(e.target.value) || 1.25 }))}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="text-slate-400 text-xs mb-1 block">{t('boostMultLabel')}</span>
+            <input
+              type="number"
+              min={1}
+              max={10}
+              step="0.05"
+              value={settings.boostMultiplier}
+              onChange={(e) => setSettings((s) => ({ ...s, boostMultiplier: parseFloat(e.target.value) || 1.5 }))}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+            />
+          </label>
+
+          <label className="block">
+            <span className="text-slate-400 text-xs mb-1 block">{t('premiumBoostMultLabel')}</span>
+            <input
+              type="number"
+              min={1}
+              max={15}
+              step="0.05"
+              value={settings.premiumBoostMultiplier}
+              onChange={(e) => setSettings((s) => ({ ...s, premiumBoostMultiplier: parseFloat(e.target.value) || 2.2 }))}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="text-slate-400 text-xs mb-1 block">{t('rotationSecLabel')}</span>
+            <input
+              type="number"
+              min={4}
+              max={30}
+              value={settings.topBannerRotationSec}
+              onChange={(e) => setSettings((s) => ({ ...s, topBannerRotationSec: parseInt(e.target.value, 10) || 7 }))}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+            />
+          </label>
+          <label className="block">
+            <span className="text-slate-400 text-xs mb-1 block">{t('dailyImpressionsLabel')}</span>
+            <input
+              type="number"
+              min={50}
+              max={1000000}
+              value={settings.dailyEstimatedImpressions}
+              onChange={(e) => setSettings((s) => ({ ...s, dailyEstimatedImpressions: parseInt(e.target.value, 10) || 300 }))}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm"
+            />
           </label>
         </div>
+
+        <label className="flex items-center gap-3">
+          <input
+            type="checkbox"
+            checked={settings.isAcceptingRequests}
+            onChange={(e) => setSettings((s) => ({ ...s, isAcceptingRequests: e.target.checked }))}
+            className="w-4 h-4"
+          />
+          <span className="text-slate-300 text-sm">{t('acceptingRequestsLabel')}</span>
+        </label>
+
         <button
           type="button"
           onClick={() => void saveSettings()}
@@ -207,25 +312,50 @@ export default function OwnerAdsPage() {
         ) : (
           <div className="space-y-4">
             {pending.map((ad) => (
-              <div key={ad.id} className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
-                  <div>
-                    <p className="text-white font-semibold">{ad.title}</p>
-                    <p className="text-slate-400 text-xs mt-1">{ad.advertiserName} · {ad.advertiserEmail}</p>
-                    {ad.advertiserPhone && <p className="text-slate-500 text-xs">{ad.advertiserPhone}</p>}
+              <div key={ad.id} className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+                <div className="flex flex-col sm:flex-row gap-4">
+                  {(ad.videoUrl || ad.imageUrl) && (
+                    <div className="w-full sm:w-48 shrink-0 rounded-xl overflow-hidden border border-white/10">
+                      <AdMediaDisplay
+                        title={ad.title}
+                        mediaType={ad.mediaType}
+                        imageUrl={ad.imageUrl}
+                        videoUrl={ad.videoUrl}
+                        posterUrl={ad.posterUrl}
+                        aspectClassName="aspect-[16/9]"
+                        autoPlayMuted={false}
+                      />
+                    </div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                      <div>
+                        <p className="text-white font-semibold">{ad.title}</p>
+                        <p className="text-slate-400 text-xs mt-1">{ad.advertiserName} · {ad.advertiserEmail}</p>
+                        {ad.advertiserPhone && <p className="text-slate-500 text-xs">{ad.advertiserPhone}</p>}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {ad.placement && (
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-300 border border-sky-500/25">
+                            {ad.placement}
+                          </span>
+                        )}
+                        <span className="text-amber-400 text-xs px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20">
+                          {STATUS_KEYS.has(ad.status) ? t(`status.${ad.status}`) : ad.status}
+                        </span>
+                      </div>
+                    </div>
+                    {ad.description && <p className="text-slate-400 text-sm mb-2">{ad.description}</p>}
+                    <p className="text-slate-500 text-xs mb-2 break-all">{ad.linkUrl}</p>
+                    <p className="text-slate-400 text-xs tabular-nums">
+                      {ad.adPlan === 'WEEKLY' ? t('planWeekly') : t('planMonthly')} · {ad.pricePi ?? '—'} π · {t('daysLabel', { days: ad.durationDays ?? settings.defaultDurationDays })}
+                      {ad.boostTier && ad.boostTier !== 'STANDARD' ? ` · ${ad.boostTier}` : ''}
+                      {ad.paidAt && <span className="text-success ms-2"> {t('paidBadge')}</span>}
+                    </p>
                   </div>
-                  <span className="text-amber-400 text-xs px-2 py-1 rounded-full bg-amber-500/10 border border-amber-500/20">
-                    {STATUS_KEYS.has(ad.status) ? t(`status.${ad.status}`) : ad.status}
-                  </span>
                 </div>
-                {ad.description && <p className="text-slate-400 text-sm mb-2">{ad.description}</p>}
-                <p className="text-slate-500 text-xs mb-3 break-all">🔗 {ad.linkUrl}</p>
-                <p className="text-slate-400 text-xs mb-3">
-                  {ad.adPlan === 'WEEKLY' ? t('planWeekly') : t('planMonthly')} · {ad.pricePi ?? '—'} π · {t('daysLabel', { days: ad.durationDays ?? settings.defaultDurationDays })}
-                  {ad.paidAt && <span className="text-success ms-2"> {t('paidBadge')}</span>}
-                </p>
                 {rejectId === ad.id ? (
-                  <div className="space-y-2 mt-3">
+                  <div className="space-y-2 mt-2">
                     <textarea
                       value={rejectReason}
                       onChange={(e) => setRejectReason(e.target.value)}
@@ -264,8 +394,12 @@ export default function OwnerAdsPage() {
                       {t('rejectBtn')}
                     </button>
                     {ad.linkUrl && (
-                      <a href={ad.linkUrl} target="_blank" rel="noopener noreferrer"
-                        className="px-4 py-2 rounded-lg text-xs text-slate-300 border border-white/10">
+                      <a
+                        href={ad.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-lg text-xs text-slate-300 border border-white/10"
+                      >
                         {t('previewLinkBtn')}
                       </a>
                     )}
@@ -295,21 +429,43 @@ export default function OwnerAdsPage() {
           <p className="text-slate-500 text-sm">{t('noActive')}</p>
         ) : (
           <div className="space-y-3">
-            {active.map((ad) => (
-              <div key={ad.id} className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
-                <div>
-                  <p className="text-white text-sm font-medium">{ad.title}</p>
-                  <p className="text-slate-500 text-xs">{t('clicksCount', { count: ad.clickCount })}</p>
+            {active.map((ad) => {
+              const impressions = ad.impressionCount ?? 0
+              const ctr = impressions > 0 ? ((ad.clickCount / impressions) * 100).toFixed(1) : '0.0'
+              return (
+                <div key={ad.id} className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
+                  <div className="flex items-center gap-3 min-w-0">
+                    {(ad.imageUrl || ad.videoUrl) && (
+                      <div className="w-16 rounded-lg overflow-hidden shrink-0 border border-white/10">
+                        <AdMediaDisplay
+                          title={ad.title}
+                          mediaType={ad.mediaType}
+                          imageUrl={ad.imageUrl}
+                          videoUrl={ad.videoUrl}
+                          posterUrl={ad.posterUrl}
+                          aspectClassName="aspect-[16/9]"
+                          showVideoControls={false}
+                          autoPlayMuted={false}
+                        />
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-white text-sm font-medium truncate">{ad.title}</p>
+                      <p className="text-slate-500 text-xs tabular-nums">
+                        {ad.placement ?? 'HOME_SIDEBAR'} · {impressions} views · {t('clicksCount', { count: ad.clickCount })} · CTR {ctr}%
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void reviewAd(ad.id, 'pause')}
+                    className="px-3 py-1.5 rounded-lg text-xs text-amber-400 border border-amber-500/30"
+                  >
+                    {t('pauseBtn')}
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => void reviewAd(ad.id, 'pause')}
-                  className="px-3 py-1.5 rounded-lg text-xs text-amber-400 border border-amber-500/30"
-                >
-                  {t('pauseBtn')}
-                </button>
-              </div>
-            ))}
+              )
+            })}
           </div>
         )}
       </div>
