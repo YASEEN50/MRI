@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface Department {
   id: string
@@ -313,7 +314,7 @@ export default function FacilityDepartmentsPage() {
           </div>
         ) : departments.length === 0 ? (
           <div className="text-center py-16 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <p className="text-4xl mb-3">🏥</p>
+            <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="hospital" className="w-10 h-10" /></div>
             <p className="text-slate-400 mb-4">{tf('departments_empty')}</p>
             <button
               type="button"
@@ -342,7 +343,7 @@ export default function FacilityDepartmentsPage() {
                       <p className="text-white font-medium truncate">{d.name}</p>
                       <p className="text-slate-500 text-xs">
                         {d.floor ? `${tf('floor')}: ${d.floor} · ` : ''}
-                        {d.phone ? `📞 ${d.phone} · ` : ''}
+                        {d.phone ? <span className="inline-flex items-center gap-1 me-1"><DashboardIcon name="phone" className="w-3 h-3" /> {d.phone} ·</span> : null}
                         {tf('doctors_count_short', { count: d.doctorsCount })} ·{' '}
                         {tf('shifts_count', { count: d.shiftsCount })}
                       </p>

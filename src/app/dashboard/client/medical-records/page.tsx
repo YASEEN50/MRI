@@ -10,17 +10,18 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 const RECORD_TYPES = ['PRESCRIPTION', 'LAB_RESULT', 'RADIOLOGY_REPORT', 'DIAGNOSIS', 'DISCHARGE_SUMMARY', 'VACCINATION', 'OTHER'] as const
 
-const TYPE_ICONS: Record<string, string> = {
-  PRESCRIPTION: '💊',
-  LAB_RESULT: '🧪',
-  RADIOLOGY_REPORT: '🩻',
-  DIAGNOSIS: '🔬',
-  DISCHARGE_SUMMARY: '📋',
-  VACCINATION: '💉',
-  OTHER: '📄',
+const TYPE_ICONS: Record<string, DashboardIconName> = {
+  PRESCRIPTION: 'pill',
+  LAB_RESULT: 'flask',
+  RADIOLOGY_REPORT: 'scan',
+  DIAGNOSIS: 'microscope',
+  DISCHARGE_SUMMARY: 'clipboard',
+  VACCINATION: 'syringe',
+  OTHER: 'file',
 }
 
 interface MedicalRecord {
@@ -214,7 +215,7 @@ export default function MedicalRecordsPage() {
           </div>
         ) : filtered.length === 0 ? (
           <div className="text-center py-20">
-            <div className="text-4xl mb-3">📋</div>
+            <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="clipboard" className="w-10 h-10" /></div>
             <p className="text-slate-400">{tm('empty')}</p>
           </div>
         ) : (
@@ -226,7 +227,7 @@ export default function MedicalRecordsPage() {
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">{TYPE_ICONS[rec.type] ?? '📄'}</span>
+                    <span className="text-teal-300 shrink-0"><DashboardIcon name={TYPE_ICONS[rec.type] ?? 'file'} className="w-6 h-6" /></span>
                     <div>
                       <p className="text-white font-medium text-sm">{rec.title}</p>
                       <p className="text-slate-400 text-xs">{tm(`types.${rec.type}` as 'types.OTHER')}</p>

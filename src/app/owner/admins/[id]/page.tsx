@@ -7,6 +7,7 @@ import { useRouter, useParams } from 'next/navigation'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 const CATEGORY_COLORS: Record<string,string> = {
   'التحقق':      '#6366f1',
@@ -58,7 +59,7 @@ export default function AdminDetailPage() {
   const [tab,         setTab]         = useState<'permissions'|'tasks'>('permissions')
   const [loading,     setLoading]     = useState(true)
   const [saving,      setSaving]      = useState(false)
-  const [msg,         setMsg]         = useState('')
+  const [msg,         setMsg]         = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
 
   // New task form
   const [newTask, setNewTask] = useState({
@@ -104,8 +105,12 @@ export default function AdminDetailPage() {
         body:    JSON.stringify({ adminId, permissions }),
       })
       const data = await res.json()
-      setMsg(!res.ok || data.success === false || data.data?.error ? '❌ ' + (data.error?.message ?? data.data?.message ?? tx('permissionsSaved')) : tx('permissionsSaved'))
-      setTimeout(() => setMsg(''), 3000)
+      setMsg(
+        !res.ok || data.success === false || data.data?.error
+          ? { type: 'err', text: data.error?.message ?? data.data?.message ?? tx('permissionsSaved') }
+          : { type: 'ok', text: tx('permissionsSaved') }
+      )
+      setTimeout(() => setMsg(null), 3000)
     } catch {}
     finally { setSaving(false) }
   }
@@ -121,8 +126,8 @@ export default function AdminDetailPage() {
       })
       setShowTaskForm(false)
       setNewTask({ title:'', description:'', category:'VERIFICATION', priority:'MEDIUM', dueDate:'' })
-      setMsg(tx('taskAssigned'))
-      setTimeout(() => setMsg(''), 3000)
+      setMsg({ type: 'ok', text: tx('taskAssigned') })
+      setTimeout(() => setMsg(null), 3000)
       fetchData()
     } catch {}
     finally { setSaving(false) }
@@ -167,9 +172,9 @@ export default function AdminDetailPage() {
         {/* Header */}
         <div className="flex items-center gap-4 mb-6 p-5 rounded-2xl"
           style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.08)'}}>
-          <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl"
+          <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-indigo-300"
             style={{background:'rgba(99,102,241,0.15)',border:'1px solid rgba(99,102,241,0.25)'}}>
-            🛡️
+            <DashboardIcon name="shield" className="w-7 h-7" />
           </div>
           <div className="flex-1">
             <p className="text-white font-bold text-lg">{tx('adminTitle', { id: adminId.slice(0,8) })}</p>
@@ -187,8 +192,8 @@ export default function AdminDetailPage() {
         </div>
 
         {msg && (
-          <div className={`mb-4 px-4 py-3 rounded-xl text-sm border ${msg.startsWith('✅') ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}>
-            {msg}
+          <div className={`mb-4 px-4 py-3 rounded-xl text-sm border ${msg.type === 'ok' ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border-red-500/20 text-red-400'}`}>
+            {msg.text}
           </div>
         )}
 
@@ -312,7 +317,7 @@ export default function AdminDetailPage() {
 
             {tasks.length === 0 ? (
               <div className="text-center py-12 rounded-2xl" style={{background:'rgba(255,255,255,0.02)',border:'1px solid rgba(255,255,255,0.06)'}}>
-                <div className="text-3xl mb-2">📋</div>
+                <div className="mb-2 flex justify-center text-slate-400"><DashboardIcon name="clipboard" className="w-8 h-8" /></div>
                 <p className="text-slate-500 text-sm">{tx('noTasks')}</p>
               </div>
             ) : tasks.map(task => (
@@ -330,8 +335,8 @@ export default function AdminDetailPage() {
                     <p className="text-white font-medium text-sm">{task.title}</p>
                     {task.description && <p className="text-slate-400 text-xs mt-1 line-clamp-2">{task.description}</p>}
                     {task.dueDate && (
-                      <p className="text-slate-500 text-xs mt-1">
-                        📅 {new Date(task.dueDate).toLocaleDateString(dateLocale)}
+                      <p className="text-slate-500 text-xs mt-1 inline-flex items-center gap-1">
+                        <DashboardIcon name="calendar" className="w-3.5 h-3.5" /> {new Date(task.dueDate).toLocaleDateString(dateLocale)}
                       </p>
                     )}
                   </div>

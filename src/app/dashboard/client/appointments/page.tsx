@@ -8,6 +8,7 @@ import Link from 'next/link'
 import PaymentForm from '@/components/payments/PaymentForm'
 import VideoJoinButton from '@/components/appointments/VideoJoinButton'
 import { appointmentRatingPath, isReviewPending } from '@/lib/reviews/paths'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 const STATUS_COLORS: Record<string, string> = {
   PENDING:   'bg-amber-500/10 text-amber-400 border-amber-500/20',
@@ -83,7 +84,7 @@ export default function ClientAppointmentsPage() {
 
         {appointments.length === 0 ? (
           <div className="text-center py-20">
-            <div className="text-5xl mb-4">📅</div>
+            <div className="mb-4 flex justify-center text-slate-400"><DashboardIcon name="calendar" className="w-12 h-12" /></div>
             <p className="text-slate-400 mb-4">{t('appointment.no_appointments')}</p>
             <Link href="/doctors"
               className="inline-block px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-medium transition-all">
@@ -178,7 +179,7 @@ function AppointmentCard({
               {t(`appointment.status.${apt.status}` as 'appointment.status.PENDING')}
             </span>
             <span className="text-xs text-slate-500">
-              {apt.type === 'ONLINE' ? `💻 ${t('appointment.online')}` : `🏥 ${t('appointment.in_person')}`}
+              <span className="inline-flex items-center gap-1"><DashboardIcon name={apt.type === 'ONLINE' ? 'laptop' : 'hospital'} className="w-3.5 h-3.5" /> {apt.type === 'ONLINE' ? t('appointment.online') : t('appointment.in_person')}</span>
             </span>
           </div>
 
@@ -207,8 +208,10 @@ function AppointmentCard({
           )}
 
           {apt.fee && (
-            <p className="text-emerald-400 text-xs mt-1">
-              {td('fee_label')}: {apt.fee} π {apt.isPaid ? '✅' : apt.isDepositPaid ? '⏳' : '⏳'} {paymentStatus}
+            <p className="text-emerald-400 text-xs mt-1 inline-flex items-center gap-1">
+              <span>{td('fee_label')}: {apt.fee} π</span>
+              <DashboardIcon name={apt.isPaid ? 'check' : 'clock'} className="w-3.5 h-3.5" />
+              <span>{paymentStatus}</span>
             </p>
           )}
         </div>
@@ -255,12 +258,12 @@ function AppointmentCard({
           {showReview && isReviewPending(apt) && (
             <Link href={appointmentRatingPath(apt.id)}
               className="px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 text-amber-400 rounded-lg text-xs transition-all text-center">
-              ⭐ {td('rate')}
+              <span className="inline-flex items-center gap-1"><DashboardIcon name="star" className="w-3.5 h-3.5" /> {td('rate')}</span>
             </Link>
           )}
           {apt.hasReview && (
             <span className="px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-lg text-xs text-center">
-              ✅ {td('reviewed')}
+              <span className="inline-flex items-center gap-1"><DashboardIcon name="check" className="w-3.5 h-3.5" /> {td('reviewed')}</span>
             </span>
           )}
         </div>

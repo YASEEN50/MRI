@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface FacilityReview {
   id: string
@@ -74,7 +75,7 @@ export default function FacilityReviewsPage() {
           <>
             <div className="grid grid-cols-2 gap-4 mb-8">
               <div className="bg-amber-500/10 border border-amber-500/20 rounded-2xl p-5">
-                <p className="text-3xl font-bold text-amber-400">⭐ {averageRating.toFixed(1)}</p>
+                <p className="text-3xl font-bold text-amber-400 inline-flex items-center gap-2"><DashboardIcon name="star" className="w-6 h-6" /> {averageRating.toFixed(1)}</p>
                 <p className="text-slate-400 text-sm mt-1">{tf('stat_rating')}</p>
               </div>
               <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
@@ -85,7 +86,7 @@ export default function FacilityReviewsPage() {
 
             {reviews.length === 0 ? (
               <div className="text-center py-16 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-                <div className="text-4xl mb-3">⭐</div>
+                <div className="mb-3 flex justify-center text-amber-400"><DashboardIcon name="star" className="w-10 h-10" /></div>
                 <p className="text-slate-400">{tf('reviews_empty')}</p>
               </div>
             ) : (

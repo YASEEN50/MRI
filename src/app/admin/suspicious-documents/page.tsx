@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Navbar from '@/components/common/Navbar'
 import AdminDocumentModal from '@/components/admin/AdminDocumentModal'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 const DOC_TYPE_KEYS = ['CREDENTIAL', 'LICENSE', 'DATAFLOW', 'ID_DOCUMENT', 'SELFIE'] as const
 const DOC_TYPE_SET = new Set<string>(DOC_TYPE_KEYS)
@@ -121,7 +122,7 @@ export default function SuspiciousDocumentsPage() {
           </div>
         ) : docs.length === 0 ? (
           <div className="text-center py-16 text-slate-500">
-            <div className="text-4xl mb-3">✅</div>
+            <div className="mb-3 flex justify-center text-emerald-400"><DashboardIcon name="check" className="w-10 h-10" /></div>
             {t('empty')}
           </div>
         ) : (

@@ -8,6 +8,7 @@ import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 const TYPE_KEYS = new Set([
   'CLINIC', 'HOSPITAL', 'MEDICAL_CENTER', 'LABORATORY',
@@ -122,7 +123,12 @@ export default function FacilityVerifyPage() {
   if (done) return (
     <div className="min-h-screen bg-background flex items-center justify-center" dir={dir}>
       <div className="text-center">
-        <div className="text-6xl mb-4">{done === 'approved' ? '✅' : '❌'}</div>
+        <div className="mb-4 flex justify-center">
+          <DashboardIcon
+            name={done === 'approved' ? 'check' : 'x'}
+            className={done === 'approved' ? 'w-14 h-14 text-emerald-400' : 'w-14 h-14 text-red-400'}
+          />
+        </div>
         <h2 className="text-2xl font-bold text-white mb-2">
           {done === 'approved' ? t('approvedTitle') : t('rejectedTitle')}
         </h2>
@@ -149,7 +155,7 @@ export default function FacilityVerifyPage() {
             <div>
               <h1 className="text-2xl font-bold text-white">{t('title', { name: facility.name })}</h1>
               {facility.email && (
-                <p className="text-slate-500 text-xs mt-1">📧 {facility.email}</p>
+                <p className="text-slate-500 text-xs mt-1 inline-flex items-center gap-1"><DashboardIcon name="mail" className="w-3.5 h-3.5" /> {facility.email}</p>
               )}
             </div>
             <span className="px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-400 rounded-full text-sm">

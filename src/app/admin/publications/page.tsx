@@ -8,6 +8,7 @@ import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface PendingPub {
   id: string
@@ -97,7 +98,7 @@ export default function AdminPublicationsPage() {
           </div>
         ) : pubs.length === 0 ? (
           <div className="text-center py-20 mpi-card rounded-2xl">
-            <div className="text-4xl mb-3">✅</div>
+            <div className="mb-3 flex justify-center text-emerald-400"><DashboardIcon name="check" className="w-10 h-10" /></div>
             <p className="text-slate-400">{t('empty')}</p>
           </div>
         ) : (

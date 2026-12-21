@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface Pub {
   id: string
@@ -146,7 +147,7 @@ export default function DoctorPublicationsPage() {
         </div>
       ) : pubs.length === 0 ? (
         <div className="text-center py-20">
-          <div className="text-4xl mb-3">✍️</div>
+          <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="edit" className="w-10 h-10" /></div>
           <p className="text-slate-400 mb-4">{t('emptyText')}</p>
           <button
             onClick={() => setShowNew(true)}
@@ -168,8 +169,8 @@ export default function DoctorPublicationsPage() {
                   </div>
                   <h3 className="text-white font-medium text-sm truncate">{pub.title}</h3>
                   <div className="flex items-center gap-3 mt-1 text-slate-500 text-xs">
-                    <span>👁 {pub.viewCount}</span>
-                    <span>❤️ {pub.likeCount}</span>
+                    <span className="inline-flex items-center gap-1"><DashboardIcon name="eye" className="w-3.5 h-3.5" /> {pub.viewCount}</span>
+                    <span className="inline-flex items-center gap-1"><DashboardIcon name="heart" className="w-3.5 h-3.5 text-rose-400" /> {pub.likeCount}</span>
                     <span>{new Date(pub.createdAt).toLocaleDateString(dateLocale)}</span>
                   </div>
                 </div>
@@ -180,7 +181,7 @@ export default function DoctorPublicationsPage() {
                       target="_blank"
                       className="p-2 text-slate-400 hover:text-white transition-colors text-sm"
                     >
-                      👁
+                      <DashboardIcon name="eye" className="w-4 h-4" />
                     </Link>
                   )}
                   <button
@@ -199,7 +200,7 @@ export default function DoctorPublicationsPage() {
                     onClick={() => deletePub(pub.id)}
                     className="p-1.5 text-red-400/50 hover:text-red-400 transition-colors text-sm"
                   >
-                    🗑
+                    <DashboardIcon name="trash" className="w-4 h-4" />
                   </button>
                 </div>
               </div>

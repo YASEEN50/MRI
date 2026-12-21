@@ -9,6 +9,7 @@ import Image from 'next/image'
 import Navbar from '@/components/common/Navbar'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface DoctorDetail {
   id: string
@@ -141,7 +142,12 @@ export default function DoctorVerifyPage() {
   if (done) return (
     <div className="min-h-screen bg-background flex items-center justify-center" dir={dir}>
       <div className="text-center">
-        <div className="text-6xl mb-4">{done === 'approved' ? '✅' : '❌'}</div>
+        <div className="mb-4 flex justify-center">
+          <DashboardIcon
+            name={done === 'approved' ? 'check' : 'x'}
+            className={done === 'approved' ? 'w-14 h-14 text-emerald-400' : 'w-14 h-14 text-red-400'}
+          />
+        </div>
         <h2 className="text-2xl font-bold text-white mb-2">
           {done === 'approved' ? t('approvedTitle') : t('rejectedTitle')}
         </h2>

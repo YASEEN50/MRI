@@ -8,6 +8,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface FacilityProfile {
   id: string
@@ -223,7 +224,7 @@ export default function FacilitySettingsPage() {
                     {profile.logoUrl ? (
                       <Image src={profile.logoUrl} alt={profile.name} fill unoptimized className="object-cover" sizes="80px" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-3xl">🏥</div>
+                      <div className="w-full h-full flex items-center justify-center text-slate-400"><DashboardIcon name="hospital" className="w-8 h-8" /></div>
                     )}
                   </div>
                   <div className="flex gap-2 pb-1">

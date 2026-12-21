@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation'
 import { payForPremioPlan, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
 import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
 import type { PremioTier } from '@/lib/premio/tiers'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 interface PremioSettings {
   monthlyPrice: number
@@ -28,7 +29,7 @@ interface ActivePremio {
   tier?: PremioTier
 }
 
-type Plan = { key: string; label: string; icon: string; price: number; desc: string; tier: PremioTier }
+type Plan = { key: string; label: string; icon: DashboardIconName; price: number; desc: string; tier: PremioTier }
 
 const BENEFIT_KEYS = [
   'benefit_listing',
@@ -112,9 +113,9 @@ export default function DoctorPremioPage() {
   }
 
   const plans: Plan[] = settings ? [
-    ...(settings.isMonthlyEnabled ? [{ key: 'MONTHLY', label: t('types.MONTHLY'), icon: '📅', price: settings.monthlyPrice, desc: tp('tier_basic'), tier: 'BASIC' as const }] : []),
-    ...(settings.isYearlyEnabled ? [{ key: 'YEARLY', label: t('types.YEARLY'), icon: '📆', price: settings.yearlyPrice, desc: tp('tier_pro'), tier: 'PRO' as const }] : []),
-    ...(settings.isLifetimeEnabled ? [{ key: 'LIFETIME', label: t('types.LIFETIME'), icon: '♾️', price: settings.lifetimePrice, desc: tp('tier_elite'), tier: 'ELITE' as const }] : []),
+    ...(settings.isMonthlyEnabled ? [{ key: 'MONTHLY', label: t('types.MONTHLY'), icon: 'calendar' as const, price: settings.monthlyPrice, desc: tp('tier_basic'), tier: 'BASIC' as const }] : []),
+    ...(settings.isYearlyEnabled ? [{ key: 'YEARLY', label: t('types.YEARLY'), icon: 'star' as const, price: settings.yearlyPrice, desc: tp('tier_pro'), tier: 'PRO' as const }] : []),
+    ...(settings.isLifetimeEnabled ? [{ key: 'LIFETIME', label: t('types.LIFETIME'), icon: 'infinity' as const, price: settings.lifetimePrice, desc: tp('tier_elite'), tier: 'ELITE' as const }] : []),
   ] : []
 
   if (isLoading) return (
@@ -140,7 +141,7 @@ export default function DoctorPremioPage() {
       {activePremio && (
         <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-5 mb-6">
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-3xl">💎</span>
+            <span className="text-purple-400 shrink-0"><DashboardIcon name="gem" className="w-7 h-7" /></span>
             <div>
               <p className="text-emerald-400 font-semibold flex items-center gap-2 flex-wrap">
                 {t('activeTitle', { type: premioTypeLabel(activePremio.type) })}
@@ -173,7 +174,7 @@ export default function DoctorPremioPage() {
                 <td className="py-2.5 pe-4 text-slate-300">{tp(key)}</td>
                 {(['BASIC', 'PRO', 'ELITE'] as PremioTier[]).map(tier => (
                   <td key={tier} className="py-2.5 text-center">
-                    {BENEFIT_TIERS[key].includes(tier) ? '✅' : '—'}
+                    {BENEFIT_TIERS[key].includes(tier) ? <DashboardIcon name="check" className="w-4 h-4 text-emerald-400 mx-auto" /> : '—'}
                   </td>
                 ))}
               </tr>
@@ -194,7 +195,7 @@ export default function DoctorPremioPage() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="text-2xl">{plan.icon}</span>
+                    <span className="text-purple-300 shrink-0"><DashboardIcon name={plan.icon} className="w-6 h-6" /></span>
                     <div>
                       <p className={`font-semibold flex items-center gap-2 ${selectedPlan === plan.key ? 'text-emerald-400' : 'text-white'}`}>
                         {plan.label}

@@ -127,7 +127,7 @@ export default function OwnerAdsPage() {
     })
     const data = await res.json()
     if (!res.ok || data.success === false || data.data?.error) {
-      setMsg(`❌ ${data.error?.message ?? data.data?.message ?? t('operationFailed')}`)
+      setMsg(data.error?.message ?? data.data?.message ?? t('operationFailed'))
       return
     }
     setRejectId(null)

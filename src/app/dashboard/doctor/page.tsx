@@ -9,6 +9,7 @@ import { Role } from '@prisma/client'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 interface HubAnalytics {
   overview?: {
@@ -46,21 +47,21 @@ interface HubAppointment {
   videoJoinPath?: string | null
 }
 
-const HUB_SECTIONS = [
-  { key: 'schedule', href: '/dashboard/doctor/schedule', icon: '📅', color: '#10b981' },
-  { key: 'instantConsult', href: '/dashboard/doctor/instant-consult', icon: '⚡', color: '#f59e0b' },
-  { key: 'chat', href: '/dashboard/doctor/chat', icon: '💬', color: '#38bdf8' },
-  { key: 'settings', href: '/dashboard/doctor/settings', icon: '🏥', color: '#2dd4bf' },
-  { key: 'availability', href: '/dashboard/doctor/availability', icon: '🕒', color: '#60a5fa' },
-  { key: 'paymentSettings', href: '/dashboard/doctor/payment-settings', icon: '💳', color: '#a78bfa' },
-  { key: 'analytics', href: '/dashboard/doctor/analytics', icon: '📊', color: '#818cf8' },
-  { key: 'withdrawals', href: '/dashboard/doctor/withdrawals', icon: '💸', color: '#34d399' },
-  { key: 'transactions', href: '/dashboard/doctor/transactions', icon: '🧾', color: '#fbbf24' },
-  { key: 'publications', href: '/dashboard/doctor/publications', icon: '📝', color: '#fb923c' },
-  { key: 'referrals', href: '/dashboard/doctor/referrals', icon: '🤝', color: '#f472b6' },
-  { key: 'premio', href: '/dashboard/doctor/premio', icon: '💎', color: '#c084fc' },
-  { key: 'personalCare', href: '/dashboard/client/appointments', icon: '🩺', color: '#22d3ee' },
-] as const
+const HUB_SECTIONS: ReadonlyArray<{ key: string; href: string; icon: DashboardIconName; color: string }> = [
+  { key: 'schedule', href: '/dashboard/doctor/schedule', icon: 'calendar', color: '#10b981' },
+  { key: 'instantConsult', href: '/dashboard/doctor/instant-consult', icon: 'bolt', color: '#f59e0b' },
+  { key: 'chat', href: '/dashboard/doctor/chat', icon: 'message', color: '#38bdf8' },
+  { key: 'settings', href: '/dashboard/doctor/settings', icon: 'hospital', color: '#2dd4bf' },
+  { key: 'availability', href: '/dashboard/doctor/availability', icon: 'clock', color: '#60a5fa' },
+  { key: 'paymentSettings', href: '/dashboard/doctor/payment-settings', icon: 'card', color: '#a78bfa' },
+  { key: 'analytics', href: '/dashboard/doctor/analytics', icon: 'chart', color: '#818cf8' },
+  { key: 'withdrawals', href: '/dashboard/doctor/withdrawals', icon: 'banknote', color: '#34d399' },
+  { key: 'transactions', href: '/dashboard/doctor/transactions', icon: 'scroll', color: '#fbbf24' },
+  { key: 'publications', href: '/dashboard/doctor/publications', icon: 'edit', color: '#fb923c' },
+  { key: 'referrals', href: '/dashboard/doctor/referrals', icon: 'handshake', color: '#f472b6' },
+  { key: 'premio', href: '/dashboard/doctor/premio', icon: 'gem', color: '#c084fc' },
+  { key: 'personalCare', href: '/dashboard/client/appointments', icon: 'stethoscope', color: '#22d3ee' },
+]
 
 export default function UnifiedDoctorDashboard() {
   const { isLoading, isAuthenticated } = useRequireAuth({ roles: [Role.DOCTOR] })
@@ -231,13 +232,13 @@ export default function UnifiedDoctorDashboard() {
               href="/dashboard/doctor/schedule"
               className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-all"
             >
-              📅 {t('scheduleBtn')}
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="calendar" className="w-4 h-4" /> {t('scheduleBtn')}</span>
             </Link>
             <Link
               href="/dashboard/doctor/settings"
               className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-sm font-medium transition-all"
             >
-              ⚙️ {t('settingsBtn')}
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="settings" className="w-4 h-4" /> {t('settingsBtn')}</span>
             </Link>
           </div>
         </div>
@@ -253,7 +254,7 @@ export default function UnifiedDoctorDashboard() {
           </div>
           <div className="rounded-2xl p-4 bg-white/[0.03] border border-white/[0.08]">
             <p className="text-xs text-slate-400">{t('statsRating')}</p>
-            <p className="text-2xl font-bold text-sky-400 mt-1">{avgRating > 0 ? `⭐ ${avgRating}` : '—'}</p>
+            <p className="text-2xl font-bold text-sky-400 mt-1 inline-flex items-center gap-1.5">{avgRating > 0 ? <><DashboardIcon name="star" className="w-5 h-5 text-amber-400" /> {avgRating}</> : '—'}</p>
           </div>
           <div className="rounded-2xl p-4 bg-purple-500/10 border border-purple-500/25">
             <p className="text-xs text-purple-200">{t('statsPiBalance')}</p>
@@ -272,10 +273,10 @@ export default function UnifiedDoctorDashboard() {
               className="rounded-2xl p-4 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/20 transition-all flex items-start gap-3 group"
             >
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0"
-                style={{ background: `${sec.color}18`, border: `1px solid ${sec.color}33` }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                style={{ background: `${sec.color}18`, border: `1px solid ${sec.color}33`, color: sec.color }}
               >
-                {sec.icon}
+                <DashboardIcon name={sec.icon} className="w-5 h-5" />
               </div>
               <div className="min-w-0">
                 <p className="text-white text-sm font-semibold group-hover:text-emerald-300 transition-colors">
@@ -324,7 +325,7 @@ export default function UnifiedDoctorDashboard() {
                         href={a.videoJoinPath}
                         className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium"
                       >
-                        🎥 {t('joinVideo')}
+                        <span className="inline-flex items-center gap-1.5"><DashboardIcon name="video" className="w-4 h-4" /> {t('joinVideo')}</span>
                       </Link>
                     )}
                     <Link

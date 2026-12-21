@@ -7,12 +7,13 @@ import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
-const POLICY_KEYS = [
-  { key: 'PAY_BEFORE_BOOKING', icon: '💳' },
-  { key: 'DEPOSIT_AND_PAY_LATER', icon: '💰' },
-  { key: 'PAY_ON_SERVICE', icon: '🤝' },
-] as const
+const POLICY_KEYS: ReadonlyArray<{ key: 'PAY_BEFORE_BOOKING' | 'DEPOSIT_AND_PAY_LATER' | 'PAY_ON_SERVICE'; icon: DashboardIconName }> = [
+  { key: 'PAY_BEFORE_BOOKING', icon: 'card' },
+  { key: 'DEPOSIT_AND_PAY_LATER', icon: 'banknote' },
+  { key: 'PAY_ON_SERVICE', icon: 'handshake' },
+]
 
 export default function DoctorPaymentSettingsPage() {
   const { status } = useSession()
@@ -125,7 +126,7 @@ export default function DoctorPaymentSettingsPage() {
             className={`w-full text-start px-5 py-4 rounded-2xl border transition-all ${selectedPolicy === policy.key ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white/[0.03] border-white/[0.08] hover:border-white/[0.15]'}`}
           >
             <div className="flex items-center gap-3">
-              <span className="text-2xl">{policy.icon}</span>
+              <span className="text-emerald-400 shrink-0"><DashboardIcon name={policy.icon} className="w-6 h-6" /></span>
               <div className="flex-1">
                 <p className={`font-semibold ${selectedPolicy === policy.key ? 'text-emerald-400' : 'text-white'}`}>
                   {t(`policies.${policy.key}.label`)}

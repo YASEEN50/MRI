@@ -8,6 +8,7 @@ import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
 import { getAdminDashboardHref, getAdminDashboardLabel } from '@/components/admin/DashboardBreadcrumb'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface PendingItem {
   id: string
@@ -127,7 +128,7 @@ export default function AdminPendingPage() {
             </div>
           ) : items.length === 0 ? (
             <div className="text-center py-20">
-              <div className="text-4xl mb-3">✅</div>
+              <div className="mb-3 flex justify-center text-emerald-400"><DashboardIcon name="check" className="w-10 h-10" /></div>
               <p className="text-slate-400">{ta('no_pending')}</p>
             </div>
           ) : (
@@ -177,7 +178,7 @@ export default function AdminPendingPage() {
                         </button>
                         <button onClick={() => handleReject(tab, item.id)}
                           className="px-3 py-2 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 rounded-lg text-xs transition-all">
-                          ❌ {t('reject')}
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="x" className="w-3.5 h-3.5" /> {t('reject')}</span>
                         </button>
                       </div>
                     </div>

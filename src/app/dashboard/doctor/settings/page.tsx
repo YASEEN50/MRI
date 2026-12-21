@@ -8,6 +8,7 @@ import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
 import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 const LANGUAGE_CODES = ['ar', 'en', 'fr', 'de', 'tr'] as const
 
@@ -266,7 +267,7 @@ export default function DoctorSettingsPage() {
               href="/doctors-map"
               className="text-xs px-3 py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/25 text-sky-300 hover:bg-sky-500/20"
             >
-              🗺️ {t('viewMapBtn')}
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="map" className="w-4 h-4" /> {t('viewMapBtn')}</span>
             </Link>
           </div>
 
@@ -323,7 +324,7 @@ export default function DoctorSettingsPage() {
             href="/dashboard/doctor/payment-settings"
             className="px-5 py-3 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 text-sm font-medium text-center"
           >
-            💳 {t('paymentPolicyLink')}
+            <span className="inline-flex items-center gap-1.5"><DashboardIcon name="card" className="w-4 h-4" /> {t('paymentPolicyLink')}</span>
           </Link>
           <Link
             href="/dashboard/doctor"

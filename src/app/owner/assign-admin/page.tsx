@@ -6,6 +6,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface User { id: string; email: string | null; role: string; piUsername?: string | null; createdAt?: string }
 
@@ -101,8 +102,8 @@ export default function AssignAdminPage() {
 
   const searchTypes = [
     { key: 'email' as SearchType, label: tx('searchEmail'), placeholder: tx('searchEmailPlaceholder') },
-    { key: 'piUsername' as SearchType, label: '🟣 Pi Username', placeholder: tx('searchPiPlaceholder') },
-    { key: 'userId' as SearchType, label: '🆔 User ID', placeholder: tx('searchIdPlaceholder') },
+    { key: 'piUsername' as SearchType, label: 'Pi Username', placeholder: tx('searchPiPlaceholder') },
+    { key: 'userId' as SearchType, label: 'User ID', placeholder: tx('searchIdPlaceholder') },
   ]
 
   const currentSearchType = searchTypes.find(t => t.key === searchType)!
@@ -135,7 +136,7 @@ export default function AssignAdminPage() {
                     </p>
                     <p className="text-slate-400 text-xs mt-0.5">
                       {tx('adminBadge')}
-                      {admin.piUsername && <span className="ms-2 text-purple-400">🟣 {admin.piUsername}</span>}
+                      {admin.piUsername && <span className="ms-2 text-purple-400 inline-flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-purple-400" aria-hidden="true" />{admin.piUsername}</span>}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -167,7 +168,11 @@ export default function AssignAdminPage() {
                     ? 'bg-emerald-500/20 border border-emerald-500/30 text-emerald-400'
                     : 'bg-white/5 border border-white/10 text-slate-400 hover:text-white'
                 }`}>
-                {t.label}
+                <span className="inline-flex items-center gap-1.5">
+                  {t.key === 'piUsername' && <span className="w-2 h-2 rounded-full bg-purple-400" aria-hidden="true" />}
+                  {t.key === 'userId' && <DashboardIcon name="idCard" className="w-3.5 h-3.5" />}
+                  {t.label}
+                </span>
               </button>
             ))}
           </div>
@@ -203,7 +208,7 @@ export default function AssignAdminPage() {
                   </p>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="text-slate-400 text-xs">{roleLabel(user.role)}</span>
-                    {user.piUsername && <span className="text-purple-400 text-xs">🟣 {user.piUsername}</span>}
+                    {user.piUsername && <span className="text-purple-400 text-xs inline-flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-purple-400" aria-hidden="true" />{user.piUsername}</span>}
                     <span className="text-slate-600 text-xs">{user.id.slice(0, 8)}...</span>
                   </div>
                 </button>

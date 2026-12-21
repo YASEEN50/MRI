@@ -5,6 +5,7 @@ import { useState, useEffect } from 'react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import DashboardShell from '@/components/dashboard/DashboardShell'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 type Tab = 'doctors' | 'facilities'
 
@@ -87,7 +88,7 @@ export default function AdminVerificationPage() {
           <h1 className="text-2xl font-bold text-white">{td('verification')}</h1>
           <div className="flex flex-wrap gap-2">
             <Link href="/admin/verification-v2" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition-all">
-              🛡️ {ta('advanced_verification')}
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="shield" className="w-3.5 h-3.5" /> {ta('advanced_verification')}</span>
             </Link>
             <Link href="/admin/suspicious-documents" className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-red-500/10 border border-red-500/25 text-red-300 hover:bg-red-500/20 transition-all">
               {tx('suspiciousDocsBtn')}
@@ -105,7 +106,7 @@ export default function AdminVerificationPage() {
               className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${
                 tab === t_ ? 'bg-primary text-white' : 'text-slate-400 hover:text-white'
               }`}>
-              {t_ === 'doctors' ? `👨‍⚕️ ${t('pending_doctors')} (${doctors.length})` : `🏥 ${t('pending_facilities')} (${facilities.length})`}
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name={t_ === 'doctors' ? 'doctor' : 'hospital'} className="w-4 h-4" /> {t_ === 'doctors' ? `${t('pending_doctors')} (${doctors.length})` : `${t('pending_facilities')} (${facilities.length})`}</span>
             </button>
           ))}
         </div>
@@ -124,7 +125,7 @@ export default function AdminVerificationPage() {
                     <h3 className="font-bold text-white">{d.fullName}</h3>
                     <p className="text-accent text-sm">{d.specialization}</p>
                     <p className="text-slate-500 text-xs mt-1">{tx('doctorLicenseMeta', { license: d.licenseNumber, count: d.credentialsCount })}</p>
-                    {d.city && <p className="text-slate-500 text-xs">📍 {d.city}, {d.country}</p>}
+                    {d.city && <p className="text-slate-500 text-xs inline-flex items-center gap-1"><DashboardIcon name="pin" className="w-3.5 h-3.5" /> {d.city}, {d.country}</p>}
                   </div>
                   <div className="flex gap-2 flex-shrink-0 flex-wrap justify-end">
                     {d.sessionId && (
@@ -172,7 +173,7 @@ export default function AdminVerificationPage() {
                     <h3 className="font-bold text-white">{f.name}</h3>
                     <p className="text-teal-400 text-sm">{f.type}</p>
                     <p className="text-slate-500 text-xs mt-1">{tx('facilityLicenseMeta', { license: f.licenseNumber })}</p>
-                    <p className="text-slate-500 text-xs">📍 {f.city}</p>
+                    <p className="text-slate-500 text-xs inline-flex items-center gap-1"><DashboardIcon name="pin" className="w-3.5 h-3.5" /> {f.city}</p>
                     <p className="text-slate-500 text-xs mt-1">
                       {f.hasOwnershipDoc ? tx('ownershipOk') : tx('ownershipPending')} · {f.hasLicenseDoc ? tx('licenseOk') : tx('licensePending')}
                     </p>

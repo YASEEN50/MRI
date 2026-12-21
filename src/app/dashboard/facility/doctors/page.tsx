@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import DashboardShell from '@/components/dashboard/DashboardShell'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface FacilityDoctor {
   doctorId: string
@@ -236,7 +237,7 @@ export default function FacilityDoctorsPage() {
                     <div className="min-w-0">
                       <p className="text-white text-sm font-medium truncate">{tx('doctorPrefix')} {r.fullName}</p>
                       <p className="text-emerald-400 text-xs truncate">
-                        {r.specialization} · {r.city} · ⭐ {r.averageRating.toFixed(1)}
+                        <span className="inline-flex items-center gap-1">{r.specialization} · {r.city} · <DashboardIcon name="star" className="w-3 h-3 text-amber-400" /> {r.averageRating.toFixed(1)}</span>
                       </p>
                     </div>
                     {r.isAlreadyLinked ? (
@@ -265,7 +266,7 @@ export default function FacilityDoctorsPage() {
 
         {doctors.length === 0 ? (
           <div className="text-center py-20 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <div className="text-5xl mb-4">👨‍⚕️</div>
+            <div className="mb-4 flex justify-center text-slate-400"><DashboardIcon name="doctor" className="w-12 h-12" /></div>
             <p className="text-slate-400 mb-4">{tf('no_doctors')}</p>
             <button
               type="button"
@@ -297,7 +298,7 @@ export default function FacilityDoctorsPage() {
                         {tx('doctorPrefix')} {d.doctor.firstName} {d.doctor.lastName}
                       </Link>
                       <p className="text-emerald-400 text-sm">
-                        {d.doctor.specialization} · ⭐ {d.doctor.averageRating.toFixed(1)}
+                        <span className="inline-flex items-center gap-1">{d.doctor.specialization} · <DashboardIcon name="star" className="w-3.5 h-3.5 text-amber-400" /> {d.doctor.averageRating.toFixed(1)}</span>
                       </p>
                       {d.role && <p className="text-slate-400 text-xs mt-0.5">{d.role}</p>}
                     </div>

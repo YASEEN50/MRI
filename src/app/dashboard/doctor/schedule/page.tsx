@@ -10,6 +10,7 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { useSession } from 'next-auth/react'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 const STATUS_COLORS: Record<string, string> = {
   PENDING:   'bg-amber-500/10 text-amber-400 border-amber-500/20',
@@ -77,7 +78,7 @@ export default function DoctorSchedulePage() {
                 border: `1px solid ${isReviewPending ? 'rgba(245,158,11,0.3)' : 'rgba(239,68,68,0.3)'}`,
               }}>
               <div className="flex items-center gap-2">
-                <span>{isReviewPending ? '⏳' : '⚠️'}</span>
+                <span className={isReviewPending ? 'text-amber-400' : 'text-red-400'}><DashboardIcon name={isReviewPending ? 'clock' : 'alert'} className="w-4 h-4" /></span>
                 <span className="text-sm font-medium" style={{
                   color: isReviewPending ? '#fbbf24' : '#f87171'
                 }}>
@@ -120,7 +121,7 @@ export default function DoctorSchedulePage() {
               href="/dashboard/doctor/withdrawals"
               className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium"
             >
-              💸 {tn('withdrawals')}
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="banknote" className="w-4 h-4" /> {tn('withdrawals')}</span>
             </Link>
           </div>
         )}
@@ -185,7 +186,7 @@ export default function DoctorSchedulePage() {
                           {t(`appointment.status.${apt.status}` as 'appointment.status.PENDING')}
                         </span>
                         <span className="text-xs text-slate-500">
-                          {apt.type === 'ONLINE' ? '💻' : '🏥'}
+                          <DashboardIcon name={apt.type === 'ONLINE' ? 'laptop' : 'hospital'} className="w-4 h-4 inline-block" />
                         </span>
                       </div>
                       {apt.clientName && (
@@ -204,8 +205,9 @@ export default function DoctorSchedulePage() {
                       </p>
                       {apt.reason && <p className="text-slate-500 text-xs mt-1">{td('reason_label')}: {apt.reason}</p>}
                       {apt.fee && (
-                        <p className="text-emerald-400 text-xs mt-1">
-                          {td('fee_label')}: {apt.fee} {t('common.sar')} {apt.isPaid ? '✅' : '⏳'}
+                        <p className="text-emerald-400 text-xs mt-1 inline-flex items-center gap-1">
+                          <span>{td('fee_label')}: {apt.fee} {t('common.sar')}</span>
+                          <DashboardIcon name={apt.isPaid ? 'check' : 'clock'} className="w-3.5 h-3.5" />
                         </p>
                       )}
                     </div>
@@ -298,7 +300,7 @@ export default function DoctorSchedulePage() {
                     >
                       {apt.medicalRecordId ? tx('editRxBtn') : tx('issueRxBtn')}
                     </button>
-                    <span className="text-xs text-emerald-400">✅ {t('appointment.status.COMPLETED')}</span>
+                    <span className="text-xs text-emerald-400 inline-flex items-center gap-1"><DashboardIcon name="check" className="w-3.5 h-3.5" /> {t('appointment.status.COMPLETED')}</span>
                   </div>
                 </div>
               ))}
@@ -308,7 +310,7 @@ export default function DoctorSchedulePage() {
 
         {appointments.length === 0 && (
           <div className="text-center py-20">
-            <div className="text-5xl mb-4">📅</div>
+            <div className="mb-4 flex justify-center text-slate-400"><DashboardIcon name="calendar" className="w-12 h-12" /></div>
             <p className="text-slate-400">{t('appointment.no_appointments')}</p>
           </div>
         )}

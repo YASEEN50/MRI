@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface DoctorRow {
   id: string
@@ -161,7 +162,7 @@ export default function AdminDoctorsPage() {
           </div>
         ) : doctors.length === 0 ? (
           <div className="text-center py-20 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <div className="text-5xl mb-4">✅</div>
+            <div className="mb-4 flex justify-center text-emerald-400"><DashboardIcon name="check" className="w-12 h-12" /></div>
             <p className="text-slate-400 text-sm">{t('empty')}</p>
           </div>
         ) : (
@@ -189,13 +190,13 @@ export default function AdminDoctorsPage() {
                             {t(`status_${doctor.approvalStatus.toLowerCase()}`)}
                           </span>
                           {expState === 'expired' && (
-                            <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400">
-                              ⚠️ {t('license_expired')}
+                            <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400">
+                              <DashboardIcon name="alert" className="w-3.5 h-3.5" /> {t('license_expired')}
                             </span>
                           )}
                           {expState === 'soon' && (
-                            <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">
-                              ⏳ {t('license_expiring_soon')}
+                            <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                              <DashboardIcon name="clock" className="w-3.5 h-3.5" /> {t('license_expiring_soon')}
                             </span>
                           )}
                           {doctor.finalScore != null && (
@@ -208,10 +209,10 @@ export default function AdminDoctorsPage() {
                           {doctor.specialization} · {doctor.city ? `${doctor.city}, ${doctor.country}` : doctor.country}
                         </p>
                         <div className="flex flex-wrap gap-4 text-xs text-slate-500">
-                          <span>🪪 {doctor.licenseNumber}</span>
-                          <span>🎓 {doctor.credentialsCount}</span>
-                          <span>📧 {doctor.piUsername ? `@${doctor.piUsername}` : doctor.email}</span>
-                          <span>📅 {new Date(doctor.createdAt).toLocaleDateString(dateLocale)}</span>
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="idCard" className="w-3.5 h-3.5" /> {doctor.licenseNumber}</span>
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="cap" className="w-3.5 h-3.5" /> {doctor.credentialsCount}</span>
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="mail" className="w-3.5 h-3.5" /> {doctor.piUsername ? `@${doctor.piUsername}` : doctor.email}</span>
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="calendar" className="w-3.5 h-3.5" /> {new Date(doctor.createdAt).toLocaleDateString(dateLocale)}</span>
                         </div>
                       </div>
                     </div>
@@ -222,14 +223,14 @@ export default function AdminDoctorsPage() {
                           href={`/admin/verification-v2/${doctor.sessionId}`}
                           className="px-3 py-1.5 bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 rounded-xl text-xs transition-all"
                         >
-                          🛡️ v2
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="shield" className="w-3.5 h-3.5" /> v2</span>
                         </Link>
                       )}
                       <Link
                         href={`/admin/doctors/${doctor.id}/verify`}
                         className="px-3 py-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-xs transition-all"
                       >
-                        📄 {t('review_docs')}
+                        <span className="inline-flex items-center gap-1.5"><DashboardIcon name="file" className="w-3.5 h-3.5" /> {t('review_docs')}</span>
                       </Link>
                       {isPending && (
                         <>

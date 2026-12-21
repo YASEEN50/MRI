@@ -10,16 +10,17 @@ import Navbar from '@/components/common/Navbar'
 import AdminDocumentModal from '@/components/admin/AdminDocumentModal'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 const RISK_COLORS: Record<string, string> = {
   HIGH: '#ef4444', MEDIUM: '#f59e0b', LOW: '#10b981',
 }
-const DOC_ICONS: Record<string, string> = {
-  CREDENTIAL:  '🎓',
-  LICENSE:     '📋',
-  DATAFLOW:    '📊',
-  ID_DOCUMENT: '🪪',
-  SELFIE:      '🤳',
+const DOC_ICONS: Record<string, DashboardIconName> = {
+  CREDENTIAL:  'cap',
+  LICENSE:     'clipboard',
+  DATAFLOW:    'chart',
+  ID_DOCUMENT: 'idCard',
+  SELFIE:      'scan',
 }
 const DOC_KEYS = new Set(['CREDENTIAL', 'LICENSE', 'DATAFLOW', 'ID_DOCUMENT', 'SELFIE'])
 const DEGREE_KEYS = new Set(['BACHELOR', 'MASTER', 'FELLOWSHIP'])
@@ -239,7 +240,7 @@ export default function VerificationDetailPage() {
 
         {!loading && status === 'authenticated' && !data && (
           <div className="text-center py-24">
-            <div className="text-4xl mb-3">😕</div>
+            <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="search" className="w-10 h-10" /></div>
             <p className="text-slate-400">{t('sessionNotFound')}</p>
             <Link href="/admin/verification-v2" className="inline-block mt-4 text-blue-400 text-sm hover:underline">
               {dir === 'rtl' ? '→' : '←'} {t('returnToList')}
@@ -514,7 +515,7 @@ export default function VerificationDetailPage() {
                 {data.documents?.find((d: any) => d.docType === 'SELFIE')?.url && (
                   <button type="button" onClick={() => {
                     const doc = data.documents.find((d: any) => d.docType === 'SELFIE')
-                    if (doc) setPreview({ url: doc.url, mimeType: doc.mimeType, label: `${DOC_ICONS.SELFIE} ${t('docLabels.SELFIE')}` })
+                    if (doc) setPreview({ url: doc.url, mimeType: doc.mimeType, label: t('docLabels.SELFIE') })
                   }} className="px-2.5 py-1 rounded-lg text-xs bg-blue-500/10 border border-blue-500/25 text-blue-300 hover:bg-blue-500/20">
                     {t('viewSelfieBtn')}
                   </button>
@@ -522,7 +523,7 @@ export default function VerificationDetailPage() {
                 {data.documents?.find((d: any) => d.docType === 'ID_DOCUMENT')?.url && (
                   <button type="button" onClick={() => {
                     const doc = data.documents.find((d: any) => d.docType === 'ID_DOCUMENT')
-                    if (doc) setPreview({ url: doc.url, mimeType: doc.mimeType, label: `${DOC_ICONS.ID_DOCUMENT} ${t('docLabels.ID_DOCUMENT')}` })
+                    if (doc) setPreview({ url: doc.url, mimeType: doc.mimeType, label: t('docLabels.ID_DOCUMENT') })
                   }} className="px-2.5 py-1 rounded-lg text-xs bg-blue-500/10 border border-blue-500/25 text-blue-300 hover:bg-blue-500/20">
                     {t('viewIdBtn')}
                   </button>
@@ -571,7 +572,7 @@ export default function VerificationDetailPage() {
                   border: `1px solid ${(doc.isFlagged || fScore >= 40) ? 'rgba(239,68,68,0.2)' : 'rgba(255,255,255,0.07)'}`,
                 }}>
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="text-lg">{DOC_ICONS[doc.docType] ?? '📄'}</span>
+                  <span className="text-slate-300 shrink-0"><DashboardIcon name={DOC_ICONS[doc.docType] ?? 'file'} className="w-5 h-5" /></span>
                   <div className="min-w-0">
                     <p className="text-slate-200 text-sm">{DOC_KEYS.has(doc.docType) ? t(`docLabels.${doc.docType}`) : doc.docType}</p>
                     {(doc.subType || doc.legalName) && (
@@ -588,7 +589,7 @@ export default function VerificationDetailPage() {
                       <span className="text-slate-600 text-xs">{doc.sizeKb} KB</span>
                       {hasForensics && (
                         <span className="text-xs font-medium" style={{ color: fColor }}>
-                          🔬 forensics {fScore}
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="microscope" className="w-3.5 h-3.5" /> forensics {fScore}</span>
                         </span>
                       )}
                     </div>
@@ -608,7 +609,7 @@ export default function VerificationDetailPage() {
                     onClick={() => setPreview({
                       url: doc.url,
                       mimeType: doc.mimeType,
-                      label: DOC_KEYS.has(doc.docType) ? `${DOC_ICONS[doc.docType]} ${t(`docLabels.${doc.docType}`)}` : doc.docType,
+                      label: DOC_KEYS.has(doc.docType) ? t(`docLabels.${doc.docType}`) : doc.docType,
                     })}
                     className="shrink-0 px-3 py-1.5 rounded-lg text-xs text-blue-400 border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20">
                     {t('viewDocBtn')}

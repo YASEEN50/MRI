@@ -9,6 +9,7 @@ import Navbar          from '@/components/common/Navbar'
 import Link            from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 type View = 'overview' | 'ips' | 'devices'
 
@@ -66,10 +67,10 @@ export default function IntelligencePage() {
     finally { setBanning(null); setTimeout(() => setBanMsg(''), 3000) }
   }
 
-  const TABS: { key: View; label: string; icon: string }[] = [
-    { key: 'overview', label: t('tabOverview'), icon: '📊' },
-    { key: 'ips',      label: t('tabIps'),      icon: '🌐' },
-    { key: 'devices',  label: t('tabDevices'),  icon: '📱' },
+  const TABS: { key: View; label: string; icon: DashboardIconName }[] = [
+    { key: 'overview', label: t('tabOverview'), icon: 'chart' },
+    { key: 'ips',      label: t('tabIps'),      icon: 'globe' },
+    { key: 'devices',  label: t('tabDevices'),  icon: 'smartphone' },
   ]
 
   return (
@@ -110,7 +111,7 @@ export default function IntelligencePage() {
                 border: `1px solid ${view === tab.key ? 'rgba(59,130,246,0.35)' : 'rgba(255,255,255,0.08)'}`,
                 color: view === tab.key ? '#60a5fa' : '#64748b',
               }}>
-              {tab.icon} {tab.label}
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name={tab.icon} className="w-4 h-4" /> {tab.label}</span>
             </button>
           ))}
         </div>
@@ -206,7 +207,7 @@ export default function IntelligencePage() {
             <div className="space-y-2">
               {!data?.length ? (
                 <div className="text-center py-20 text-slate-500">
-                  <div className="text-4xl mb-3">🌐</div>
+                  <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="globe" className="w-10 h-10" /></div>
                   <p>{t('emptyIps')}</p>
                 </div>
               ) : (
@@ -253,7 +254,7 @@ export default function IntelligencePage() {
             <div className="space-y-2">
               {!data?.length ? (
                 <div className="text-center py-20 text-slate-500">
-                  <div className="text-4xl mb-3">📱</div>
+                  <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="smartphone" className="w-10 h-10" /></div>
                   <p>{t('emptyDevices')}</p>
                 </div>
               ) : (

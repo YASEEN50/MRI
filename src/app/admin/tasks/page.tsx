@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface AdminTaskRow {
   id: string
@@ -148,7 +149,7 @@ export default function AdminTasksPage() {
           </div>
         ) : tasks.length === 0 ? (
           <div className="text-center py-20 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <div className="text-4xl mb-3">📋</div>
+            <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="clipboard" className="w-10 h-10" /></div>
             <p className="text-slate-400 text-sm">{t('empty')}</p>
           </div>
         ) : (

@@ -25,7 +25,7 @@ export default function AdminSettingsPage() {
   const [config,  setConfig]  = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
   const [saving,  setSaving]  = useState(false)
-  const [message, setMessage] = useState('')
+  const [message, setMessage] = useState<{ type: 'ok' | 'err'; text: string } | null>(null)
 
   const fetchConfig = useCallback(async () => {
     try {
@@ -44,7 +44,7 @@ export default function AdminSettingsPage() {
 
   async function handleSave() {
     setSaving(true)
-    setMessage('')
+    setMessage(null)
     try {
       const res  = await fetch('/api/admin/config', {
         method:  'PUT',
@@ -52,9 +52,13 @@ export default function AdminSettingsPage() {
         body:    JSON.stringify(config),
       })
       const data = await res.json()
-      setMessage(!res.ok || data.success === false || data.data?.error ? (data.error?.message ?? data.data?.message ?? t('errorGeneric')) : t('saveSuccess'))
+      setMessage(
+        !res.ok || data.success === false || data.data?.error
+          ? { type: 'err', text: data.error?.message ?? data.data?.message ?? t('errorGeneric') }
+          : { type: 'ok', text: t('saveSuccess') }
+      )
     } catch {
-      setMessage(t('errorGeneric'))
+      setMessage({ type: 'err', text: t('errorGeneric') })
     } finally {
       setSaving(false)
     }
@@ -105,8 +109,8 @@ export default function AdminSettingsPage() {
             ))}
 
             {message && (
-              <div className={`px-4 py-3 rounded-xl text-sm ${message.startsWith('✅') ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border border-red-500/20 text-red-400'}`}>
-                {message}
+              <div className={`px-4 py-3 rounded-xl text-sm ${message.type === 'ok' ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400' : 'bg-red-500/10 border border-red-500/20 text-red-400'}`}>
+                {message.text}
               </div>
             )}
 

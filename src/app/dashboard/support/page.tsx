@@ -9,16 +9,17 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { getApiError, isApiSuccess } from '@/lib/api-client'
 import { SUPPORT_CATEGORY_LABELS, SUPPORT_STATUS_LABELS } from '@/lib/support/constants'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 const CATEGORIES = Object.keys(SUPPORT_CATEGORY_LABELS) as (keyof typeof SUPPORT_CATEGORY_LABELS)[]
 
-const CATEGORY_ICONS: Record<keyof typeof SUPPORT_CATEGORY_LABELS, string> = {
-  ACCOUNT: '👤',
+const CATEGORY_ICONS: Record<keyof typeof SUPPORT_CATEGORY_LABELS, DashboardIconName | 'π'> = {
+  ACCOUNT: 'user',
   PAYMENT: 'π',
-  VERIFICATION: '✅',
-  APPOINTMENT: '📅',
-  TECHNICAL: '🔧',
-  OTHER: '💬',
+  VERIFICATION: 'check',
+  APPOINTMENT: 'calendar',
+  TECHNICAL: 'wrench',
+  OTHER: 'message',
 }
 
 const STATUS_COLORS: Record<keyof typeof SUPPORT_STATUS_LABELS, string> = {
@@ -166,7 +167,7 @@ export default function SupportPage() {
       <div className="max-w-5xl mx-auto px-4 py-8" dir={dir}>
         <div className="flex items-center justify-between mb-6 gap-4 flex-wrap">
           <div>
-            <h1 className="text-2xl font-bold text-white">🎫 {t('title')}</h1>
+            <h1 className="text-2xl font-bold text-white inline-flex items-center gap-2"><DashboardIcon name="ticket" className="w-6 h-6 text-emerald-400" /> {t('title')}</h1>
             <p className="text-slate-400 text-sm mt-1">
               {isStaff ? t('subtitleStaff') : t('subtitleUser')}
             </p>
@@ -312,7 +313,7 @@ export default function SupportPage() {
           <p className="text-slate-400 text-center py-12">{t('loading')}</p>
         ) : tickets.length === 0 ? (
           <div className="mpi-card p-10 text-center text-slate-400">
-            <p className="text-4xl mb-3">🎫</p>
+            <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="ticket" className="w-10 h-10" /></div>
             <p>{isStaff ? t('emptyStaff') : t('emptyUser')}</p>
           </div>
         ) : (
@@ -333,7 +334,11 @@ export default function SupportPage() {
                         className="w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0"
                         style={{ background: `${clr}20`, border: `1px solid ${clr}40` }}
                       >
-                        {CATEGORY_ICONS[ticket.category]}
+                        {CATEGORY_ICONS[ticket.category] === 'π' ? (
+                          <span className="font-bold" style={{ color: clr }}>π</span>
+                        ) : (
+                          <span style={{ color: clr }}><DashboardIcon name={CATEGORY_ICONS[ticket.category] as DashboardIconName} className="w-5 h-5" /></span>
+                        )}
                       </div>
                       <div className="flex items-center gap-1.5 flex-wrap justify-end">
                         <span className={`text-[11px] px-2 py-0.5 rounded-full border ${priorityStyle}`}>
@@ -357,7 +362,7 @@ export default function SupportPage() {
                         {ticket.assignee && (
                           <span className="text-cyan-400">
                             {' '}
-                            · 📌 {ticket.assignee.piUsername ? `@${ticket.assignee.piUsername}` : ticket.assignee.email}
+                            <span className="inline-flex items-center gap-1">· <DashboardIcon name="bookmark" className="w-3 h-3" /> {ticket.assignee.piUsername ? `@${ticket.assignee.piUsername}` : ticket.assignee.email}</span>
                           </span>
                         )}
                       </p>

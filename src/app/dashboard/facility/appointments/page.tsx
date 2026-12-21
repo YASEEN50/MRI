@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import { useAppointments, type Appointment } from '@/hooks/useAppointments'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface FacilityDoctor {
   doctorId: string
@@ -240,7 +241,7 @@ export default function FacilityAppointmentsPage() {
           </div>
         ) : appointments.length === 0 ? (
           <div className="text-center py-16 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <div className="text-4xl mb-3">📅</div>
+            <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="calendar" className="w-10 h-10" /></div>
             <p className="text-slate-400">{tf('appointments_empty')}</p>
           </div>
         ) : (
@@ -321,7 +322,7 @@ function FacilityAppointmentCard({
               {ta(`status.${apt.status}` as 'status.PENDING')}
             </span>
             <span className="text-xs text-slate-500">
-              {apt.type === 'ONLINE' ? `💻 ${ta('online')}` : `🏥 ${ta('in_person')}`}
+              <span className="inline-flex items-center gap-1"><DashboardIcon name={apt.type === 'ONLINE' ? 'laptop' : 'hospital'} className="w-3.5 h-3.5" /> {apt.type === 'ONLINE' ? ta('online') : ta('in_person')}</span>
             </span>
           </div>
 
@@ -358,7 +359,7 @@ function FacilityAppointmentCard({
             </p>
           )}
           {apt.doctorNotes && (
-            <p className="text-teal-300/80 text-xs mt-1">📝 {apt.doctorNotes}</p>
+            <p className="text-teal-300/80 text-xs mt-1 inline-flex items-center gap-1"><DashboardIcon name="edit" className="w-3.5 h-3.5 shrink-0" /> {apt.doctorNotes}</p>
           )}
           {apt.cancelReason && (
             <p className="text-red-400/70 text-xs mt-1">

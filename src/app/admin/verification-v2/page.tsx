@@ -6,6 +6,7 @@ import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface SessionRow {
   sessionId: string
@@ -211,7 +212,7 @@ function VerificationV2Content() {
         </div>
       ) : rows.length === 0 ? (
         <div className="text-center py-20 text-slate-500">
-          <div className="text-4xl mb-3">📭</div>
+          <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="inbox" className="w-10 h-10" /></div>
           <p>{t('empty')}</p>
         </div>
       ) : (
@@ -247,28 +248,28 @@ function VerificationV2Content() {
                       )}
                       {(row.maxForensicsScore ?? 0) >= 40 && (
                         <span className="px-2 py-0.5 rounded text-xs font-medium bg-orange-500/15 text-orange-300 border border-orange-500/20">
-                          🔬 forensics {row.maxForensicsScore}
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="microscope" className="w-3.5 h-3.5" /> forensics {row.maxForensicsScore}</span>
                         </span>
                       )}
                       {row.internalNotesCount > 0 && (
                         <span className="px-2 py-0.5 rounded text-xs font-medium bg-blue-500/10 text-blue-300 border border-blue-500/20">
-                          💬 {row.internalNotesCount}
+                          <span className="inline-flex items-center gap-1"><DashboardIcon name="message" className="w-3.5 h-3.5" /> {row.internalNotesCount}</span>
                         </span>
                       )}
                     </div>
                     <div className="text-slate-400 text-sm">{row.specialization} {row.city ? `· ${row.city}` : ''}</div>
                     <div className="text-slate-500 text-xs mt-0.5 truncate">{row.email}</div>
-                    {row.assigneeEmail && <div className="text-emerald-400/80 text-xs mt-1">👤 {row.assigneeEmail}</div>}
+                    {row.assigneeEmail && <div className="text-emerald-400/80 text-xs mt-1 inline-flex items-center gap-1"><DashboardIcon name="user" className="w-3.5 h-3.5" /> {row.assigneeEmail}</div>}
                     {!row.assigneeEmail && filter === 'PENDING_HUMAN' && <div className="text-amber-400/70 text-xs mt-1">{t('unassignedBadge')}</div>}
                   </div>
                 </div>
                 <div className="text-end space-y-1.5 shrink-0">
                   <div className="flex items-center gap-1.5 justify-end flex-wrap">
-                    <span className={`text-xs px-2 py-0.5 rounded ${row.hasLicense ? 'text-accent bg-emerald-500/10' : 'text-red-400 bg-red-500/10'}`}>
-                      {row.hasLicense ? '✅' : '❌'} {t('licenseBadge')} {row.ocrConfidence != null ? `(${row.ocrConfidence}%)` : ''}
+                    <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded ${row.hasLicense ? 'text-accent bg-emerald-500/10' : 'text-red-400 bg-red-500/10'}`}>
+                      <DashboardIcon name={row.hasLicense ? 'check' : 'x'} className="w-3.5 h-3.5" /> {t('licenseBadge')} {row.ocrConfidence != null ? `(${row.ocrConfidence}%)` : ''}
                     </span>
-                    <span className={`text-xs px-2 py-0.5 rounded ${row.hasSelfie ? 'text-accent bg-emerald-500/10' : 'text-red-400 bg-red-500/10'}`}>
-                      {row.hasSelfie ? '✅' : '❌'} {t('faceBadge')} {row.faceMatchScore != null ? `(${row.faceMatchScore}%)` : ''}
+                    <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded ${row.hasSelfie ? 'text-accent bg-emerald-500/10' : 'text-red-400 bg-red-500/10'}`}>
+                      <DashboardIcon name={row.hasSelfie ? 'check' : 'x'} className="w-3.5 h-3.5" /> {t('faceBadge')} {row.faceMatchScore != null ? `(${row.faceMatchScore}%)` : ''}
                     </span>
                   </div>
                   <div className="text-slate-500 text-xs text-end">

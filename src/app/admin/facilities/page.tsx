@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 interface FacilityRow {
   id: string
@@ -162,7 +163,7 @@ export default function AdminFacilitiesPage() {
           </div>
         ) : facilities.length === 0 ? (
           <div className="text-center py-20 bg-white/[0.03] border border-white/[0.08] rounded-2xl">
-            <div className="text-4xl mb-3">🏥</div>
+            <div className="mb-3 flex justify-center text-slate-400"><DashboardIcon name="hospital" className="w-10 h-10" /></div>
             <p className="text-slate-400 text-sm">{t('empty')}</p>
           </div>
         ) : (
@@ -188,23 +189,23 @@ export default function AdminFacilitiesPage() {
                           {fac.type}
                         </span>
                         {expState === 'expired' && (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400">
-                            ⚠️ {t('license_expired')}
+                          <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400">
+                            <DashboardIcon name="alert" className="w-3.5 h-3.5" /> {t('license_expired')}
                           </span>
                         )}
                         {expState === 'soon' && (
-                          <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">
-                            ⏳ {t('license_expiring_soon')}
+                          <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300">
+                            <DashboardIcon name="clock" className="w-3.5 h-3.5" /> {t('license_expiring_soon')}
                           </span>
                         )}
                       </div>
                       <h3 className="text-white font-semibold text-base">{fac.name}</h3>
                       <div className="flex flex-wrap gap-4 text-xs text-slate-400">
-                        <span>📍 {fac.city}, {fac.country}</span>
-                        <span>🪪 {fac.licenseNumber}</span>
-                        <span>👨‍⚕️ {fac.doctorsCount}</span>
-                        <span>📧 {fac.piUsername ? `@${fac.piUsername}` : fac.email}</span>
-                        <span>📅 {new Date(fac.createdAt).toLocaleDateString(dateLocale)}</span>
+                        <span className="inline-flex items-center gap-1"><DashboardIcon name="pin" className="w-3.5 h-3.5" /> {fac.city}, {fac.country}</span>
+                        <span className="inline-flex items-center gap-1"><DashboardIcon name="idCard" className="w-3.5 h-3.5" /> {fac.licenseNumber}</span>
+                        <span className="inline-flex items-center gap-1"><DashboardIcon name="doctor" className="w-3.5 h-3.5" /> {fac.doctorsCount}</span>
+                        <span className="inline-flex items-center gap-1"><DashboardIcon name="mail" className="w-3.5 h-3.5" /> {fac.piUsername ? `@${fac.piUsername}` : fac.email}</span>
+                        <span className="inline-flex items-center gap-1"><DashboardIcon name="calendar" className="w-3.5 h-3.5" /> {new Date(fac.createdAt).toLocaleDateString(dateLocale)}</span>
                       </div>
                     </div>
 
@@ -213,7 +214,7 @@ export default function AdminFacilitiesPage() {
                         href={`/admin/facilities/${fac.id}/verify`}
                         className="px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200"
                       >
-                        📄 {t('review_docs')}
+                        <span className="inline-flex items-center gap-1.5"><DashboardIcon name="file" className="w-3.5 h-3.5" /> {t('review_docs')}</span>
                       </Link>
                       {isPending && (
                         <>

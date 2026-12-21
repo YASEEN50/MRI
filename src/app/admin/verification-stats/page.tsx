@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Navbar from '@/components/common/Navbar'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 interface Stats {
   pendingHuman: number
@@ -40,15 +41,15 @@ export default function VerificationStatsPage() {
     }
   }, [status, session, router])
 
-  const cards = stats ? [
-    { label: t('pendingHuman'), value: stats.pendingHuman, icon: '⏳', href: '/admin/verification-v2?status=PENDING_HUMAN', color: '#f59e0b' },
-    { label: t('unassigned'), value: stats.unassigned, icon: '📥', href: '/admin/verification-v2?status=PENDING_HUMAN&assign=unassigned', color: '#f97316' },
-    { label: t('myAssigned'), value: stats.myAssigned, icon: '👤', href: '/admin/verification-v2?status=PENDING_HUMAN&assign=mine', color: '#34d399' },
-    { label: t('highRiskPending'), value: stats.highRiskPending, icon: '🚨', href: '/admin/verification-v2?status=PENDING_HUMAN', color: '#ef4444' },
-    { label: t('suspiciousDocs'), value: stats.suspiciousDocs, icon: '🔬', href: '/admin/suspicious-documents', color: '#dc2626' },
-    { label: t('approvedWeek'), value: stats.approvedWeek, icon: '✅', href: '/admin/verification-v2?status=APPROVED', color: '#10b981' },
-    { label: t('rejectedWeek'), value: stats.rejectedWeek, icon: '❌', href: '/admin/verification-v2?status=REJECTED', color: '#64748b' },
-    { label: t('avgPendingScore'), value: stats.avgPendingScore ?? '—', icon: '📊', href: '/admin/verification-v2', color: '#6366f1' },
+  const cards: Array<{ label: string; value: number | string; icon: DashboardIconName; href: string; color: string }> = stats ? [
+    { label: t('pendingHuman'), value: stats.pendingHuman, icon: 'clock', href: '/admin/verification-v2?status=PENDING_HUMAN', color: '#f59e0b' },
+    { label: t('unassigned'), value: stats.unassigned, icon: 'inbox', href: '/admin/verification-v2?status=PENDING_HUMAN&assign=unassigned', color: '#f97316' },
+    { label: t('myAssigned'), value: stats.myAssigned, icon: 'user', href: '/admin/verification-v2?status=PENDING_HUMAN&assign=mine', color: '#34d399' },
+    { label: t('highRiskPending'), value: stats.highRiskPending, icon: 'alert', href: '/admin/verification-v2?status=PENDING_HUMAN', color: '#ef4444' },
+    { label: t('suspiciousDocs'), value: stats.suspiciousDocs, icon: 'microscope', href: '/admin/suspicious-documents', color: '#dc2626' },
+    { label: t('approvedWeek'), value: stats.approvedWeek, icon: 'check', href: '/admin/verification-v2?status=APPROVED', color: '#10b981' },
+    { label: t('rejectedWeek'), value: stats.rejectedWeek, icon: 'x', href: '/admin/verification-v2?status=REJECTED', color: '#64748b' },
+    { label: t('avgPendingScore'), value: stats.avgPendingScore ?? '—', icon: 'chart', href: '/admin/verification-v2', color: '#6366f1' },
   ] : []
 
   return (
@@ -77,7 +78,7 @@ export default function VerificationStatsPage() {
                 href={c.href}
                 className="rounded-2xl p-4 transition-all hover:scale-[1.02]"
                 style={{ background: `${c.color}12`, border: `1px solid ${c.color}30` }}>
-                <div className="text-2xl mb-2">{c.icon}</div>
+                <div className="mb-2" style={{ color: c.color }}><DashboardIcon name={c.icon} className="w-6 h-6" /></div>
                 <div className="text-2xl font-bold text-white">{c.value}</div>
                 <div className="text-xs mt-1" style={{ color: c.color }}>{c.label}</div>
               </Link>

@@ -6,6 +6,7 @@ import { Role } from '@prisma/client'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 interface MemberRow {
   id: string
@@ -179,13 +180,13 @@ export default function OwnerUsersDirectoryPage() {
 
   const totalPages = Math.max(1, Math.ceil(total / limit))
 
-  const tabs: Array<{ key: RoleFilter; label: string; count: number; icon: string }> = [
-    { key: 'ALL', label: t('tab_all'), count: counts.all, icon: '👥' },
-    { key: 'CLIENT', label: t('tab_clients'), count: counts.clients, icon: '🧑‍⚕️' },
-    { key: 'DOCTOR', label: t('tab_doctors'), count: counts.doctors, icon: '👨‍⚕️' },
-    { key: 'FACILITY', label: t('tab_facilities'), count: counts.facilities, icon: '🏥' },
-    { key: 'ADMIN', label: t('tab_admins'), count: counts.admins, icon: '🛡️' },
-    { key: 'SUSPENDED', label: t('tab_suspended'), count: counts.suspended, icon: '⛔' },
+  const tabs: Array<{ key: RoleFilter; label: string; count: number; icon: DashboardIconName }> = [
+    { key: 'ALL', label: t('tab_all'), count: counts.all, icon: 'users' },
+    { key: 'CLIENT', label: t('tab_clients'), count: counts.clients, icon: 'user' },
+    { key: 'DOCTOR', label: t('tab_doctors'), count: counts.doctors, icon: 'doctor' },
+    { key: 'FACILITY', label: t('tab_facilities'), count: counts.facilities, icon: 'hospital' },
+    { key: 'ADMIN', label: t('tab_admins'), count: counts.admins, icon: 'shield' },
+    { key: 'SUSPENDED', label: t('tab_suspended'), count: counts.suspended, icon: 'ban' },
   ]
 
   if (isLoading) {
@@ -217,7 +218,7 @@ export default function OwnerUsersDirectoryPage() {
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="text-lg">{tab.icon}</span>
+                <DashboardIcon name={tab.icon} className="w-5 h-5" />
                 <span className="text-lg font-bold text-white">
                   {tab.count.toLocaleString(dateLocale)}
                 </span>
@@ -363,9 +364,9 @@ export default function OwnerUsersDirectoryPage() {
                   {u.piUsername && <span dir="ltr">@{u.piUsername}</span>}
                   {u.email && <span dir="ltr">{u.email}</span>}
                   {u.phone && <span dir="ltr">{u.phone}</span>}
-                  {u.city && <span>📍 {u.city}</span>}
-                  {u.specialization && <span>🩺 {u.specialization}</span>}
-                  {u.licenseNumber && <span>🪪 {u.licenseNumber}</span>}
+                  {u.city && <span className="inline-flex items-center gap-1"><DashboardIcon name="pin" className="w-3.5 h-3.5" /> {u.city}</span>}
+                  {u.specialization && <span className="inline-flex items-center gap-1"><DashboardIcon name="stethoscope" className="w-3.5 h-3.5" /> {u.specialization}</span>}
+                  {u.licenseNumber && <span className="inline-flex items-center gap-1"><DashboardIcon name="idCard" className="w-3.5 h-3.5" /> {u.licenseNumber}</span>}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">

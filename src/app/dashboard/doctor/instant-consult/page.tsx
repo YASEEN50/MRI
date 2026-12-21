@@ -115,7 +115,7 @@ export default function DoctorInstantConsultPage() {
     const res = await fetch(`/api/instant-consult/${id}/accept`, { method: 'POST' })
     const data = await res.json()
     if (!isApiSuccess(data)) {
-      setMessage({ type: 'err', text: `❌ ${getApiError(data) ?? t('acceptError')}` })
+      setMessage({ type: 'err', text: getApiError(data) ?? t('acceptError') })
       await load()
       return
     }
@@ -132,7 +132,7 @@ export default function DoctorInstantConsultPage() {
     const res = await fetch(`/api/instant-consult/${id}/reject`, { method: 'POST' })
     const data = await res.json()
     if (!isApiSuccess(data)) {
-      setMessage({ type: 'err', text: `❌ ${getApiError(data) ?? t('rejectError')}` })
+      setMessage({ type: 'err', text: getApiError(data) ?? t('rejectError') })
     } else if (data.data?.dismissed) {
       setMessage({ type: 'ok', text: t('broadcastDismissed') })
     } else {

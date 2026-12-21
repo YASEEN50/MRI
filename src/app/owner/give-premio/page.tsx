@@ -4,14 +4,15 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
 interface User { id: string; email: string; role: string; premios: any[] }
 
-const premioTypes = [
-  { key: 'MONTHLY', labelKey: 'typeMonthly', icon: '📅' },
-  { key: 'YEARLY', labelKey: 'typeYearly', icon: '📆' },
-  { key: 'LIFETIME', labelKey: 'typeLifetime', icon: '♾️' },
-] as const
+const premioTypes: ReadonlyArray<{ key: 'MONTHLY' | 'YEARLY' | 'LIFETIME'; labelKey: string; icon: DashboardIconName }> = [
+  { key: 'MONTHLY', labelKey: 'typeMonthly', icon: 'calendar' },
+  { key: 'YEARLY', labelKey: 'typeYearly', icon: 'star' },
+  { key: 'LIFETIME', labelKey: 'typeLifetime', icon: 'infinity' },
+]
 
 export default function GivePremioPage() {
   const { data: session, status } = useSession()
@@ -112,7 +113,7 @@ export default function GivePremioPage() {
                 {premioTypes.map(pt => (
                   <button key={pt.key} onClick={() => setSelectedType(pt.key)}
                     className={`py-3 rounded-xl border text-center transition-all ${selectedType === pt.key ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-white/5 border-white/10 text-slate-400 hover:border-white/20'}`}>
-                    <div className="text-2xl mb-1">{pt.icon}</div>
+                    <div className="mb-1 flex justify-center"><DashboardIcon name={pt.icon} className="w-6 h-6" /></div>
                     <div className="text-xs font-medium">{t(pt.labelKey)}</div>
                   </button>
                 ))}

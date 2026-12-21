@@ -8,15 +8,16 @@ import { useRouter }   from 'next/navigation'
 import Navbar          from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link            from 'next/link'
+import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 
-const TYPE_META: Record<string, { icon: string; color: string }> = {
-  MULTI_ACCOUNT_DEVICE:    { icon: '📱', color: '#ef4444' },
-  HIGH_FREQUENCY_ATTEMPT:  { icon: '⚡', color: '#f97316' },
-  AUTOMATION_SUSPECTED:    { icon: '🤖', color: '#a855f7' },
-  SHARED_DEVICE:           { icon: '🔗', color: '#f59e0b' },
-  IP_FLOOD:                { icon: '🌊', color: '#ef4444' },
-  RAPID_RESUBMISSION:      { icon: '🔄', color: '#f97316' },
-  SUSPICIOUS_UA:           { icon: '🕵️', color: '#64748b' },
+const TYPE_META: Record<string, { icon: DashboardIconName; color: string }> = {
+  MULTI_ACCOUNT_DEVICE:    { icon: 'smartphone', color: '#ef4444' },
+  HIGH_FREQUENCY_ATTEMPT:  { icon: 'bolt', color: '#f97316' },
+  AUTOMATION_SUSPECTED:    { icon: 'bot', color: '#a855f7' },
+  SHARED_DEVICE:           { icon: 'link', color: '#f59e0b' },
+  IP_FLOOD:                { icon: 'waves', color: '#ef4444' },
+  RAPID_RESUBMISSION:      { icon: 'refresh', color: '#f97316' },
+  SUSPICIOUS_UA:           { icon: 'search', color: '#64748b' },
 }
 
 const SEVERITY_STYLE: Record<string, string> = {
@@ -129,7 +130,7 @@ export default function FraudEventsPage() {
                     border: `1px solid ${filter.type === s.type ? (meta?.color ?? '#64748b') + '40' : 'rgba(255,255,255,0.07)'}`,
                   }}>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-lg">{meta?.icon ?? '⚠️'}</span>
+                    <span style={{ color: meta?.color ?? '#f59e0b' }}><DashboardIcon name={meta?.icon ?? 'alert'} className="w-5 h-5" /></span>
                     <span className="text-xl font-bold text-white">{s.count}</span>
                   </div>
                   <p className="text-xs text-slate-400 leading-tight">{meta ? tx(`types.${s.type}`) : s.type}</p>
@@ -169,7 +170,7 @@ export default function FraudEventsPage() {
           </div>
         ) : events.length === 0 ? (
           <div className="text-center py-20 text-slate-500">
-            <div className="text-4xl mb-3">🛡️</div>
+            <div className="mb-3 flex justify-center text-emerald-400"><DashboardIcon name="shield" className="w-10 h-10" /></div>
             <p>{tx('empty')}</p>
           </div>
         ) : (
@@ -181,7 +182,7 @@ export default function FraudEventsPage() {
                   style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}>
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-start gap-3 flex-1 min-w-0">
-                      <span className="text-xl flex-shrink-0 mt-0.5">{meta?.icon ?? '⚠️'}</span>
+                      <span className="flex-shrink-0 mt-0.5" style={{ color: meta?.color ?? '#f59e0b' }}><DashboardIcon name={meta?.icon ?? 'alert'} className="w-5 h-5" /></span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-1">
                           <span className="text-white font-medium text-sm">{meta ? tx(`types.${ev.type}`) : ev.type}</span>
@@ -190,9 +191,9 @@ export default function FraudEventsPage() {
                           </span>
                         </div>
                         <div className="flex items-center gap-3 text-xs text-slate-500 flex-wrap">
-                          {ev.userId    && <span>👤 {ev.userId.slice(0, 8)}...</span>}
-                          {ev.ipAddress && <span>🌐 {ev.ipAddress}</span>}
-                          {ev.deviceId  && <span>📱 {ev.deviceId.slice(0, 12)}...</span>}
+                          {ev.userId    && <span className="inline-flex items-center gap-1"><DashboardIcon name="user" className="w-3.5 h-3.5" /> {ev.userId.slice(0, 8)}...</span>}
+                          {ev.ipAddress && <span className="inline-flex items-center gap-1"><DashboardIcon name="globe" className="w-3.5 h-3.5" /> {ev.ipAddress}</span>}
+                          {ev.deviceId  && <span className="inline-flex items-center gap-1"><DashboardIcon name="smartphone" className="w-3.5 h-3.5" /> {ev.deviceId.slice(0, 12)}...</span>}
                           {ev.sessionId && (
                             <Link href={`/admin/verification-v2/${ev.sessionId}`}
                               className="text-blue-400 hover:text-blue-300 transition-colors">

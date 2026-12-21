@@ -9,6 +9,7 @@ import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 export default function VerificationDetailPage() {
   const { data: session, status } = useSession()
@@ -73,7 +74,7 @@ export default function VerificationDetailPage() {
     <div className="min-h-screen bg-slate-950" dir={dir}>
       <Navbar locale={locale} />
       <div className="max-w-md mx-auto px-4 py-20 text-center">
-        <div className="text-6xl mb-4">✅</div>
+        <div className="mb-4 flex justify-center text-emerald-400"><DashboardIcon name="check" className="w-14 h-14" /></div>
         <h1 className="text-2xl font-bold text-white mb-2">{t('decisionSuccess')}</h1>
         <Link href="/admin/verification"
           className="mt-6 inline-block px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl font-medium transition-all">

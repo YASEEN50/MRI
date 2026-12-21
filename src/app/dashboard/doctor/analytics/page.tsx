@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 
 export default function DoctorAnalyticsPage() {
   const { data: session, status } = useSession()
@@ -78,7 +79,7 @@ export default function DoctorAnalyticsPage() {
           {locked.length > 0 && (
             <Link href="/dashboard/doctor/premio"
               className="px-4 py-2 bg-violet-500/20 border border-violet-500/30 text-violet-300 rounded-xl text-sm hover:bg-violet-500/30 transition-all">
-              💎 {tp('upgrade_hint')}
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="gem" className="w-4 h-4" /> {tp('upgrade_hint')}</span>
             </Link>
           )}
           <Link href="/dashboard/doctor/withdrawals"
@@ -136,7 +137,7 @@ export default function DoctorAnalyticsPage() {
             </div>
           ) : (
             <div className="bg-white/[0.02] border border-white/[0.06] rounded-2xl p-5 flex items-center justify-center text-center">
-              <p className="text-slate-500 text-sm">🔒 {tp('upgrade_hint')}</p>
+              <p className="text-slate-500 text-sm inline-flex items-center gap-1.5"><DashboardIcon name="lock" className="w-4 h-4" /> {tp('upgrade_hint')}</p>
             </div>
           )}
 
