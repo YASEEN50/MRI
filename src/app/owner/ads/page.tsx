@@ -29,9 +29,6 @@ interface AdRow {
   advertiserEmail?: string | null
   advertiserPhone?: string | null
   imageUrl?: string | null
-  mediaType?: string | null
-  videoUrl?: string | null
-  posterUrl?: string | null
   bannerTheme?: string | null
   placement?: string | null
   boostTier?: string | null
@@ -314,16 +311,12 @@ export default function OwnerAdsPage() {
             {pending.map((ad) => (
               <div key={ad.id} className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
                 <div className="flex flex-col sm:flex-row gap-4">
-                  {(ad.videoUrl || ad.imageUrl) && (
+                  {ad.imageUrl && (
                     <div className="w-full sm:w-48 shrink-0 rounded-xl overflow-hidden border border-white/10">
                       <AdMediaDisplay
                         title={ad.title}
-                        mediaType={ad.mediaType}
                         imageUrl={ad.imageUrl}
-                        videoUrl={ad.videoUrl}
-                        posterUrl={ad.posterUrl}
                         aspectClassName="aspect-[16/9]"
-                        autoPlayMuted={false}
                       />
                     </div>
                   )}
@@ -435,17 +428,12 @@ export default function OwnerAdsPage() {
               return (
                 <div key={ad.id} className="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/5">
                   <div className="flex items-center gap-3 min-w-0">
-                    {(ad.imageUrl || ad.videoUrl) && (
+                    {ad.imageUrl && (
                       <div className="w-16 rounded-lg overflow-hidden shrink-0 border border-white/10">
                         <AdMediaDisplay
                           title={ad.title}
-                          mediaType={ad.mediaType}
                           imageUrl={ad.imageUrl}
-                          videoUrl={ad.videoUrl}
-                          posterUrl={ad.posterUrl}
                           aspectClassName="aspect-[16/9]"
-                          showVideoControls={false}
-                          autoPlayMuted={false}
                         />
                       </div>
                     )}

@@ -11,9 +11,6 @@ export interface TopAdBannerItem {
   title: string
   description?: string | null
   imageUrl?: string | null
-  mediaType?: string | null
-  videoUrl?: string | null
-  posterUrl?: string | null
   bannerTheme?: string | null
   linkUrl: string
   advertiserName: string
@@ -90,7 +87,6 @@ export default function TopAdBanner({ ads, rotationSec = 7 }: TopAdBannerProps) 
   if (!mounted || !currentAd) return null
 
   const theme = getBannerThemeClasses(currentAd.bannerTheme)
-  const hasMedia = Boolean(currentAd.videoUrl || currentAd.imageUrl)
 
   function handleDismiss() {
     if (!currentAd) return
@@ -111,39 +107,19 @@ export default function TopAdBanner({ ads, rotationSec = 7 }: TopAdBannerProps) 
         className={`relative w-full bg-gradient-to-r ${theme.bar} border-b ${theme.border} shadow-md animate-fade-in`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3">
-          {hasMedia && (
+          {currentAd.imageUrl && (
             <button
               type="button"
               onClick={() => setPreviewAd(currentAd)}
               title={t('adPreviewMedia')}
               className="relative w-11 h-11 rounded-lg overflow-hidden shrink-0 border border-white/20 bg-slate-950/60 hover:scale-105 transition-transform"
             >
-              {currentAd.videoUrl ? (
-                <>
-                  {currentAd.posterUrl || currentAd.imageUrl ? (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={currentAd.posterUrl || currentAd.imageUrl || ''}
-                      alt={currentAd.title}
-                      className="w-full h-full object-cover opacity-80"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-slate-900" />
-                  )}
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/35 text-white">
-                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                </>
-              ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={currentAd.imageUrl || ''}
-                  alt={currentAd.title}
-                  className="w-full h-full object-cover"
-                />
-              )}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={currentAd.imageUrl}
+                alt={currentAd.title}
+                className="w-full h-full object-cover"
+              />
             </button>
           )}
 
@@ -240,10 +216,7 @@ export default function TopAdBanner({ ads, rotationSec = 7 }: TopAdBannerProps) 
           >
             <AdMediaDisplay
               title={previewAd.title}
-              mediaType={previewAd.mediaType}
               imageUrl={previewAd.imageUrl}
-              videoUrl={previewAd.videoUrl}
-              posterUrl={previewAd.posterUrl}
               aspectClassName="aspect-[16/9]"
             />
             <div className="p-4 space-y-2">

@@ -1,17 +1,12 @@
-// src/lib/ads/media.ts — Shared validation & helpers for ad images and short videos
+// src/lib/ads/media.ts — Shared validation & helpers for image-only ad assets
 
 export const AD_IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const
-export const AD_VIDEO_MIME_TYPES = ['video/mp4', 'video/webm'] as const
-export const AD_ALL_MIME_TYPES = [...AD_IMAGE_MIME_TYPES, ...AD_VIDEO_MIME_TYPES] as const
+export const AD_ALL_MIME_TYPES = AD_IMAGE_MIME_TYPES
 
 export type AdImageMimeType = (typeof AD_IMAGE_MIME_TYPES)[number]
-export type AdVideoMimeType = (typeof AD_VIDEO_MIME_TYPES)[number]
-export type AdMediaMimeType = (typeof AD_ALL_MIME_TYPES)[number]
+export type AdMediaMimeType = AdImageMimeType
 
-export const AD_MAX_IMAGE_BYTES = 5 * 1024 * 1024 // 5MB
-export const AD_MAX_VIDEO_BYTES = 15 * 1024 * 1024 // 15MB
-export const AD_MAX_SERVER_FALLBACK_BYTES = 4 * 1024 * 1024 // 4MB safe for Vercel serverless body
-export const AD_MAX_VIDEO_DURATION_SEC = 20
+export const AD_MAX_IMAGE_BYTES = 4 * 1024 * 1024 // 4MB (safe for direct Vercel serverless upload)
 
 export const AD_BANNER_THEMES = ['amber', 'emerald', 'sky', 'violet'] as const
 export type AdBannerTheme = (typeof AD_BANNER_THEMES)[number]
@@ -20,20 +15,14 @@ const MIME_TO_EXT: Record<AdMediaMimeType, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
   'image/webp': 'webp',
-  'video/mp4': 'mp4',
-  'video/webm': 'webm',
 }
 
 export function isAllowedAdMimeType(mime: string): mime is AdMediaMimeType {
   return (AD_ALL_MIME_TYPES as readonly string[]).includes(mime)
 }
 
-export function isAdVideoMimeType(mime: string): mime is AdVideoMimeType {
-  return (AD_VIDEO_MIME_TYPES as readonly string[]).includes(mime)
-}
-
-export function getMaxBytesForAdMime(mime: AdMediaMimeType): number {
-  return isAdVideoMimeType(mime) ? AD_MAX_VIDEO_BYTES : AD_MAX_IMAGE_BYTES
+export function getMaxBytesForAdMime(_mime: AdMediaMimeType): number {
+  return AD_MAX_IMAGE_BYTES
 }
 
 export function getAdMediaExtension(mime: AdMediaMimeType): string {
@@ -52,7 +41,7 @@ export function isValidAdMediaUrl(raw: string | null | undefined): boolean {
   const trimmed = raw.trim()
   if (!trimmed || trimmed.length > 500) return false
   if (trimmed.startsWith('/api/ads/media/')) {
-    return /^\/api\/ads\/media\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp|mp4|webm)$/i.test(trimmed)
+    return /^\/api\/ads\/media\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(trimmed)
   }
   try {
     const parsed = new URL(trimmed)
@@ -64,10 +53,10 @@ export function isValidAdMediaUrl(raw: string | null | undefined): boolean {
 
 export function isSafeAdMediaKey(key: string | null | undefined): boolean {
   if (!key) return false
-  return /^ads\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp|mp4|webm)$/i.test(key)
+  return /^ads\/[a-zA-Z0-9._-]+\.(jpg|jpeg|png|webp)$/i.test(key)
 }
 
-/** Verify actual file magic bytes so spoofed MIME headers are rejected. */
+/** Verify actual image magic bytes so spoofed MIME headers are rejected. */
 export function detectAdMimeFromBytes(buf: Buffer): AdMediaMimeType | null {
   if (buf.length < 12) return null
 
@@ -96,16 +85,6 @@ export function detectAdMimeFromBytes(buf: Buffer): AdMediaMimeType | null {
     buf.subarray(8, 12).toString('ascii') === 'WEBP'
   ) {
     return 'image/webp'
-  }
-
-  // MP4: ....ftyp
-  if (buf.subarray(4, 8).toString('ascii') === 'ftyp') {
-    return 'video/mp4'
-  }
-
-  // WebM (EBML): 1A 45 DF A3
-  if (buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3) {
-    return 'video/webm'
   }
 
   return null

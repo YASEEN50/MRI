@@ -45,23 +45,23 @@ describe('ad pricing & weighted visibility', () => {
     expect(result[0]?.id).toBe('high')
   })
 
-  it('validates ad media URLs and rejects traversal or javascript schemes', () => {
-    expect(isValidAdMediaUrl('https://cdn.example.com/ad.mp4')).toBe(true)
+  it('validates image-only ad URLs and rejects video/traversal/javascript schemes', () => {
+    expect(isValidAdMediaUrl('https://cdn.example.com/ad.png')).toBe(true)
     expect(isValidAdMediaUrl('/api/ads/media/1234-abcd.png')).toBe(true)
+    expect(isValidAdMediaUrl('/api/ads/media/1234-abcd.mp4')).toBe(false)
     expect(isValidAdMediaUrl('/api/ads/media/../../etc/passwd')).toBe(false)
     expect(isValidAdMediaUrl('javascript:alert(1)')).toBe(false)
   })
 
-  it('detects image and video magic bytes accurately', () => {
+  it('accepts JPG/PNG/WebP magic bytes and rejects video bytes', () => {
     const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0])
     const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0, 0, 0])
     const mp4 = Buffer.from([0, 0, 0, 0x20, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6f, 0x6d])
     const webm = Buffer.from([0x1a, 0x45, 0xdf, 0xa3, 0, 0, 0, 0, 0, 0, 0, 0])
     expect(detectAdMimeFromBytes(png)).toBe('image/png')
     expect(detectAdMimeFromBytes(jpg)).toBe('image/jpeg')
-    expect(detectAdMimeFromBytes(mp4)).toBe('video/mp4')
-    expect(detectAdMimeFromBytes(webm)).toBe('video/webm')
-    expect(detectAdMimeFromBytes(Buffer.from('hello world!'))).toBeNull()
+    expect(detectAdMimeFromBytes(mp4)).toBeNull()
+    expect(detectAdMimeFromBytes(webm)).toBeNull()
   })
 
   it('sanitizes banner themes safely', () => {

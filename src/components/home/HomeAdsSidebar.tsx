@@ -47,20 +47,16 @@ export default async function HomeAdsSidebar({ ads, locale, variant = 'sidebar' 
         <div className={isSection ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4' : 'space-y-4'}>
           {ads.map((ad) => {
             const theme = getBannerThemeClasses(ad.bannerTheme)
-            const hasMedia = Boolean(ad.videoUrl || ad.imageUrl)
             return (
               <div
                 key={ad.id}
                 className={`mpi-card block overflow-hidden border ${theme.cardBorder} transition-all duration-300 group`}
               >
                 <AdImpressionTracker adId={ad.id} />
-                {hasMedia && (
+                {ad.imageUrl && (
                   <AdMediaDisplay
                     title={ad.title}
-                    mediaType={ad.mediaType}
                     imageUrl={ad.imageUrl}
-                    videoUrl={ad.videoUrl}
-                    posterUrl={ad.posterUrl}
                     aspectClassName="aspect-[16/9]"
                   />
                 )}

@@ -33,7 +33,6 @@ export default function ExploreFeedAdBanner({ ads }: { ads: TopAdBannerItem[] })
   if (!ad) return null
 
   const theme = getBannerThemeClasses(ad.bannerTheme)
-  const hasMedia = Boolean(ad.videoUrl || ad.imageUrl)
 
   function handleDismiss() {
     if (!ad) return
@@ -64,15 +63,12 @@ export default function ExploreFeedAdBanner({ ads }: { ads: TopAdBannerItem[] })
         </svg>
       </button>
 
-      <div className={`flex flex-col ${hasMedia ? 'sm:flex-row' : ''} items-stretch`}>
-        {hasMedia && (
+      <div className={`flex flex-col ${ad.imageUrl ? 'sm:flex-row' : ''} items-stretch`}>
+        {ad.imageUrl && (
           <div className="sm:w-56 shrink-0">
             <AdMediaDisplay
               title={ad.title}
-              mediaType={ad.mediaType}
               imageUrl={ad.imageUrl}
-              videoUrl={ad.videoUrl}
-              posterUrl={ad.posterUrl}
               aspectClassName="aspect-[16/9] sm:aspect-auto sm:h-full"
             />
           </div>

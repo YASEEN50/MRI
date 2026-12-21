@@ -16,10 +16,7 @@ const RequestSchema = z.object({
   advertiserEmail: z.string().email().max(200),
   advertiserPhone: z.string().max(30).optional(),
   imageUrl: z.string().max(500).optional(),
-  videoUrl: z.string().max(500).optional(),
-  posterUrl: z.string().max(500).optional(),
   mediaKey: z.string().max(300).optional(),
-  mediaType: z.nativeEnum(AdMediaType).optional(),
   placement: z.nativeEnum(PaidAdPlacement).default(PaidAdPlacement.HOME_SIDEBAR),
   adPlan: z.nativeEnum(AdPlan).default(AdPlan.MONTHLY),
   boostTier: z.nativeEnum(AdBoostTier).default(AdBoostTier.STANDARD),
@@ -44,28 +41,13 @@ export async function POST(req: NextRequest) {
     }
 
     const cleanImageUrl = data.imageUrl?.trim() || undefined
-    const cleanVideoUrl = data.videoUrl?.trim() || undefined
-    const cleanPosterUrl = data.posterUrl?.trim() || undefined
     const cleanMediaKey = data.mediaKey?.trim() || undefined
 
     if (cleanImageUrl && !isValidAdMediaUrl(cleanImageUrl)) {
       return fail('رابط صورة الإعلان غير صالح', { code: 'BAD_REQUEST', status: 400 })
     }
-    if (cleanVideoUrl && !isValidAdMediaUrl(cleanVideoUrl)) {
-      return fail('رابط فيديو الإعلان غير صالح', { code: 'BAD_REQUEST', status: 400 })
-    }
-    if (cleanPosterUrl && !isValidAdMediaUrl(cleanPosterUrl)) {
-      return fail('رابط صورة غلاف الفيديو غير صالح', { code: 'BAD_REQUEST', status: 400 })
-    }
     if (cleanMediaKey && !isSafeAdMediaKey(cleanMediaKey)) {
-      return fail('مفتاح ملف الوسائط غير صالح', { code: 'BAD_REQUEST', status: 400 })
-    }
-
-    let resolvedMediaType: AdMediaType = AdMediaType.NONE
-    if (cleanVideoUrl) {
-      resolvedMediaType = AdMediaType.VIDEO
-    } else if (cleanImageUrl) {
-      resolvedMediaType = AdMediaType.IMAGE
+      return fail('مفتاح ملف الصورة غير صالح', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const settings = await getAdSettings()
@@ -84,10 +66,8 @@ export async function POST(req: NextRequest) {
         advertiserEmail: data.advertiserEmail.trim(),
         advertiserPhone: data.advertiserPhone?.trim() || undefined,
         imageUrl: cleanImageUrl,
-        videoUrl: cleanVideoUrl,
-        posterUrl: cleanPosterUrl,
         mediaKey: cleanMediaKey,
-        mediaType: resolvedMediaType,
+        mediaType: cleanImageUrl ? AdMediaType.IMAGE : AdMediaType.NONE,
         bannerTheme: sanitizeBannerTheme(data.bannerTheme),
         placement: data.placement,
         adPlan: data.adPlan,

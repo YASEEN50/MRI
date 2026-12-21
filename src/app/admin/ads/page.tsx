@@ -18,9 +18,6 @@ interface AdRow {
   advertiserEmail?: string | null
   advertiserPhone?: string | null
   imageUrl?: string | null
-  mediaType?: string | null
-  videoUrl?: string | null
-  posterUrl?: string | null
   bannerTheme?: string | null
   placement?: string | null
   boostTier?: string | null
@@ -195,7 +192,7 @@ export default function AdminAdsPage() {
             {visible.map((ad) => {
               const impressions = ad.impressionCount ?? 0
               const ctr = impressions > 0 ? ((ad.clickCount / impressions) * 100).toFixed(1) : '0.0'
-              const hasMedia = Boolean(ad.videoUrl || ad.imageUrl)
+              const hasMedia = Boolean(ad.imageUrl)
               return (
                 <div
                   key={ad.id}
@@ -206,12 +203,8 @@ export default function AdminAdsPage() {
                       <div className="w-full md:w-56 shrink-0 rounded-xl overflow-hidden border border-white/10">
                         <AdMediaDisplay
                           title={ad.title}
-                          mediaType={ad.mediaType}
                           imageUrl={ad.imageUrl}
-                          videoUrl={ad.videoUrl}
-                          posterUrl={ad.posterUrl}
                           aspectClassName="aspect-[16/9]"
-                          autoPlayMuted={false}
                         />
                       </div>
                     )}

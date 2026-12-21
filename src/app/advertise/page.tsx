@@ -13,11 +13,7 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 import {
   AD_BANNER_THEMES,
   AD_MAX_IMAGE_BYTES,
-  AD_MAX_SERVER_FALLBACK_BYTES,
-  AD_MAX_VIDEO_BYTES,
-  AD_MAX_VIDEO_DURATION_SEC,
   getBannerThemeClasses,
-  isAdVideoMimeType,
   isAllowedAdMimeType,
   type AdBannerTheme,
 } from '@/lib/ads/media'
@@ -69,23 +65,6 @@ function computeClientQuote(
   return { pricePi, durationDays, placementMultiplier, boostMultiplier, minImp, maxImp }
 }
 
-function getVideoDurationSeconds(file: File): Promise<number> {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file)
-    const video = document.createElement('video')
-    video.preload = 'metadata'
-    video.onloadedmetadata = () => {
-      URL.revokeObjectURL(url)
-      resolve(video.duration)
-    }
-    video.onerror = () => {
-      URL.revokeObjectURL(url)
-      reject(new Error('Could not read video duration'))
-    }
-    video.src = url
-  })
-}
-
 export default function AdvertisePage() {
   const { data: session, status } = useSession()
   const { locale, dir } = useAppLocale()
@@ -101,11 +80,7 @@ export default function AdvertisePage() {
   const [mediaInputMode, setMediaInputMode] = useState<MediaInputMode>('upload')
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
-  const [uploadedMedia, setUploadedMedia] = useState<{
-    mediaType: 'IMAGE' | 'VIDEO'
-    url: string
-    key: string | null
-  } | null>(null)
+  const [uploadedImage, setUploadedImage] = useState<{ url: string; key: string | null } | null>(null)
 
   const [form, setForm] = useState({
     title: '',
@@ -115,7 +90,6 @@ export default function AdvertisePage() {
     advertiserEmail: '',
     advertiserPhone: '',
     imageUrl: '',
-    videoUrl: '',
   })
   const [submitting, setSubmitting] = useState(false)
   const [paymentConsent, setPaymentConsent] = useState(false)
@@ -147,43 +121,8 @@ export default function AdvertisePage() {
     [pricing, placement, adPlan, boostTier],
   )
 
-  const activeMediaPreview = useMemo(() => {
-    if (uploadedMedia) {
-      return {
-        mediaType: uploadedMedia.mediaType,
-        imageUrl: uploadedMedia.mediaType === 'IMAGE' ? uploadedMedia.url : '',
-        videoUrl: uploadedMedia.mediaType === 'VIDEO' ? uploadedMedia.url : '',
-      }
-    }
-    if (form.videoUrl.trim()) {
-      return { mediaType: 'VIDEO' as const, imageUrl: form.imageUrl.trim(), videoUrl: form.videoUrl.trim() }
-    }
-    if (form.imageUrl.trim()) {
-      return { mediaType: 'IMAGE' as const, imageUrl: form.imageUrl.trim(), videoUrl: '' }
-    }
-    return { mediaType: 'NONE' as const, imageUrl: '', videoUrl: '' }
-  }, [uploadedMedia, form.imageUrl, form.videoUrl])
-
+  const previewImageUrl = uploadedImage?.url || form.imageUrl.trim() || ''
   const theme = getBannerThemeClasses(bannerTheme)
-
-  async function uploadViaServer(file: File) {
-    const fd = new FormData()
-    fd.append('file', file)
-    const res = await fetch('/api/ads/upload', {
-      method: 'POST',
-      credentials: 'include',
-      body: fd,
-    })
-    const json = await res.json()
-    if (!res.ok || json.success === false || !json.data?.url) {
-      throw new Error(json.error?.message ?? json.data?.message ?? t('uploadFailed'))
-    }
-    return {
-      url: String(json.data.url),
-      key: typeof json.data.key === 'string' ? json.data.key : null,
-      mediaType: json.data.mediaType === 'VIDEO' ? ('VIDEO' as const) : ('IMAGE' as const),
-    }
-  }
 
   async function handleFileSelected(file: File | undefined) {
     if (!file) return
@@ -194,78 +133,29 @@ export default function AdvertisePage() {
       return
     }
 
-    const isVideo = isAdVideoMimeType(file.type)
-    const maxBytes = isVideo ? AD_MAX_VIDEO_BYTES : AD_MAX_IMAGE_BYTES
-    if (file.size > maxBytes) {
-      setUploadError(t('uploadTooLarge', { mb: Math.round(maxBytes / (1024 * 1024)) }))
+    if (file.size > AD_MAX_IMAGE_BYTES) {
+      setUploadError(t('uploadTooLarge', { mb: Math.round(AD_MAX_IMAGE_BYTES / (1024 * 1024)) }))
       return
-    }
-
-    if (isVideo) {
-      try {
-        const dur = await getVideoDurationSeconds(file)
-        if (dur > AD_MAX_VIDEO_DURATION_SEC + 0.5) {
-          setUploadError(t('uploadVideoTooLong', { sec: AD_MAX_VIDEO_DURATION_SEC }))
-          return
-        }
-      } catch {
-        setUploadError(t('uploadFailed'))
-        return
-      }
     }
 
     setUploading(true)
     try {
-      const presignRes = await fetch('/api/ads/upload-url', {
+      const fd = new FormData()
+      fd.append('file', file)
+      const res = await fetch('/api/ads/upload', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ contentType: file.type, sizeBytes: file.size }),
+        body: fd,
       })
-      const presignJson = await presignRes.json()
-      if (!presignRes.ok || presignJson.success === false || !presignJson.data) {
-        throw new Error(presignJson.error?.message ?? t('uploadFailed'))
+      const json = await res.json()
+      if (!res.ok || json.success === false || !json.data?.url) {
+        throw new Error(json.error?.message ?? json.data?.message ?? t('uploadFailed'))
       }
-
-      const info = presignJson.data as {
-        mode: 'presigned' | 'local'
-        uploadUrl: string
-        publicUrl: string | null
-        key: string | null
-        mediaType: 'IMAGE' | 'VIDEO'
-      }
-
-      if (info.mode === 'presigned' && info.publicUrl) {
-        try {
-          const putRes = await fetch(info.uploadUrl, {
-            method: 'PUT',
-            headers: { 'Content-Type': file.type },
-            body: file,
-          })
-          if (!putRes.ok) {
-            throw new Error('PUT_FAILED')
-          }
-          setUploadedMedia({
-            mediaType: info.mediaType,
-            url: info.publicUrl,
-            key: info.key,
-          })
-          setForm((f) => ({ ...f, imageUrl: '', videoUrl: '' }))
-        } catch {
-          // Graceful fallback if R2 CORS isn't configured yet and file fits server body limit
-          if (file.size <= AD_MAX_SERVER_FALLBACK_BYTES) {
-            const uploaded = await uploadViaServer(file)
-            setUploadedMedia(uploaded)
-            setForm((f) => ({ ...f, imageUrl: '', videoUrl: '' }))
-          } else {
-            throw new Error(t('uploadCorsFallbackHint'))
-          }
-        }
-      } else {
-        const uploaded = await uploadViaServer(file)
-        setUploadedMedia(uploaded)
-        setForm((f) => ({ ...f, imageUrl: '', videoUrl: '' }))
-      }
+      setUploadedImage({
+        url: String(json.data.url),
+        key: typeof json.data.key === 'string' ? json.data.key : null,
+      })
+      setForm((f) => ({ ...f, imageUrl: '' }))
     } catch (err) {
       setUploadError(err instanceof Error ? err.message : t('uploadFailed'))
     } finally {
@@ -291,15 +181,7 @@ export default function AdvertisePage() {
     setSubmitting(true)
     setResult(null)
     try {
-      const imageUrl =
-        uploadedMedia?.mediaType === 'IMAGE'
-          ? uploadedMedia.url
-          : form.imageUrl.trim() || undefined
-      const videoUrl =
-        uploadedMedia?.mediaType === 'VIDEO'
-          ? uploadedMedia.url
-          : form.videoUrl.trim() || undefined
-
+      const imageUrl = uploadedImage?.url || form.imageUrl.trim() || undefined
       const res = await fetch('/api/ads/request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -312,9 +194,7 @@ export default function AdvertisePage() {
           advertiserEmail: form.advertiserEmail,
           advertiserPhone: form.advertiserPhone || undefined,
           imageUrl,
-          videoUrl,
-          mediaKey: uploadedMedia?.key ?? undefined,
-          mediaType: videoUrl ? 'VIDEO' : imageUrl ? 'IMAGE' : 'NONE',
+          mediaKey: uploadedImage?.key ?? undefined,
           placement,
           adPlan,
           boostTier,
@@ -333,7 +213,7 @@ export default function AdvertisePage() {
       const { id, pricePi } = payload as { id: string; pricePi: number }
       await payForAdvertisement(id, pricePi, adPlan, form.title)
       setResult({ type: 'success', msg: t('paymentSuccess') })
-      setUploadedMedia(null)
+      setUploadedImage(null)
       setForm({
         title: '',
         description: '',
@@ -342,7 +222,6 @@ export default function AdvertisePage() {
         advertiserEmail: session?.user?.email ?? '',
         advertiserPhone: '',
         imageUrl: '',
-        videoUrl: '',
       })
     } catch (err) {
       setResult({ type: 'error', msg: piPaymentErrorMessage(err) })
@@ -381,24 +260,9 @@ export default function AdvertisePage() {
   ]
 
   const boosts: Array<{ id: AdBoostTier; title: string; desc: string; mult: number }> = [
-    {
-      id: 'STANDARD',
-      title: t('boostStandard'),
-      desc: t('boostStandardDesc'),
-      mult: 1,
-    },
-    {
-      id: 'BOOSTED',
-      title: t('boostBoosted'),
-      desc: t('boostBoostedDesc'),
-      mult: pricing?.boostMultiplier ?? 1.5,
-    },
-    {
-      id: 'PREMIUM',
-      title: t('boostPremium'),
-      desc: t('boostPremiumDesc'),
-      mult: pricing?.premiumBoostMultiplier ?? 2.2,
-    },
+    { id: 'STANDARD', title: t('boostStandard'), desc: t('boostStandardDesc'), mult: 1 },
+    { id: 'BOOSTED', title: t('boostBoosted'), desc: t('boostBoostedDesc'), mult: pricing?.boostMultiplier ?? 1.5 },
+    { id: 'PREMIUM', title: t('boostPremium'), desc: t('boostPremiumDesc'), mult: pricing?.premiumBoostMultiplier ?? 2.2 },
   ]
 
   return (
@@ -553,7 +417,7 @@ export default function AdvertisePage() {
           </div>
         </div>
 
-        {/* 4. Form + Media Upload */}
+        {/* 4. Form + Image Upload */}
         <form onSubmit={handleSubmit} className="mpi-card p-5 sm:p-6 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -621,7 +485,7 @@ export default function AdvertisePage() {
             />
           </div>
 
-          {/* Media Uploader */}
+          {/* Image Uploader */}
           <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-medium text-white">{t('mediaSectionTitle')}</p>
@@ -652,7 +516,7 @@ export default function AdvertisePage() {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
+                  accept="image/jpeg,image/png,image/webp"
                   onChange={(e) => void handleFileSelected(e.target.files?.[0])}
                   className="sr-only"
                 />
@@ -668,14 +532,12 @@ export default function AdvertisePage() {
                   <p className="text-xs text-slate-500 mt-1">{t('uploadHints')}</p>
                 </button>
 
-                {uploadedMedia && (
+                {uploadedImage && (
                   <div className="flex items-center justify-between gap-2 text-xs text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-3 py-2">
-                    <span>
-                      {uploadedMedia.mediaType === 'VIDEO' ? t('uploadedVideoOk') : t('uploadedImageOk')}
-                    </span>
+                    <span>{t('uploadedImageOk')}</span>
                     <button
                       type="button"
-                      onClick={() => setUploadedMedia(null)}
+                      onClick={() => setUploadedImage(null)}
                       className="text-red-300 hover:underline shrink-0"
                     >
                       {t('removeMedia')}
@@ -690,33 +552,18 @@ export default function AdvertisePage() {
                 )}
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs text-slate-400 mb-1">{t('fields.imageUrl')}</label>
-                  <input
-                    type="url"
-                    value={form.imageUrl}
-                    onChange={(e) => {
-                      setUploadedMedia(null)
-                      setForm((f) => ({ ...f, imageUrl: e.target.value }))
-                    }}
-                    placeholder="https://..."
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs text-slate-400 mb-1">{t('fields.videoUrl')}</label>
-                  <input
-                    type="url"
-                    value={form.videoUrl}
-                    onChange={(e) => {
-                      setUploadedMedia(null)
-                      setForm((f) => ({ ...f, videoUrl: e.target.value }))
-                    }}
-                    placeholder="https://...mp4"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm"
-                  />
-                </div>
+              <div>
+                <label className="block text-xs text-slate-400 mb-1">{t('fields.imageUrl')}</label>
+                <input
+                  type="url"
+                  value={form.imageUrl}
+                  onChange={(e) => {
+                    setUploadedImage(null)
+                    setForm((f) => ({ ...f, imageUrl: e.target.value }))
+                  }}
+                  placeholder="https://..."
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 text-white text-sm"
+                />
               </div>
             )}
           </div>
@@ -728,16 +575,10 @@ export default function AdvertisePage() {
             </p>
             {placement === 'TOP_BANNER' ? (
               <div className={`rounded-xl bg-gradient-to-r ${theme.bar} border ${theme.border} px-4 py-2.5 flex items-center gap-3`}>
-                {(activeMediaPreview.imageUrl || activeMediaPreview.videoUrl) && (
-                  <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/20 bg-slate-900 flex items-center justify-center text-white text-xs">
-                    {activeMediaPreview.videoUrl ? (
-                      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    ) : (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img src={activeMediaPreview.imageUrl} alt="" className="w-full h-full object-cover" />
-                    )}
+                {previewImageUrl && (
+                  <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 border border-white/20 bg-slate-900">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={previewImageUrl} alt="" className="w-full h-full object-cover" />
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
@@ -763,9 +604,7 @@ export default function AdvertisePage() {
               <div className={`rounded-2xl overflow-hidden border ${theme.cardBorder} bg-surface-card max-w-md`}>
                 <AdMediaDisplay
                   title={form.title || 'preview'}
-                  mediaType={activeMediaPreview.mediaType}
-                  imageUrl={activeMediaPreview.imageUrl || null}
-                  videoUrl={activeMediaPreview.videoUrl || null}
+                  imageUrl={previewImageUrl || null}
                   aspectClassName="aspect-[16/9]"
                 />
                 <div className="p-4 space-y-1">
