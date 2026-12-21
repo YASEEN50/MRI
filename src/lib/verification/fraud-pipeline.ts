@@ -1,5 +1,6 @@
 import { randomUUID } from 'crypto'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
+import type { Prisma } from '@prisma/client'
 import { FraudDetectionService, computePHash } from '@/lib/verification/fraud.service'
 import { evaluateRisk, loadConfigFromDB } from '@/lib/risk-engine'
 import type { RiskEngineInput } from '@/lib/risk-engine'
@@ -22,6 +23,23 @@ export interface FraudPipelineOutput {
   scannedDocuments: number
 }
 
+function mapFaceConfidenceToUnit(confidence: string | null | undefined): number {
+  switch ((confidence ?? '').toUpperCase()) {
+    case 'HIGH':
+      return 0.9
+    case 'MEDIUM':
+      return 0.65
+    case 'LOW':
+      return 0.35
+    case 'UNDETECTABLE':
+      return 0.1
+    default: {
+      const parsed = Number(confidence)
+      return Number.isFinite(parsed) && parsed >= 0 && parsed <= 1 ? parsed : 0.5
+    }
+  }
+}
+
 export async function runFraudScoringForSession(params: {
   sessionId: string
   doctorId: string
@@ -35,7 +53,7 @@ export async function runFraudScoringForSession(params: {
       where: { id: doctorId },
       select: { firstName: true, lastName: true },
     }),
-    db.verificationDocument.findMany({
+    prisma.verificationDocument.findMany({
       where: { sessionId },
       include: { ocrResult: true },
     }),
@@ -48,7 +66,7 @@ export async function runFraudScoringForSession(params: {
 
   for (const doc of documents) {
     if (!doc.isProcessed && (doc.docType === 'ID_DOCUMENT' || doc.docType === 'SELFIE' || doc.docType === 'CREDENTIAL' || doc.docType === 'DATAFLOW')) {
-      await db.verificationDocument.update({
+      await prisma.verificationDocument.update({
         where: { id: doc.id },
         data: { isProcessed: true },
       }).catch(() => {})
@@ -70,7 +88,7 @@ export async function runFraudScoringForSession(params: {
       const buffer = await readBufferByKey(doc.storageKey, doc.storageBucket)
       scannedDocuments += 1
       const pHash = await computePHash(buffer)
-      await db.verificationDocument.update({ where: { id: doc.id }, data: { pHash } })
+      await prisma.verificationDocument.update({ where: { id: doc.id }, data: { pHash } })
 
       const pResult = await fraud.checkVisualDuplicate({ pHash, doctorId, imageType: doc.docType })
       if (pResult.isFlagged) {
@@ -90,12 +108,12 @@ export async function runFraudScoringForSession(params: {
       maxForensicsScore = Math.max(maxForensicsScore, forensics.score)
       const forensicsUpdate: {
         forensicsScore: number
-        forensicsSignals: typeof forensics.signals
+        forensicsSignals: Prisma.InputJsonValue
         isFlagged?: boolean
         flagReason?: string
       } = {
         forensicsScore: forensics.score,
-        forensicsSignals: forensics.signals,
+        forensicsSignals: forensics.signals as unknown as Prisma.InputJsonValue,
       }
       if (forensics.score >= 40) {
         const reason = forensicsFlagReason(forensics.signals)
@@ -105,7 +123,7 @@ export async function runFraudScoringForSession(params: {
             ? `${doc.flagReason} · ${reason}`
             : reason
       }
-      await db.verificationDocument.update({
+      await prisma.verificationDocument.update({
         where: { id: doc.id },
         data: forensicsUpdate,
       })
@@ -129,13 +147,13 @@ export async function runFraudScoringForSession(params: {
   const ocrResult = licenseDoc?.ocrResult
   const credentialDocs = documents.filter((d: { docType: string }) => d.docType === 'CREDENTIAL')
 
-  const faceResult = await db.faceVerification.findFirst({
+  const faceResult = await prisma.faceVerification.findFirst({
     where: { sessionId },
     select: { matchScore: true, confidence: true },
     orderBy: { createdAt: 'desc' },
   }).catch(() => null)
 
-  const session = await db.verificationSession.findUnique({
+  const session = await prisma.verificationSession.findUnique({
     where: { id: sessionId },
     select: { ipAddress: true, deviceId: true, userId: true },
   }).catch(() => null)
@@ -164,7 +182,7 @@ export async function runFraudScoringForSession(params: {
     },
     faceMatch: {
       similarity: faceResult?.matchScore ?? 50,
-      confidence: faceResult?.confidence ?? 0.5,
+      confidence: mapFaceConfidenceToUnit(faceResult?.confidence),
     },
     documents: {
       hasCertificates: credentialDocs.length > 0,
@@ -197,7 +215,7 @@ export async function runFraudScoringForSession(params: {
         const hmac = createHmac('sha256', auditSecret)
           .update([id, doctorId, 'RISK_EVALUATION', sessionId, ts].join('|'))
           .digest('hex')
-        await db.auditLog.create({
+        await prisma.auditLog.create({
           data: {
             id,
             actorId: doctorId,
@@ -212,7 +230,7 @@ export async function runFraudScoringForSession(params: {
               flags: entry.output.flags,
               breakdown: entry.output.breakdown,
               configVersion: entry.output.configVersion,
-            },
+            } as unknown as Prisma.InputJsonValue,
             hmacSignature: hmac,
             createdAt: new Date(ts),
           },
@@ -235,7 +253,7 @@ export async function runFraudScoringForSession(params: {
     configVersion: riskResult.configVersion,
   }
 
-  await db.verificationScore.upsert({
+  await prisma.verificationScore.upsert({
     where: { sessionId },
     update: {
       ocrConfidence: riskInput.licenseData.ocrConfidence,
@@ -244,7 +262,7 @@ export async function runFraudScoringForSession(params: {
       fraudRiskScore: (hasDuplicateHash ? 70 : 0) + (hasSimilarImage ? 40 : 0) + (maxForensicsScore >= 40 ? 35 : 0),
       finalScore: riskResult.riskScore,
       riskLevel: riskResult.riskLevel,
-      scoreBreakdown: scoreBreakdownData,
+      scoreBreakdown: scoreBreakdownData as unknown as Prisma.InputJsonValue,
       algorithmVersion: 'v2',
     },
     create: {
@@ -257,12 +275,12 @@ export async function runFraudScoringForSession(params: {
       fraudRiskScore: (hasDuplicateHash ? 70 : 0) + (hasSimilarImage ? 40 : 0) + (maxForensicsScore >= 40 ? 35 : 0),
       finalScore: riskResult.riskScore,
       riskLevel: riskResult.riskLevel,
-      scoreBreakdown: scoreBreakdownData,
+      scoreBreakdown: scoreBreakdownData as unknown as Prisma.InputJsonValue,
       algorithmVersion: 'v2',
     },
   }).catch((e: unknown) => console.error(`[${source}] score save failed:`, e))
 
-  await db.verificationSession.updateMany({
+  await prisma.verificationSession.updateMany({
     where: {
       id: sessionId,
       currentState: { notIn: ['ADMIN_REVIEW', 'APPROVED', 'REJECTED'] },

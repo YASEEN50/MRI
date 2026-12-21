@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { randomUUID } from 'crypto'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
@@ -67,7 +67,7 @@ export async function GET(req: NextRequest) {
 
     const { limit } = parsePagination(req.nextUrl.searchParams, { limit: 50, maxLimit: 100 })
 
-    const records = await db.medicalRecord.findMany({
+    const records = await prisma.medicalRecord.findMany({
       where,
       orderBy: { createdAt: 'desc' },
       take: limit,
@@ -264,7 +264,7 @@ export async function POST(req: NextRequest) {
       await saveMedicalRecordFile(recordId, fileBuffer, fileMime)
     }
 
-    const record = await db.medicalRecord.create({
+    const record = await prisma.medicalRecord.create({
       data: {
         id: recordId,
         clientId: clientId!,

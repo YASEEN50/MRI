@@ -4,7 +4,7 @@
 
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, ActivityType } from '@prisma/client'
 import { getVerificationConfig } from '@/lib/verification/config.service'
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
     const faceStatus = matched ? 'MATCHED' : 'NOT_MATCHED'
 
     // تحديث أو إنشاء verification
-    const verification = await db.doctorVerification.upsert({
+    const verification = await prisma.doctorVerification.upsert({
       where:  { doctorId: doctor.id },
       update: {
         faceVerificationStatus: faceStatus,

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { requireEnv } from '@/lib/env'
 import { safeSecretEquals } from '@/lib/security/timing-safe'
@@ -27,19 +27,19 @@ export async function POST(req: NextRequest) {
   }
 
   const { jobId, sessionId, doctorId } = parsed.data
-  const existing = await db.jobTracking.findUnique({ where: { id: jobId } }).catch(() => null)
+  const existing = await prisma.jobTracking.findUnique({ where: { id: jobId } }).catch(() => null)
   if (existing?.status === 'completed') {
     return NextResponse.json({ success: true, skipped: true })
   }
 
-  await db.jobTracking.update({
+  await prisma.jobTracking.update({
     where: { id: jobId },
     data: { status: 'processing', attempts: { increment: 1 }, updatedAt: new Date() },
   }).catch(() => {})
 
   try {
     const out = await runFraudScoringForSession({ sessionId, doctorId, source: 'fraud-worker' })
-    await db.jobTracking.update({
+    await prisma.jobTracking.update({
       where: { id: jobId },
       data: {
         status: 'completed',
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Unknown'
     console.error(`[fraud-worker] Job ${jobId} failed:`, msg)
-    await db.jobTracking.update({
+    await prisma.jobTracking.update({
       where: { id: jobId },
       data: { status: 'failed', lastError: msg, lastErrorAt: new Date(), updatedAt: new Date() },
     }).catch(() => {})

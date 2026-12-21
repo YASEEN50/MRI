@@ -3,7 +3,7 @@
 
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import {
   ensureLegacyHumanQueue,
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     // جلب الـ session النشطة (v2)
-    const session = await db.verificationSession.findFirst({
+    const session = await prisma.verificationSession.findFirst({
       where:   { doctorId: doctor.id, isActive: true },
       include: {
         documents: { select: { id: true, docType: true, isProcessed: true } },
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
     }
 
     // تقدم الـ session → pending_human (PENDING_HUMAN)
-    await db.verificationSession.update({
+    await prisma.verificationSession.update({
       where: { id: session.id },
       data:  { currentState: 'PENDING_HUMAN', updatedAt: new Date() },
     })

@@ -73,9 +73,9 @@ export class FraudDetectionService {
   }): Promise<FraudCheckResult> {
     try {
       // dynamic import لتجنب مشاكل circular dependencies
-      const { db } = await import('@/lib/prisma')
+      const { prisma } = await import('@/lib/prisma')
 
-      const existing = await db.fraudReference.findFirst({
+      const existing = await prisma.fraudReference.findFirst({
         where: {
           sha256Hash: params.sha256Hash,
           isActive:   true,
@@ -114,10 +114,10 @@ export class FraudDetectionService {
     imageType: string
   }): Promise<FraudCheckResult> {
     try {
-      const { db } = await import('@/lib/prisma')
+      const { prisma } = await import('@/lib/prisma')
 
       // جلب كل الـ pHashes من نفس نوع الصورة
-      const refs = await db.fraudReference.findMany({
+      const refs = await prisma.fraudReference.findMany({
         where: {
           imageType: params.imageType,
           isActive:  true,
@@ -169,9 +169,9 @@ export class FraudDetectionService {
     doctorId:      string  // DoctorProfile.id
   }): Promise<FraudCheckResult> {
     try {
-      const { db } = await import('@/lib/prisma')
+      const { prisma } = await import('@/lib/prisma')
 
-      const existing = await db.ocrResult.findFirst({
+      const existing = await prisma.ocrResult.findFirst({
         where: {
           licenseNumber: params.licenseNumber,
           document: {
@@ -215,9 +215,9 @@ export class FraudDetectionService {
     sha256Hash: string
   }): Promise<void> {
     try {
-      const { db } = await import('@/lib/prisma')
+      const { prisma } = await import('@/lib/prisma')
 
-      await db.fraudReference.upsert({
+      await prisma.fraudReference.upsert({
         where:  { sha256Hash: params.sha256Hash },
         update: { isActive: true },
         create: {
@@ -244,9 +244,9 @@ export class FraudDetectionService {
     if (params.result.checkType === 'CLEAN') return // لا نحفظ النظيف
 
     try {
-      const { db } = await import('@/lib/prisma')
+      const { prisma } = await import('@/lib/prisma')
 
-      await db.fraudCheck.create({
+      await prisma.fraudCheck.create({
         data: {
           sessionId:       params.sessionId,
           doctorId:        params.doctorId,

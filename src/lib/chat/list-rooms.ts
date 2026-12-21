@@ -1,5 +1,5 @@
 import { ChatRoomStatus, Role } from '@prisma/client'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { canActAsPatient, getClientProfileId } from '@/lib/client/patient-access'
 
 export type ChatRoomFilter = 'active' | 'closed'
@@ -31,7 +31,7 @@ export async function listChatRoomsForUser(
     return []
   }
 
-  const rooms = await db.chatRoom.findMany({
+  const rooms = await prisma.chatRoom.findMany({
     where: { ...where, status: statusForFilter(filter) },
     orderBy: { lastMessageAt: 'desc' },
     take: 30,
@@ -77,7 +77,7 @@ export async function listChatRoomsForUser(
       const lastMsg = room.messages[0]
       const unread =
         filter === 'active'
-          ? await db.chatMessage.count({
+          ? await prisma.chatMessage.count({
               where: {
                 roomId: room.id,
                 isRead: false,

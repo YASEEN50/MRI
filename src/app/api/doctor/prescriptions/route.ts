@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { randomUUID } from 'crypto'
 import { AppointmentStatus, InstantConsultStatus, RecordType, Role } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { db, prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import {
   badRequest,
   fromAppError,
@@ -68,7 +68,7 @@ async function resolveDoctorAndSession(params: {
     clientProfileId = consult.client.id
     clientUserId = consult.client.userId
   } else if (params.chatRoomId) {
-    const room = await db.chatRoom.findFirst({
+    const room = await prisma.chatRoom.findFirst({
       where: { id: params.chatRoomId, doctorId: doctor.id },
       select: { id: true, appointmentId: true, clientId: true },
     })
@@ -123,7 +123,7 @@ export async function GET(req: NextRequest) {
     if ('error' in resolved) return notFound(resolved.error)
 
     let record = resolved.appointmentId
-      ? await db.medicalRecord.findFirst({
+      ? await prisma.medicalRecord.findFirst({
           where: {
             appointmentId: resolved.appointmentId,
             doctorId: resolved.doctor.id,
@@ -133,7 +133,7 @@ export async function GET(req: NextRequest) {
       : null
 
     if (!record && resolved.instantConsultId) {
-      const candidates = await db.medicalRecord.findMany({
+      const candidates = await prisma.medicalRecord.findMany({
         where: {
           clientId: resolved.clientProfileId,
           doctorId: resolved.doctor.id,
@@ -190,7 +190,7 @@ export async function POST(req: NextRequest) {
     const title = (input.title?.trim() || defaultTitle).slice(0, 200)
 
     let existing = resolved.appointmentId
-      ? await db.medicalRecord.findUnique({
+      ? await prisma.medicalRecord.findUnique({
           where: { appointmentId: resolved.appointmentId },
         })
       : null
@@ -200,7 +200,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (!existing && resolved.instantConsultId) {
-      const candidates = await db.medicalRecord.findMany({
+      const candidates = await prisma.medicalRecord.findMany({
         where: {
           clientId: resolved.clientProfileId,
           doctorId: resolved.doctor.id,
@@ -233,7 +233,7 @@ export async function POST(req: NextRequest) {
     const serialized = serializeClinicalReport(payload)
 
     const record = existing
-      ? await db.medicalRecord.update({
+      ? await prisma.medicalRecord.update({
           where: { id: existing.id },
           data: {
             doctorId: resolved.doctor.id,
@@ -245,7 +245,7 @@ export async function POST(req: NextRequest) {
             deletedAt: null,
           },
         })
-      : await db.medicalRecord.create({
+      : await prisma.medicalRecord.create({
           data: {
             id: recordId,
             clientId: resolved.clientProfileId,

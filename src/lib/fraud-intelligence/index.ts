@@ -17,7 +17,7 @@ import { trackIPAttempt }        from './ip.service'
 import { trackDeviceAttempt }    from './device.service'
 import { analyzeUploadBehavior,
          recordBehaviorEvent }   from './behavior.service'
-import { db }                    from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import type { RiskTier }         from '@/lib/risk-engine'
 
 // ─── Enriched Fraud Signals ───────────────────────────────────────────────────
@@ -92,7 +92,7 @@ export async function collectIntelligence(
   if (deviceAnalysis?.isShared) {
     eventsCreated++
     eventPromises.push(
-      db.fraudEvent.create({
+      prisma.fraudEvent.create({
         data: {
           type:      'SHARED_DEVICE' as any,
           userId:    ctx.userId,
@@ -112,7 +112,7 @@ export async function collectIntelligence(
   if (ipAnalysis?.isSpam) {
     eventsCreated++
     eventPromises.push(
-      db.fraudEvent.create({
+      prisma.fraudEvent.create({
         data: {
           type:      'IP_FLOOD' as any,
           userId:    ctx.userId,
@@ -160,7 +160,7 @@ export async function collectIntelligence(
 
   // تحديث session بـ intelligence fields (background)
   eventPromises.push(
-    db.verificationSession.updateMany({
+    prisma.verificationSession.updateMany({
       where: { id: ctx.sessionId },
       data: {
         ipAddress: ctx.ipAddress,
@@ -207,11 +207,11 @@ export async function cleanupOldIntelligence(daysToKeep = 30): Promise<{
   const cutoff = new Date(Date.now() - daysToKeep * 86_400_000)
 
   const [fraudEvents, ipReputations] = await Promise.all([
-    db.fraudEvent.deleteMany({
+    prisma.fraudEvent.deleteMany({
       where: { createdAt: { lt: cutoff }, resolved: true },
     }).then((r: { count: number }) => r.count).catch(() => 0),
 
-    db.iPReputation.deleteMany({
+    prisma.iPReputation.deleteMany({
       where: { lastSeenAt: { lt: cutoff }, isBanned: false, riskLevel: 'LOW' },
     }).then((r: { count: number }) => r.count).catch(() => 0),
   ])

@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server'
 import { AppointmentStatus, InstantConsultStatus, Role } from '@prisma/client'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { db, prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { badRequest, fromAppError, ok, serverError } from '@/lib/api-response'
 import { ensureClientProfile } from '@/lib/client/patient-access'
 import { parseClinicalReport } from '@/lib/medical-records/prescription'
@@ -55,7 +55,7 @@ export async function GET(req: NextRequest) {
       if (!consult) return badRequest('الاستشارة الفورية غير موجودة أو غير مصرح')
       clientProfileId = consult.clientId
     } else if (chatRoomId) {
-      const room = await db.chatRoom.findFirst({
+      const room = await prisma.chatRoom.findFirst({
         where: { id: chatRoomId, doctorId: doctor.id },
         select: { clientId: true },
       })
@@ -82,7 +82,7 @@ export async function GET(req: NextRequest) {
     if (!patient) return badRequest('ملف المريض غير موجود')
 
     const now = new Date()
-    const records = await db.medicalRecord.findMany({
+    const records = await prisma.medicalRecord.findMany({
       where: {
         clientId: patient.id,
         deletedAt: null,

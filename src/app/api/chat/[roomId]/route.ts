@@ -1,7 +1,7 @@
 // src/app/api/chat/[roomId]/route.ts
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, created, fromAppError, serverError, badRequest, notFound } from '@/lib/api-response'
 import { enforceChatRateLimit } from '@/lib/enforce-api-rate-limit'
 import { getChatRoomForUser, getChatRecipientUserId } from '@/lib/chat/access'
@@ -65,7 +65,7 @@ export async function GET(
         return badRequest('تاريخ since غير صالح')
       }
 
-      const messages = await db.chatMessage.findMany({
+      const messages = await prisma.chatMessage.findMany({
         where: {
           roomId,
           deletedAt: null,
@@ -76,7 +76,7 @@ export async function GET(
       })
 
       if (messages.length > 0) {
-        await db.chatMessage.updateMany({
+        await prisma.chatMessage.updateMany({
           where: {
             roomId,
             isRead: false,
@@ -91,16 +91,16 @@ export async function GET(
     }
 
     const [messages, total] = await Promise.all([
-      db.chatMessage.findMany({
+      prisma.chatMessage.findMany({
         where:   { roomId, deletedAt: null },
         orderBy: { createdAt: 'desc' },
         skip,
         take: limit,
       }),
-      db.chatMessage.count({ where: { roomId, deletedAt: null } }),
+      prisma.chatMessage.count({ where: { roomId, deletedAt: null } }),
     ])
 
-    await db.chatMessage.updateMany({
+    await prisma.chatMessage.updateMany({
       where: { roomId, isRead: false, senderId: { not: auth.context.userId } },
       data:  { isRead: true, readAt: new Date() },
     })
@@ -139,7 +139,7 @@ export async function POST(
     }
 
     const [message] = await prisma.$transaction([
-      db.chatMessage.create({
+      prisma.chatMessage.create({
         data: {
           roomId,
           senderId: auth.context.userId,
@@ -148,7 +148,7 @@ export async function POST(
           fileType: parsed.data.fileType,
         },
       }),
-      db.chatRoom.update({
+      prisma.chatRoom.update({
         where: { id: roomId },
         data:  { lastMessageAt: new Date() },
       }),

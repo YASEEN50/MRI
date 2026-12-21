@@ -6,7 +6,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { rateLimitUploadLicense, rateLimitResponse } from '@/lib/upstash-rate-limit'
 import { collectIntelligence } from '@/lib/fraud-intelligence'
 import { requireDoctorProfile } from '@/lib/doctor/require-doctor-profile'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { fromAppError, serverError } from '@/lib/api-response'
 import { validateFileBuffer }        from '@/lib/verification/file-validator'
 import { randomUUID, createHash }    from 'crypto'
@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     // ── 2. Idempotency check ──────────────────────────────────────────────
     const idempotencyKey = req.headers.get('x-idempotency-key') ?? randomUUID()
 
-    const existing = await db.idempotencyKey.findFirst({
+    const existing = await prisma.idempotencyKey.findFirst({
       where: { doctorUserId: userId, step: 'LICENSE_UPLOAD' },
     }).catch(() => null)
 
@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
     )
 
     // ── 8. Get or create verification session ─────────────────────────────
-    let session = await db.verificationSession.findFirst({
+    let session = await prisma.verificationSession.findFirst({
       where: { doctorId: doctor.id, isActive: true },
       include: { documents: { where: { docType: 'CREDENTIAL' }, take: 1 } },
     }).catch(() => null)
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (session.currentState === 'PENDING_AI') {
-      await db.verificationSession.update({
+      await prisma.verificationSession.update({
         where: { id: session.id },
         data:  { currentState: 'UNVERIFIED', updatedAt: new Date() },
       })
@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
     }
 
     // ── 9. Create document record ─────────────────────────────────────────
-    const document = await db.verificationDocument.create({
+    const document = await prisma.verificationDocument.create({
       data: {
         sessionId:     session.id,
         doctorId:      doctor.id,
@@ -148,7 +148,7 @@ export async function POST(req: NextRequest) {
     const jobId      = randomUUID()
     const doctorName = `${doctor.firstName} ${doctor.lastName}`.trim()
 
-    await db.jobTracking.create({
+    await prisma.jobTracking.create({
       data: {
         id:             jobId,
         sessionId:      session.id,
@@ -203,7 +203,7 @@ export async function POST(req: NextRequest) {
       status:     'processing',
     }
 
-    await db.idempotencyKey.create({
+    await prisma.idempotencyKey.create({
       data: {
         doctorUserId:     userId,
         step:             'LICENSE_UPLOAD',

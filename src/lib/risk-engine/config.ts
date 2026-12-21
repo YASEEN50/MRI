@@ -87,9 +87,9 @@ export function mergeConfig(
 export async function loadConfigFromDB(): Promise<RiskEngineConfig> {
   try {
     // dynamic import لتجنب circular dependencies
-    const { db } = await import('@/lib/prisma')
+    const { prisma } = await import('@/lib/prisma')
 
-    const configs = await db.systemConfig.findMany({
+    const configs = await prisma.systemConfig.findMany({
       where: {
         key: { startsWith: 'risk_engine.' },
       },
@@ -143,7 +143,7 @@ export async function loadConfigFromDB(): Promise<RiskEngineConfig> {
 // استدعِ هذا مرة واحدة في migration أو seed
 
 export async function seedRiskEngineConfig(): Promise<void> {
-  const { db } = await import('@/lib/prisma')
+  const { prisma } = await import('@/lib/prisma')
 
   const entries: Array<{ key: string; value: string; description: string }> = []
 
@@ -173,7 +173,7 @@ export async function seedRiskEngineConfig(): Promise<void> {
   }
 
   for (const entry of entries) {
-    await db.systemConfig.upsert({
+    await prisma.systemConfig.upsert({
       where:  { key: entry.key },
       update: {},                  // لا تُحدِّث القيم الموجودة
       create: entry,

@@ -1,5 +1,5 @@
 import { Role, AppointmentStatus, InstantConsultStatus } from '@prisma/client'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { canActAsPatient, getClientProfileId } from '@/lib/client/patient-access'
 
 export async function assertPatientCanChatWithDoctor(
@@ -44,7 +44,7 @@ export async function canAccessChatFile(
   const fileName = storageKey.split('/').pop()
   if (!fileName) return false
 
-  const messages = await db.chatMessage.findMany({
+  const messages = await prisma.chatMessage.findMany({
     where: {
       deletedAt: null,
       fileUrl: { contains: fileName },
@@ -66,7 +66,7 @@ export async function getChatRoomForUser(
   userId: string,
   role: Role,
 ) {
-  const room = await db.chatRoom.findUnique({ where: { id: roomId } })
+  const room = await prisma.chatRoom.findUnique({ where: { id: roomId } })
   if (!room) return null
 
   if (role === Role.DOCTOR) {

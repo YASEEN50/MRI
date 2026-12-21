@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { fromAppError } from '@/lib/api-response'
 import { getChatRoomForUser } from '@/lib/chat/access'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { touchChatPresence } from '@/lib/chat/presence'
 
 export const dynamic = 'force-dynamic'
@@ -62,7 +62,7 @@ export async function GET(
         try {
           await touchChatPresence(userId, roomId)
 
-          const messages = await db.chatMessage.findMany({
+          const messages = await prisma.chatMessage.findMany({
             where: {
               roomId,
               deletedAt: null,

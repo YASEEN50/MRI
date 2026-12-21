@@ -1,7 +1,7 @@
 // src/lib/cron/reminders.service.ts
 // خدمة إنشاء وإرسال تذكيرات المواعيد
 
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { getResendClient } from '@/lib/resend-client'
 
 const BASE_URL  = process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
@@ -34,7 +34,7 @@ export async function createRemindersForAppointment(appointmentId: string) {
   }
 
   if (reminders.length > 0) {
-    await db.appointmentReminder.createMany({ data: reminders })
+    await prisma.appointmentReminder.createMany({ data: reminders })
   }
 }
 
@@ -43,7 +43,7 @@ export async function processDueReminders() {
   const now       = new Date()
   const fiveMin   = new Date(now.getTime() + 5 * 60 * 1000)
 
-  const pending = await db.appointmentReminder.findMany({
+  const pending = await prisma.appointmentReminder.findMany({
     where: { status: 'PENDING', sendAt: { lte: fiveMin } },
     take: 50,
     include: {
@@ -118,12 +118,12 @@ async function sendReminderEmail(reminder: any) {
       `,
     })
 
-    await db.appointmentReminder.update({
+    await prisma.appointmentReminder.update({
       where: { id: reminder.id },
       data:  { status: 'SENT', sentAt: new Date() },
     })
   } catch (err: any) {
-    await db.appointmentReminder.update({
+    await prisma.appointmentReminder.update({
       where: { id: reminder.id },
       data:  { status: 'FAILED', error: err.message?.slice(0, 200) },
     })
@@ -133,7 +133,7 @@ async function sendReminderEmail(reminder: any) {
 
 // إلغاء تذكيرات موعد (عند الإلغاء)
 export async function cancelRemindersForAppointment(appointmentId: string) {
-  await db.appointmentReminder.updateMany({
+  await prisma.appointmentReminder.updateMany({
     where: { appointmentId, status: 'PENDING' },
     data:  { status: 'CANCELLED' },
   })

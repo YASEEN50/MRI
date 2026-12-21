@@ -1,7 +1,7 @@
 // src/app/api/chat/route.ts
 import { NextRequest } from 'next/server'
 import { requireAuth, requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, created, fromAppError, serverError, badRequest, notFound, forbidden } from '@/lib/api-response'
 import { enforceChatRateLimit } from '@/lib/enforce-api-rate-limit'
 import { ApprovalStatus, AppointmentStatus } from '@prisma/client'
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const existing = await db.chatRoom.findFirst({
+    const existing = await prisma.chatRoom.findFirst({
       where: {
         clientId: profile.id,
         doctorId: parsed.data.doctorId,
@@ -92,7 +92,7 @@ export async function POST(req: NextRequest) {
 
     if (existing) return ok({ id: existing.id, existing: true })
 
-    const room = await db.chatRoom.create({
+    const room = await prisma.chatRoom.create({
       data: {
         clientId:      profile.id,
         doctorId:      parsed.data.doctorId,

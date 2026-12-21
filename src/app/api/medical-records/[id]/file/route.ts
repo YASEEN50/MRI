@@ -2,7 +2,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { fromAppError, serverError } from '@/lib/api-response'
 import { canAccessMedicalRecord } from '@/lib/medical-records/access'
 import { readMedicalRecordFile } from '@/lib/medical-records/storage'
@@ -19,7 +19,7 @@ export async function GET(
     if (!auth.success) return fromAppError(auth.error)
 
     const { id } = await params
-    const record = await db.medicalRecord.findFirst({
+    const record = await prisma.medicalRecord.findFirst({
       where: { id, deletedAt: null },
       select: {
         id: true,

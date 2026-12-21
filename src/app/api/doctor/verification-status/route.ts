@@ -2,7 +2,7 @@
 // يُعيد حالة التحقق الكاملة — نظام v2 (VerificationSession)
 
 import { requireAuth }    from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError } from '@/lib/api-response'
 import { Role, ApprovalStatus } from '@prisma/client'
 import { computeUploadStage } from '@/lib/verification/document-types'
@@ -57,7 +57,7 @@ export async function GET() {
     }
 
     // ── جلب الـ session النشطة مع كل تفاصيلها ────────────────────────
-    const session = await db.verificationSession.findFirst({
+    const session = await prisma.verificationSession.findFirst({
       where:   { doctorId: doctor.id, isActive: true },
       include: {
         documents: {

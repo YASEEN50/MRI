@@ -3,7 +3,8 @@
 // NEVER called directly by the client
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
+import type { Prisma } from '@prisma/client'
 import { OcrService }                from '@/lib/verification/ocr.service'
 import { validateFileBuffer }        from '@/lib/verification/file-validator'
 import { z }                         from 'zod'
@@ -47,7 +48,7 @@ export async function POST(req: NextRequest) {
   const job = parsed.data
 
   // ── Idempotency: skip if already completed ────────────────────────────────
-  const existing = await db.jobTracking.findUnique({
+  const existing = await prisma.jobTracking.findUnique({
     where: { id: job.jobId },
   }).catch(() => null)
 
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
   }
 
   if ((existing?.attempts ?? 0) >= (existing?.maxAttempts ?? 3)) {
-    await db.jobTracking.update({
+    await prisma.jobTracking.update({
       where: { id: job.jobId },
       data:  { status: 'dead', lastError: 'Max attempts exceeded', updatedAt: new Date() },
     }).catch(() => {})
@@ -64,13 +65,13 @@ export async function POST(req: NextRequest) {
   }
 
   // ── Mark as processing ────────────────────────────────────────────────────
-  await db.jobTracking.update({
+  await prisma.jobTracking.update({
     where: { id: job.jobId },
     data:  { status: 'processing', attempts: { increment: 1 }, updatedAt: new Date() },
   }).catch(() => {})
 
   try {
-    const docMeta = await db.verificationDocument.findUnique({
+    const docMeta = await prisma.verificationDocument.findUnique({
       where: { id: job.documentId },
       select: { storageBucket: true },
     }).catch(() => null)
@@ -234,7 +235,7 @@ export async function POST(req: NextRequest) {
     const msg = err instanceof Error ? err.message : 'Unknown error'
     console.error(`[ocr-worker] Job ${job.jobId} failed:`, msg)
 
-    await db.jobTracking.update({
+    await prisma.jobTracking.update({
       where: { id: job.jobId },
       data:  { status: 'failed', lastError: msg, lastErrorAt: new Date(), updatedAt: new Date() },
     }).catch(() => {})
@@ -259,7 +260,7 @@ async function writeAuditLog(params: {
     const hmacInput = [id, params.actorId, params.action, params.targetId, timestamp.toISOString()].join('|')
     const hmac      = createHmac('sha256', secret).update(hmacInput).digest('hex')
 
-    await db.auditLog.create({
+    await prisma.auditLog.create({
       data: {
         id,
         actorId:       params.actorId,
@@ -267,7 +268,7 @@ async function writeAuditLog(params: {
         action:        params.action,
         targetType:    params.targetType,
         targetId:      params.targetId,
-        payload:       params.payload,
+        payload:       params.payload as Prisma.InputJsonValue,
         hmacSignature: hmac,
         createdAt:     timestamp,
       },

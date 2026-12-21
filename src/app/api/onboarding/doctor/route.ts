@@ -1,7 +1,7 @@
 // src/app/api/onboarding/doctor/route.ts
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import {
   createPendingAiVerificationSession,
@@ -132,9 +132,9 @@ export async function POST(req: NextRequest) {
     }
 
     // سجل قديم للتوافق مع لوحات تعتمد على doctor_verifications
-    const hasDv = await db.doctorVerification.findUnique({ where: { doctorId: doctor.id } }).catch(() => null)
+    const hasDv = await prisma.doctorVerification.findUnique({ where: { doctorId: doctor.id } }).catch(() => null)
     if (!hasDv) {
-      await db.doctorVerification.create({
+      await prisma.doctorVerification.create({
         data: {
           doctorId: doctor.id,
           verificationStatus: 'PENDING',

@@ -1,7 +1,7 @@
 // src/app/api/medical-records/[id]/route.ts
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role } from '@prisma/client'
 import { z } from 'zod'
@@ -32,7 +32,7 @@ export async function GET(
     if (!auth.success) return fromAppError(auth.error)
 
     const { id } = await params
-    const record = await db.medicalRecord.findFirst({
+    const record = await prisma.medicalRecord.findFirst({
       where: { id, deletedAt: null },
       include: {
         doctor: {
@@ -120,7 +120,7 @@ export async function PATCH(
     if (!auth.success) return fromAppError(auth.error)
 
     const { id } = await params
-    const record = await db.medicalRecord.findFirst({ where: { id, deletedAt: null } })
+    const record = await prisma.medicalRecord.findFirst({ where: { id, deletedAt: null } })
     if (!record) return fail('السجل غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const myProfileId = await getClientProfileId(auth.context.userId)
@@ -139,7 +139,7 @@ export async function PATCH(
     const wasShared = record.isShared
     const willShare = parsed.data.isShared ?? record.isShared
 
-    await db.medicalRecord.update({
+    await prisma.medicalRecord.update({
       where: { id },
       data: {
         ...(parsed.data.title !== undefined && { title: parsed.data.title }),
@@ -179,7 +179,7 @@ export async function DELETE(
     if (!auth.success) return fromAppError(auth.error)
 
     const { id } = await params
-    const record = await db.medicalRecord.findFirst({ where: { id, deletedAt: null } })
+    const record = await prisma.medicalRecord.findFirst({ where: { id, deletedAt: null } })
     if (!record) return fail('السجل غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     const myProfileId = await getClientProfileId(auth.context.userId)
@@ -187,7 +187,7 @@ export async function DELETE(
       return fail('غير مصرح', { code: 'FORBIDDEN', status: 403 })
     }
 
-    await db.medicalRecord.update({ where: { id }, data: { deletedAt: new Date() } })
+    await prisma.medicalRecord.update({ where: { id }, data: { deletedAt: new Date() } })
     if (record.fileUrl) {
       await deleteMedicalRecordFile(record.id, record.fileType)
     }

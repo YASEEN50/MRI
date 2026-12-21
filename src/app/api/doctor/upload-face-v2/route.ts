@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { rateLimitUpload }       from '@/lib/rate-limit'
 import { collectIntelligence }  from '@/lib/fraud-intelligence'
 import { requireAuth }               from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { fromAppError, serverError } from '@/lib/api-response'
 import { validateFileBuffer }        from '@/lib/verification/file-validator'
 import { Role }                      from '@prisma/client'
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Get active session
-    const session = await db.verificationSession.findFirst({
+    const session = await prisma.verificationSession.findFirst({
       where: { doctorId: doctor.id, isActive: true },
     }).catch(() => null)
 
@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
     const { key: idKey,     sha256: idSha }     = await storeFile(idBuffer,     'id-doc', idValidation.mimeType!)
 
     // Save documents in DB
-    const selfieDoc = await db.verificationDocument.create({
+    const selfieDoc = await prisma.verificationDocument.create({
       data: {
         sessionId: session.id, doctorId: doctor.id, docType: 'SELFIE',
         storageKey: selfieKey, storageBucket: bucket,
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
       },
     })
 
-    const idDoc = await db.verificationDocument.create({
+    const idDoc = await prisma.verificationDocument.create({
       data: {
         sessionId: session.id, doctorId: doctor.id, docType: 'ID_DOCUMENT',
         storageKey: idKey, storageBucket: bucket,
@@ -108,14 +108,14 @@ export async function POST(req: NextRequest) {
     })
 
     // Advance state → FACE_SUBMITTED
-    await db.verificationSession.update({
+    await prisma.verificationSession.update({
       where: { id: session.id },
       data:  { currentState: 'FACE_SUBMITTED' },
     })
 
     // Create face comparison job
     const jobId = randomUUID()
-    await db.jobTracking.create({
+    await prisma.jobTracking.create({
       data: {
         id:             jobId,
         sessionId:      session.id,
@@ -149,11 +149,11 @@ export async function POST(req: NextRequest) {
       }).catch(err => console.error('[upload-face-v2] Worker trigger failed:', err))
     } else {
       console.warn('[upload-face-v2] WORKER_SECRET missing — advancing to PENDING_HUMAN')
-      await db.verificationDocument.updateMany({
+      await prisma.verificationDocument.updateMany({
         where: { id: { in: [selfieDoc.id, idDoc.id] } },
         data: { isProcessed: true },
       }).catch(() => {})
-      await db.verificationSession.update({
+      await prisma.verificationSession.update({
         where: { id: session.id },
         data: { currentState: 'PENDING_HUMAN', updatedAt: new Date() },
       })

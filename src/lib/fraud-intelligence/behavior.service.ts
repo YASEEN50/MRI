@@ -3,7 +3,8 @@
 // Behavioral Analysis — كشف السلوك الآلي وأنماط إعادة التقديم المشبوهة
 // =============================================================================
 
-import { db }                             from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
+import type { Prisma } from '@prisma/client'
 import { getCacheClient, CacheKeys, TTL } from './redis'
 import type { RiskTier }                  from '@/lib/risk-engine'
 
@@ -102,7 +103,7 @@ export async function analyzeUploadBehavior(
  */
 async function checkRapidResubmission(userId: string): Promise<boolean> {
   try {
-    const recentRejection = await db.verificationSession.findFirst({
+    const recentRejection = await prisma.verificationSession.findFirst({
       where: {
         userId,
         currentState: 'REJECTED',
@@ -130,7 +131,7 @@ export async function recordBehaviorEvent(params: {
   metadata?:  Record<string, unknown>
 }): Promise<void> {
   try {
-    await db.fraudEvent.create({
+    await prisma.fraudEvent.create({
       data: {
         type:      params.type as any,
         userId:    params.userId,
@@ -138,7 +139,7 @@ export async function recordBehaviorEvent(params: {
         ipAddress: params.ipAddress,
         deviceId:  params.deviceId,
         severity:  'MEDIUM',
-        metadata:  params.metadata ?? {},
+        metadata:  (params.metadata ?? {}) as Prisma.InputJsonValue,
       },
     })
   } catch {}

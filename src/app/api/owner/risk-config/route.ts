@@ -3,7 +3,7 @@
 
 import { NextRequest }    from 'next/server'
 import { requireOwnerAuth }    from '@/infrastructure/auth/providers/role-guard'
-import { db }             from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, ActivityType } from '@prisma/client'
 import { DEFAULT_CONFIG, loadConfigFromDB, seedRiskEngineConfig } from '@/lib/risk-engine'
@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
     const { rule, weight } = parsed.data
     const key = `risk_engine.weight.${rule}`
 
-    await db.systemConfig.upsert({
+    await prisma.systemConfig.upsert({
       where:  { key },
       update: { value: String(weight) },
       create: {
@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
     })
 
     // سجل النشاط
-    await db.activityLog.create({
+    await prisma.activityLog.create({
       data: {
         actorId:    auth.context.userId,
         action:     ActivityType.CHANGE_PREMIO_PRICES as any, // نستخدم أقرب action موجود
@@ -89,7 +89,7 @@ export async function PUT() {
     if (!auth.success) return fromAppError(auth.error)
 
     // حذف كل risk_engine configs
-    await db.systemConfig.deleteMany({
+    await prisma.systemConfig.deleteMany({
       where: { key: { startsWith: 'risk_engine.' } },
     })
 

@@ -1,7 +1,7 @@
 // src/lib/verification/config.service.ts
 // جلب وتحديث إعدادات نظام التحقق من قاعدة البيانات
 
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 
 export interface VerificationConfig {
   ai_confidence_threshold:  number   // 75
@@ -21,7 +21,7 @@ const DEFAULTS: VerificationConfig = {
 
 export async function getVerificationConfig(): Promise<VerificationConfig> {
   try {
-    const configs = await db.systemConfig.findMany({
+    const configs = await prisma.systemConfig.findMany({
       where: { key: { in: Object.keys(DEFAULTS) } },
     })
 
@@ -42,7 +42,7 @@ export async function getVerificationConfig(): Promise<VerificationConfig> {
 export async function seedDefaultConfig() {
   const entries = Object.entries(DEFAULTS)
   for (const [key, value] of entries) {
-    await db.systemConfig.upsert({
+    await prisma.systemConfig.upsert({
       where:  { key },
       update: {},
       create: { key, value: String(value), description: key },

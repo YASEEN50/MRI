@@ -2,7 +2,8 @@
 // Worker: يقارن الوجهين server-side ويحفظ النتيجة
 
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
+import type { Prisma } from '@prisma/client'
 import { getFaceService }            from '@/lib/verification/face.service'
 import { z }                         from 'zod'
 import { createHmac, randomUUID }    from 'crypto'
@@ -44,7 +45,7 @@ export async function POST(req: NextRequest) {
   const job = parsed.data
 
   // Idempotency
-  const existing = await db.jobTracking.findUnique({
+  const existing = await prisma.jobTracking.findUnique({
     where: { id: job.jobId },
   }).catch(() => null)
 
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
   }
 
   // Mark processing
-  await db.jobTracking.update({
+  await prisma.jobTracking.update({
     where: { id: job.jobId },
     data:  { status: 'processing', attempts: { increment: 1 }, updatedAt: new Date() },
   }).catch(() => {})
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
     let selfieBuffer: Buffer
     let idBuffer: Buffer
 
-    const selfieDoc = await db.verificationDocument.findUnique({
+    const selfieDoc = await prisma.verificationDocument.findUnique({
       where: { id: job.selfieDocId },
       select: { storageBucket: true },
     }).catch(() => null)
@@ -161,7 +162,7 @@ export async function POST(req: NextRequest) {
     // Trigger fraud + score worker after face completion
     const appUrl2 = process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
     const fraudJobId = randomUUID()
-    await db.jobTracking.create({
+    await prisma.jobTracking.create({
       data: {
         id:             fraudJobId,
         sessionId:      job.sessionId,
@@ -196,7 +197,7 @@ export async function POST(req: NextRequest) {
     const msg = err instanceof Error ? err.message : 'Unknown'
     console.error(`[face-worker] Job ${job.jobId} failed:`, msg)
 
-    await db.jobTracking.update({
+    await prisma.jobTracking.update({
       where: { id: job.jobId },
       data:  { status: 'failed', lastError: msg, lastErrorAt: new Date(), updatedAt: new Date() },
     }).catch(() => {})
@@ -217,8 +218,8 @@ async function writeAuditLog(params: {
       .update([id, params.actorId, params.action, params.targetId, timestamp.toISOString()].join('|'))
       .digest('hex')
 
-    await db.auditLog.create({
-      data: { id, ...params, hmacSignature: hmac, createdAt: timestamp },
+    await prisma.auditLog.create({
+      data: { id, ...params, payload: params.payload as Prisma.InputJsonValue, hmacSignature: hmac, createdAt: timestamp },
     })
   } catch {}
 }

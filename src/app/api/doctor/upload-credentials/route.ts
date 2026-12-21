@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { rateLimitUpload } from '@/lib/rate-limit'
 import { collectIntelligence }  from '@/lib/fraud-intelligence'
 import { requireAuth }               from '@/infrastructure/auth/providers/role-guard'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { fromAppError, serverError } from '@/lib/api-response'
 import { validateFileBuffer }        from '@/lib/verification/file-validator'
 import { Role }                      from '@prisma/client'
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
     )
 
     // الحصول على الـ session النشطة
-    const session = await db.verificationSession.findFirst({
+    const session = await prisma.verificationSession.findFirst({
       where: { doctorId: doctor.id, isActive: true },
     }).catch(() => null)
 
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
     }
 
     // حفظ الوثيقة
-    const document = await db.verificationDocument.create({
+    const document = await prisma.verificationDocument.create({
       data: {
         sessionId:     session.id,
         doctorId:      doctor.id,
@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
 
     // ── تحديث حالة الـ session ────────────────────────────────────────────────
     // انتقل إلى CREDENTIALS_UPLOADED فقط إذا كانت الحالة الحالية LICENSE_UPLOADED
-    await db.verificationSession.updateMany({
+    await prisma.verificationSession.updateMany({
       where: { id: session.id, currentState: 'LICENSE_UPLOADED' },
       data:  { currentState: 'CREDENTIALS_UPLOADED', updatedAt: new Date() },
     }).catch(() => {})

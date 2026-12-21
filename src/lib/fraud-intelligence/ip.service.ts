@@ -3,7 +3,7 @@
 // IP Intelligence — تتبع السمعة، الـ rate limiting، وكشف الـ flood
 // =============================================================================
 
-import { db }                             from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { getCacheClient, CacheKeys, TTL } from './redis'
 import type { RiskTier }                  from '@/lib/risk-engine'
 
@@ -115,7 +115,7 @@ export async function getOrCreateIPReputation(
   isBanned: boolean
 } | null> {
   try {
-    const record = await db.iPReputation.upsert({
+    const record = await prisma.iPReputation.upsert({
       where:  { ipAddress },
       update: {
         requestCount:   { increment: 1 },
@@ -153,7 +153,7 @@ export async function banIP(
   ipAddress: string,
   reason:    string,
 ): Promise<void> {
-  await db.iPReputation.upsert({
+  await prisma.iPReputation.upsert({
     where:  { ipAddress },
     update: { isBanned: true, bannedAt: new Date(), banReason: reason, riskLevel: 'HIGH' },
     create: { ipAddress, isBanned: true, bannedAt: new Date(), banReason: reason, riskLevel: 'HIGH' },

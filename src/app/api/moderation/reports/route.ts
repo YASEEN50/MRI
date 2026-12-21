@@ -2,7 +2,7 @@
 import { NextRequest } from 'next/server'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { z } from 'zod'
 import { validateReportTarget } from '@/lib/moderation/validate-report-target'
@@ -30,7 +30,7 @@ export async function GET(req: NextRequest) {
     if (type)             where.contentType = type
 
     const [reports, total] = await Promise.all([
-      db.contentReport.findMany({
+      prisma.contentReport.findMany({
         where,
         orderBy: { createdAt: 'desc' },
         skip, take: limit,
@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
           reporter: { select: { email: true, piUsername: true } },
         },
       }),
-      db.contentReport.count({ where }),
+      prisma.contentReport.count({ where }),
     ])
 
     return ok(reports, { total, page, limit })
@@ -62,7 +62,7 @@ export async function POST(req: NextRequest) {
     if (!targetCheck.ok) return fail(targetCheck.message, { code: 'BAD_REQUEST', status: 400 })
 
     // التحقق من عدم التكرار
-    const existing = await db.contentReport.findFirst({
+    const existing = await prisma.contentReport.findFirst({
       where: {
         reporterId:  auth.context.userId,
         contentId:   parsed.data.contentId,
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     })
     if (existing) return fail('أرسلت تقريراً لهذا المحتوى مسبقاً', { code: 'BAD_REQUEST', status: 400 })
 
-    const report = await db.contentReport.create({
+    const report = await prisma.contentReport.create({
       data: {
         reporterId:  auth.context.userId,
         contentType: parsed.data.contentType,

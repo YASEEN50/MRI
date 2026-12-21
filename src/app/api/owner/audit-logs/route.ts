@@ -1,6 +1,6 @@
 import { NextRequest } from 'next/server'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { db, prisma } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { fromAppError, ok, serverError } from '@/lib/api-response'
 
 export const runtime = 'nodejs'
@@ -24,7 +24,7 @@ export async function GET(req: NextRequest) {
           }),
       source === 'activity'
         ? Promise.resolve([])
-        : (db.auditLog.findMany({ orderBy: { createdAt: 'desc' }, take: limit }) as Promise<Array<{
+        : (prisma.auditLog.findMany({ orderBy: { createdAt: 'desc' }, take: limit }) as Promise<Array<{
             id: string; actorId: string; actorRole: string; action: string; targetType: string;
             targetId: string | null; payload: unknown; ipAddress: string | null; createdAt: Date
           }>>),

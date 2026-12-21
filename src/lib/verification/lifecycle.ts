@@ -4,7 +4,7 @@
 
 
 
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 
 import type { QueueStatus, VerificationStage, VerificationStatus } from '@prisma/client'
 
@@ -194,7 +194,7 @@ export async function createPendingAiVerificationSession(
 
 ): Promise<{ sessionId: string; created: boolean }> {
 
-  const existing = await db.verificationSession.findFirst({
+  const existing = await prisma.verificationSession.findFirst({
 
     where: { doctorId, isActive: true },
 
@@ -212,7 +212,7 @@ export async function createPendingAiVerificationSession(
 
 
 
-  const session = await db.verificationSession.create({
+  const session = await prisma.verificationSession.create({
 
     data: {
 
@@ -264,7 +264,7 @@ export async function ensureLegacyHumanQueue(
   options?: { notify?: boolean },
 ): Promise<void> {
 
-  const session = await db.verificationSession.findFirst({
+  const session = await prisma.verificationSession.findFirst({
 
     where: { doctorId, isActive: true },
 
@@ -282,7 +282,7 @@ export async function ensureLegacyHumanQueue(
 
 
 
-  const dv = await db.doctorVerification.upsert({
+  const dv = await prisma.doctorVerification.upsert({
 
     where: { doctorId },
 
@@ -308,7 +308,7 @@ export async function ensureLegacyHumanQueue(
 
 
 
-  await db.verificationQueue.upsert({
+  await prisma.verificationQueue.upsert({
 
     where: { verificationId: dv.id },
 
@@ -373,7 +373,7 @@ export async function syncLegacyVerificationOnApproved(doctorId: string): Promis
 
 
 
-  const dv = await db.doctorVerification.upsert({
+  const dv = await prisma.doctorVerification.upsert({
 
     where: { doctorId },
 
@@ -399,7 +399,7 @@ export async function syncLegacyVerificationOnApproved(doctorId: string): Promis
 
 
 
-  await db.verificationQueue.upsert({
+  await prisma.verificationQueue.upsert({
 
     where: { verificationId: dv.id },
 
@@ -439,7 +439,7 @@ export async function syncLegacyVerificationOnRejected(doctorId: string): Promis
 
 
 
-  const dv = await db.doctorVerification.upsert({
+  const dv = await prisma.doctorVerification.upsert({
 
     where: { doctorId },
 
@@ -465,7 +465,7 @@ export async function syncLegacyVerificationOnRejected(doctorId: string): Promis
 
 
 
-  await db.verificationQueue.upsert({
+  await prisma.verificationQueue.upsert({
 
     where: { verificationId: dv.id },
 
@@ -503,7 +503,7 @@ export async function syncLegacyVerificationOnRejected(doctorId: string): Promis
 export async function finalizeVerificationOnProfileApproval(
   doctorId: string,
 ): Promise<void> {
-  await db.verificationSession.updateMany({
+  await prisma.verificationSession.updateMany({
     where: { doctorId, isActive: true },
     data: {
       currentState: 'APPROVED',
@@ -522,7 +522,7 @@ export async function finalizeVerificationOnProfileRejection(
   reviewerId: string,
   notes?: string,
 ): Promise<void> {
-  await db.verificationSession.updateMany({
+  await prisma.verificationSession.updateMany({
     where: { doctorId, isActive: true },
     data: {
       currentState:    'REJECTED',

@@ -1,7 +1,8 @@
 // src/lib/medical-records/audit.ts
 
 import { createHmac, randomUUID } from 'crypto'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
+import type { Prisma } from '@prisma/client'
 import { requireEnv } from '@/lib/env'
 
 export type MedicalRecordAuditAction =
@@ -31,7 +32,7 @@ export async function writeMedicalRecordAudit(params: {
       .update([id, params.actorId, params.action, params.recordId, timestamp.toISOString()].join('|'))
       .digest('hex')
 
-    await db.auditLog.create({
+    await prisma.auditLog.create({
       data: {
         id,
         actorId: params.actorId,
@@ -39,7 +40,7 @@ export async function writeMedicalRecordAudit(params: {
         action: params.action,
         targetType: 'MedicalRecord',
         targetId: params.recordId,
-        payload: params.payload ?? {},
+        payload: (params.payload ?? {}) as Prisma.InputJsonValue,
         ipAddress: params.ip ?? undefined,
         userAgent: params.userAgent ?? undefined,
         hmacSignature: hmac,

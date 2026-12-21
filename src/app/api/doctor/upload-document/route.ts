@@ -3,7 +3,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { requireDoctorProfile } from '@/lib/doctor/require-doctor-profile'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { fromAppError, serverError } from '@/lib/api-response'
 import { validateFileBuffer } from '@/lib/verification/file-validator'
 import { collectIntelligence } from '@/lib/fraud-intelligence'
@@ -89,13 +89,13 @@ const UPLOAD_DOC_TYPES = [DOC_TYPES.CREDENTIAL, DOC_TYPES.DATAFLOW, DOC_TYPES.ID
       return NextResponse.json({ error: true, message: validation.error }, { status: 400 })
     }
 
-    let session = await db.verificationSession.findFirst({
+    let session = await prisma.verificationSession.findFirst({
       where: { doctorId: doctor.id, isActive: true },
       include: { documents: { select: { docType: true, legalName: true, subType: true } } },
     })
 
     if (!session) {
-      session = await db.verificationSession.create({
+      session = await prisma.verificationSession.create({
         data: {
           doctorId: doctor.id,
           userId,
@@ -155,7 +155,7 @@ const UPLOAD_DOC_TYPES = [DOC_TYPES.CREDENTIAL, DOC_TYPES.DATAFLOW, DOC_TYPES.ID
       validation.mimeType! as AllowedMimeType,
     )
 
-    const document = await db.verificationDocument.create({
+    const document = await prisma.verificationDocument.create({
       data: {
         sessionId: session.id,
         doctorId: doctor.id,
@@ -173,17 +173,17 @@ const UPLOAD_DOC_TYPES = [DOC_TYPES.CREDENTIAL, DOC_TYPES.DATAFLOW, DOC_TYPES.ID
     })
 
     if (docType === DOC_TYPES.SELFIE) {
-      const idDoc = await db.verificationDocument.findFirst({
+      const idDoc = await prisma.verificationDocument.findFirst({
         where: { sessionId: session.id, docType: DOC_TYPES.ID_DOCUMENT },
       })
       if (idDoc) {
-        await db.verificationSession.update({
+        await prisma.verificationSession.update({
           where: { id: session.id },
           data: { currentState: 'FACE_SUBMITTED', updatedAt: new Date() },
         })
 
         const jobId = randomUUID()
-        await db.jobTracking.create({
+        await prisma.jobTracking.create({
           data: {
             id: jobId,
             sessionId: session.id,
@@ -217,11 +217,11 @@ const UPLOAD_DOC_TYPES = [DOC_TYPES.CREDENTIAL, DOC_TYPES.DATAFLOW, DOC_TYPES.ID
           }).catch(err => console.error('[upload-document] face worker failed:', err))
         } else {
           console.warn('[upload-document] WORKER_SECRET missing — advancing to PENDING_HUMAN')
-          await db.verificationDocument.updateMany({
+          await prisma.verificationDocument.updateMany({
             where: { id: { in: [document.id, idDoc.id] } },
             data: { isProcessed: true },
           }).catch(() => {})
-          await db.verificationSession.update({
+          await prisma.verificationSession.update({
             where: { id: session.id },
             data: { currentState: 'PENDING_HUMAN', updatedAt: new Date() },
           })

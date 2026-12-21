@@ -1,7 +1,8 @@
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { requireOwnerAuth } from '@/infrastructure/auth/providers/role-guard'
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
+import type { Prisma } from '@prisma/client'
 import { fromAppError, fromZodError, ok, serverError } from '@/lib/api-response'
 import { getPlatformConfig, savePlatformConfig } from '@/lib/payment/platform-config'
 
@@ -33,14 +34,14 @@ export async function PUT(req: NextRequest) {
     const parsed = UpdateSchema.safeParse(body)
     if (!parsed.success) return fromZodError(parsed.error)
     const saved = await savePlatformConfig(parsed.data)
-    await db.auditLog.create({
+    await prisma.auditLog.create({
       data: {
         actorId: auth.context.userId,
         actorRole: 'OWNER',
         action: 'OWNER_PLATFORM_CONFIG_UPDATED',
         targetType: 'SYSTEM_CONFIG',
         targetId: 'platform',
-        payload: saved,
+        payload: saved as unknown as Prisma.InputJsonValue,
         hmacSignature: 'owner-config',
       },
     }).catch(() => undefined)

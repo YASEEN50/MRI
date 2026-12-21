@@ -1,7 +1,7 @@
 // src/app/api/moderation/reports/[id]/route.ts
 import { NextRequest } from 'next/server'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { ActivityType } from '@prisma/client'
 import { z } from 'zod'
@@ -33,7 +33,7 @@ export async function PATCH(
     const parsed = ActionSchema.safeParse(body)
     if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
-    const report = await db.contentReport.findUnique({ where: { id } })
+    const report = await prisma.contentReport.findUnique({ where: { id } })
     if (!report) return fail('التقرير غير موجود', { code: 'NOT_FOUND', status: 404 })
 
     // إذا action_taken — نخفي المحتوى + إجراءات اختيارية على الحساب
@@ -57,7 +57,7 @@ export async function PATCH(
       }
     }
 
-    await db.contentReport.update({
+    await prisma.contentReport.update({
       where: { id },
       data: {
         status:      parsed.data.status,
@@ -90,7 +90,7 @@ async function hideContent(contentType: string, contentId: string): Promise<bool
   try {
     switch (contentType) {
       case 'PUBLICATION':
-        await db.publication.update({
+        await prisma.publication.update({
           where: { id: contentId },
           data:  { status: 'DRAFT' },
         })
@@ -102,7 +102,7 @@ async function hideContent(contentType: string, contentId: string): Promise<bool
         })
         break
       case 'CHAT_MESSAGE':
-        await db.chatMessage.update({
+        await prisma.chatMessage.update({
           where: { id: contentId },
           data:  { deletedAt: new Date() },
         })

@@ -1,5 +1,5 @@
 import { ContentType } from '@prisma/client'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 
 export async function validateReportTarget(
   contentType: ContentType,
@@ -7,7 +7,7 @@ export async function validateReportTarget(
 ): Promise<{ ok: true } | { ok: false; message: string }> {
   switch (contentType) {
     case 'PUBLICATION': {
-      const pub = await db.publication.findUnique({
+      const pub = await prisma.publication.findUnique({
         where: { id: contentId },
         select: { id: true },
       })
@@ -23,7 +23,7 @@ export async function validateReportTarget(
       return { ok: true }
     }
     case 'CHAT_MESSAGE': {
-      const msg = await db.chatMessage.findFirst({
+      const msg = await prisma.chatMessage.findFirst({
         where: { id: contentId, deletedAt: null },
         select: { id: true },
       })

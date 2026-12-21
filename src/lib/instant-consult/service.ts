@@ -1,5 +1,5 @@
 import { InstantConsultStatus } from '@prisma/client'
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { getChatPath } from '@/lib/chat/paths'
 import { doctorProfileApprovedWhere } from '@/lib/premio/active-premio'
 import { INSTANT_CONSULT_ACCEPT_TIMEOUT_SEC } from '@/lib/instant-consult/constants'
@@ -41,7 +41,7 @@ export async function finalizeExpiredInstantSessions(): Promise<number> {
       data: { status: InstantConsultStatus.COMPLETED, completedAt: now },
     })
     if (row.chatRoomId) {
-      await db.chatRoom.update({
+      await prisma.chatRoom.update({
         where: { id: row.chatRoomId },
         data: { status: 'CLOSED' },
       }).catch(() => null)
@@ -125,13 +125,13 @@ export async function createChatRoomForInstantConsult(
   clientProfileId: string,
   doctorId: string,
 ): Promise<string> {
-  const existing = await db.chatRoom.findFirst({
+  const existing = await prisma.chatRoom.findFirst({
     where: { clientId: clientProfileId, doctorId, status: 'ACTIVE' },
     select: { id: true },
   })
   if (existing) return existing.id
 
-  const room = await db.chatRoom.create({
+  const room = await prisma.chatRoom.create({
     data: { clientId: clientProfileId, doctorId, status: 'ACTIVE' },
   })
   return room.id

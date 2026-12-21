@@ -1,4 +1,4 @@
-import { db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 
 export const DEFAULT_PLATFORM_FEE_RATE = 0.05
 export const DEFAULT_MIN_DOCTOR_WITHDRAWAL_PI = 1
@@ -32,7 +32,7 @@ export function clampMinWithdrawalPi(raw: unknown): number {
 export async function getPlatformConfig(): Promise<PlatformConfigData> {
   try {
     const keys = Object.values(PLATFORM_CONFIG_KEYS)
-    const rows = await db.systemConfig.findMany({ where: { key: { in: keys } } })
+    const rows = await prisma.systemConfig.findMany({ where: { key: { in: keys } } })
     const map = new Map<string, string>((rows as Array<{ key: string; value: string }>).map((r) => [r.key, r.value]))
     return {
       platformFeeRate: clampPlatformFeeRate(map.get(PLATFORM_CONFIG_KEYS.platformFeeRate) ?? DEFAULT_PLATFORM_FEE_RATE),
@@ -66,7 +66,7 @@ export async function savePlatformConfig(input: Partial<PlatformConfigData>): Pr
   ]
   await Promise.all(
     pairs.map(([key, value, description]) =>
-      db.systemConfig.upsert({ where: { key }, update: { value, description }, create: { key, value, description } }),
+      prisma.systemConfig.upsert({ where: { key }, update: { value, description }, create: { key, value, description } }),
     ),
   )
   return next

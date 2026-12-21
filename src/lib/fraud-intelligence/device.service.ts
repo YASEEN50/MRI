@@ -3,7 +3,8 @@
 // Device Intelligence — كشف الأجهزة المشتركة والأجهزة عالية الخطورة
 // =============================================================================
 
-import { db }                             from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
+import type { Prisma } from '@prisma/client'
 import { getCacheClient, CacheKeys, TTL } from './redis'
 import type { RiskTier }                  from '@/lib/risk-engine'
 
@@ -77,12 +78,12 @@ export async function trackDeviceAttempt(
       (riskLevel === 'MEDIUM' && device.riskLevel === 'LOW')
 
     if (shouldUpgrade) {
-      await db.deviceFingerprint.update({
+      await prisma.deviceFingerprint.update({
         where: { deviceId },
         data:  { riskLevel, lastSeenAt: new Date(), totalAttempts: { increment: 1 } },
       }).catch(() => {})
     } else {
-      await db.deviceFingerprint.update({
+      await prisma.deviceFingerprint.update({
         where: { deviceId },
         data:  { lastSeenAt: new Date(), totalAttempts: { increment: 1 } },
       }).catch(() => {})
@@ -110,7 +111,7 @@ export async function getOrCreateDevice(
 ): Promise<{ linkedUsersCount: number; riskLevel: string } | null> {
   try {
     // 1. Upsert الجهاز
-    await db.deviceFingerprint.upsert({
+    await prisma.deviceFingerprint.upsert({
       where:  { deviceId },
       update: { lastSeenAt: new Date() },
       create: {
@@ -118,12 +119,12 @@ export async function getOrCreateDevice(
         riskLevel: 'LOW',
         linkedUsersCount: 1,
         totalAttempts:    1,
-        metadata: meta ?? {},
+        metadata: (meta ?? {}) as Prisma.InputJsonValue,
       },
     })
 
     // 2. Upsert العلاقة device ↔ user
-    const isNew = await db.deviceUser.upsert({
+    const isNew = await prisma.deviceUser.upsert({
       where:  { deviceId_userId: { deviceId, userId } },
       update: { lastSeenAt: new Date() },
       create: { deviceId, userId },
@@ -132,10 +133,10 @@ export async function getOrCreateDevice(
 
     if (isNew === false) {
       // عدّ المستخدمين الفريدين
-      const count = await db.deviceUser.count({ where: { deviceId } })
+      const count = await prisma.deviceUser.count({ where: { deviceId } })
 
       // تحديث linkedUsersCount
-      const updated = await db.deviceFingerprint.update({
+      const updated = await prisma.deviceFingerprint.update({
         where: { deviceId },
         data:  { linkedUsersCount: count },
         select: { linkedUsersCount: true, riskLevel: true },
@@ -144,7 +145,7 @@ export async function getOrCreateDevice(
       return updated
     }
 
-    return await db.deviceFingerprint.findUnique({
+    return await prisma.deviceFingerprint.findUnique({
       where:  { deviceId },
       select: { linkedUsersCount: true, riskLevel: true },
     })
@@ -157,7 +158,7 @@ export async function getOrCreateDevice(
  * جلب كل المستخدمين المرتبطين بجهاز
  */
 export async function getDeviceUsers(deviceId: string): Promise<string[]> {
-  const rows = await db.deviceUser.findMany({
+  const rows = await prisma.deviceUser.findMany({
     where:  { deviceId },
     select: { userId: true },
   }).catch(() => [])

@@ -1,7 +1,7 @@
 // src/lib/verification/decision.service.ts
 // منطق القرارات الآلية للتحقق
 
-import { prisma, db } from '@/lib/prisma'
+import { prisma } from '@/lib/prisma'
 import { getVerificationConfig } from './config.service'
 // calculateOverallConfidence moved to ocr.service v2
 const calculateOverallConfidence = (face: number, ocr: number) => Math.round((face * 0.6) + (ocr * 0.4))
@@ -37,7 +37,7 @@ export async function makeAIDecision(verificationId: string): Promise<{
 }> {
   const config = await getVerificationConfig()
 
-  const verification = await db.doctorVerification.findUnique({
+  const verification = await prisma.doctorVerification.findUnique({
     where: { id: verificationId },
     include: { certificates: { orderBy: { createdAt: 'desc' }, take: 1 } },
   })
@@ -51,7 +51,7 @@ export async function makeAIDecision(verificationId: string): Promise<{
   )
 
   // تحديث الدرجة الكلية
-  await db.doctorVerification.update({
+  await prisma.doctorVerification.update({
     where: { id: verificationId },
     data:  { overallConfidence: confidence },
   })
@@ -80,7 +80,7 @@ export async function processAIDecision(
   const config   = await getVerificationConfig()
   const { decision, confidence, reason } = await makeAIDecision(verificationId)
 
-  const verification = await db.doctorVerification.findUnique({
+  const verification = await prisma.doctorVerification.findUnique({
     where: { id: verificationId },
     include: { doctor: { include: { user: true } } },
   })
@@ -89,7 +89,7 @@ export async function processAIDecision(
   if (decision === 'APPROVED') {
     // إضافة لقائمة الانتظار للمراجعة البشرية
     await prisma.$transaction([
-      db.doctorVerification.update({
+      prisma.doctorVerification.update({
         where: { id: verificationId },
         data: {
           verificationStatus: VerificationStatus.AI_APPROVED,
@@ -97,7 +97,7 @@ export async function processAIDecision(
           overallConfidence: confidence,
         },
       }),
-      db.verificationQueue.upsert({
+      prisma.verificationQueue.upsert({
         where:  { verificationId },
         update: { status: QueueStatus.WAITING },
         create: {
@@ -116,7 +116,7 @@ export async function processAIDecision(
       message: `تم تحليل مستنداتك بنجاح (درجة الثقة: ${confidence}%). سيتم مراجعتها من قبل فريقنا قريباً.`,
     })
   } else {
-    await db.doctorVerification.update({
+    await prisma.doctorVerification.update({
       where: { id: verificationId },
       data: {
         verificationStatus: VerificationStatus.AI_REJECTED,
