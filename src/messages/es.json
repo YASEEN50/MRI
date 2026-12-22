@@ -170,7 +170,9 @@
       "selfProfileBanner": "Este es tu propio perfil — no puedes reservar contigo mismo, pero puedes hacerlo con cualquier otro médico.",
       "mustLoginBefore": "Debes",
       "loginLink": "iniciar sesión",
-      "mustLoginAfter": "para reservar"
+      "mustLoginAfter": "para reservar",
+      "ownerSelfPreviewBanner": "Modo propietario: puedes reservar tu propio perfil demo para probar el flujo.",
+      "ownerDemoBookAndPay": "Reservar y simular pago ({amount} π — Demo)"
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Política de pago",
@@ -302,7 +304,10 @@
     "client": {
       "title": "Mis citas",
       "pending_review_banner": "⭐ {count} appointment{plural} awaiting your review",
-      "pending_review_hint": "Help other patients by sharing your experience"
+      "pending_review_hint": "Help other patients by sharing your experience",
+      "previewTitle": "Modo vista previa — Cuenta demo de paciente",
+      "previewDesc": "Cuenta demo de paciente solo para el propietario para probar reservas, pagos, laboratorios y viajes médicos.",
+      "previewExitBtn": "Volver a propietario"
     },
     "doctor": {
       "schedule_title": "Agenda de citas",
@@ -1106,7 +1111,8 @@
     "retry": "Reintentar",
     "fraud_intelligence": "Inteligencia antifraude",
     "finance_error": "No se pudo cargar el resumen financiero en este momento.",
-    "refresh": "Actualizar"
+    "refresh": "Actualizar",
+    "preview_client": "Vista previa paciente"
   },
   "adminPanel": {
     "hub": {
@@ -2794,7 +2800,10 @@
     "dueNow": "Importe actual",
     "remainingAfterDeposit": "Restante tras depósito: {amount} Pi",
     "payFullBtn": "Pagar {amount} Pi vía Pi Network",
-    "secureFooter": "🔒 Pago seguro con Pi Network Blockchain"
+    "secureFooter": "🔒 Pago seguro con Pi Network Blockchain",
+    "ownerDemoPayBtn": "Simular pago (Demo)",
+    "ownerDemoSuccess": "Pago demo simulado (sin cargo real)",
+    "ownerDemoError": "No se pudo simular el pago"
   },
   "geoSelect": {
     "country": "País",

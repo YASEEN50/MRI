@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server'
-import { ApprovalStatus, FacilityType, Role } from '@prisma/client'
+import { ApprovalStatus, DayOfWeek, FacilityType, Role } from '@prisma/client'
+import { ensureClientProfile } from '@/lib/client/patient-access'
 import { z } from 'zod'
 import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { prisma } from '@/lib/prisma'
@@ -8,8 +9,35 @@ import { badRequest, forbidden, ok, serverError, fromAppError } from '@/lib/api-
 export const runtime = 'nodejs'
 
 const PreviewRoleSchema = z.object({
-  role: z.enum(['DOCTOR', 'FACILITY', 'OWNER']),
+  role: z.enum(['DOCTOR', 'FACILITY', 'CLIENT', 'OWNER']),
 })
+
+const DEFAULT_PREVIEW_DAYS: DayOfWeek[] = [
+  DayOfWeek.SUNDAY,
+  DayOfWeek.MONDAY,
+  DayOfWeek.TUESDAY,
+  DayOfWeek.WEDNESDAY,
+  DayOfWeek.THURSDAY,
+]
+
+async function ensureDefaultPreviewAvailability(params: { doctorId?: string; facilityId?: string }) {
+  const existingCount = await prisma.availability.count({
+    where: {
+      ...(params.doctorId ? { doctorId: params.doctorId } : { facilityId: params.facilityId }),
+    },
+  })
+  if (existingCount > 0) return
+  await prisma.availability.createMany({
+    data: DEFAULT_PREVIEW_DAYS.map((dayOfWeek) => ({
+      ...(params.doctorId ? { doctorId: params.doctorId } : { facilityId: params.facilityId }),
+      dayOfWeek,
+      startTime: '09:00',
+      endTime: '17:00',
+      slotMinutes: 30,
+      isActive: true,
+    })),
+  })
+}
 
 async function getVerifiedOwner(userId: string) {
   return prisma.user.findFirst({
@@ -68,6 +96,15 @@ export async function POST(req: NextRequest) {
       })
     }
 
+    if (parsed.data.role === 'CLIENT') {
+      const clientProfile = await ensureClientProfile(dbUser.id)
+      return ok({
+        previewRole: 'CLIENT',
+        isOwnerPreview: true,
+        clientProfileId: clientProfile.id,
+      })
+    }
+
     if (parsed.data.role === 'FACILITY') {
       const facLicense = `OWNER-FAC-PREVIEW-${dbUser.id.slice(0, 8).toUpperCase()}`
       const existingFac = await prisma.facilityProfile.findUnique({
@@ -99,6 +136,9 @@ export async function POST(req: NextRequest) {
           where: { id: existingFac.id },
           data: { approvalStatus: ApprovalStatus.APPROVED, approvedAt: new Date(), approvedBy: dbUser.id, deletedAt: null },
         })
+      }
+      if (facilityProfileId) {
+        await ensureDefaultPreviewAvailability({ facilityId: facilityProfileId })
       }
       return ok({ previewRole: 'FACILITY', isOwnerPreview: true, facilityProfileId })
     }
@@ -146,6 +186,10 @@ export async function POST(req: NextRequest) {
           deletedAt: null,
         },
       })
+    }
+
+    if (doctorProfileId) {
+      await ensureDefaultPreviewAvailability({ doctorId: doctorProfileId })
     }
 
     return ok({

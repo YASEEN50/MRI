@@ -1,4 +1,6 @@
 import { NextRequest } from 'next/server'
+import { Role } from '@prisma/client'
+import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ok, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { getAvailableSlots } from '@/lib/appointments/booking'
@@ -24,12 +26,24 @@ export async function GET(
         approvalStatus: 'APPROVED',
         user: { isActive: true },
       },
-      select: { id: true },
+      select: { id: true, userId: true },
     })
     if (!doctor) return fail('الطبيب غير متاح', { code: 'BAD_REQUEST', status: 400 })
 
-    const listed = await doctorHasActivePremioByProfileId(doctorId)
-    if (!listed) return fail('الطبيب غير متاح للحجز حالياً', { code: 'BAD_REQUEST', status: 400 })
+    let isOwnerSelfPreview = false
+    const auth = await requireAuth().catch(() => null)
+    if (auth?.success && auth.context.userId === doctor.userId) {
+      const realUser = await prisma.user.findUnique({
+        where: { id: auth.context.userId },
+        select: { role: true },
+      })
+      isOwnerSelfPreview = realUser?.role === Role.OWNER
+    }
+
+    if (!isOwnerSelfPreview) {
+      const listed = await doctorHasActivePremioByProfileId(doctorId)
+      if (!listed) return fail('الطبيب غير متاح للحجز حالياً', { code: 'BAD_REQUEST', status: 400 })
+    }
 
     const slots = await getAvailableSlots({ date, doctorId })
     return ok(slots)

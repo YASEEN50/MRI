@@ -170,7 +170,9 @@
       "selfProfileBanner": "هذا ملفك الشخصي — لا يمكنك حجز موعد مع نفسك، يمكنك حجز موعد لدى أي طبيب آخر.",
       "mustLoginBefore": "يجب",
       "loginLink": "تسجيل الدخول",
-      "mustLoginAfter": "للحجز"
+      "mustLoginAfter": "للحجز",
+      "ownerSelfPreviewBanner": "وضع المعاينة للمالك: يمكنك الحجز مع ملفك التجريبي لاختبار خطوات الحجز والدفع وسير العمل.",
+      "ownerDemoBookAndPay": "حجز وتجربة الدفع ({amount} π — معاينة المالك)"
     },
     "deposit": {
       "paymentPolicyTitle": "💳 سياسة الدفع",
@@ -302,7 +304,10 @@
     "client": {
       "title": "مواعيدي",
       "pending_review_banner": "⭐ {count} موعد{plural} بانتظار تقييمك",
-      "pending_review_hint": "ساعد المرضى الآخرين بمشاركة تجربتك"
+      "pending_review_hint": "ساعد المرضى الآخرين بمشاركة تجربتك",
+      "previewTitle": "وضع المعاينة التجريبي — حساب المريض",
+      "previewDesc": "حساب مريض تجريبي للمالك فقط لتجربة الحجز (بما فيه الحجز مع ملفك)، ومسار الدفع، والمختبرات، والسفر الطبي أثناء الشرح.",
+      "previewExitBtn": "عودة للمالك"
     },
     "doctor": {
       "schedule_title": "جدول المواعيد",
@@ -1106,7 +1111,8 @@
     "retry": "إعادة المحاولة",
     "fraud_intelligence": "استخبارات الاحتيال",
     "finance_error": "تعذر تحميل ملخص الخزينة المالية حالياً.",
-    "refresh": "تحديث"
+    "refresh": "تحديث",
+    "preview_client": "معاينة كمريض"
   },
   "adminPanel": {
     "hub": {
@@ -2794,7 +2800,10 @@
     "dueNow": "المبلغ الآن",
     "remainingAfterDeposit": "المتبقي بعد الإيداع: {amount} Pi",
     "payFullBtn": "دفع {amount} Pi عبر Pi Network",
-    "secureFooter": "🔒 الدفع آمن عبر Pi Network Blockchain"
+    "secureFooter": "🔒 الدفع آمن عبر Pi Network Blockchain",
+    "ownerDemoPayBtn": "تجربة الدفع (معاينة)",
+    "ownerDemoSuccess": "تمت محاكاة الدفع بنجاح (معاينة المالك بدون خصم حقيقي)",
+    "ownerDemoError": "تعذّر تنفيذ محاكاة الدفع"
   },
   "geoSelect": {
     "country": "الدولة",

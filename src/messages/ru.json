@@ -170,7 +170,9 @@
       "selfProfileBanner": "Это ваш собственный профиль — вы не можете записаться к себе, но можете выбрать любого другого врача.",
       "mustLoginBefore": "Пожалуйста,",
       "loginLink": "войдите",
-      "mustLoginAfter": "для записи"
+      "mustLoginAfter": "для записи",
+      "ownerSelfPreviewBanner": "Режим владельца: вы можете записаться к своему демо-профилю для проверки.",
+      "ownerDemoBookAndPay": "Записаться и симулировать оплату ({amount} π — Демо)"
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Политика оплаты",
@@ -302,7 +304,10 @@
     "client": {
       "title": "Мои записи",
       "pending_review_banner": "⭐ {count} appointment{plural} awaiting your review",
-      "pending_review_hint": "Help other patients by sharing your experience"
+      "pending_review_hint": "Help other patients by sharing your experience",
+      "previewTitle": "Режим владельца — Демо-аккаунт пациента",
+      "previewDesc": "Демо-аккаунт пациента для владельца: проверка записи, оплаты, анализов и медицинских поездок.",
+      "previewExitBtn": "Вернуться к владельцу"
     },
     "doctor": {
       "schedule_title": "Расписание приёмов",
@@ -1106,7 +1111,8 @@
     "retry": "Повторить",
     "fraud_intelligence": "Анализ мошенничества",
     "finance_error": "Не удалось загрузить финансовую сводку.",
-    "refresh": "Обновить"
+    "refresh": "Обновить",
+    "preview_client": "Предпросмотр пациента"
   },
   "adminPanel": {
     "hub": {
@@ -2794,7 +2800,10 @@
     "dueNow": "К оплате сейчас",
     "remainingAfterDeposit": "Остаток после предоплаты: {amount} Pi",
     "payFullBtn": "Оплатить {amount} Pi через Pi Network",
-    "secureFooter": "🔒 Защищено блокчейном Pi Network"
+    "secureFooter": "🔒 Защищено блокчейном Pi Network",
+    "ownerDemoPayBtn": "Симулировать оплату (Демо)",
+    "ownerDemoSuccess": "Демо-оплата выполнена (без реального списания)",
+    "ownerDemoError": "Не удалось симулировать оплату"
   },
   "geoSelect": {
     "country": "Страна",

@@ -75,12 +75,12 @@ export default function OwnerDashboard() {
   const [refreshing, setRefreshing] = useState(false)
   const [statsError, setStatsError] = useState(false)
   const [financeError, setFinanceError] = useState(false)
-  const [enteringPreview, setEnteringPreview] = useState<'DOCTOR' | 'FACILITY' | null>(null)
+  const [enteringPreview, setEnteringPreview] = useState<'DOCTOR' | 'FACILITY' | 'CLIENT' | null>(null)
   const [previewErr, setPreviewErr] = useState('')
 
   const arrow = dir === 'rtl' ? '←' : '→'
 
-  async function handleEnterPreview(targetRole: 'DOCTOR' | 'FACILITY') {
+  async function handleEnterPreview(targetRole: 'DOCTOR' | 'FACILITY' | 'CLIENT') {
     if (enteringPreview) return
     setEnteringPreview(targetRole)
     setPreviewErr('')
@@ -97,7 +97,13 @@ export default function OwnerDashboard() {
         return
       }
       await update({ previewRole: targetRole })
-      router.push(targetRole === 'FACILITY' ? '/dashboard/facility/overview' : '/dashboard/doctor')
+      router.push(
+        targetRole === 'FACILITY'
+          ? '/dashboard/facility/overview'
+          : targetRole === 'CLIENT'
+            ? '/dashboard/client/appointments'
+            : '/dashboard/doctor',
+      )
     } catch {
       setPreviewErr(to('connection_error'))
       setEnteringPreview(null)
@@ -300,6 +306,14 @@ export default function OwnerDashboard() {
               className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-all disabled:opacity-50"
             >
               {enteringPreview === 'FACILITY' ? to('switching') : to('preview_facility')}
+            </button>
+            <button
+              type="button"
+              onClick={() => void handleEnterPreview('CLIENT')}
+              disabled={enteringPreview !== null}
+              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white transition-all disabled:opacity-50"
+            >
+              {enteringPreview === 'CLIENT' ? to('switching') : to('preview_client')}
             </button>
             <LiveClock dateLocale={dateLocale} />
           </div>

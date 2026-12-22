@@ -16,6 +16,7 @@
 <div class="pi-auth-glow-orb"></div>
 
 <div class="pi-auth-wrap">
+  <div id="langBar" role="group" aria-label="Language" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:18px"></div>
   <div class="pi-auth-brand">
     <div class="pi-auth-logo" aria-hidden="true">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -24,23 +25,19 @@
       </svg>
     </div>
     <h1 class="pi-auth-title">MRI</h1>
-    <p class="pi-auth-subtitle">منصة طبية موثوقة</p>
+    <p id="brandSub" class="pi-auth-subtitle">منصة طبية موثوقة</p>
   </div>
-
   <div class="pi-auth-card">
-    <h2>مرحباً بك</h2>
+    <h2 id="welcomeTitle">مرحباً بك</h2>
     <p id="status" class="pi-auth-hint">اضغط π ووافق على طلب المصادقة في Pi Network</p>
-
     <button id="piBtn" type="button" class="pi-auth-btn pi-auth-btn-pi">
-      <span>π</span> تسجيل الدخول بـ Pi
+      <span>π</span> <span id="piBtnText">تسجيل الدخول بـ Pi</span>
     </button>
-
-    <a href="/register" class="pi-auth-btn pi-auth-btn-outline" style="margin-top:12px">إنشاء حساب جديد بـ Pi</a>
-
+    <a id="regBtn" href="/register" class="pi-auth-btn pi-auth-btn-outline" style="margin-top:12px">إنشاء حساب جديد بـ Pi</a>
     <div class="pi-auth-trust">
-      <span>🔒 اتصال آمن</span>
+      <span id="trustSecure">🔒 اتصال آمن</span>
       <span>🟣 Pi Network</span>
-      <span>✓ موثوق</span>
+      <span id="trustVerified">✓ موثوق</span>
     </div>
   </div>
 
@@ -49,6 +46,86 @@
 
 <script>
 (function () {
+  var LOCALES = [
+    { code: 'ar', flag: '🇸🇦', label: 'العربية', dir: 'rtl', title: 'MRI — تسجيل الدخول', sub: 'منصة طبية موثوقة', welcome: 'مرحباً بك', hint: 'اضغط π ووافق على طلب المصادقة في Pi Network', login: 'تسجيل الدخول بـ Pi', register: 'إنشاء حساب جديد بـ Pi', secure: '🔒 اتصال آمن', verified: '✓ موثوق', signingIn: 'جاري تسجيل الدخول بـ Pi...', activeSession: 'جلسة نشطة — جاري الدخول...', loginFail: 'فشل تسجيل الدخول' },
+    { code: 'en', flag: '🇺🇸', label: 'English', dir: 'ltr', title: 'MRI — Sign In', sub: 'Trusted medical platform', welcome: 'Welcome', hint: 'Tap π and approve authentication in Pi Network', login: 'Sign in with Pi', register: 'Create new account with Pi', secure: '🔒 Secure connection', verified: '✓ Verified', signingIn: 'Signing in with Pi...', activeSession: 'Active session — redirecting...', loginFail: 'Sign in failed' },
+    { code: 'fr', flag: '🇫🇷', label: 'Français', dir: 'ltr', title: 'MRI — Connexion', sub: 'Plateforme médicale fiable', welcome: 'Bienvenue', hint: 'Appuyez sur π et approuvez l’authentification Pi Network', login: 'Se connecter avec Pi', register: 'Créer un compte avec Pi', secure: '🔒 Connexion sécurisée', verified: '✓ Vérifié', signingIn: 'Connexion avec Pi...', activeSession: 'Session active — redirection...', loginFail: 'Échec de connexion' },
+    { code: 'es', flag: '🇪🇸', label: 'Español', dir: 'ltr', title: 'MRI — Iniciar sesión', sub: 'Plataforma médica confiable', welcome: 'Bienvenido', hint: 'Toca π y aprueba la autenticación en Pi Network', login: 'Iniciar sesión con Pi', register: 'Crear nueva cuenta con Pi', secure: '🔒 Conexión segura', verified: '✓ Verificado', signingIn: 'Iniciando sesión con Pi...', activeSession: 'Sesión activa — redirigiendo...', loginFail: 'Error al iniciar sesión' },
+    { code: 'de', flag: '🇩🇪', label: 'Deutsch', dir: 'ltr', title: 'MRI — Anmelden', sub: 'Vertrauenswürdige Medizinplattform', welcome: 'Willkommen', hint: 'Tippen Sie auf π und bestätigen Sie in Pi Network', login: 'Mit Pi anmelden', register: 'Neues Konto mit Pi erstellen', secure: '🔒 Sichere Verbindung', verified: '✓ Verifiziert', signingIn: 'Anmeldung mit Pi...', activeSession: 'Aktive Sitzung — Weiterleitung...', loginFail: 'Anmeldung fehlgeschlagen' },
+    { code: 'tr', flag: '🇹🇷', label: 'Türkçe', dir: 'ltr', title: 'MRI — Giriş Yap', sub: 'Güvenilir sağlık platformu', welcome: 'Hoş geldiniz', hint: 'π düğmesine dokunun ve Pi Network doğrulamasını onaylayın', login: 'Pi ile giriş yap', register: 'Pi ile yeni hesap oluştur', secure: '🔒 Güvenli bağlantı', verified: '✓ Doğrulandı', signingIn: 'Pi ile giriş yapılıyor...', activeSession: 'Aktif oturum — yönlendiriliyor...', loginFail: 'Giriş başarısız' },
+    { code: 'ru', flag: '🇷🇺', label: 'Русский', dir: 'ltr', title: 'MRI — Вход', sub: 'Надёжная медицинская платформа', welcome: 'Добро пожаловать', hint: 'Нажмите π и подтвердите вход в Pi Network', login: 'Войти через Pi', register: 'Создать аккаунт через Pi', secure: '🔒 Защищённое соединение', verified: '✓ Проверено', signingIn: 'Вход через Pi...', activeSession: 'Активная сессия — переход...', loginFail: 'Ошибка входа' },
+    { code: 'zh', flag: '🇨🇳', label: '中文', dir: 'ltr', title: 'MRI — 登录', sub: '值得信赖的医疗平台', welcome: '欢迎使用', hint: '点击 π 并在 Pi Network 中确认授权登录', login: '使用 Pi 登录', register: '使用 Pi 创建新账户', secure: '🔒 安全连接', verified: '✓ 已认证', signingIn: '正在通过 Pi 登录...', activeSession: '会话有效，正在进入...', loginFail: '登录失败' }
+  ]
+  function readSavedLocale() {
+    try {
+      var ls = window.localStorage.getItem('mri_locale')
+      if (ls) return ls
+    } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\s*)locale=([^;]+)/)
+    return m ? decodeURIComponent(m[1]) : 'ar'
+  }
+  function findLocale(code) {
+    var norm = String(code || '').toLowerCase().split('-')[0]
+    for (var i = 0; i < LOCALES.length; i++) {
+      if (LOCALES[i].code === norm) return LOCALES[i]
+    }
+    return LOCALES[0]
+  }
+  function persistLocale(code) {
+    try { window.localStorage.setItem('mri_locale', code) } catch (e) {}
+    var flags = window.location.protocol === 'https:' ? ';SameSite=None;Secure' : ';SameSite=Lax'
+    document.cookie = 'locale=' + code + ';path=/;max-age=31536000' + flags
+    try {
+      fetch('/api/locale', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale: code })
+      }).catch(function () {})
+    } catch (e) {}
+  }
+  var activeLoc = findLocale(readSavedLocale())
+  var langBar = document.getElementById('langBar')
+  function applyLocale(code, persist) {
+    activeLoc = findLocale(code)
+    document.documentElement.lang = activeLoc.code
+    document.documentElement.dir = activeLoc.dir
+    document.title = activeLoc.title
+    var sub = document.getElementById('brandSub')
+    var wel = document.getElementById('welcomeTitle')
+    var st = document.getElementById('status')
+    var lb = document.getElementById('piBtnText')
+    var rb = document.getElementById('regBtn')
+    var ts = document.getElementById('trustSecure')
+    var tv = document.getElementById('trustVerified')
+    if (sub) sub.textContent = activeLoc.sub
+    if (wel) wel.textContent = activeLoc.welcome
+    if (st && st.className === 'pi-auth-hint') st.textContent = activeLoc.hint
+    if (lb) lb.textContent = activeLoc.login
+    if (rb) rb.textContent = activeLoc.register
+    if (ts) ts.textContent = activeLoc.secure
+    if (tv) tv.textContent = activeLoc.verified
+    if (langBar) {
+      langBar.innerHTML = ''
+      for (var i = 0; i < LOCALES.length; i++) {
+        (function (loc) {
+          var b = document.createElement('button')
+          b.type = 'button'
+          b.textContent = loc.flag + ' ' + loc.label
+          var isSel = loc.code === activeLoc.code
+          b.setAttribute('aria-pressed', isSel ? 'true' : 'false')
+          b.style.cssText = 'cursor:pointer;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;border:1px solid ' +
+            (isSel ? 'rgba(52,211,153,0.65)' : 'rgba(255,255,255,0.14)') +
+            ';background:' + (isSel ? 'rgba(16,185,129,0.22)' : 'rgba(255,255,255,0.06)') +
+            ';color:' + (isSel ? '#a7f3d0' : '#cbd5e1') + ';transition:all .15s'
+          b.addEventListener('click', function () { applyLocale(loc.code, true) })
+          langBar.appendChild(b)
+        })(LOCALES[i])
+      }
+    }
+    if (persist) persistLocale(activeLoc.code)
+  }
+  applyLocale(activeLoc.code, false)
   var statusEl = document.getElementById('status')
   var piBtn = document.getElementById('piBtn')
   var errEl = document.getElementById('err')
@@ -56,30 +133,28 @@
   function setLoading(loading) {
     if (loading) {
       statusEl.className = 'pi-auth-hint loading pi-auth-status'
-      statusEl.innerHTML = '<span class="pi-auth-spinner"></span> جاري تسجيل الدخول بـ Pi...'
+      statusEl.innerHTML = '<span class="pi-auth-spinner"></span> ' + activeLoc.signingIn
     }
   }
-
   piBtn.addEventListener('click', function () {
     piBtn.disabled = true
     errEl.textContent = ''
     setLoading(true)
     window.PiAuth.signIn().catch(function (e) {
       statusEl.className = 'pi-auth-hint'
-      statusEl.textContent = 'اضغط π ووافق على طلب المصادقة في Pi Network'
-      errEl.textContent = e && e.message ? e.message : 'فشل تسجيل الدخول'
+      statusEl.textContent = activeLoc.hint
+      errEl.textContent = e && e.message ? e.message : activeLoc.loginFail
       piBtn.disabled = false
     })
   })
-
   window.PiAuth.runOnLoad().then(function (result) {
     if (result && result.mode === 'redirecting') {
       statusEl.className = 'pi-auth-hint loading pi-auth-status'
-      statusEl.innerHTML = '<span class="pi-auth-spinner"></span> جلسة نشطة — جاري الدخول...'
+      statusEl.innerHTML = '<span class="pi-auth-spinner"></span> ' + activeLoc.activeSession
     }
   }).catch(function () {
     statusEl.className = 'pi-auth-hint'
-    statusEl.textContent = 'اضغط π ووافق على طلب المصادقة في Pi Network'
+    statusEl.textContent = activeLoc.hint
   })
 })()
 </script>

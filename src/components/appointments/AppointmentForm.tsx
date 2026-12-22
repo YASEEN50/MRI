@@ -84,6 +84,9 @@ export default function AppointmentForm({
     !!session?.user?.id &&
     ((!!doctorUserId && session.user.id === doctorUserId) ||
       (!!facilityUserId && session.user.id === facilityUserId))
+  const isOwnerPreviewActor =
+    Boolean(session?.user?.isOwnerPreview) || session?.user?.role === 'OWNER'
+  const isSelfBlocked = isSelfTarget && !isOwnerPreviewActor
   const requiresUpfrontPayment = paymentQuote.requiresPayment && fee > 0 && !!doctorId
 
   const tomorrow = new Date()
@@ -131,7 +134,7 @@ export default function AppointmentForm({
       router.push('/login')
       return
     }
-    if (isSelfTarget) {
+    if (isSelfBlocked) {
       setError(tf('selfBookingError'))
       return
     }
@@ -204,6 +207,64 @@ export default function AppointmentForm({
       setSuccess(true)
       onSuccess?.()
       setTimeout(() => router.push('/dashboard/client/appointments'), 1500)
+    } catch {
+      setError(tf('connectionError'))
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  async function handleBookWithDemoPayment() {
+    if (!session) {
+      router.push('/login')
+      return
+    }
+    if (!selectedSlot) {
+      setError(tf('selectSlotError'))
+      return
+    }
+    setIsLoading(true)
+    setError('')
+    try {
+      const res = await fetch('/api/appointments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          doctorId,
+          facilityId,
+          type: purpose === 'SURGERY' ? 'IN_PERSON' : type,
+          purpose,
+          procedureName: purpose === 'SURGERY' ? (procedureName.trim() || undefined) : undefined,
+          scheduledAt: selectedSlot.scheduledAt,
+          duration: selectedSlot.duration,
+          reason: reason || undefined,
+          notes: notes || undefined,
+          fee: fee > 0 ? fee : undefined,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || data.success === false || !data.data?.id) {
+        setError(data.error?.message ?? tf('bookingError'))
+        return
+      }
+      if (requiresUpfrontPayment) {
+        const payRes = await fetch('/api/owner/preview-payment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            appointmentId: data.data.id,
+            paymentType: paymentQuote.paymentType,
+          }),
+        })
+        const payJson = await payRes.json().catch(() => null)
+        if (!payRes.ok || payJson?.success === false) {
+          setError(payJson?.error?.message ?? tf('bookingError'))
+          return
+        }
+      }
+      setSuccess(true)
+      onSuccess?.()
+      setTimeout(() => router.push('/dashboard/client/appointments'), 1200)
     } catch {
       setError(tf('connectionError'))
     } finally {
@@ -385,16 +446,22 @@ export default function AppointmentForm({
         />
       )}
 
-      {isSelfTarget && (
+      {isSelfBlocked && (
         <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs text-center">
           {tf('selfProfileBanner')}
         </div>
       )}
+      {isSelfTarget && isOwnerPreviewActor && (
+        <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-400/30 text-purple-200 text-xs text-center">
+          {tf('ownerSelfPreviewBanner')}
+        </div>
+      )}
+
       <button
         type="button"
         onClick={() => void handleBook()}
         disabled={
-          isSelfTarget ||
+          isSelfBlocked ||
           isLoading ||
           paymentPending ||
           !selectedSlot ||
@@ -404,6 +471,17 @@ export default function AppointmentForm({
       >
         {submitLabel}
       </button>
+
+      {isOwnerPreviewActor && requiresUpfrontPayment && (
+        <button
+          type="button"
+          onClick={() => void handleBookWithDemoPayment()}
+          disabled={isLoading || paymentPending || !selectedSlot}
+          className="w-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 disabled:opacity-50 disabled:cursor-not-allowed text-purple-200 font-semibold py-2.5 rounded-xl text-xs transition-all"
+        >
+          {tf('ownerDemoBookAndPay', { amount: paymentQuote.amount.toFixed(4) })}
+        </button>
+      )}
 
       {!session && (
         <p className="text-center text-slate-500 text-xs">

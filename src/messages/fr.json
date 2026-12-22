@@ -170,7 +170,9 @@
       "selfProfileBanner": "Ceci est votre propre profil — vous ne pouvez pas réserver avec vous-même, mais avec tout autre médecin.",
       "mustLoginBefore": "Veuillez",
       "loginLink": "vous connecter",
-      "mustLoginAfter": "pour réserver"
+      "mustLoginAfter": "pour réserver",
+      "ownerSelfPreviewBanner": "Mode aperçu propriétaire : vous pouvez réserver votre propre profil démo.",
+      "ownerDemoBookAndPay": "Réserver et simuler le paiement ({amount} π — Démo)"
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Politique de paiement",
@@ -302,7 +304,10 @@
     "client": {
       "title": "Mes rendez-vous",
       "pending_review_banner": "⭐ {count} appointment{plural} awaiting your review",
-      "pending_review_hint": "Help other patients by sharing your experience"
+      "pending_review_hint": "Help other patients by sharing your experience",
+      "previewTitle": "Mode aperçu propriétaire — Compte patient démo",
+      "previewDesc": "Compte patient de démonstration réservé au propriétaire pour tester les réservations, paiements, laboratoires et voyages médicaux.",
+      "previewExitBtn": "Retour propriétaire"
     },
     "doctor": {
       "schedule_title": "Agenda des rendez-vous",
@@ -1106,7 +1111,8 @@
     "retry": "Réessayer",
     "fraud_intelligence": "Analyse de fraude",
     "finance_error": "Impossible de charger le résumé financier pour le moment.",
-    "refresh": "Actualiser"
+    "refresh": "Actualiser",
+    "preview_client": "Aperçu patient"
   },
   "adminPanel": {
     "hub": {
@@ -2794,7 +2800,10 @@
     "dueNow": "Montant dû",
     "remainingAfterDeposit": "Reste après acompte : {amount} Pi",
     "payFullBtn": "Payer {amount} Pi via Pi Network",
-    "secureFooter": "🔒 Paiement sécurisé par Pi Network Blockchain"
+    "secureFooter": "🔒 Paiement sécurisé par Pi Network Blockchain",
+    "ownerDemoPayBtn": "Simuler le paiement (Démo)",
+    "ownerDemoSuccess": "Paiement démo simulé (aucun débit réel)",
+    "ownerDemoError": "Échec de la simulation de paiement"
   },
   "geoSelect": {
     "country": "Pays",

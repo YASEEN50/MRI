@@ -2,6 +2,7 @@
 // src/components/payments/PaymentForm.tsx — Pi Network only (U2A)
 
 import { useState } from 'react'
+import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { payForAppointment, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
@@ -38,9 +39,39 @@ export default function PaymentForm({
   serviceCompleted = false,
   variant = 'full',
 }: PaymentFormProps) {
+  const { data: session } = useSession()
   const router = useRouter()
   const { dir } = useAppLocale()
   const t = useTranslations('paymentForm')
+  const isOwnerPreviewActor =
+    Boolean(session?.user?.isOwnerPreview) || session?.user?.role === 'OWNER'
+
+  async function handleDemoPay() {
+    setIsPaying(true)
+    setMessage(null)
+    try {
+      const res = await fetch('/api/owner/preview-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          appointmentId,
+          paymentType: quote.paymentType,
+        }),
+      })
+      const json = await res.json().catch(() => null)
+      if (!res.ok || json?.success === false) {
+        setMessage({ type: 'error', text: json?.error?.message ?? t('ownerDemoError') })
+        return
+      }
+      setMessage({ type: 'success', text: t('ownerDemoSuccess') })
+      onSuccess?.()
+      router.refresh()
+    } catch {
+      setMessage({ type: 'error', text: t('ownerDemoError') })
+    } finally {
+      setIsPaying(false)
+    }
+  }
   const [isPaying, setIsPaying] = useState(false)
   const [paymentConsent, setPaymentConsent] = useState(false)
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
@@ -119,6 +150,16 @@ export default function PaymentForm({
         >
           {isPaying ? t('paying') : t('payCompact', { amount: quote.amount.toFixed(4) })}
         </button>
+        {isOwnerPreviewActor && (
+          <button
+            type="button"
+            onClick={() => void handleDemoPay()}
+            disabled={isPaying}
+            className="px-3 py-1 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-400/35 text-purple-200 rounded-lg text-[11px] transition-all disabled:opacity-50"
+          >
+            {t('ownerDemoPayBtn')}
+          </button>
+        )}
         <PiPaymentConsent
           checked={paymentConsent}
           onCheckedChange={setPaymentConsent}

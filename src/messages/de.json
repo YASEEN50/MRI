@@ -170,7 +170,9 @@
       "selfProfileBanner": "Dies ist Ihr eigenes Profil — Sie können keinen Termin bei sich selbst buchen, aber bei jedem anderen Arzt.",
       "mustLoginBefore": "Bitte",
       "loginLink": "anmelden",
-      "mustLoginAfter": "zum Buchen"
+      "mustLoginAfter": "zum Buchen",
+      "ownerSelfPreviewBanner": "Inhaber-Vorschau: Sie können Ihr eigenes Demo-Profil buchen und testen.",
+      "ownerDemoBookAndPay": "Buchen & Zahlung simulieren ({amount} π — Demo)"
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Zahlungsrichtlinie",
@@ -302,7 +304,10 @@
     "client": {
       "title": "Meine Termine",
       "pending_review_banner": "⭐ {count} appointment{plural} awaiting your review",
-      "pending_review_hint": "Help other patients by sharing your experience"
+      "pending_review_hint": "Help other patients by sharing your experience",
+      "previewTitle": "Inhaber-Vorschaumodus — Demo-Patientenkonto",
+      "previewDesc": "Demo-Patientenkonto nur für den Inhaber zum Testen von Buchungen, Zahlungen, Laboren und OP-Reisen.",
+      "previewExitBtn": "Zurück zum Inhaber"
     },
     "doctor": {
       "schedule_title": "Terminplan",
@@ -1106,7 +1111,8 @@
     "retry": "Erneut versuchen",
     "fraud_intelligence": "Betrugsanalyse",
     "finance_error": "Die Finanzübersicht konnte derzeit nicht geladen werden.",
-    "refresh": "Aktualisieren"
+    "refresh": "Aktualisieren",
+    "preview_client": "Patienten-Vorschau"
   },
   "adminPanel": {
     "hub": {
@@ -2794,7 +2800,10 @@
     "dueNow": "Jetzt fällig",
     "remainingAfterDeposit": "Restbetrag nach Anzahlung: {amount} Pi",
     "payFullBtn": "{amount} Pi über Pi Network zahlen",
-    "secureFooter": "🔒 Gesichert durch Pi Network Blockchain"
+    "secureFooter": "🔒 Gesichert durch Pi Network Blockchain",
+    "ownerDemoPayBtn": "Zahlung simulieren (Demo)",
+    "ownerDemoSuccess": "Demo-Zahlung simuliert (keine echte Belastung)",
+    "ownerDemoError": "Demo-Zahlung fehlgeschlagen"
   },
   "geoSelect": {
     "country": "Land",

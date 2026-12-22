@@ -170,7 +170,9 @@
       "selfProfileBanner": "This is your own profile — you cannot book with yourself, but you can book with any other doctor.",
       "mustLoginBefore": "Please",
       "loginLink": "sign in",
-      "mustLoginAfter": "to book"
+      "mustLoginAfter": "to book",
+      "ownerSelfPreviewBanner": "Owner preview mode: you can book your own demo profile to test booking and payment flows.",
+      "ownerDemoBookAndPay": "Book & Simulate Payment ({amount} π — Owner Demo)"
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Payment Policy",
@@ -302,7 +304,10 @@
     "client": {
       "title": "My Appointments",
       "pending_review_banner": "⭐ {count} appointment{plural} awaiting your review",
-      "pending_review_hint": "Help other patients by sharing your experience"
+      "pending_review_hint": "Help other patients by sharing your experience",
+      "previewTitle": "Owner Preview Mode — Demo Patient Account",
+      "previewDesc": "Demo patient account for the owner only — test booking (including self-booking your preview profile), payments, labs, and surgery travel.",
+      "previewExitBtn": "Back to Owner"
     },
     "doctor": {
       "schedule_title": "Appointment Schedule",
@@ -1106,7 +1111,8 @@
     "retry": "Retry",
     "fraud_intelligence": "Fraud Intelligence",
     "finance_error": "Unable to load the financial summary right now.",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "preview_client": "Preview as Patient"
   },
   "adminPanel": {
     "hub": {
@@ -2794,7 +2800,10 @@
     "dueNow": "Due now",
     "remainingAfterDeposit": "Remaining after deposit: {amount} Pi",
     "payFullBtn": "Pay {amount} Pi via Pi Network",
-    "secureFooter": "🔒 Secured by Pi Network Blockchain"
+    "secureFooter": "🔒 Secured by Pi Network Blockchain",
+    "ownerDemoPayBtn": "Simulate Payment (Demo)",
+    "ownerDemoSuccess": "Demo payment simulated (owner preview — no real charge)",
+    "ownerDemoError": "Could not simulate demo payment"
   },
   "geoSelect": {
     "country": "Country",

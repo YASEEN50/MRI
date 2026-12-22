@@ -238,6 +238,12 @@ export async function POST(req: NextRequest) {
 
     let doctorPayment: { paymentPolicy: string; depositPercentage: unknown } | null = null
 
+    const realUser = await prisma.user.findUnique({
+      where: { id: auth.context.userId },
+      select: { role: true },
+    })
+    const isRealOwner = realUser?.role === Role.OWNER
+
     if (doctorId) {
       const doctor = await prisma.doctorProfile.findFirst({
         where: {
@@ -251,14 +257,17 @@ export async function POST(req: NextRequest) {
       if (!doctor) return fail('الطبيب غير متاح للحجز', { code: 'BAD_REQUEST', status: 400 })
       resolvedCountry = doctor.country ?? null
       resolvedCity = doctor.city ?? null
-      if (doctor.userId === auth.context.userId) {
+      const isOwnerSelfPreviewDoctor = doctor.userId === auth.context.userId && isRealOwner
+      if (doctor.userId === auth.context.userId && !isOwnerSelfPreviewDoctor) {
         return fail('لا يمكنك حجز موعد مع نفسك — يمكنك الحجز لدى طبيب آخر', { code: 'FORBIDDEN', status: 403 })
       }
 
       doctorPayment = { paymentPolicy: doctor.paymentPolicy, depositPercentage: doctor.depositPercentage }
 
-      const listed = await doctorHasActivePremioByProfileId(doctorId)
-      if (!listed) return fail('هذا الطبيب غير متاح للحجز حالياً', { code: 'BAD_REQUEST', status: 400 })
+      if (!isOwnerSelfPreviewDoctor) {
+        const listed = await doctorHasActivePremioByProfileId(doctorId)
+        if (!listed) return fail('هذا الطبيب غير متاح للحجز حالياً', { code: 'BAD_REQUEST', status: 400 })
+      }
 
       if (doctor.consultationFee != null) {
         resolvedFee = Number(doctor.consultationFee)
@@ -273,7 +282,7 @@ export async function POST(req: NextRequest) {
       if (!facility) return fail('المنشأة غير متاحة للحجز', { code: 'BAD_REQUEST', status: 400 })
       resolvedCountry = facility.country ?? resolvedCountry
       resolvedCity = facility.city ?? resolvedCity
-      if (facility.userId === auth.context.userId) {
+      if (facility.userId === auth.context.userId && !isRealOwner) {
         return fail('لا يمكنك حجز موعد في منشأتك الخاصة', { code: 'FORBIDDEN', status: 403 })
       }
     }

@@ -170,7 +170,9 @@
       "selfProfileBanner": "这是您自己的主页 — 不能预约自己，但可以预约其他医生。",
       "mustLoginBefore": "请先",
       "loginLink": "登录",
-      "mustLoginAfter": "后再预约"
+      "mustLoginAfter": "后再预约",
+      "ownerSelfPreviewBanner": "所有者预览模式：您可以预约自己的演示档案以测试预约和支付流程。",
+      "ownerDemoBookAndPay": "预约并模拟支付（{amount} π — 演示）"
     },
     "deposit": {
       "paymentPolicyTitle": "💳 支付政策",
@@ -302,7 +304,10 @@
     "client": {
       "title": "我的预约",
       "pending_review_banner": "⭐ {count} appointment{plural} awaiting your review",
-      "pending_review_hint": "Help other patients by sharing your experience"
+      "pending_review_hint": "Help other patients by sharing your experience",
+      "previewTitle": "所有者预览模式 — 演示患者账号",
+      "previewDesc": "仅供平台所有者使用的演示患者账号，可用于演示预约（含预约本人演示档案）、支付、检验与手术行程。",
+      "previewExitBtn": "返回所有者"
     },
     "doctor": {
       "schedule_title": "预约日程",
@@ -1106,7 +1111,8 @@
     "retry": "重试",
     "fraud_intelligence": "欺诈情报",
     "finance_error": "暂时无法加载财务摘要。",
-    "refresh": "刷新"
+    "refresh": "刷新",
+    "preview_client": "预览患者端"
   },
   "adminPanel": {
     "hub": {
@@ -2794,7 +2800,10 @@
     "dueNow": "当前应付",
     "remainingAfterDeposit": "定金后余款：{amount} Pi",
     "payFullBtn": "通过 Pi Network 支付 {amount} Pi",
-    "secureFooter": "🔒 由 Pi Network 区块链提供安全保障"
+    "secureFooter": "🔒 由 Pi Network 区块链提供安全保障",
+    "ownerDemoPayBtn": "模拟支付（演示）",
+    "ownerDemoSuccess": "已模拟演示支付（无实际扣款）",
+    "ownerDemoError": "模拟支付失败"
   },
   "geoSelect": {
     "country": "国家/地区",

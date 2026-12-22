@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { AuthLanguageBar } from '@/components/auth/AuthLanguageBar'
 
 const LOGO_SVG = (
   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.5">
@@ -79,6 +80,7 @@ export function AuthLayout({
       <div className="pi-auth-glow-orb" />
 
       <div className="pi-auth-wrap">
+        <AuthLanguageBar />
         <AuthBrand subtitle={subtitle} />
 
         <div className="pi-auth-card">

@@ -73,7 +73,12 @@ function authorizeProtectedRoute(req: NextRequest, token: JWT | null): NextRespo
 
   if (pathname.startsWith('/owner') && role !== Role.OWNER) {
     if (token.isOwnerPreview === true) {
-      const target = role === Role.FACILITY ? '/dashboard/facility/overview' : '/dashboard/doctor'
+      const target =
+        role === Role.FACILITY
+          ? '/dashboard/facility/overview'
+          : role === Role.CLIENT
+            ? '/dashboard/client/appointments'
+            : '/dashboard/doctor'
       return NextResponse.redirect(new URL(target, req.url))
     }
     return NextResponse.redirect(new URL('/unauthorized', req.url))

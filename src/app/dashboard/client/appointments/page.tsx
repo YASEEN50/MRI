@@ -1,6 +1,8 @@
 'use client'
 // src/app/dashboard/client/appointments/page.tsx
 import { useState } from 'react'
+import { useSession } from 'next-auth/react'
+import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useAppointments } from '@/hooks/useAppointments'
 import SurgeryTravelPanel, { AppointmentPurposeBadge } from '@/components/appointments/SurgeryTravelPanel'
@@ -28,8 +30,29 @@ export default function ClientAppointmentsPage() {
   const tn = useTranslations('dashboard.nav')
   const tx = useTranslations('dashboardExtra')
   const ts = useTranslations('appointment.surgery')
+  const { data: session, update } = useSession()
+  const router = useRouter()
   const { dateLocale } = useAppLocale()
+  const isOwnerPreview = Boolean(session?.user?.isOwnerPreview)
+  const [exitingPreview, setExitingPreview] = useState(false)
   const [purposeFilter, setPurposeFilter] = useState<'all' | 'SURGERY'>('all')
+
+  async function handleExitPreview() {
+    setExitingPreview(true)
+    try {
+      const res = await fetch('/api/owner/preview-role', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: 'OWNER' }),
+      })
+      if (res.ok) {
+        await update({ previewRole: 'OWNER' })
+        router.push('/owner')
+      }
+    } finally {
+      setExitingPreview(false)
+    }
+  }
   const { appointments, total, isLoading, cancelAppointment, refetch } = useAppointments({
     as: 'patient',
     ...(purposeFilter === 'SURGERY' ? { purpose: 'SURGERY' } : {}),
@@ -52,6 +75,32 @@ export default function ClientAppointmentsPage() {
   return (
     <DashboardShell>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+        {isOwnerPreview && (
+          <div className="mb-6 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-purple-500/15 via-sky-500/10 to-emerald-500/10 border border-purple-400/30">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="text-purple-200 font-semibold text-sm">{tc('previewTitle')}</p>
+                <p className="text-slate-300 text-xs mt-1">{tc('previewDesc')}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  href="/doctors"
+                  className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all"
+                >
+                  {tn('find_doctor')}
+                </Link>
+                <button
+                  type="button"
+                  disabled={exitingPreview}
+                  onClick={() => void handleExitPreview()}
+                  className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-semibold disabled:opacity-50"
+                >
+                  {exitingPreview ? '...' : tc('previewExitBtn')}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-2xl font-bold text-white">{tc('title')}</h1>
