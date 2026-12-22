@@ -6,6 +6,17 @@ import { PrismaClient, Role } from '@prisma/client'
 import { encode } from 'next-auth/jwt'
 import { readFileSync, existsSync } from 'fs'
 import { join } from 'path'
+import { randomBytes } from 'crypto'
+
+/** Test passwords come from the local environment (.env, never committed).
+ *  If unset, a random password is generated and printed once. */
+function testPassword(envName) {
+  const fromEnv = process.env[envName]
+  if (fromEnv) return fromEnv
+  const generated = randomBytes(18).toString('base64url')
+  console.log(`[test] ${envName} is not set — generated password: ${generated}`)
+  return generated
+}
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000'
 const prisma = new PrismaClient()
@@ -110,7 +121,7 @@ async function main() {
   const reg = await fetchJson('/api/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email: regEmail, password: 'Test@123456', role: 'CLIENT' }),
+    body: JSON.stringify({ email: regEmail, password: testPassword('TEST_REGISTRATION_PASSWORD'), role: 'CLIENT' }),
   })
   if (reg.status === 403) ok('Auth', 'POST /api/auth/register disabled (Pi-only)', '403')
   else if (reg.status === 200 || reg.status === 201) no('Auth', 'POST /api/auth/register should be disabled', regEmail)

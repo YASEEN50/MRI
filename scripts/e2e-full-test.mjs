@@ -5,12 +5,22 @@
 import { PrismaClient, Role, ApprovalStatus } from '@prisma/client'
 import bcrypt from 'bcryptjs'
 const { hash } = bcrypt
-import { randomUUID, createHash } from 'crypto'
+import { randomUUID, createHash, randomBytes } from 'crypto'
 import { writeFile, mkdir, readFile } from 'fs/promises'
 import { join } from 'path'
 import { encode } from 'next-auth/jwt'
 
 const prisma = new PrismaClient()
+
+/** Test passwords come from the local environment (.env, never committed).
+ *  If unset, a random password is generated and printed once. */
+function testPassword(envName) {
+  const fromEnv = process.env[envName]
+  if (fromEnv) return fromEnv
+  const generated = randomBytes(18).toString('base64url')
+  console.log(`[test] ${envName} is not set — generated password: ${generated}`)
+  return generated
+}
 const BASE_URL = process.env.BASE_URL ?? process.env.NEXTAUTH_URL ?? 'http://localhost:3000'
 const RUN_ID = Date.now().toString(36)
 
@@ -102,7 +112,7 @@ async function cleanup(ids) {
 
 async function runPatientFlow(ids) {
   const email = `patient-e2e-${RUN_ID}@test.local`
-  const password = 'Test@123456'
+  const password = testPassword('TEST_PATIENT_PASSWORD')
   const passwordHash = await hash(password, 12)
 
   const user = await prisma.user.create({
@@ -188,7 +198,7 @@ async function runPatientFlow(ids) {
 
 async function runDoctorVerificationFlow(ids, logs) {
   const email = `doctor-e2e-${RUN_ID}@test.local`
-  const passwordHash = await hash('Test@123456', 12)
+  const passwordHash = await hash(testPassword('TEST_DOCTOR_PASSWORD'), 12)
   const user = await prisma.user.create({
     data: { email, passwordHash, role: Role.DOCTOR, emailVerified: new Date(), isActive: true },
   })
@@ -362,7 +372,7 @@ async function runFacilityFlow(ids) {
   const user = await prisma.user.create({
     data: {
       email,
-      passwordHash: await hash('Test@123456', 12),
+      passwordHash: await hash(testPassword('TEST_FACILITY_PASSWORD'), 12),
       role: Role.FACILITY,
       emailVerified: new Date(),
       isActive: true,

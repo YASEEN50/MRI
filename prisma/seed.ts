@@ -8,15 +8,26 @@ import { PrismaClient, Role, ApprovalStatus, FacilityType, AppointmentStatus, Da
 // Risk Engine config seed — يُهيّئ مفاتيح SystemConfig للأوزان
 // import { seedRiskEngineConfig } from '../src/lib/risk-engine'
 import { hash } from 'bcryptjs'
+import { randomBytes } from 'crypto'
 import { ALL_ADMIN_PERMISSIONS } from '../src/lib/admin/permissions'
 
 const prisma = new PrismaClient()
+
+/** Seed passwords come from the local environment (.env, never committed).
+ *  If unset, a random password is generated and printed once. */
+function seedPassword(envName: string): string {
+  const fromEnv = process.env[envName]
+  if (fromEnv) return fromEnv
+  const generated = randomBytes(18).toString('base64url')
+  console.log(`[seed] ${envName} is not set — generated password: ${generated}`)
+  return generated
+}
 
 async function main() {
   console.log('🌱 Starting seed...')
 
   // OWNER ← أضفه هنا
-  const ownerPassword = await hash('Owner@123456', 12)
+  const ownerPassword = await hash(seedPassword('SEED_OWNER_PASSWORD'), 12)
   const owner = await prisma.user.upsert({
     where: { email: 'owner@medical-platform.com' },
     update: {},
@@ -35,7 +46,7 @@ async function main() {
   // ---------------------------------------------------------------------------
   // 1. ADMIN
   // ---------------------------------------------------------------------------
-  const adminPassword = await hash('Admin@123456', 12)
+  const adminPassword = await hash(seedPassword('SEED_ADMIN_PASSWORD'), 12)
   const admin = await prisma.user.upsert({
     where: { email: 'admin@medical-platform.com' },
     update: {},
@@ -62,7 +73,7 @@ async function main() {
   // ---------------------------------------------------------------------------
   // 2. CLIENT
   // ---------------------------------------------------------------------------
-  const clientPassword = await hash('Client@123456', 12)
+  const clientPassword = await hash(seedPassword('SEED_CLIENT_PASSWORD'), 12)
   const clientUser = await prisma.user.upsert({
     where: { email: 'client@test.com' },
     update: {},
@@ -91,7 +102,7 @@ async function main() {
   // ---------------------------------------------------------------------------
   // 3. DOCTOR (APPROVED)
   // ---------------------------------------------------------------------------
-  const doctorPassword = await hash('Doctor@123456', 12)
+  const doctorPassword = await hash(seedPassword('SEED_DOCTOR_PASSWORD'), 12)
   const doctorUser = await prisma.user.upsert({
     where: { email: 'doctor@test.com' },
     update: {},
@@ -183,7 +194,7 @@ async function main() {
   // ---------------------------------------------------------------------------
   // 4. DOCTOR (PENDING - لم يكتمل التدقيق)
   // ---------------------------------------------------------------------------
-  const pendingDoctorPassword = await hash('Doctor@123456', 12)
+  const pendingDoctorPassword = await hash(seedPassword('SEED_PENDING_DOCTOR_PASSWORD'), 12)
   const pendingDoctorUser = await prisma.user.upsert({
     where: { email: 'doctor.pending@test.com' },
     update: {},
@@ -226,7 +237,7 @@ async function main() {
   // ---------------------------------------------------------------------------
   // 5. FACILITY (APPROVED)
   // ---------------------------------------------------------------------------
-  const facilityPassword = await hash('Facility@123456', 12)
+  const facilityPassword = await hash(seedPassword('SEED_FACILITY_PASSWORD'), 12)
   const facilityUser = await prisma.user.upsert({
     where: { email: 'facility@test.com' },
     update: {},
@@ -369,11 +380,11 @@ async function main() {
   console.log('🎉 Seed completed successfully!')
   console.log('')
   console.log('📋 Test Accounts:')
-  console.log('  Admin:           admin@medical-platform.com / Admin@123456')
-  console.log('  Client:          client@test.com            / Client@123456')
-  console.log('  Doctor(Approved):doctor@test.com            / Doctor@123456')
-  console.log('  Doctor(Pending): doctor.pending@test.com    / Doctor@123456')
-  console.log('  Facility:        facility@test.com          / Facility@123456')
+  console.log('  Admin:           admin@medical-platform.com / <from env var / generated above>')
+  console.log('  Client:          client@test.com            / <from env var / generated above>')
+  console.log('  Doctor(Approved):doctor@test.com            / <from env var / generated above>')
+  console.log('  Doctor(Pending): doctor.pending@test.com    / <from env var / generated above>')
+  console.log('  Facility:        facility@test.com          / <from env var / generated above>')
 }
 
 main()

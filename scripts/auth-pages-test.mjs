@@ -1,6 +1,17 @@
 /** node scripts/auth-pages-test.mjs */
 import { PrismaClient } from '@prisma/client'
 import { encode } from 'next-auth/jwt'
+import { randomBytes } from 'crypto'
+
+/** Test passwords come from the local environment (.env, never committed).
+ *  If unset, a random password is generated and printed once. */
+function testPassword(envName) {
+  const fromEnv = process.env[envName]
+  if (fromEnv) return fromEnv
+  const generated = randomBytes(18).toString('base64url')
+  console.log(`[test] ${envName} is not set — generated password: ${generated}`)
+  return generated
+}
 
 const BASE = 'http://localhost:3000'
 const prisma = new PrismaClient()
@@ -28,7 +39,7 @@ async function main() {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
       email: 'admin@medical-platform.com',
-      password: 'wrong-password',
+      password: testPassword('TEST_WRONG_PASSWORD'),
       csrfToken: 'test',
       callbackUrl: '/',
       json: 'true',
