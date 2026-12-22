@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import type { Prisma, AppointmentStatus } from '@prisma/client'
+import type { Prisma, AppointmentPurpose, AppointmentStatus } from '@prisma/client'
 
 export async function getAffiliatedDoctorIds(facilityId: string): Promise<string[]> {
   const rows = await prisma.doctorFacility.findMany({
@@ -14,6 +14,7 @@ export async function buildFacilityAppointmentWhere(
   filters?: {
     doctorId?: string | null
     status?: string | null
+    purpose?: string | null
     fromDate?: string | null
     toDate?: string | null
   },
@@ -32,6 +33,7 @@ export async function buildFacilityAppointmentWhere(
 
   if (filters?.doctorId) where.doctorId = filters.doctorId
   if (filters?.status) where.status = filters.status as AppointmentStatus
+  if (filters?.purpose) where.purpose = filters.purpose as AppointmentPurpose
 
   if (filters?.fromDate || filters?.toDate) {
     where.scheduledAt = {}

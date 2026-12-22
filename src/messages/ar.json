@@ -181,6 +181,55 @@
       "depositNow": "إيداع الآن ({percent}%)",
       "paid": "✅ مدفوع",
       "remainingAfterService": "المتبقي بعد الخدمة"
+    },
+    "surgery": {
+      "purposeLabel": "الغرض من الموعد",
+      "purpose": {
+        "CONSULTATION": "استشارة طبية",
+        "FOLLOW_UP": "متابعة حالة",
+        "DIAGNOSTIC": "فحص تشخيصي",
+        "SURGERY": "عملية جراحية / سفر علاجي"
+      },
+      "travelStatus": {
+        "NOT_REQUIRED": "لا يتطلب سفر",
+        "PENDING_PREP": "بانتظار إكمال المتطلبات",
+        "READY_TO_TRAVEL": "مُجاز للسفر للعملية",
+        "CONFIRMED_TRAVEL": "تم تأكيد خطة السفر",
+        "ARRIVED": "وصل للمستشفى"
+      },
+      "panelTitle": "مسار العملية والسفر الطبي",
+      "filterAll": "الكل",
+      "filterSurgery": "العمليات والسفر الطبي",
+      "scheduleSurgeryBtn": "جدولة عملية",
+      "scheduleModalTitle": "جدولة موعد عملية جراحية",
+      "patientLabel": "المريض",
+      "procedureLabel": "اسم العملية / الإجراء",
+      "procedurePlaceholder": "مثال: استبدال مفصل الركبة، قسطرة قلبية...",
+      "destinationLabel": "الوجهة",
+      "departmentLabel": "القسم الطبي",
+      "stayDaysLabel": "مدة الإقامة المتوقعة (أيام)",
+      "stayDaysValue": "{days} يوم",
+      "arrivalDateLabel": "تاريخ الوصول المتوقع",
+      "surgeryDateLabel": "تاريخ العملية",
+      "surgeryTimeLabel": "وقت العملية",
+      "durationMinLabel": "المدة (دقيقة)",
+      "preOpLabel": "متطلبات ما قبل السفر والعملية",
+      "preOpPlaceholder": "فحوصات مخبرية مطلوبة محلياً، صور أشعة، صيام، مستندات طبية...",
+      "travelNotesLabel": "ملاحظات السفر والتنسيق",
+      "travelNotesPlaceholder": "تفاصيل الرحلة، المرافق، أو تنسيق الاستقبال...",
+      "travelStatusLabel": "حالة جاهزية السفر",
+      "manageTravelBtn": "إدارة خطة السفر",
+      "updateTravelBtn": "تحديث بيانات السفر",
+      "confirmTravelBtn": "تأكيد خطة السفر والوصول",
+      "awaitingClearanceHint": "انتظر موافقة الطبيب أو المستشفى على نتائج الفحوصات وجاهزيتك قبل حجز السفر.",
+      "inPersonOnlyHint": "مواعيد العمليات الجراحية تكون حضورية فقط في المستشفى.",
+      "clearToTravelCheckbox": "إجازة المريض للسفر مباشرة (جميع المتطلبات مكتملة)",
+      "requiredFieldsError": "يرجى إدخال اسم العملية وتاريخها ووقتها",
+      "confirmScheduleBtn": "تأكيد جدولة العملية",
+      "saveBtn": "حفظ",
+      "cancelBtn": "إلغاء",
+      "saveError": "تعذّر حفظ بيانات العملية والسفر",
+      "scheduledToast": "تمت جدولة العملية الجراحية وإشعار المريض بنجاح"
     }
   },
   "review": {
@@ -903,6 +952,18 @@
       "LAB_RESULT_UPLOADED": {
         "title": "وصول نتيجة فحص جديدة",
         "body": "تم رفع نتيجة التحليل وإضافتها إلى السجل الطبي"
+      },
+      "SURGERY_SCHEDULED": {
+        "title": "تمت جدولة موعد عملية جراحية",
+        "body": "راجع تفاصيل العملية ومتطلبات ما قبل السفر من صفحة مواعيدك."
+      },
+      "SURGERY_CLEARED_FOR_TRAVEL": {
+        "title": "تمت الموافقة على جاهزيتك للسفر",
+        "body": "يمكنك الآن تأكيد خطة السفر وموعد الوصول لإجراء العملية."
+      },
+      "SURGERY_TRAVEL_UPDATED": {
+        "title": "تحديث خطة العملية والسفر",
+        "body": "تم تحديث تفاصيل خطة السفر أو متطلبات العملية الجراحية."
       }
     },
     "webPush": {

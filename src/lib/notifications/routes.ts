@@ -130,6 +130,16 @@ export function notificationActionPath(
   }
 
   if (
+    type === 'SURGERY_SCHEDULED' ||
+    type === 'SURGERY_CLEARED_FOR_TRAVEL' ||
+    type === 'SURGERY_TRAVEL_UPDATED'
+  ) {
+    if (role === 'FACILITY') return '/dashboard/facility/appointments'
+    if (role === 'DOCTOR') return '/dashboard/doctor/schedule'
+    return '/dashboard/client/appointments'
+  }
+
+  if (
     type === 'APPOINTMENT_CONFIRMED' ||
     type === 'APPOINTMENT_CANCELLED' ||
     type === 'APPOINTMENT_BOOKED' ||

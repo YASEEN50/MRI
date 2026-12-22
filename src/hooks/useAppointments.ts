@@ -5,8 +5,19 @@ import { useState, useEffect, useCallback } from 'react'
 export interface Appointment {
   id:          string
   status:      string
-  type:        string
-  scheduledAt: string
+  type:               string
+  purpose?:           'CONSULTATION' | 'SURGERY' | 'FOLLOW_UP' | 'DIAGNOSTIC' | string
+  procedureName?:     string | null
+  surgeryCountry?:    string | null
+  surgeryCity?:       string | null
+  hospitalDepartment?: string | null
+  preOpRequirements?: string | null
+  estimatedStayDays?: number | null
+  travelStatus?:      'NOT_REQUIRED' | 'PENDING_PREP' | 'READY_TO_TRAVEL' | 'CONFIRMED_TRAVEL' | 'ARRIVED' | string
+  travelArrivalDate?: string | null
+  travelConfirmedAt?: string | null
+  travelNotes?:       string | null
+  scheduledAt:        string
   duration:    number
   reason?:     string
   notes?:      string
@@ -35,6 +46,7 @@ export interface Appointment {
 
 export function useAppointments(options: {
   status?:   string
+  purpose?:  string
   doctorId?: string
   fromDate?: string
   toDate?:   string
@@ -53,6 +65,7 @@ export function useAppointments(options: {
     try {
       const params = new URLSearchParams()
       if (options.status)   params.set('status',   options.status)
+      if (options.purpose)  params.set('purpose',  options.purpose)
       if (options.doctorId) params.set('doctorId', options.doctorId)
       if (options.fromDate) params.set('fromDate',  options.fromDate)
       if (options.toDate)   params.set('toDate',    options.toDate)
@@ -70,7 +83,7 @@ export function useAppointments(options: {
     } finally {
       setIsLoading(false)
     }
-  }, [options.status, options.doctorId, options.fromDate, options.toDate, options.page, options.limit, options.as])
+  }, [options.status, options.purpose, options.doctorId, options.fromDate, options.toDate, options.page, options.limit, options.as])
 
   useEffect(() => { fetchAppointments() }, [fetchAppointments])
 

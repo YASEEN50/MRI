@@ -6,6 +6,8 @@ import DashboardShell from '@/components/dashboard/DashboardShell'
 import VideoJoinButton from '@/components/appointments/VideoJoinButton'
 import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
 import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
+import SurgeryTravelPanel, { AppointmentPurposeBadge } from '@/components/appointments/SurgeryTravelPanel'
+import ScheduleSurgeryModal from '@/components/appointments/ScheduleSurgeryModal'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -25,12 +27,17 @@ export default function DoctorSchedulePage() {
   const tdoc = useTranslations('dashboard.doctor')
   const tn = useTranslations('dashboard.nav')
   const tx = useTranslations('doctorScheduleExtra')
+  const ts = useTranslations('appointment.surgery')
   const { dateLocale } = useAppLocale()
   const { data: session } = useSession()
-  const { appointments, total, isLoading, confirmAppointment, completeAppointment, refetch } = useAppointments()
+  const [purposeFilter, setPurposeFilter] = useState<'all' | 'SURGERY'>('all')
+  const { appointments, total, isLoading, confirmAppointment, completeAppointment, refetch } = useAppointments(
+    purposeFilter === 'SURGERY' ? { purpose: 'SURGERY' } : {},
+  )
   const [rxModal, setRxModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
   const [rxToast, setRxToast] = useState('')
   const [recordsModal, setRecordsModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
+  const [surgeryModal, setSurgeryModal] = useState<{ clientUserId: string; patientLabel?: string; facilityId?: string } | null>(null)
 
   const profileApproved = session?.user?.approvalStatus === 'APPROVED'
   const [verifState, setVerifState] = useState<string | null>(null)
@@ -173,6 +180,32 @@ export default function DoctorSchedulePage() {
           </Link>
         </div>
 
+        <div className="flex flex-wrap gap-2 mb-6">
+          <button
+            type="button"
+            onClick={() => setPurposeFilter('all')}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+              purposeFilter === 'all'
+                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'
+            }`}
+          >
+            {ts('filterAll')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setPurposeFilter('SURGERY')}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+              purposeFilter === 'SURGERY'
+                ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+                : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'
+            }`}
+          >
+            <DashboardIcon name="plane" className="w-3.5 h-3.5" />
+            {ts('filterSurgery')}
+          </button>
+        </div>
+
         {upcoming.length > 0 && (
           <div className="mb-8">
             <h2 className="text-lg font-semibold text-white mb-4">{td('upcoming_section')}</h2>
@@ -185,6 +218,7 @@ export default function DoctorSchedulePage() {
                         <span className={`px-2.5 py-1 text-xs font-medium rounded-full border ${STATUS_COLORS[apt.status]}`}>
                           {t(`appointment.status.${apt.status}` as 'appointment.status.PENDING')}
                         </span>
+                        <AppointmentPurposeBadge purpose={apt.purpose} />
                         <span className="text-xs text-slate-500">
                           <DashboardIcon name={apt.type === 'ONLINE' ? 'laptop' : 'hospital'} className="w-4 h-4 inline-block" />
                         </span>
@@ -210,6 +244,7 @@ export default function DoctorSchedulePage() {
                           <DashboardIcon name={apt.isPaid ? 'check' : 'clock'} className="w-3.5 h-3.5" />
                         </p>
                       )}
+                      <SurgeryTravelPanel apt={apt} mode="provider" dateLocale={dateLocale} onUpdated={refetch} />
                     </div>
                     <div className="flex flex-col gap-2">
                       <VideoJoinButton
@@ -249,6 +284,22 @@ export default function DoctorSchedulePage() {
                           >
                             {apt.medicalRecordId ? tx('editRxBtn') : tx('issueRxBtn')}
                           </button>
+                          {apt.clientId && apt.purpose !== 'SURGERY' && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setSurgeryModal({
+                                  clientUserId: apt.clientId as string,
+                                  patientLabel: apt.clientName ?? undefined,
+                                  facilityId: apt.facilityId ?? undefined,
+                                })
+                              }
+                              className="inline-flex items-center justify-center gap-1 px-3 py-1.5 bg-rose-500/20 border border-rose-500/30 text-rose-300 rounded-lg text-xs font-medium hover:bg-rose-500/30 transition-all"
+                            >
+                              <DashboardIcon name="plane" className="w-3.5 h-3.5" />
+                              {ts('scheduleSurgeryBtn')}
+                            </button>
+                          )}
                           <button onClick={() => completeAppointment(apt.id)}
                             className="px-3 py-1.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-medium hover:bg-emerald-500/30 transition-all">
                             {td('complete_action')}
@@ -300,6 +351,22 @@ export default function DoctorSchedulePage() {
                     >
                       {apt.medicalRecordId ? tx('editRxBtn') : tx('issueRxBtn')}
                     </button>
+                    {apt.clientId && apt.purpose !== 'SURGERY' && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSurgeryModal({
+                            clientUserId: apt.clientId as string,
+                            patientLabel: apt.clientName ?? undefined,
+                            facilityId: apt.facilityId ?? undefined,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-rose-500/20 border border-rose-500/30 text-rose-300 rounded-lg text-xs font-medium hover:bg-rose-500/30 transition-all"
+                      >
+                        <DashboardIcon name="plane" className="w-3.5 h-3.5" />
+                        {ts('scheduleSurgeryBtn')}
+                      </button>
+                    )}
                     <span className="text-xs text-emerald-400 inline-flex items-center gap-1"><DashboardIcon name="check" className="w-3.5 h-3.5" /> {t('appointment.status.COMPLETED')}</span>
                   </div>
                 </div>
@@ -321,6 +388,20 @@ export default function DoctorSchedulePage() {
         patientLabel={recordsModal?.patientLabel}
         onClose={() => setRecordsModal(null)}
       />
+      {surgeryModal && (
+        <ScheduleSurgeryModal
+          open={!!surgeryModal}
+          clientUserId={surgeryModal.clientUserId}
+          patientLabel={surgeryModal.patientLabel}
+          defaultFacilityId={surgeryModal.facilityId}
+          onClose={() => setSurgeryModal(null)}
+          onScheduled={() => {
+            setRxToast(ts('scheduledToast'))
+            void refetch()
+            window.setTimeout(() => setRxToast(''), 4000)
+          }}
+        />
+      )}
       <PrescriptionReportModal
         open={!!rxModal}
         appointmentId={rxModal?.appointmentId}

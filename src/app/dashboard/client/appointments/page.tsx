@@ -1,7 +1,9 @@
 'use client'
 // src/app/dashboard/client/appointments/page.tsx
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useAppointments } from '@/hooks/useAppointments'
+import SurgeryTravelPanel, { AppointmentPurposeBadge } from '@/components/appointments/SurgeryTravelPanel'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
@@ -24,8 +26,13 @@ export default function ClientAppointmentsPage() {
   const tc = useTranslations('dashboard.client')
   const tn = useTranslations('dashboard.nav')
   const tx = useTranslations('dashboardExtra')
+  const ts = useTranslations('appointment.surgery')
   const { dateLocale } = useAppLocale()
-  const { appointments, total, isLoading, cancelAppointment, refetch } = useAppointments({ as: 'patient' })
+  const [purposeFilter, setPurposeFilter] = useState<'all' | 'SURGERY'>('all')
+  const { appointments, total, isLoading, cancelAppointment, refetch } = useAppointments({
+    as: 'patient',
+    ...(purposeFilter === 'SURGERY' ? { purpose: 'SURGERY' } : {}),
+  })
 
   if (isLoading) return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center">
@@ -63,6 +70,32 @@ export default function ClientAppointmentsPage() {
               {tn('book_new')}
             </Link>
           </div>
+        </div>
+
+        <div className="flex flex-wrap gap-2 mb-6">
+          <button
+            type="button"
+            onClick={() => setPurposeFilter('all')}
+            className={`px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+              purposeFilter === 'all'
+                ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'
+            }`}
+          >
+            {ts('filterAll')}
+          </button>
+          <button
+            type="button"
+            onClick={() => setPurposeFilter('SURGERY')}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+              purposeFilter === 'SURGERY'
+                ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+                : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'
+            }`}
+          >
+            <DashboardIcon name="plane" className="w-3.5 h-3.5" />
+            {ts('filterSurgery')}
+          </button>
         </div>
 
         {pendingReviews.length > 0 && (
@@ -178,6 +211,7 @@ function AppointmentCard({
             <span className={`px-2.5 py-1 text-xs font-medium rounded-full border ${STATUS_COLORS[apt.status]}`}>
               {t(`appointment.status.${apt.status}` as 'appointment.status.PENDING')}
             </span>
+            <AppointmentPurposeBadge purpose={apt.purpose} />
             <span className="text-xs text-slate-500">
               <span className="inline-flex items-center gap-1"><DashboardIcon name={apt.type === 'ONLINE' ? 'laptop' : 'hospital'} className="w-3.5 h-3.5" /> {apt.type === 'ONLINE' ? t('appointment.online') : t('appointment.in_person')}</span>
             </span>
@@ -214,6 +248,7 @@ function AppointmentCard({
               <span>{paymentStatus}</span>
             </p>
           )}
+          <SurgeryTravelPanel apt={apt} mode="patient" dateLocale={dateLocale} onUpdated={onRefresh} />
         </div>
 
         <div className="flex flex-col gap-2 flex-shrink-0">

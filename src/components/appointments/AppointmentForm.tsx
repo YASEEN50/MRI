@@ -46,8 +46,11 @@ export default function AppointmentForm({
   const t = useTranslations('appointment')
   const tf = useTranslations('appointment.form')
   const tv = useTranslations('appointment.video')
+  const ts = useTranslations('appointment.surgery')
 
   const [type, setType] = useState<'IN_PERSON' | 'ONLINE'>('IN_PERSON')
+  const [purpose, setPurpose] = useState<'CONSULTATION' | 'FOLLOW_UP' | 'DIAGNOSTIC' | 'SURGERY'>('CONSULTATION')
+  const [procedureName, setProcedureName] = useState('')
   const [date, setDate] = useState('')
   const [slots, setSlots] = useState<BookableSlot[]>([])
   const [selectedSlot, setSelectedSlot] = useState<BookableSlot | null>(null)
@@ -148,7 +151,9 @@ export default function AppointmentForm({
         body: JSON.stringify({
           doctorId,
           facilityId,
-          type,
+          type: purpose === 'SURGERY' ? 'IN_PERSON' : type,
+          purpose,
+          procedureName: purpose === 'SURGERY' ? (procedureName.trim() || undefined) : undefined,
           scheduledAt: selectedSlot.scheduledAt,
           duration: selectedSlot.duration,
           reason: reason || undefined,
@@ -245,10 +250,42 @@ export default function AppointmentForm({
         </p>
       )}
 
+      <div>
+        <label className="block text-sm font-medium text-slate-300 mb-1.5">{ts('purposeLabel')}</label>
+        <select
+          value={purpose}
+          onChange={(e) => {
+            const next = e.target.value as 'CONSULTATION' | 'FOLLOW_UP' | 'DIAGNOSTIC' | 'SURGERY'
+            setPurpose(next)
+            if (next === 'SURGERY') setType('IN_PERSON')
+          }}
+          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/60"
+        >
+          <option value="CONSULTATION" className="bg-slate-900">{ts('purpose.CONSULTATION')}</option>
+          <option value="FOLLOW_UP" className="bg-slate-900">{ts('purpose.FOLLOW_UP')}</option>
+          <option value="DIAGNOSTIC" className="bg-slate-900">{ts('purpose.DIAGNOSTIC')}</option>
+          <option value="SURGERY" className="bg-slate-900">{ts('purpose.SURGERY')}</option>
+        </select>
+      </div>
+
+      {purpose === 'SURGERY' && (
+        <div className="space-y-2 rounded-xl border border-rose-500/25 bg-rose-500/[0.06] p-3">
+          <p className="text-xs text-rose-200">{ts('inPersonOnlyHint')}</p>
+          <input
+            type="text"
+            value={procedureName}
+            onChange={(e) => setProcedureName(e.target.value)}
+            placeholder={ts('procedurePlaceholder')}
+            className="w-full bg-slate-950/60 border border-white/10 rounded-xl px-3 py-2 text-white text-sm placeholder-slate-500 focus:outline-none focus:border-rose-500/50"
+          />
+        </div>
+      )}
+
       {(() => {
-        const typeOptions: Array<'IN_PERSON' | 'ONLINE'> = ONLINE_ENABLED
-          ? ['IN_PERSON', 'ONLINE']
-          : ['IN_PERSON']
+        const typeOptions: Array<'IN_PERSON' | 'ONLINE'> =
+          ONLINE_ENABLED && purpose !== 'SURGERY'
+            ? ['IN_PERSON', 'ONLINE']
+            : ['IN_PERSON']
         return (
       <div className={`grid gap-2 ${ONLINE_ENABLED ? 'grid-cols-2' : 'grid-cols-1'}`}>
         {typeOptions.map(opt => (

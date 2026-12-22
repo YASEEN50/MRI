@@ -68,6 +68,9 @@ export const NOTIFICATION_TYPE_ICONS: Record<string, string> = {
   LAB_ORDER_RECEIVED: '🧪',
   LAB_ORDER_STATUS: '🔬',
   LAB_RESULT_UPLOADED: '📄',
+  SURGERY_SCHEDULED: '🏥',
+  SURGERY_CLEARED_FOR_TRAVEL: '✈️',
+  SURGERY_TRAVEL_UPDATED: '🧳',
   DEFAULT: '🔔',
 }
 

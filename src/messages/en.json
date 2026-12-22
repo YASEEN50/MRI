@@ -181,6 +181,55 @@
       "depositNow": "Deposit now ({percent}%)",
       "paid": "✅ Paid",
       "remainingAfterService": "Remaining after service"
+    },
+    "surgery": {
+      "purposeLabel": "Appointment Purpose",
+      "purpose": {
+        "CONSULTATION": "Medical Consultation",
+        "FOLLOW_UP": "Follow-up",
+        "DIAGNOSTIC": "Diagnostic Visit",
+        "SURGERY": "Surgery / Medical Travel"
+      },
+      "travelStatus": {
+        "NOT_REQUIRED": "No travel required",
+        "PENDING_PREP": "Pre-op preparation pending",
+        "READY_TO_TRAVEL": "Cleared to travel",
+        "CONFIRMED_TRAVEL": "Travel confirmed",
+        "ARRIVED": "Arrived at hospital"
+      },
+      "panelTitle": "Surgery & Medical Travel Plan",
+      "filterAll": "All",
+      "filterSurgery": "Surgery & Travel",
+      "scheduleSurgeryBtn": "Schedule Surgery",
+      "scheduleModalTitle": "Schedule Surgery Appointment",
+      "patientLabel": "Patient",
+      "procedureLabel": "Procedure Name",
+      "procedurePlaceholder": "e.g. Knee replacement, cardiac catheterization...",
+      "destinationLabel": "Destination",
+      "departmentLabel": "Department",
+      "stayDaysLabel": "Estimated Stay (days)",
+      "stayDaysValue": "{days} days",
+      "arrivalDateLabel": "Expected Arrival Date",
+      "surgeryDateLabel": "Surgery Date",
+      "surgeryTimeLabel": "Surgery Time",
+      "durationMinLabel": "Duration (min)",
+      "preOpLabel": "Pre-op & Pre-travel Requirements",
+      "preOpPlaceholder": "Required local lab tests, imaging, fasting, documents...",
+      "travelNotesLabel": "Travel & Coordination Notes",
+      "travelNotesPlaceholder": "Flight details, companion, pickup coordination...",
+      "travelStatusLabel": "Travel Readiness",
+      "manageTravelBtn": "Manage Travel Plan",
+      "updateTravelBtn": "Update Travel Info",
+      "confirmTravelBtn": "Confirm Travel Plan",
+      "awaitingClearanceHint": "Please wait for your doctor or hospital to clear your pre-op checks before booking travel.",
+      "inPersonOnlyHint": "Surgery appointments are in-person at the hospital only.",
+      "clearToTravelCheckbox": "Clear patient to travel immediately (all pre-op checks complete)",
+      "requiredFieldsError": "Please enter procedure name, date, and time",
+      "confirmScheduleBtn": "Confirm Surgery",
+      "saveBtn": "Save",
+      "cancelBtn": "Cancel",
+      "saveError": "Could not save surgery and travel details",
+      "scheduledToast": "Surgery scheduled and patient notified"
     }
   },
   "review": {
@@ -903,6 +952,18 @@
       "LAB_RESULT_UPLOADED": {
         "title": "Lab result ready",
         "body": "A new lab result has been uploaded to the medical record"
+      },
+      "SURGERY_SCHEDULED": {
+        "title": "Surgery Appointment Scheduled",
+        "body": "Review the procedure details and pre-travel requirements in your appointments."
+      },
+      "SURGERY_CLEARED_FOR_TRAVEL": {
+        "title": "Cleared to Travel for Surgery",
+        "body": "You can now confirm your travel plan and expected arrival date."
+      },
+      "SURGERY_TRAVEL_UPDATED": {
+        "title": "Surgery Travel Plan Updated",
+        "body": "Travel details or pre-op requirements for the surgery were updated."
       }
     },
     "webPush": {

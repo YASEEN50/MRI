@@ -112,4 +112,11 @@ describe('notificationActionPath', () => {
     expect(notificationActionPath('LAB_RESULT_UPLOADED', { orderId: 'l-1' }, 'DOCTOR')).toBe('/dashboard/doctor/labs')
     expect(notificationActionPath('LAB_ORDER_CREATED', { orderId: 'l-1' }, 'CLIENT')).toBe('/dashboard/client/labs')
   })
+
+  it('routes surgery travel notifications by role', () => {
+    expect(notificationActionPath('SURGERY_SCHEDULED', { appointmentId: 'a-1' }, 'CLIENT')).toBe('/dashboard/client/appointments')
+    expect(notificationActionPath('SURGERY_CLEARED_FOR_TRAVEL', { appointmentId: 'a-1' }, 'CLIENT')).toBe('/dashboard/client/appointments')
+    expect(notificationActionPath('SURGERY_TRAVEL_UPDATED', { appointmentId: 'a-1' }, 'FACILITY')).toBe('/dashboard/facility/appointments')
+    expect(notificationActionPath('SURGERY_TRAVEL_UPDATED', { appointmentId: 'a-1' }, 'DOCTOR')).toBe('/dashboard/doctor/schedule')
+  })
 })

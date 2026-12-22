@@ -9,6 +9,8 @@ import { useAppointments, type Appointment } from '@/hooks/useAppointments'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
+import SurgeryTravelPanel, { AppointmentPurposeBadge } from '@/components/appointments/SurgeryTravelPanel'
+import ScheduleSurgeryModal from '@/components/appointments/ScheduleSurgeryModal'
 
 interface FacilityDoctor {
   doctorId: string
@@ -32,9 +34,12 @@ export default function FacilityAppointmentsPage() {
   const ta = useTranslations('appointment')
   const td = useTranslations('dashboard')
   const tx = useTranslations('dashboardExtra')
+  const ts = useTranslations('appointment.surgery')
   const { dateLocale } = useAppLocale()
 
   const [activeFilter, setActiveFilter] = useState<string>('all')
+  const [purposeFilter, setPurposeFilter] = useState<'all' | 'SURGERY'>('all')
+  const [surgeryModal, setSurgeryModal] = useState<{ clientUserId: string; patientLabel?: string; doctorId?: string } | null>(null)
   const [doctorFilter, setDoctorFilter] = useState('')
   const [fromDate, setFromDate] = useState('')
   const [toDate, setToDate] = useState('')
@@ -58,6 +63,7 @@ export default function FacilityAppointmentsPage() {
   } = useAppointments({
     limit: 50,
     ...(activeFilter !== 'all' ? { status: activeFilter } : {}),
+    ...(purposeFilter === 'SURGERY' ? { purpose: 'SURGERY' } : {}),
     ...(doctorFilter ? { doctorId: doctorFilter } : {}),
     ...(fromDate ? { fromDate } : {}),
     ...(toDate ? { toDate } : {}),
@@ -183,6 +189,18 @@ export default function FacilityAppointmentsPage() {
         </div>
 
         <div className="flex flex-wrap gap-2 mb-6">
+          <button
+            type="button"
+            onClick={() => setPurposeFilter((v) => (v === 'SURGERY' ? 'all' : 'SURGERY'))}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all ${
+              purposeFilter === 'SURGERY'
+                ? 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+                : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'
+            }`}
+          >
+            <DashboardIcon name="plane" className="w-3.5 h-3.5" />
+            {ts('filterSurgery')}
+          </button>
           {FILTERS.map((key) => (
             <button
               key={key}
@@ -254,6 +272,18 @@ export default function FacilityAppointmentsPage() {
                 tf={tf}
                 ta={ta}
                 td={td}
+                scheduleLabel={ts('scheduleSurgeryBtn')}
+                onRefresh={() => void refetch()}
+                onScheduleSurgery={
+                  apt.clientId && apt.purpose !== 'SURGERY' && ['CONFIRMED', 'COMPLETED'].includes(apt.status)
+                    ? () =>
+                        setSurgeryModal({
+                          clientUserId: apt.clientId as string,
+                          patientLabel: apt.clientName ?? undefined,
+                          doctorId: apt.doctorId ?? undefined,
+                        })
+                    : undefined
+                }
                 onConfirm={apt.status === 'PENDING' ? () => void confirmAppointment(apt.id) : undefined}
                 onComplete={
                   apt.status === 'CONFIRMED'
@@ -287,6 +317,16 @@ export default function FacilityAppointmentsPage() {
           </button>
         )}
       </div>
+      {surgeryModal && (
+        <ScheduleSurgeryModal
+          open={!!surgeryModal}
+          clientUserId={surgeryModal.clientUserId}
+          patientLabel={surgeryModal.patientLabel}
+          defaultDoctorId={surgeryModal.doctorId}
+          onClose={() => setSurgeryModal(null)}
+          onScheduled={() => void refetch()}
+        />
+      )}
     </DashboardShell>
   )
 }
@@ -297,6 +337,9 @@ function FacilityAppointmentCard({
   tf,
   ta,
   td,
+  scheduleLabel,
+  onRefresh,
+  onScheduleSurgery,
   onConfirm,
   onComplete,
   onNoShow,
@@ -307,6 +350,9 @@ function FacilityAppointmentCard({
   tf: (key: string, values?: Record<string, string | number>) => string
   ta: (key: string) => string
   td: (key: string, values?: Record<string, string | number>) => string
+  scheduleLabel: string
+  onRefresh: () => void
+  onScheduleSurgery?: () => void
   onConfirm?: () => void
   onComplete?: () => void
   onNoShow?: () => void
@@ -321,6 +367,7 @@ function FacilityAppointmentCard({
             <span className={`px-2.5 py-1 text-xs font-medium rounded-full border ${STATUS_COLORS[apt.status]}`}>
               {ta(`status.${apt.status}` as 'status.PENDING')}
             </span>
+            <AppointmentPurposeBadge purpose={apt.purpose} />
             <span className="text-xs text-slate-500">
               <span className="inline-flex items-center gap-1"><DashboardIcon name={apt.type === 'ONLINE' ? 'laptop' : 'hospital'} className="w-3.5 h-3.5" /> {apt.type === 'ONLINE' ? ta('online') : ta('in_person')}</span>
             </span>
@@ -371,9 +418,20 @@ function FacilityAppointmentCard({
               {td('fee_label')}: {apt.fee} π · {apt.isPaid ? td('paid') : td('unpaid')}
             </p>
           )}
+          <SurgeryTravelPanel apt={apt} mode="provider" dateLocale={dateLocale} onUpdated={onRefresh} />
         </div>
 
         <div className="flex flex-col gap-2 flex-shrink-0">
+          {onScheduleSurgery && (
+            <button
+              type="button"
+              onClick={onScheduleSurgery}
+              className="inline-flex items-center justify-center gap-1 px-3 py-1.5 bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 rounded-lg text-xs"
+            >
+              <DashboardIcon name="plane" className="w-3.5 h-3.5" />
+              {scheduleLabel}
+            </button>
+          )}
           {onConfirm && (
             <button
               type="button"

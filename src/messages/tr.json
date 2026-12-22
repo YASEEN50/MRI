@@ -181,6 +181,55 @@
       "depositNow": "Şimdi kapora ({percent}%)",
       "paid": "✅ Ödendi",
       "remainingAfterService": "Hizmet sonrası kalan"
+    },
+    "surgery": {
+      "purposeLabel": "Appointment Purpose",
+      "purpose": {
+        "CONSULTATION": "Tıbbi Muayene",
+        "FOLLOW_UP": "Kontrol",
+        "DIAGNOSTIC": "Tanı Ziyareti",
+        "SURGERY": "Ameliyat / Sağlık Seyahati"
+      },
+      "travelStatus": {
+        "NOT_REQUIRED": "Seyahat gerekmiyor",
+        "PENDING_PREP": "Ameliyat öncesi hazırlık",
+        "READY_TO_TRAVEL": "Seyahat onayı verildi",
+        "CONFIRMED_TRAVEL": "Seyahat onaylandı",
+        "ARRIVED": "Hastaneye ulaştı"
+      },
+      "panelTitle": "Ameliyat ve Tıbbi Seyahat Planı",
+      "filterAll": "Tümü",
+      "filterSurgery": "Ameliyat ve Seyahat",
+      "scheduleSurgeryBtn": "Ameliyat Planla",
+      "scheduleModalTitle": "Schedule Surgery Appointment",
+      "patientLabel": "Patient",
+      "procedureLabel": "Procedure Name",
+      "procedurePlaceholder": "e.g. Knee replacement, cardiac catheterization...",
+      "destinationLabel": "Destination",
+      "departmentLabel": "Department",
+      "stayDaysLabel": "Estimated Stay (days)",
+      "stayDaysValue": "{days} days",
+      "arrivalDateLabel": "Expected Arrival Date",
+      "surgeryDateLabel": "Surgery Date",
+      "surgeryTimeLabel": "Surgery Time",
+      "durationMinLabel": "Duration (min)",
+      "preOpLabel": "Pre-op & Pre-travel Requirements",
+      "preOpPlaceholder": "Required local lab tests, imaging, fasting, documents...",
+      "travelNotesLabel": "Travel & Coordination Notes",
+      "travelNotesPlaceholder": "Flight details, companion, pickup coordination...",
+      "travelStatusLabel": "Travel Readiness",
+      "manageTravelBtn": "Manage Travel Plan",
+      "updateTravelBtn": "Update Travel Info",
+      "confirmTravelBtn": "Confirm Travel Plan",
+      "awaitingClearanceHint": "Please wait for your doctor or hospital to clear your pre-op checks before booking travel.",
+      "inPersonOnlyHint": "Surgery appointments are in-person at the hospital only.",
+      "clearToTravelCheckbox": "Clear patient to travel immediately (all pre-op checks complete)",
+      "requiredFieldsError": "Please enter procedure name, date, and time",
+      "confirmScheduleBtn": "Confirm Surgery",
+      "saveBtn": "Save",
+      "cancelBtn": "Cancel",
+      "saveError": "Could not save surgery and travel details",
+      "scheduledToast": "Surgery scheduled and patient notified"
     }
   },
   "review": {
@@ -903,6 +952,18 @@
       "LAB_RESULT_UPLOADED": {
         "title": "Lab result ready",
         "body": "A new lab result has been uploaded to the medical record"
+      },
+      "SURGERY_SCHEDULED": {
+        "title": "Ameliyat Randevusu Planlandı",
+        "body": "Detayları ve seyahat öncesi gereksinimleri randevularınızdan inceleyin."
+      },
+      "SURGERY_CLEARED_FOR_TRAVEL": {
+        "title": "Seyahat Onayı Verildi",
+        "body": "Artık seyahat planınızı onaylayabilirsiniz."
+      },
+      "SURGERY_TRAVEL_UPDATED": {
+        "title": "Seyahat Planı Güncellendi",
+        "body": "Ameliyat seyahat bilgileri güncellendi."
       }
     },
     "webPush": {

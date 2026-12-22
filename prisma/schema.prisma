@@ -63,6 +63,21 @@ enum AppointmentType {
   ONLINE
 }
 
+enum AppointmentPurpose {
+  CONSULTATION
+  SURGERY
+  FOLLOW_UP
+  DIAGNOSTIC
+}
+
+enum TravelReadinessStatus {
+  NOT_REQUIRED
+  PENDING_PREP
+  READY_TO_TRAVEL
+  CONFIRMED_TRAVEL
+  ARRIVED
+}
+
 enum DayOfWeek {
   MONDAY
   TUESDAY
@@ -656,13 +671,26 @@ model Appointment {
   clientId    String
   doctorId    String?
   facilityId  String?
-  type        AppointmentType   @default(IN_PERSON)
-  status      AppointmentStatus @default(PENDING)
+  type        AppointmentType       @default(IN_PERSON)
+  purpose     AppointmentPurpose    @default(CONSULTATION)
+  status      AppointmentStatus     @default(PENDING)
 
   scheduledAt DateTime
   duration    Int               @default(30)
   notes       String?
   reason      String?
+
+  // Surgery & Medical Travel
+  procedureName      String?
+  surgeryCountry     String?
+  surgeryCity        String?
+  hospitalDepartment String?
+  preOpRequirements  String?
+  estimatedStayDays  Int?
+  travelStatus       TravelReadinessStatus @default(NOT_REQUIRED)
+  travelArrivalDate  DateTime?
+  travelConfirmedAt  DateTime?
+  travelNotes        String?
 
   // Results
   doctorNotes    String?
@@ -692,6 +720,8 @@ model Appointment {
   @@index([doctorId])
   @@index([facilityId])
   @@index([status])
+  @@index([purpose])
+  @@index([travelStatus])
   @@index([scheduledAt])
   @@index([deletedAt])
 

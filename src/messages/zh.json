@@ -181,6 +181,55 @@
       "depositNow": "现在支付定金 ({percent}%)",
       "paid": "✅ 已支付",
       "remainingAfterService": "服务后尾款"
+    },
+    "surgery": {
+      "purposeLabel": "Appointment Purpose",
+      "purpose": {
+        "CONSULTATION": "医疗问诊",
+        "FOLLOW_UP": "复诊随访",
+        "DIAGNOSTIC": "检查诊断",
+        "SURGERY": "手术 / 跨境就医"
+      },
+      "travelStatus": {
+        "NOT_REQUIRED": "无需出行",
+        "PENDING_PREP": "术前准备中",
+        "READY_TO_TRAVEL": "已获准出行",
+        "CONFIRMED_TRAVEL": "已确认行程",
+        "ARRIVED": "已抵达医院"
+      },
+      "panelTitle": "手术与跨境就医行程",
+      "filterAll": "全部",
+      "filterSurgery": "手术与跨境就医",
+      "scheduleSurgeryBtn": "安排手术",
+      "scheduleModalTitle": "Schedule Surgery Appointment",
+      "patientLabel": "Patient",
+      "procedureLabel": "Procedure Name",
+      "procedurePlaceholder": "e.g. Knee replacement, cardiac catheterization...",
+      "destinationLabel": "Destination",
+      "departmentLabel": "Department",
+      "stayDaysLabel": "Estimated Stay (days)",
+      "stayDaysValue": "{days} days",
+      "arrivalDateLabel": "Expected Arrival Date",
+      "surgeryDateLabel": "Surgery Date",
+      "surgeryTimeLabel": "Surgery Time",
+      "durationMinLabel": "Duration (min)",
+      "preOpLabel": "Pre-op & Pre-travel Requirements",
+      "preOpPlaceholder": "Required local lab tests, imaging, fasting, documents...",
+      "travelNotesLabel": "Travel & Coordination Notes",
+      "travelNotesPlaceholder": "Flight details, companion, pickup coordination...",
+      "travelStatusLabel": "Travel Readiness",
+      "manageTravelBtn": "Manage Travel Plan",
+      "updateTravelBtn": "Update Travel Info",
+      "confirmTravelBtn": "Confirm Travel Plan",
+      "awaitingClearanceHint": "Please wait for your doctor or hospital to clear your pre-op checks before booking travel.",
+      "inPersonOnlyHint": "Surgery appointments are in-person at the hospital only.",
+      "clearToTravelCheckbox": "Clear patient to travel immediately (all pre-op checks complete)",
+      "requiredFieldsError": "Please enter procedure name, date, and time",
+      "confirmScheduleBtn": "Confirm Surgery",
+      "saveBtn": "Save",
+      "cancelBtn": "Cancel",
+      "saveError": "Could not save surgery and travel details",
+      "scheduledToast": "Surgery scheduled and patient notified"
     }
   },
   "review": {
@@ -903,6 +952,18 @@
       "LAB_RESULT_UPLOADED": {
         "title": "Lab result ready",
         "body": "A new lab result has been uploaded to the medical record"
+      },
+      "SURGERY_SCHEDULED": {
+        "title": "手术已安排",
+        "body": "请在预约页面查看手术详情和术前出行要求。"
+      },
+      "SURGERY_CLEARED_FOR_TRAVEL": {
+        "title": "已获准出行",
+        "body": "您现在可以确认您的出行计划与到达日期。"
+      },
+      "SURGERY_TRAVEL_UPDATED": {
+        "title": "手术行程已更新",
+        "body": "手术或跨境就医行程信息已更新。"
       }
     },
     "webPush": {

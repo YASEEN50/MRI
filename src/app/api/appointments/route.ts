@@ -1,6 +1,7 @@
 // src/app/api/appointments/route.ts
 import { NextRequest } from 'next/server'
-import { Role } from '@prisma/client'
+import { AppointmentPurpose, Role } from '@prisma/client'
+import { cleanOptionalText, resolveInitialTravelStatus } from '@/lib/appointments/surgery'
 import { requireAuth, requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
@@ -16,13 +17,20 @@ import { isOnlineBookingEnabled } from '@/lib/appointments/online-video'
 import { buildFacilityAppointmentWhere } from '@/lib/facility/appointment-scope'
 
 const CreateSchema = z.object({
-  doctorId:    z.string().uuid().optional(),
-  facilityId:  z.string().uuid().optional(),
-  type:        z.enum(['IN_PERSON', 'ONLINE']),
-  scheduledAt: z.string().datetime(),
-  duration:    z.number().min(15).max(240),
-  reason:      z.string().max(500).optional(),
-  notes:       z.string().max(1000).optional(),
+  doctorId:           z.string().uuid().optional(),
+  facilityId:         z.string().uuid().optional(),
+  type:               z.enum(['IN_PERSON', 'ONLINE']),
+  purpose:            z.nativeEnum(AppointmentPurpose).optional(),
+  scheduledAt:        z.string().datetime(),
+  duration:           z.number().min(15).max(240),
+  reason:             z.string().max(500).optional(),
+  notes:              z.string().max(1000).optional(),
+  procedureName:      z.string().max(200).optional(),
+  hospitalDepartment: z.string().max(160).optional(),
+  preOpRequirements:  z.string().max(2000).optional(),
+  estimatedStayDays:  z.number().int().min(1).max(180).optional(),
+  travelArrivalDate:  z.string().datetime().optional(),
+  travelNotes:        z.string().max(1500).optional(),
 })
 
 // GET — جلب المواعيد حسب الدور
@@ -34,6 +42,11 @@ export async function GET(req: NextRequest) {
     const { userId, role } = auth.context
     const { page, limit, skip } = parsePagination(req.nextUrl.searchParams)
     const status = req.nextUrl.searchParams.get('status')
+    const purposeParam = req.nextUrl.searchParams.get('purpose')
+    const purposeFilter =
+      purposeParam && Object.values(AppointmentPurpose).includes(purposeParam as AppointmentPurpose)
+        ? (purposeParam as AppointmentPurpose)
+        : null
     const doctorId = req.nextUrl.searchParams.get('doctorId')
     const fromDate = req.nextUrl.searchParams.get('fromDate')
     const toDate = req.nextUrl.searchParams.get('toDate')
@@ -55,6 +68,7 @@ export async function GET(req: NextRequest) {
       where = await buildFacilityAppointmentWhere(facility.id, {
         doctorId,
         status,
+        purpose: purposeFilter,
         fromDate,
         toDate,
       })
@@ -65,6 +79,7 @@ export async function GET(req: NextRequest) {
 
     if (!skipSharedDateFilter) {
       if (status) where.status = status
+      if (purposeFilter) where.purpose = purposeFilter
       if (fromDate || toDate) {
         where.scheduledAt = {}
         if (fromDate) where.scheduledAt.gte = new Date(fromDate)
@@ -81,8 +96,8 @@ export async function GET(req: NextRequest) {
         where, skip, take: limit,
         orderBy: { scheduledAt: 'desc' },
         include: {
-          doctor:   { select: { id: true, firstName: true, lastName: true, specialization: true, avatarUrl: true, paymentPolicy: true, depositPercentage: true } },
-          facility: { select: { id: true, name: true, type: true } },
+          doctor:   { select: { id: true, firstName: true, lastName: true, specialization: true, avatarUrl: true, city: true, country: true, paymentPolicy: true, depositPercentage: true } },
+          facility: { select: { id: true, name: true, type: true, city: true, country: true } },
           client:   {
             select: {
               id: true,
@@ -106,8 +121,19 @@ export async function GET(req: NextRequest) {
       appointments.map((a: any) => ({
         id:           a.id,
         status:       a.status,
-        type:         a.type,
-        scheduledAt:  a.scheduledAt,
+        type:               a.type,
+        purpose:            a.purpose ?? 'CONSULTATION',
+        procedureName:      a.procedureName ?? null,
+        surgeryCountry:     a.surgeryCountry ?? a.facility?.country ?? a.doctor?.country ?? null,
+        surgeryCity:        a.surgeryCity ?? a.facility?.city ?? a.doctor?.city ?? null,
+        hospitalDepartment: a.hospitalDepartment ?? null,
+        preOpRequirements:  a.preOpRequirements ?? null,
+        estimatedStayDays:  a.estimatedStayDays ?? null,
+        travelStatus:       a.travelStatus ?? 'NOT_REQUIRED',
+        travelArrivalDate:  a.travelArrivalDate ?? null,
+        travelConfirmedAt:  a.travelConfirmedAt ?? null,
+        travelNotes:        a.travelNotes ?? null,
+        scheduledAt:        a.scheduledAt,
         duration:     a.duration,
         reason:       a.reason,
         notes:        a.notes,
@@ -172,7 +198,27 @@ export async function POST(req: NextRequest) {
     const parsed = CreateSchema.safeParse(body)
     if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
-    const { doctorId, facilityId, type, scheduledAt, duration, reason, notes } = parsed.data
+    const {
+      doctorId,
+      facilityId,
+      type,
+      purpose: requestedPurpose,
+      scheduledAt,
+      duration,
+      reason,
+      notes,
+      procedureName,
+      hospitalDepartment,
+      preOpRequirements,
+      estimatedStayDays,
+      travelArrivalDate,
+      travelNotes,
+    } = parsed.data
+    const purpose = requestedPurpose ?? AppointmentPurpose.CONSULTATION
+
+    if (purpose === AppointmentPurpose.SURGERY && type !== 'IN_PERSON') {
+      return fail('مواعيد العمليات الجراحية يجب أن تكون حضورية', { code: 'BAD_REQUEST', status: 400 })
+    }
 
     if (type === 'ONLINE' && !isOnlineBookingEnabled()) {
       return fail('الاستشارات عن بعد غير متاحة حالياً — يرجى اختيار موعد حضوري', { code: 'BAD_REQUEST', status: 400 })
@@ -185,6 +231,8 @@ export async function POST(req: NextRequest) {
     const scheduledDate = new Date(scheduledAt)
 
     let resolvedFee: number | undefined
+    let resolvedCountry: string | null = null
+    let resolvedCity: string | null = null
 
     let doctorPayment: { paymentPolicy: string; depositPercentage: unknown } | null = null
 
@@ -196,9 +244,11 @@ export async function POST(req: NextRequest) {
           approvalStatus: 'APPROVED',
           user: { isActive: true },
         },
-        select: { id: true, userId: true, consultationFee: true, paymentPolicy: true, depositPercentage: true },
+        select: { id: true, userId: true, city: true, country: true, consultationFee: true, paymentPolicy: true, depositPercentage: true },
       })
       if (!doctor) return fail('الطبيب غير متاح للحجز', { code: 'BAD_REQUEST', status: 400 })
+      resolvedCountry = doctor.country ?? null
+      resolvedCity = doctor.city ?? null
       if (doctor.userId === auth.context.userId) {
         return fail('لا يمكنك حجز موعد مع نفسك — يمكنك الحجز لدى طبيب آخر', { code: 'FORBIDDEN', status: 403 })
       }
@@ -216,9 +266,11 @@ export async function POST(req: NextRequest) {
     if (facilityId) {
       const facility = await prisma.facilityProfile.findFirst({
         where: { id: facilityId, deletedAt: null, approvalStatus: 'APPROVED' },
-        select: { id: true, userId: true },
+        select: { id: true, userId: true, city: true, country: true },
       })
       if (!facility) return fail('المنشأة غير متاحة للحجز', { code: 'BAD_REQUEST', status: 400 })
+      resolvedCountry = facility.country ?? resolvedCountry
+      resolvedCity = facility.city ?? resolvedCity
       if (facility.userId === auth.context.userId) {
         return fail('لا يمكنك حجز موعد في منشأتك الخاصة', { code: 'FORBIDDEN', status: 403 })
       }
@@ -240,6 +292,16 @@ export async function POST(req: NextRequest) {
           doctorId,
           facilityId,
           type,
+          purpose,
+          procedureName:      purpose === AppointmentPurpose.SURGERY ? cleanOptionalText(procedureName, 200) : null,
+          surgeryCountry:     purpose === AppointmentPurpose.SURGERY ? resolvedCountry : null,
+          surgeryCity:        purpose === AppointmentPurpose.SURGERY ? resolvedCity : null,
+          hospitalDepartment: purpose === AppointmentPurpose.SURGERY ? cleanOptionalText(hospitalDepartment, 160) : null,
+          preOpRequirements:  purpose === AppointmentPurpose.SURGERY ? cleanOptionalText(preOpRequirements, 2000) : null,
+          estimatedStayDays:  purpose === AppointmentPurpose.SURGERY ? (estimatedStayDays ?? null) : null,
+          travelStatus:       resolveInitialTravelStatus(purpose),
+          travelArrivalDate:  purpose === AppointmentPurpose.SURGERY && travelArrivalDate ? new Date(travelArrivalDate) : null,
+          travelNotes:        purpose === AppointmentPurpose.SURGERY ? cleanOptionalText(travelNotes, 1500) : null,
           scheduledAt: scheduledDate,
           duration,
           reason,
