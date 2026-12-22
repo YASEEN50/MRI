@@ -9,6 +9,7 @@ import DashboardShell from '@/components/dashboard/DashboardShell'
 import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import { LAB_STATUS_STYLE } from '@/lib/labs/orders'
+import { buildLabCountryOptions } from '@/lib/labs/countries'
 
 interface LabOrderRow {
   id: string
@@ -46,6 +47,8 @@ export default function ClientLabsPage() {
 
   const [assignOrder, setAssignOrder] = useState<LabOrderRow | null>(null)
   const [selectedLabId, setSelectedLabId] = useState('')
+  const [labCountryFilter, setLabCountryFilter] = useState('')
+  const [labSearchFilter, setLabSearchFilter] = useState('')
   const [uploadOrder, setUploadOrder] = useState<LabOrderRow | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [uploading, setUploading] = useState(false)
@@ -120,6 +123,24 @@ export default function ClientLabsPage() {
       setUploading(false)
     }
   }
+
+  const labCountryCounts = Array.from(
+    labs.reduce((acc, lab) => {
+      const code = (lab.country || '').toUpperCase()
+      if (code) acc.set(code, (acc.get(code) ?? 0) + 1)
+      return acc
+    }, new Map<string, number>()),
+  ).map(([code, count]) => ({ code, count }))
+
+  const filteredLabs = labs.filter((l) => {
+    if (labCountryFilter && l.country.toUpperCase() !== labCountryFilter) return false
+    if (labSearchFilter.trim()) {
+      const q = labSearchFilter.trim().toLowerCase()
+      const hay = `${l.name} ${l.city} ${l.address}`.toLowerCase()
+      if (!hay.includes(q)) return false
+    }
+    return true
+  })
 
   return (
     <DashboardShell>
@@ -249,13 +270,36 @@ export default function ClientLabsPage() {
           <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
             <div className="w-full max-w-md rounded-2xl bg-[#0d1628] border border-white/15 p-6 space-y-4">
               <h2 className="text-lg font-bold text-white">{t('chooseLab')}</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <select
+                  value={labCountryFilter}
+                  onChange={(e) => setLabCountryFilter(e.target.value)}
+                  aria-label={t('filterCountry')}
+                  className="px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-white text-xs"
+                >
+                  <option value="">{t('allCountries')}</option>
+                  {buildLabCountryOptions(dateLocale, labCountryCounts)
+                    .filter((o) => (o.count ?? 0) > 0)
+                    .map((opt) => (
+                      <option key={opt.code} value={opt.code} className="bg-slate-900">
+                        {opt.label} ({opt.code}) — {opt.count}
+                      </option>
+                    ))}
+                </select>
+                <input
+                  value={labSearchFilter}
+                  onChange={(e) => setLabSearchFilter(e.target.value)}
+                  placeholder={t('filterCity')}
+                  className="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-white text-xs"
+                />
+              </div>
               <select
                 value={selectedLabId}
                 onChange={(e) => setSelectedLabId(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-white text-sm"
               >
                 <option value="">{t('chooseOption')}</option>
-                {labs.map((l) => (
+                {filteredLabs.map((l) => (
                   <option key={l.id} value={l.id}>
                     {l.name} ({l.city}, {l.country})
                   </option>

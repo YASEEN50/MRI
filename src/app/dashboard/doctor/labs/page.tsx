@@ -8,6 +8,7 @@ import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import { LAB_STATUS_STYLE } from '@/lib/labs/orders'
+import { buildLabCountryOptions } from '@/lib/labs/countries'
 
 interface LabDirectoryItem {
   id: string
@@ -58,6 +59,8 @@ export default function DoctorLabsPage() {
   const [countryFilter, setCountryFilter] = useState('')
   const [cityFilter, setCityFilter] = useState('')
   const [searchFilter, setSearchFilter] = useState('')
+  const [partnersOnly, setPartnersOnly] = useState(false)
+  const [countryCounts, setCountryCounts] = useState<Array<{ code: string; count: number }>>([])
 
   // New Order Modal
   const [showNew, setShowNew] = useState(false)
@@ -79,10 +82,11 @@ export default function DoctorLabsPage() {
     if (countryFilter.trim()) params.set('country', countryFilter.trim().toUpperCase())
     if (cityFilter.trim()) params.set('city', cityFilter.trim())
     if (searchFilter.trim()) params.set('q', searchFilter.trim())
+    if (partnersOnly) params.set('partnersOnly', 'true')
     const res = await fetch(`/api/labs/directory?${params.toString()}`, { cache: 'no-store' })
     const data = await res.json()
     if (res.ok && Array.isArray(data.data)) setLabs(data.data)
-  }, [countryFilter, cityFilter, searchFilter])
+  }, [countryFilter, cityFilter, searchFilter, partnersOnly])
 
   const fetchPatients = useCallback(async () => {
     const res = await fetch('/api/referrals/clients', { cache: 'no-store' })
@@ -93,7 +97,12 @@ export default function DoctorLabsPage() {
   useEffect(() => {
     if (!isAuthenticated) return
     setLoading(true)
-    Promise.all([fetchOrders(), fetchLabs(), fetchPatients()])
+    const fetchCountries = async () => {
+      const res = await fetch('/api/labs/directory?countriesOnly=true', { cache: 'no-store' })
+      const data = await res.json()
+      if (res.ok && Array.isArray(data.data)) setCountryCounts(data.data)
+    }
+    Promise.all([fetchOrders(), fetchLabs(), fetchPatients(), fetchCountries()])
       .catch(() => {})
       .finally(() => setLoading(false))
   }, [isAuthenticated, fetchOrders, fetchLabs, fetchPatients])
@@ -335,34 +344,52 @@ export default function DoctorLabsPage() {
           )
         ) : (
           <div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-              <input
-                value={countryFilter}
-                onChange={(e) => setCountryFilter(e.target.value)}
-                placeholder={t('filterCountry')}
-                className="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"
-              />
-              <input
-                value={cityFilter}
-                onChange={(e) => setCityFilter(e.target.value)}
-                placeholder={t('filterCity')}
-                className="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"
-              />
-              <div className="flex gap-2">
-                <input
-                  value={searchFilter}
-                  onChange={(e) => setSearchFilter(e.target.value)}
-                  placeholder={t('filterSearch')}
-                  className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"
-                />
-                <button
-                  type="button"
-                  onClick={() => void fetchLabs()}
-                  className="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm"
+            <div className="space-y-3 mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <select
+                  value={countryFilter}
+                  onChange={(e) => setCountryFilter(e.target.value)}
+                  aria-label={t('filterCountry')}
+                  className="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-white text-sm"
                 >
-                  <DashboardIcon name="search" className="w-4 h-4" />
-                </button>
+                  <option value="">{t('allCountries')}</option>
+                  {buildLabCountryOptions(dateLocale, countryCounts).map((opt) => (
+                    <option key={opt.code} value={opt.code} className="bg-slate-900">
+                      {opt.label} ({opt.code}){opt.count ? ` — ${opt.count}` : ''}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  value={cityFilter}
+                  onChange={(e) => setCityFilter(e.target.value)}
+                  placeholder={t('filterCity')}
+                  className="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"
+                />
+                <div className="flex gap-2">
+                  <input
+                    value={searchFilter}
+                    onChange={(e) => setSearchFilter(e.target.value)}
+                    placeholder={t('filterSearch')}
+                    className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => void fetchLabs()}
+                    className="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-sm"
+                  >
+                    <DashboardIcon name="search" className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
+              <label className="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={partnersOnly}
+                  onChange={(e) => setPartnersOnly(e.target.checked)}
+                  className="rounded border-white/20 bg-white/5 text-emerald-500"
+                />
+                <span>{t('partnersOnlyFilter')}</span>
+              </label>
             </div>
 
             {labs.length === 0 ? (

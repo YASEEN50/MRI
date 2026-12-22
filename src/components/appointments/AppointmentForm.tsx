@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
+import { BookingTimezoneNote } from '@/components/appointments/CrossBorderTimeHint'
 import DepositCalculator from '@/components/payments/DepositCalculator'
 import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
 import { payForAppointment, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
@@ -47,6 +49,7 @@ export default function AppointmentForm({
   const tf = useTranslations('appointment.form')
   const tv = useTranslations('appointment.video')
   const ts = useTranslations('appointment.surgery')
+  const { dateLocale } = useAppLocale()
 
   const [type, setType] = useState<'IN_PERSON' | 'ONLINE'>('IN_PERSON')
   const [purpose, setPurpose] = useState<'CONSULTATION' | 'FOLLOW_UP' | 'DIAGNOSTIC' | 'SURGERY'>('CONSULTATION')
@@ -324,6 +327,9 @@ export default function AppointmentForm({
       {date && (
         <div>
           <label className="block text-sm font-medium text-slate-300 mb-1.5">{tf('availableTime')}</label>
+          <div className="mb-2">
+            <BookingTimezoneNote locale={dateLocale} />
+          </div>
           {slotsLoading ? (
             <p className="text-slate-500 text-sm py-2">{tf('loadingSlots')}</p>
           ) : slots.length === 0 ? (

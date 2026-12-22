@@ -8,6 +8,7 @@ import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal
 import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
 import SurgeryTravelPanel, { AppointmentPurposeBadge } from '@/components/appointments/SurgeryTravelPanel'
 import ScheduleSurgeryModal from '@/components/appointments/ScheduleSurgeryModal'
+import { CrossBorderTimeHint } from '@/components/appointments/CrossBorderTimeHint'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
@@ -237,6 +238,12 @@ export default function DoctorSchedulePage() {
                         {new Date(apt.scheduledAt).toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })}
                         {' · '}{apt.duration} {td('minutes')}
                       </p>
+                      <CrossBorderTimeHint
+                        scheduledAt={apt.scheduledAt}
+                        locale={dateLocale}
+                        targetCountry={apt.clientCountry}
+                        mode="patient"
+                      />
                       {apt.reason && <p className="text-slate-500 text-xs mt-1">{td('reason_label')}: {apt.reason}</p>}
                       {apt.fee && (
                         <p className="text-emerald-400 text-xs mt-1 inline-flex items-center gap-1">

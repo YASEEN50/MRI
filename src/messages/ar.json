@@ -230,6 +230,12 @@
       "cancelBtn": "إلغاء",
       "saveError": "تعذّر حفظ بيانات العملية والسفر",
       "scheduledToast": "تمت جدولة العملية الجراحية وإشعار المريض بنجاح"
+    },
+    "timezone": {
+      "providerTime": "وقت المستشفى ({country}): {time} ({offset})",
+      "patientTime": "وقت المريض ({country}): {time} ({offset})",
+      "bookingZoneDiff": "مواعيد الحجز بتوقيت {zone} ({offset}) — توقيتك الحالي {localOffset} (الفرق {diff})",
+      "bookingZoneSame": "مواعيد الحجز بتوقيت {zone} ({offset})"
     }
   },
   "review": {
@@ -3866,7 +3872,7 @@
     "tabOrders": "الطلبات",
     "tabPartners": "المختبرات الشريكة",
     "filterAll": "الكل",
-    "filterCountry": "رمز الدولة (مثل SA, EG, TR)",
+    "filterCountry": "الدولة",
     "filterCity": "المدينة",
     "filterSearch": "ابحث باسم المختبر",
     "partnerBadge": "شريك",
@@ -3930,6 +3936,8 @@
       "ROUTINE": "عادي",
       "URGENT": "عاجل",
       "PRE_SURGERY": "قبل الجراحة"
-    }
+    },
+    "allCountries": "جميع الدول",
+    "partnersOnlyFilter": "إظهار المختبرات الشريكة فقط"
   }
 }

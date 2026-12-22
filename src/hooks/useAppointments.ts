@@ -8,6 +8,8 @@ export interface Appointment {
   type:               string
   purpose?:           'CONSULTATION' | 'SURGERY' | 'FOLLOW_UP' | 'DIAGNOSTIC' | string
   procedureName?:     string | null
+  providerCountry?:   string | null
+  clientCountry?:     string | null
   surgeryCountry?:    string | null
   surgeryCity?:       string | null
   hospitalDepartment?: string | null

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useAppointments } from '@/hooks/useAppointments'
 import SurgeryTravelPanel, { AppointmentPurposeBadge } from '@/components/appointments/SurgeryTravelPanel'
+import { CrossBorderTimeHint } from '@/components/appointments/CrossBorderTimeHint'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
@@ -233,6 +234,12 @@ function AppointmentCard({
           <p className="text-slate-400 text-xs mt-0.5">
             {date.toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })} · {apt.duration} {td('minutes')}
           </p>
+          <CrossBorderTimeHint
+            scheduledAt={apt.scheduledAt}
+            locale={dateLocale}
+            targetCountry={apt.providerCountry ?? apt.surgeryCountry}
+            mode="provider"
+          />
 
           {apt.reason && (
             <p className="text-slate-500 text-xs mt-1">{td('reason_label')}: {apt.reason}</p>

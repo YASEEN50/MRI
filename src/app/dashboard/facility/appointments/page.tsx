@@ -11,6 +11,7 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
 import SurgeryTravelPanel, { AppointmentPurposeBadge } from '@/components/appointments/SurgeryTravelPanel'
 import ScheduleSurgeryModal from '@/components/appointments/ScheduleSurgeryModal'
+import { CrossBorderTimeHint } from '@/components/appointments/CrossBorderTimeHint'
 
 interface FacilityDoctor {
   doctorId: string
@@ -399,6 +400,12 @@ function FacilityAppointmentCard({
             {date.toLocaleTimeString(dateLocale, { hour: '2-digit', minute: '2-digit' })} · {apt.duration}{' '}
             {td('minutes')}
           </p>
+          <CrossBorderTimeHint
+            scheduledAt={apt.scheduledAt}
+            locale={dateLocale}
+            targetCountry={apt.clientCountry}
+            mode="patient"
+          />
 
           {apt.reason && (
             <p className="text-slate-500 text-xs mt-1">

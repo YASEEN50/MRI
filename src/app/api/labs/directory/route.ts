@@ -20,11 +20,28 @@ export async function GET(req: NextRequest) {
     const q = sp.get('q')?.trim() || ''
     const typeParam = sp.get('type')?.trim().toUpperCase() || ''
     const partnersOnly = sp.get('partnersOnly') === 'true'
+    const countriesOnly = sp.get('countriesOnly') === 'true'
 
     const allowedTypes = DIAGNOSTIC_FACILITY_TYPES as readonly string[]
     const typeFilter = allowedTypes.includes(typeParam)
       ? { type: typeParam as FacilityType }
       : { type: { in: [...DIAGNOSTIC_FACILITY_TYPES] } }
+
+    if (countriesOnly) {
+      const grouped = await prisma.facilityProfile.groupBy({
+        by: ['country'],
+        where: {
+          deletedAt: null,
+          approvalStatus: ApprovalStatus.APPROVED,
+          ...typeFilter,
+        },
+        _count: { _all: true },
+      })
+      const countries = grouped
+        .map((g) => ({ code: g.country.toUpperCase(), count: g._count._all }))
+        .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code))
+      return ok(countries)
+    }
 
     let partnerIds = new Set<string>()
     if (auth.context.role === Role.DOCTOR) {

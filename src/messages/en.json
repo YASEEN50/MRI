@@ -230,6 +230,12 @@
       "cancelBtn": "Cancel",
       "saveError": "Could not save surgery and travel details",
       "scheduledToast": "Surgery scheduled and patient notified"
+    },
+    "timezone": {
+      "providerTime": "Hospital time ({country}): {time} ({offset})",
+      "patientTime": "Patient time ({country}): {time} ({offset})",
+      "bookingZoneDiff": "Slots use {zone} ({offset}) — your local zone is {localOffset} (diff {diff})",
+      "bookingZoneSame": "Slots use {zone} ({offset})"
     }
   },
   "review": {
@@ -3866,7 +3872,7 @@
     "tabOrders": "Orders",
     "tabPartners": "Partner Labs",
     "filterAll": "All",
-    "filterCountry": "Country code (e.g. SA, EG, TR)",
+    "filterCountry": "Country",
     "filterCity": "City",
     "filterSearch": "Search lab name",
     "partnerBadge": "Partner",
@@ -3930,6 +3936,8 @@
       "ROUTINE": "Routine",
       "URGENT": "Urgent",
       "PRE_SURGERY": "Pre-Surgery"
-    }
+    },
+    "allCountries": "All countries",
+    "partnersOnlyFilter": "Show partner labs only"
   }
 }
