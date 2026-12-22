@@ -255,6 +255,19 @@ export default function FacilityOverviewPage() {
               </Link>
 
               <Link
+                href="/dashboard/facility/referrals"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <DashboardIcon name="handshake" className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-white font-medium">{tf('referrals_title')}</p>
+                  <p className="text-slate-400 text-sm">{tf('referrals_subtitle')}</p>
+                </div>
+              </Link>
+
+              <Link
                 href="/dashboard/facility/reviews"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
               >

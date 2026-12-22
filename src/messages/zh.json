@@ -28,7 +28,8 @@
     "admin_ads": "📢 付费广告",
     "moderation": "🔎 内容审核",
     "owner_users": "👥 成员名录",
-    "labs": "实验室"
+    "labs": "实验室",
+    "referrals": "转诊"
   },
   "home": {
     "hero_title": "您的一站式医疗健康平台",
@@ -311,7 +312,10 @@
         "ACCEPTED": "Accepted",
         "COMPLETED": "Completed",
         "CANCELLED": "Cancelled"
-      }
+      },
+      "target_doctor": "转至医生",
+      "target_facility": "转至医院/实验室",
+      "select_facility": "选择机构"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -454,7 +458,9 @@
       "reviews_count_label": "总评价数",
       "reviews_empty": "暂无机构评价",
       "labs_title": "检验订单",
-      "labs_subtitle": "接收医生订单并直接上传结果"
+      "labs_subtitle": "接收医生订单并直接上传结果",
+      "referrals_title": "收到的转诊",
+      "referrals_subtitle": "管理医生转诊至本机构的病例"
     },
     "admin": {
       "pending_title": "Pending Requests",

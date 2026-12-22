@@ -28,7 +28,8 @@
     "admin_ads": "📢 الإعلانات",
     "moderation": "🔎 الإشراف",
     "owner_users": "👥 الأعضاء",
-    "labs": "المختبرات"
+    "labs": "المختبرات",
+    "referrals": "الإحالات"
   },
   "home": {
     "hero_title": "منصتك الطبية الشاملة",
@@ -311,7 +312,10 @@
         "ACCEPTED": "مقبولة",
         "COMPLETED": "مكتملة",
         "CANCELLED": "ملغاة"
-      }
+      },
+      "target_doctor": "إلى طبيب",
+      "target_facility": "إلى مستشفى / مختبر",
+      "select_facility": "اختر المستشفى أو المختبر"
     },
     "facility": {
       "overview_title": "لوحة تحكم المنشأة",
@@ -454,7 +458,9 @@
       "reviews_count_label": "إجمالي التقييمات",
       "reviews_empty": "لا توجد تقييمات للمنشأة بعد",
       "labs_title": "طلبات التحاليل",
-      "labs_subtitle": "استقبال طلبات الأطباء ورفع النتائج مباشرة للمريض والطبيب"
+      "labs_subtitle": "استقبال طلبات الأطباء ورفع النتائج مباشرة للمريض والطبيب",
+      "referrals_title": "الإحالات الواردة",
+      "referrals_subtitle": "استقبال إحالات الأطباء للمستشفى أو المختبر"
     },
     "admin": {
       "pending_title": "الطلبات المعلقة",

@@ -28,7 +28,8 @@
     "admin_ads": "📢 Anzeigen",
     "moderation": "🔎 Moderation",
     "owner_users": "👥 Mitglieder",
-    "labs": "Labore"
+    "labs": "Labore",
+    "referrals": "Überweisungen"
   },
   "home": {
     "hero_title": "Ihre umfassende medizinische Plattform",
@@ -311,7 +312,10 @@
         "ACCEPTED": "Accepted",
         "COMPLETED": "Completed",
         "CANCELLED": "Cancelled"
-      }
+      },
+      "target_doctor": "An Arzt",
+      "target_facility": "An Krankenhaus / Labor",
+      "select_facility": "Einrichtung wählen"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -454,7 +458,9 @@
       "reviews_count_label": "Bewertungen gesamt",
       "reviews_empty": "Noch keine Bewertungen",
       "labs_title": "Laboraufträge",
-      "labs_subtitle": "Aufträge annehmen und Ergebnisse direkt hochladen"
+      "labs_subtitle": "Aufträge annehmen und Ergebnisse direkt hochladen",
+      "referrals_title": "Eingehende Überweisungen",
+      "referrals_subtitle": "Überweisungen an Ihre Einrichtung verwalten"
     },
     "admin": {
       "pending_title": "Pending Requests",

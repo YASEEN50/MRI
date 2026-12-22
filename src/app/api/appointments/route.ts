@@ -92,7 +92,11 @@ export async function GET(req: NextRequest) {
             },
           },
           review:   { select: { id: true, rating: true } },
-          medicalRecord: { select: { id: true, type: true, deletedAt: true } },
+          medicalRecords: {
+            where: { deletedAt: null },
+            orderBy: { createdAt: 'desc' },
+            select: { id: true, type: true },
+          },
         },
       }),
       prisma.appointment.count({ where }),
@@ -130,8 +134,17 @@ export async function GET(req: NextRequest) {
           ? `${a.client.clientProfile.firstName} ${a.client.clientProfile.lastName}`
           : (a.client?.piUsername ? `@${a.client.piUsername}` : (a.client?.email ?? null)),
         hasReview:    !!a.review,
-        medicalRecordId: a.medicalRecord && !a.medicalRecord.deletedAt ? a.medicalRecord.id : null,
-        medicalRecordType: a.medicalRecord && !a.medicalRecord.deletedAt ? a.medicalRecord.type : null,
+        medicalRecordId: (() => {
+          const list = (a.medicalRecords ?? []) as Array<{ id: string; type: string }>
+          const primary = list.find((r) => r.type === 'PRESCRIPTION' || r.type === 'DIAGNOSIS') ?? list[0]
+          return primary?.id ?? null
+        })(),
+        medicalRecordType: (() => {
+          const list = (a.medicalRecords ?? []) as Array<{ id: string; type: string }>
+          const primary = list.find((r) => r.type === 'PRESCRIPTION' || r.type === 'DIAGNOSIS') ?? list[0]
+          return primary?.type ?? null
+        })(),
+        medicalRecordsCount: Array.isArray(a.medicalRecords) ? a.medicalRecords.length : 0,
         reviewRating: a.review?.rating ?? null,
         ...appointmentVideoFields({
           id: a.id,

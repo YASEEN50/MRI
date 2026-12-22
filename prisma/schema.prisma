@@ -543,6 +543,7 @@ model FacilityProfile {
   onCallShifts OnCallShift[]
   labOrders    LabOrder[]
   labPartners  LabPartner[]
+  referralsReceived Referral[] @relation("ReferralToFacility")
 
   @@index([userId])
   @@index([type])
@@ -694,9 +695,9 @@ model Appointment {
   @@index([scheduledAt])
   @@index([deletedAt])
 
-  reminders     AppointmentReminder[]
-  medicalRecord MedicalRecord?
-  labOrders     LabOrder[]
+  reminders      AppointmentReminder[]
+  medicalRecords MedicalRecord[]
+  labOrders      LabOrder[]
 
   @@map("appointments")
 }
@@ -1182,7 +1183,7 @@ model MedicalRecord {
   id            String     @id @default(uuid())
   clientId      String
   doctorId      String?
-  appointmentId String?   @unique
+  appointmentId String?
   type          RecordType
   title         String
   description   String?    @db.Text
@@ -1201,6 +1202,7 @@ model MedicalRecord {
 
   @@index([clientId])
   @@index([doctorId])
+  @@index([appointmentId])
   @@index([type])
   @@map("medical_records")
 }
@@ -1318,24 +1320,33 @@ enum ReferralStatus {
   CANCELLED
 }
 
+enum ReferralTargetType {
+  DOCTOR
+  FACILITY
+}
+
 model Referral {
-  id               String         @id @default(uuid())
+  id               String             @id @default(uuid())
   fromDoctorId     String
-  toDoctorId       String
+  targetType       ReferralTargetType @default(DOCTOR)
+  toDoctorId       String?
+  toFacilityId     String?
   clientId         String
   appointmentId    String?
   reason           String
   notes            String?
-  status           ReferralStatus @default(PENDING)
+  status           ReferralStatus     @default(PENDING)
   resultNotes      String?
-  createdAt        DateTime       @default(now())
-  updatedAt        DateTime       @updatedAt
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
 
-  fromDoctor DoctorProfile @relation("ReferralFrom", fields: [fromDoctorId], references: [id])
-  toDoctor   DoctorProfile @relation("ReferralTo",   fields: [toDoctorId],   references: [id])
+  fromDoctor DoctorProfile    @relation("ReferralFrom", fields: [fromDoctorId], references: [id])
+  toDoctor   DoctorProfile?   @relation("ReferralTo",   fields: [toDoctorId],   references: [id])
+  toFacility FacilityProfile? @relation("ReferralToFacility", fields: [toFacilityId], references: [id], onDelete: SetNull)
 
   @@index([fromDoctorId])
   @@index([toDoctorId])
+  @@index([toFacilityId])
   @@index([clientId])
   @@map("referrals")
 }

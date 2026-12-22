@@ -127,8 +127,10 @@ export async function GET(req: NextRequest) {
           where: {
             appointmentId: resolved.appointmentId,
             doctorId: resolved.doctor.id,
+            type: { in: [RecordType.PRESCRIPTION, RecordType.DIAGNOSIS] },
             deletedAt: null,
           },
+          orderBy: { createdAt: 'desc' },
         })
       : null
 
@@ -190,8 +192,14 @@ export async function POST(req: NextRequest) {
     const title = (input.title?.trim() || defaultTitle).slice(0, 200)
 
     let existing = resolved.appointmentId
-      ? await prisma.medicalRecord.findUnique({
-          where: { appointmentId: resolved.appointmentId },
+      ? await prisma.medicalRecord.findFirst({
+          where: {
+            appointmentId: resolved.appointmentId,
+            doctorId: resolved.doctor.id,
+            type: { in: [RecordType.PRESCRIPTION, RecordType.DIAGNOSIS] },
+            deletedAt: null,
+          },
+          orderBy: { createdAt: 'desc' },
         })
       : null
 

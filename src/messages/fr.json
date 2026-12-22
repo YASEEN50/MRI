@@ -28,7 +28,8 @@
     "admin_ads": "📢 Publicités",
     "moderation": "🔎 Modération",
     "owner_users": "👥 Membres",
-    "labs": "Laboratoires"
+    "labs": "Laboratoires",
+    "referrals": "Orientations"
   },
   "home": {
     "hero_title": "Votre plateforme médicale complète",
@@ -311,7 +312,10 @@
         "ACCEPTED": "Accepted",
         "COMPLETED": "Completed",
         "CANCELLED": "Cancelled"
-      }
+      },
+      "target_doctor": "Vers un médecin",
+      "target_facility": "Vers un hôpital / labo",
+      "select_facility": "Choisir un établissement"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -454,7 +458,9 @@
       "reviews_count_label": "Total des avis",
       "reviews_empty": "Aucun avis pour l'instant",
       "labs_title": "Demandes de labo",
-      "labs_subtitle": "Accepter les demandes et envoyer les résultats"
+      "labs_subtitle": "Accepter les demandes et envoyer les résultats",
+      "referrals_title": "Orientations reçues",
+      "referrals_subtitle": "Gérer les orientations médicales reçues"
     },
     "admin": {
       "pending_title": "Pending Requests",

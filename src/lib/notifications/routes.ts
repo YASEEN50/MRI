@@ -160,6 +160,7 @@ export function notificationActionPath(
     type === 'REFERRAL_REWARD' ||
     type === 'REFERRAL_CANCELLED'
   ) {
+    if (role === 'FACILITY') return '/dashboard/facility/referrals'
     return '/dashboard/doctor/referrals'
   }
 

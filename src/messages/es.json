@@ -28,7 +28,8 @@
     "admin_ads": "📢 Anuncios",
     "moderation": "🔎 Moderación",
     "owner_users": "👥 Miembros",
-    "labs": "Laboratorios"
+    "labs": "Laboratorios",
+    "referrals": "Derivaciones"
   },
   "home": {
     "hero_title": "Tu plataforma médica integral",
@@ -311,7 +312,10 @@
         "ACCEPTED": "Accepted",
         "COMPLETED": "Completed",
         "CANCELLED": "Cancelled"
-      }
+      },
+      "target_doctor": "A médico",
+      "target_facility": "A hospital / laboratorio",
+      "select_facility": "Seleccionar centro"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -454,7 +458,9 @@
       "reviews_count_label": "Total de reseñas",
       "reviews_empty": "Aún no hay reseñas",
       "labs_title": "Órdenes de laboratorio",
-      "labs_subtitle": "Aceptar órdenes y subir resultados directamente"
+      "labs_subtitle": "Aceptar órdenes y subir resultados directamente",
+      "referrals_title": "Derivaciones recibidas",
+      "referrals_subtitle": "Gestionar derivaciones enviadas a su centro"
     },
     "admin": {
       "pending_title": "Pending Requests",

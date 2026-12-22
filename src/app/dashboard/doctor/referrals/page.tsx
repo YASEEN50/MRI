@@ -6,13 +6,15 @@ import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
 
 interface ReferralItem {
   id: string
+  targetType?: 'DOCTOR' | 'FACILITY'
   status: string
   reason: string
   notes?: string
   resultNotes?: string
   clientName: string
   fromDoctor: { id: string; name: string; specialization: string }
-  toDoctor: { id: string; name: string; specialization: string }
+  toDoctor: { id: string; name: string; specialization: string } | null
+  toFacility?: { id: string; name: string; type: string; city: string; country: string } | null
   createdAt: string
 }
 
@@ -41,8 +43,16 @@ export default function DoctorReferralsPage() {
   const [showForm, setShowForm] = useState(false)
   const [clients, setClients] = useState<SelectOption[]>([])
   const [colleagues, setColleagues] = useState<SelectOption[]>([])
+  const [facilities, setFacilities] = useState<Array<{ id: string; name: string; type: string; city: string; country: string }>>([])
   const [doctorSearch, setDoctorSearch] = useState('')
-  const [form, setForm] = useState({ clientId: '', toDoctorId: '', reason: '', notes: '' })
+  const [form, setForm] = useState({
+    targetType: 'DOCTOR' as 'DOCTOR' | 'FACILITY',
+    clientId: '',
+    toDoctorId: '',
+    toFacilityId: '',
+    reason: '',
+    notes: '',
+  })
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
@@ -67,6 +77,7 @@ export default function DoctorReferralsPage() {
   useEffect(() => {
     if (!showForm) return
     fetch('/api/referrals/clients').then(r => r.json()).then(d => setClients(d.data ?? [])).catch(() => {})
+    fetch('/api/labs/directory').then(r => r.json()).then(d => setFacilities(d.data ?? [])).catch(() => {})
   }, [showForm])
 
   useEffect(() => {
@@ -100,14 +111,23 @@ export default function DoctorReferralsPage() {
   }
 
   async function handleCreate() {
-    if (!form.clientId || !form.toDoctorId || form.reason.length < 5) return
+    const hasTarget = form.targetType === 'DOCTOR' ? !!form.toDoctorId : !!form.toFacilityId
+    if (!form.clientId || !hasTarget || form.reason.length < 5) return
     setSaving(true)
     setErr('')
     try {
+      const payload = {
+        targetType: form.targetType,
+        clientId: form.clientId,
+        toDoctorId: form.targetType === 'DOCTOR' ? form.toDoctorId : undefined,
+        toFacilityId: form.targetType === 'FACILITY' ? form.toFacilityId : undefined,
+        reason: form.reason,
+        notes: form.notes || undefined,
+      }
       const res = await fetch('/api/referrals', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify(payload),
       })
       const data = await res.json()
       if (data.data?.error || !data.success) {
@@ -115,7 +135,7 @@ export default function DoctorReferralsPage() {
       } else {
         setMsg(tr('created'))
         setShowForm(false)
-        setForm({ clientId: '', toDoctorId: '', reason: '', notes: '' })
+        setForm({ targetType: 'DOCTOR', clientId: '', toDoctorId: '', toFacilityId: '', reason: '', notes: '' })
         void fetchReferrals()
       }
     } catch {
@@ -170,7 +190,7 @@ export default function DoctorReferralsPage() {
       ) : (
         <div className="space-y-4">
           {referrals.map(ref => {
-            const isReceiver = myDoctorId === ref.toDoctor.id
+            const isReceiver = !!ref.toDoctor && myDoctorId === ref.toDoctor.id
             const isSender = myDoctorId === ref.fromDoctor.id
             return (
               <div key={ref.id} className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
@@ -186,7 +206,14 @@ export default function DoctorReferralsPage() {
                     </div>
                     <p className="text-white text-sm font-medium mb-1">{tr('patient')}: {ref.clientName}</p>
                     <p className="text-slate-400 text-xs mb-1">{tr('from')}: {ref.fromDoctor.name} · {ref.fromDoctor.specialization}</p>
-                    <p className="text-slate-400 text-xs mb-2">{tr('to')}: {ref.toDoctor.name} · {ref.toDoctor.specialization}</p>
+                    <p className="text-slate-400 text-xs mb-2">
+                      {tr('to')}:{' '}
+                      {ref.toDoctor
+                        ? `${ref.toDoctor.name} · ${ref.toDoctor.specialization}`
+                        : ref.toFacility
+                          ? `${ref.toFacility.name} · ${ref.toFacility.city}, ${ref.toFacility.country}`
+                          : '—'}
+                    </p>
                     <p className="text-slate-300 text-sm">{tr('reason')}: {ref.reason}</p>
                     {ref.notes && <p className="text-slate-500 text-xs mt-1">{tr('notes')}: {ref.notes}</p>}
                     {ref.resultNotes && <p className="text-slate-500 text-xs mt-1">{tr('result_notes')}: {ref.resultNotes}</p>}
@@ -236,27 +263,59 @@ export default function DoctorReferralsPage() {
                   ))}
                 </select>
               </div>
-              <div>
-                <label className="text-slate-300 text-sm mb-2 block">{tr('select_doctor')}</label>
-                <input
-                  value={doctorSearch}
-                  onChange={e => setDoctorSearch(e.target.value)}
-                  placeholder={tr('search_doctor')}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm mb-2"
-                />
-                <select
-                  value={form.toDoctorId}
-                  onChange={e => setForm(p => ({ ...p, toDoctorId: e.target.value }))}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm"
-                >
-                  <option value="" className="bg-slate-900">—</option>
-                  {colleagues.map(d => (
-                    <option key={d.id} value={d.id} className="bg-slate-900">
-                      {d.name}{d.specialization ? ` · ${d.specialization}` : ''}
-                    </option>
-                  ))}
-                </select>
+              <div className="flex gap-2 p-1 bg-white/5 rounded-xl">
+                {(['DOCTOR', 'FACILITY'] as const).map(tt => (
+                  <button
+                    key={tt}
+                    type="button"
+                    onClick={() => setForm(p => ({ ...p, targetType: tt }))}
+                    className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all ${
+                      form.targetType === tt ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {tt === 'DOCTOR' ? tr('target_doctor') : tr('target_facility')}
+                  </button>
+                ))}
               </div>
+              {form.targetType === 'DOCTOR' ? (
+                <div>
+                  <label className="text-slate-300 text-sm mb-2 block">{tr('select_doctor')}</label>
+                  <input
+                    value={doctorSearch}
+                    onChange={e => setDoctorSearch(e.target.value)}
+                    placeholder={tr('search_doctor')}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm mb-2"
+                  />
+                  <select
+                    value={form.toDoctorId}
+                    onChange={e => setForm(p => ({ ...p, toDoctorId: e.target.value }))}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm"
+                  >
+                    <option value="" className="bg-slate-900">—</option>
+                    {colleagues.map(d => (
+                      <option key={d.id} value={d.id} className="bg-slate-900">
+                        {d.name}{d.specialization ? ` · ${d.specialization}` : ''}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ) : (
+                <div>
+                  <label className="text-slate-300 text-sm mb-2 block">{tr('select_facility')}</label>
+                  <select
+                    value={form.toFacilityId}
+                    onChange={e => setForm(p => ({ ...p, toFacilityId: e.target.value }))}
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm"
+                  >
+                    <option value="" className="bg-slate-900">—</option>
+                    {facilities.map(f => (
+                      <option key={f.id} value={f.id} className="bg-slate-900">
+                        {f.name} · {f.city}, {f.country} ({f.type})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <div>
                 <label className="text-slate-300 text-sm mb-2 block">{tr('reason')} *</label>
                 <textarea
@@ -279,7 +338,7 @@ export default function DoctorReferralsPage() {
             <div className="flex gap-3 mt-6">
               <button
                 onClick={() => void handleCreate()}
-                disabled={saving || !form.clientId || !form.toDoctorId || form.reason.length < 5}
+                disabled={saving || !form.clientId || (form.targetType === 'DOCTOR' ? !form.toDoctorId : !form.toFacilityId) || form.reason.length < 5}
                 className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-white font-medium rounded-xl text-sm"
               >
                 {saving ? tr('creating') : tr('submit')}

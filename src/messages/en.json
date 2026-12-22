@@ -28,7 +28,8 @@
     "admin_ads": "📢 Paid Ads",
     "moderation": "🔎 Moderation",
     "owner_users": "👥 Members",
-    "labs": "Labs"
+    "labs": "Labs",
+    "referrals": "Referrals"
   },
   "home": {
     "hero_title": "Your Complete Medical Platform",
@@ -311,7 +312,10 @@
         "ACCEPTED": "Accepted",
         "COMPLETED": "Completed",
         "CANCELLED": "Cancelled"
-      }
+      },
+      "target_doctor": "To Doctor",
+      "target_facility": "To Hospital / Lab",
+      "select_facility": "Select Hospital or Lab"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -454,7 +458,9 @@
       "reviews_count_label": "Total Reviews",
       "reviews_empty": "No facility reviews yet",
       "labs_title": "Lab Orders",
-      "labs_subtitle": "Accept doctor orders and upload results directly to patient & doctor"
+      "labs_subtitle": "Accept doctor orders and upload results directly to patient & doctor",
+      "referrals_title": "Incoming Referrals",
+      "referrals_subtitle": "Manage doctor referrals sent to your facility"
     },
     "admin": {
       "pending_title": "Pending Requests",

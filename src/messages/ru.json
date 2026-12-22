@@ -28,7 +28,8 @@
     "admin_ads": "📢 Реклама",
     "moderation": "🔎 Модерация",
     "owner_users": "👥 Участники",
-    "labs": "Лаборатории"
+    "labs": "Лаборатории",
+    "referrals": "Направления"
   },
   "home": {
     "hero_title": "Ваша единая медицинская платформа",
@@ -311,7 +312,10 @@
         "ACCEPTED": "Accepted",
         "COMPLETED": "Completed",
         "CANCELLED": "Cancelled"
-      }
+      },
+      "target_doctor": "Врачу",
+      "target_facility": "В клинику / лабораторию",
+      "select_facility": "Выберите учреждение"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -454,7 +458,9 @@
       "reviews_count_label": "Всего отзывов",
       "reviews_empty": "Отзывов пока нет",
       "labs_title": "Заказы анализов",
-      "labs_subtitle": "Принимать заказы и загружать результаты"
+      "labs_subtitle": "Принимать заказы и загружать результаты",
+      "referrals_title": "Входящие направления",
+      "referrals_subtitle": "Управление направлениями в ваше учреждение"
     },
     "admin": {
       "pending_title": "Pending Requests",

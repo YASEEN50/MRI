@@ -20,13 +20,14 @@ export async function notifyReferralCreated(referralId: string) {
     include: {
       fromDoctor: { select: { firstName: true, lastName: true } },
       toDoctor: { select: { userId: true, firstName: true, lastName: true } },
+      toFacility: { select: { userId: true, name: true } },
     },
   })
-  if (!ref?.toDoctor?.userId) return
-
+  const recipientUserId = ref?.toDoctor?.userId ?? ref?.toFacility?.userId
+  if (!ref || !recipientUserId) return
   const fromName = `د. ${ref.fromDoctor.firstName} ${ref.fromDoctor.lastName}`
   await createNotification(
-    ref.toDoctor.userId,
+    recipientUserId,
     '📋 إحالة مريض جديدة',
     `${fromName} أحال إليك مريضاً. السبب: ${ref.reason}`,
     'REFERRAL_RECEIVED',
@@ -40,11 +41,13 @@ export async function notifyReferralAccepted(referralId: string) {
     include: {
       fromDoctor: { select: { userId: true } },
       toDoctor: { select: { firstName: true, lastName: true } },
+      toFacility: { select: { name: true } },
     },
   })
   if (!ref?.fromDoctor?.userId) return
-
-  const toName = `د. ${ref.toDoctor.firstName} ${ref.toDoctor.lastName}`
+  const toName = ref.toDoctor
+    ? `د. ${ref.toDoctor.firstName} ${ref.toDoctor.lastName}`
+    : (ref.toFacility?.name ?? 'المنشأة الطبية')
   await createNotification(
     ref.fromDoctor.userId,
     '✅ تم قبول الإحالة',
@@ -60,11 +63,13 @@ export async function notifyReferralCompleted(referralId: string, rewardPi: numb
     include: {
       fromDoctor: { select: { userId: true } },
       toDoctor: { select: { firstName: true, lastName: true } },
+      toFacility: { select: { name: true } },
     },
   })
   if (!ref?.fromDoctor?.userId) return
-
-  const toName = `د. ${ref.toDoctor.firstName} ${ref.toDoctor.lastName}`
+  const toName = ref.toDoctor
+    ? `د. ${ref.toDoctor.firstName} ${ref.toDoctor.lastName}`
+    : (ref.toFacility?.name ?? 'المنشأة الطبية')
   await createNotification(
     ref.fromDoctor.userId,
     '🎁 مكافأة إحالة',
@@ -80,16 +85,16 @@ export async function notifyReferralCancelled(referralId: string, cancelledByUse
     include: {
       fromDoctor: { select: { userId: true, firstName: true, lastName: true } },
       toDoctor: { select: { userId: true, firstName: true, lastName: true } },
+      toFacility: { select: { userId: true, name: true } },
     },
   })
   if (!ref) return
-
+  const recipientUserId = ref.toDoctor?.userId ?? ref.toFacility?.userId
   const notifyUserId =
     cancelledByUserId === ref.fromDoctor.userId
-      ? ref.toDoctor.userId
+      ? recipientUserId
       : ref.fromDoctor.userId
   if (!notifyUserId) return
-
   await createNotification(
     notifyUserId,
     '❌ إلغاء إحالة',

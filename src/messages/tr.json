@@ -28,7 +28,8 @@
     "admin_ads": "📢 Reklamlar",
     "moderation": "🔎 Denetim",
     "owner_users": "👥 Üyeler",
-    "labs": "Laboratuvarlar"
+    "labs": "Laboratuvarlar",
+    "referrals": "Sevkler"
   },
   "home": {
     "hero_title": "Kapsamlı Sağlık Platformunuz",
@@ -311,7 +312,10 @@
         "ACCEPTED": "Accepted",
         "COMPLETED": "Completed",
         "CANCELLED": "Cancelled"
-      }
+      },
+      "target_doctor": "Doktora",
+      "target_facility": "Hastane / Laboratuvara",
+      "select_facility": "Tesis seçin"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -454,7 +458,9 @@
       "reviews_count_label": "Toplam Değerlendirme",
       "reviews_empty": "Henüz değerlendirme yok",
       "labs_title": "Lab Talepleri",
-      "labs_subtitle": "Talepleri kabul et ve sonuçları doğrudan yükle"
+      "labs_subtitle": "Talepleri kabul et ve sonuçları doğrudan yükle",
+      "referrals_title": "Gelen Sevkler",
+      "referrals_subtitle": "Tesisinize gönderilen doktor sevklerini yönetin"
     },
     "admin": {
       "pending_title": "Pending Requests",

@@ -1,5 +1,5 @@
 import { prisma } from '@/lib/prisma'
-import { ReferralStatus } from '@prisma/client'
+import { ReferralStatus, ReferralTargetType } from '@prisma/client'
 
 type ReferralWithRelations = Awaited<ReturnType<typeof fetchReferralById>>
 
@@ -9,6 +9,7 @@ async function fetchReferralById(id: string) {
     include: {
       fromDoctor: { select: { id: true, firstName: true, lastName: true, specialization: true, userId: true } },
       toDoctor: { select: { id: true, firstName: true, lastName: true, specialization: true, userId: true } },
+      toFacility: { select: { id: true, name: true, type: true, city: true, country: true, userId: true } },
     },
   })
 }
@@ -30,6 +31,7 @@ export async function serializeReferral(ref: NonNullable<ReferralWithRelations>)
   const clientName = await clientLabel(ref.clientId)
   return {
     id: ref.id,
+    targetType: (ref.targetType ?? (ref.toFacilityId ? ReferralTargetType.FACILITY : ReferralTargetType.DOCTOR)) as ReferralTargetType,
     status: ref.status,
     reason: ref.reason,
     notes: ref.notes,
@@ -42,11 +44,22 @@ export async function serializeReferral(ref: NonNullable<ReferralWithRelations>)
       name: `د. ${ref.fromDoctor.firstName} ${ref.fromDoctor.lastName}`,
       specialization: ref.fromDoctor.specialization,
     },
-    toDoctor: {
-      id: ref.toDoctor.id,
-      name: `د. ${ref.toDoctor.firstName} ${ref.toDoctor.lastName}`,
-      specialization: ref.toDoctor.specialization,
-    },
+    toDoctor: ref.toDoctor
+      ? {
+          id: ref.toDoctor.id,
+          name: `د. ${ref.toDoctor.firstName} ${ref.toDoctor.lastName}`,
+          specialization: ref.toDoctor.specialization,
+        }
+      : null,
+    toFacility: ref.toFacility
+      ? {
+          id: ref.toFacility.id,
+          name: ref.toFacility.name,
+          type: ref.toFacility.type,
+          city: ref.toFacility.city,
+          country: ref.toFacility.country,
+        }
+      : null,
     createdAt: ref.createdAt,
     updatedAt: ref.updatedAt,
   }

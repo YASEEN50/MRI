@@ -100,7 +100,6 @@ export async function canAccessMedicalRecord(
 
     if (!record.isShared) return false
     if (record.sharedUntil && record.sharedUntil < new Date()) return false
-    if (record.doctorId && record.doctorId !== doctor.id) return false
 
     return assertDoctorPatientRelationship(doctor.id, record.clientId)
   }

@@ -82,6 +82,7 @@ function getRoleNavLinks(
       { href: '/dashboard/facility/on-call',      label: t('nav.on_call') },
       { href: '/dashboard/facility/appointments', label: t('nav.my_appointments') },
       { href: '/dashboard/facility/labs',         label: t('nav.labs') },
+      { href: '/dashboard/facility/referrals',    label: t('nav.referrals') },
       { href: '/dashboard/facility/reviews', label: t('nav.reviews') },
       { href: '/dashboard/client/appointments', label: t('nav.my_care') },
       { href: '/dashboard/facility/settings',   label: t('nav.settings') },
