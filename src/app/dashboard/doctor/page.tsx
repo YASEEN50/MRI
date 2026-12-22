@@ -59,6 +59,7 @@ const HUB_SECTIONS: ReadonlyArray<{ key: string; href: string; icon: DashboardIc
   { key: 'transactions', href: '/dashboard/doctor/transactions', icon: 'scroll', color: '#fbbf24' },
   { key: 'publications', href: '/dashboard/doctor/publications', icon: 'edit', color: '#fb923c' },
   { key: 'referrals', href: '/dashboard/doctor/referrals', icon: 'handshake', color: '#f472b6' },
+  { key: 'labs', href: '/dashboard/doctor/labs', icon: 'flask', color: '#06b6d4' },
   { key: 'premio', href: '/dashboard/doctor/premio', icon: 'gem', color: '#c084fc' },
   { key: 'personalCare', href: '/dashboard/client/appointments', icon: 'stethoscope', color: '#22d3ee' },
 ]

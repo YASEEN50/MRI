@@ -27,7 +27,8 @@
     "admin_tasks": "📋 Mes tâches",
     "admin_ads": "📢 Publicités",
     "moderation": "🔎 Modération",
-    "owner_users": "👥 Membres"
+    "owner_users": "👥 Membres",
+    "labs": "Laboratoires"
   },
   "home": {
     "hero_title": "Votre plateforme médicale complète",
@@ -451,7 +452,9 @@
       "reviews_title": "Avis de l'établissement",
       "reviews_subtitle": "Notes et avis des patients",
       "reviews_count_label": "Total des avis",
-      "reviews_empty": "Aucun avis pour l'instant"
+      "reviews_empty": "Aucun avis pour l'instant",
+      "labs_title": "Demandes de labo",
+      "labs_subtitle": "Accepter les demandes et envoyer les résultats"
     },
     "admin": {
       "pending_title": "Pending Requests",
@@ -542,7 +545,8 @@
         "DISCHARGE_SUMMARY": "Discharge Summary",
         "VACCINATION": "Vaccination",
         "OTHER": "Other"
-      }
+      },
+      "labOrdersLink": "Analyses"
     },
     "days": {
       "SUNDAY": "Sunday",
@@ -877,6 +881,22 @@
       "MEDICAL_RECORD_ISSUED": {
         "title": "Nouveau dossier médical",
         "body": "Une nouvelle ordonnance ou fiche médicale a été émise."
+      },
+      "LAB_ORDER_CREATED": {
+        "title": "New lab order",
+        "body": "Your doctor requested lab tests — open your lab orders"
+      },
+      "LAB_ORDER_RECEIVED": {
+        "title": "New incoming lab order",
+        "body": "A new lab order has been assigned to your facility"
+      },
+      "LAB_ORDER_STATUS": {
+        "title": "Lab order updated",
+        "body": "The status of a lab order has changed"
+      },
+      "LAB_RESULT_UPLOADED": {
+        "title": "Lab result ready",
+        "body": "A new lab result has been uploaded to the medical record"
       }
     },
     "webPush": {
@@ -2119,6 +2139,10 @@
       "personalCare": {
         "title": "Mes soins personnels",
         "desc": "Prendre RDV avec des confrères et consulter mes ordonnances"
+      },
+      "labs": {
+        "title": "Laboratoires partenaires",
+        "desc": "Prescrire des analyses locales et recevoir les résultats"
       }
     }
   },
@@ -3763,5 +3787,82 @@
     "users": "Membres",
     "finance": "Finances",
     "notifications": "Alertes"
+  },
+  "labOrders": {
+    "doctorTitle": "Lab Orders & Partners",
+    "doctorSubtitle": "Direct patients to verified labs in their country and receive results directly",
+    "facilityTitle": "Incoming Lab Orders",
+    "facilitySubtitle": "Accept orders and upload results straight to the patient and doctor",
+    "clientTitle": "Medical Lab Orders",
+    "clientSubtitle": "Complete tests at a verified local lab and share results automatically with your doctor",
+    "newOrderBtn": "New Lab Order",
+    "tabOrders": "Orders",
+    "tabPartners": "Partner Labs",
+    "filterAll": "All",
+    "filterCountry": "Country code (e.g. SA, EG, TR)",
+    "filterCity": "City",
+    "filterSearch": "Search lab name",
+    "partnerBadge": "Partner",
+    "addPartner": "Add as partner lab",
+    "removePartner": "Remove partner",
+    "partnerAdded": "Lab added to your partners",
+    "partnerRemoved": "Lab removed from your partners",
+    "emptyDoctorOrders": "No lab orders yet",
+    "emptyFacilityOrders": "No incoming lab orders",
+    "emptyClientOrders": "No lab orders yet",
+    "emptyDirectory": "No matching verified labs found",
+    "noLabAssigned": "No lab assigned yet — patient can pick a local verified lab",
+    "orderedBy": "Ordered by",
+    "labNotesLabel": "Lab notes",
+    "clinicalNotesLabel": "Clinical notes",
+    "clinicalNotesPlaceholder": "e.g. 8-hour fasting required",
+    "selectPatient": "Patient",
+    "selectLab": "Partner / Verified lab",
+    "letPatientChoose": "Let patient choose a lab in their country",
+    "chooseOption": "Select...",
+    "priorityLabel": "Priority",
+    "testsLabel": "Requested tests",
+    "testsPlaceholder": "Enter tests separated by comma or new line",
+    "submitOrder": "Send Order",
+    "orderCreated": "Lab order created and notifications sent",
+    "validationOrder": "Select a patient and enter at least one test",
+    "actionFailed": "Operation failed",
+    "viewResult": "View Result",
+    "markReviewed": "Mark Reviewed",
+    "markedReviewed": "Order marked as reviewed",
+    "cancelOrder": "Cancel Order",
+    "orderCancelled": "Order cancelled",
+    "acceptOrder": "Accept",
+    "startProcessing": "Start Processing",
+    "statusUpdated": "Order status updated",
+    "uploadResult": "Upload Result",
+    "replaceResult": "Replace Result",
+    "uploadAndSend": "Upload & Send",
+    "resultUploaded": "Result saved to medical record and doctor notified",
+    "fileRequired": "Please select a PDF, JPG, or PNG file",
+    "fileLabel": "Result file (PDF / JPG / PNG up to 10MB)",
+    "resultTypeLabel": "Report type",
+    "resultTypeLab": "Lab Result",
+    "resultTypeRadiology": "Radiology Report",
+    "chooseLab": "Choose Lab",
+    "changeLab": "Change Lab",
+    "confirmLab": "Confirm Lab",
+    "labAssigned": "Lab assigned and notified",
+    "backToRecords": "Back to Records",
+    "cancel": "Cancel",
+    "saving": "Saving...",
+    "statuses": {
+      "ORDERED": "Ordered",
+      "ACCEPTED": "Accepted",
+      "IN_PROGRESS": "In Progress",
+      "RESULT_UPLOADED": "Result Uploaded",
+      "REVIEWED": "Reviewed",
+      "CANCELLED": "Cancelled"
+    },
+    "priorities": {
+      "ROUTINE": "Routine",
+      "URGENT": "Urgent",
+      "PRE_SURGERY": "Pre-Surgery"
+    }
   }
 }

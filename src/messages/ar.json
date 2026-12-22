@@ -27,7 +27,8 @@
     "admin_tasks": "📋 مهامي",
     "admin_ads": "📢 الإعلانات",
     "moderation": "🔎 الإشراف",
-    "owner_users": "👥 الأعضاء"
+    "owner_users": "👥 الأعضاء",
+    "labs": "المختبرات"
   },
   "home": {
     "hero_title": "منصتك الطبية الشاملة",
@@ -451,7 +452,9 @@
       "reviews_title": "تقييمات المنشأة",
       "reviews_subtitle": "آراء المرضى وتقييماتهم لخدمات المنشأة",
       "reviews_count_label": "إجمالي التقييمات",
-      "reviews_empty": "لا توجد تقييمات للمنشأة بعد"
+      "reviews_empty": "لا توجد تقييمات للمنشأة بعد",
+      "labs_title": "طلبات التحاليل",
+      "labs_subtitle": "استقبال طلبات الأطباء ورفع النتائج مباشرة للمريض والطبيب"
     },
     "admin": {
       "pending_title": "الطلبات المعلقة",
@@ -542,7 +545,8 @@
         "DISCHARGE_SUMMARY": "ملخص خروج",
         "VACCINATION": "تطعيم",
         "OTHER": "أخرى"
-      }
+      },
+      "labOrdersLink": "طلبات المختبر"
     },
     "days": {
       "SUNDAY": "الأحد",
@@ -877,6 +881,22 @@
       "MEDICAL_RECORD_ISSUED": {
         "title": "وصفة أو سجل طبي جديد",
         "body": "تم إصدار سجل طبي جديد لحسابك."
+      },
+      "LAB_ORDER_CREATED": {
+        "title": "طلب فحوصات طبية جديد",
+        "body": "طلب طبيبك إجراء فحوصات مخبرية — افتح قائمة طلبات المختبر"
+      },
+      "LAB_ORDER_RECEIVED": {
+        "title": "طلب تحاليل جديد للمختبر",
+        "body": "وصل طلب فحوصات جديد إلى مختبركم"
+      },
+      "LAB_ORDER_STATUS": {
+        "title": "تحديث حالة طلب التحاليل",
+        "body": "تم تحديث حالة أحد طلبات الفحوصات"
+      },
+      "LAB_RESULT_UPLOADED": {
+        "title": "وصول نتيجة فحص جديدة",
+        "body": "تم رفع نتيجة التحليل وإضافتها إلى السجل الطبي"
       }
     },
     "webPush": {
@@ -2119,6 +2139,10 @@
       "personalCare": {
         "title": "رعايتي الشخصية (كمريض)",
         "desc": "حجز مواعيدك لدى زملائك الأطباء وسجلك الطبي"
+      },
+      "labs": {
+        "title": "المختبرات الشريكة",
+        "desc": "طلب الفحوصات واستلام النتائج مباشرة"
       }
     }
   },
@@ -3763,5 +3787,82 @@
     "users": "الأعضاء",
     "finance": "المالية",
     "notifications": "الإشعارات"
+  },
+  "labOrders": {
+    "doctorTitle": "طلبات المختبر والشراكات",
+    "doctorSubtitle": "وجّه مرضاك إلى مختبرات موثّقة في بلدانهم واستلم النتائج مباشرة",
+    "facilityTitle": "طلبات التحاليل الواردة",
+    "facilitySubtitle": "اقبل الطلبات وارفع ملفات النتائج مباشرة إلى سجل المريض والطبيب",
+    "clientTitle": "طلبات الفحوصات الطبية",
+    "clientSubtitle": "أجرِ فحوصاتك في مختبر موثّق ببلدك لتصل النتيجة مباشرة إلى طبيبك",
+    "newOrderBtn": "طلب فحوصات جديد",
+    "tabOrders": "الطلبات",
+    "tabPartners": "المختبرات الشريكة",
+    "filterAll": "الكل",
+    "filterCountry": "رمز الدولة (مثل SA, EG, TR)",
+    "filterCity": "المدينة",
+    "filterSearch": "ابحث باسم المختبر",
+    "partnerBadge": "شريك",
+    "addPartner": "إضافة كمختبر شريك",
+    "removePartner": "إزالة من الشركاء",
+    "partnerAdded": "تمت إضافة المختبر إلى شركائك",
+    "partnerRemoved": "تمت إزالة المختبر من شركائك",
+    "emptyDoctorOrders": "لا توجد طلبات تحاليل بعد",
+    "emptyFacilityOrders": "لا توجد طلبات واردة حالياً",
+    "emptyClientOrders": "لا توجد طلبات فحوصات حالياً",
+    "emptyDirectory": "لم يتم العثور على مختبرات موثّقة مطابقة",
+    "noLabAssigned": "لم يُحدد مختبر بعد — يمكن للمريض اختيار مختبر في بلده",
+    "orderedBy": "بإشراف الطبيب",
+    "labNotesLabel": "ملاحظات المختبر",
+    "clinicalNotesLabel": "ملاحظات سريرية",
+    "clinicalNotesPlaceholder": "مثال: صيام 8 ساعات قبل التحليل",
+    "selectPatient": "المريض",
+    "selectLab": "المختبر الشريك / الموثّق",
+    "letPatientChoose": "اترك المريض يختار مختبراً في بلده",
+    "chooseOption": "اختر...",
+    "priorityLabel": "الأولوية",
+    "testsLabel": "الفحوصات المطلوبة",
+    "testsPlaceholder": "اكتب الفحوصات مفصولة بفاصلة أو سطر جديد",
+    "submitOrder": "إرسال الطلب",
+    "orderCreated": "تم إرسال طلب الفحوصات وإشعار المريض والمختبر",
+    "validationOrder": "اختر المريض وأدخل فحصاً واحداً على الأقل",
+    "actionFailed": "تعذر تنفيذ العملية",
+    "viewResult": "عرض النتيجة",
+    "markReviewed": "تمت المراجعة",
+    "markedReviewed": "تم تعليم الطلب كمراجع",
+    "cancelOrder": "إلغاء الطلب",
+    "orderCancelled": "تم إلغاء الطلب",
+    "acceptOrder": "قبول الطلب",
+    "startProcessing": "بدء المعالجة",
+    "statusUpdated": "تم تحديث حالة الطلب",
+    "uploadResult": "رفع النتيجة",
+    "replaceResult": "تحديث النتيجة",
+    "uploadAndSend": "رفع وإرسال للطبيب والمريض",
+    "resultUploaded": "تم رفع النتيجة وحفظها في السجل الطبي وإشعار الطبيب",
+    "fileRequired": "يرجى اختيار ملف PDF أو JPG أو PNG",
+    "fileLabel": "ملف النتيجة (PDF / JPG / PNG حتى 10MB)",
+    "resultTypeLabel": "نوع التقرير",
+    "resultTypeLab": "نتيجة تحليل مخبري",
+    "resultTypeRadiology": "تقرير أشعة",
+    "chooseLab": "اختيار مختبر",
+    "changeLab": "تغيير المختبر",
+    "confirmLab": "تأكيد المختبر",
+    "labAssigned": "تم تعيين المختبر وإشعاره بالطلب",
+    "backToRecords": "العودة إلى السجل الطبي",
+    "cancel": "إلغاء",
+    "saving": "جاري الحفظ...",
+    "statuses": {
+      "ORDERED": "مطلوب",
+      "ACCEPTED": "مقبول",
+      "IN_PROGRESS": "قيد التنفيذ",
+      "RESULT_UPLOADED": "تم رفع النتيجة",
+      "REVIEWED": "تمت المراجعة",
+      "CANCELLED": "ملغي"
+    },
+    "priorities": {
+      "ROUTINE": "عادي",
+      "URGENT": "عاجل",
+      "PRE_SURGERY": "قبل الجراحة"
+    }
   }
 }

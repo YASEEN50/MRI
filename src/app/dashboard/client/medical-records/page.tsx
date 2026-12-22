@@ -8,6 +8,7 @@ import PrescriptionSheetModal, {
 import type { ClinicalReportPayload } from '@/lib/medical-records/prescription'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
@@ -174,12 +175,21 @@ export default function MedicalRecordsPage() {
             <h1 className="text-2xl font-bold text-white">{tm('title')}</h1>
             <p className="text-slate-400 text-sm mt-1">{tm('count', { count: records.length })}</p>
           </div>
-          <button
-            onClick={() => setShowAdd(true)}
-            className="px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-sm font-medium rounded-xl transition-all"
-          >
-            {tm('add')}
-          </button>
+          <div className="flex items-center gap-2 flex-wrap">
+            <Link
+              href="/dashboard/client/labs"
+              className="px-4 py-2.5 bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-sm font-medium rounded-xl transition-all inline-flex items-center gap-1.5"
+            >
+              <DashboardIcon name="flask" className="w-4 h-4" />
+              {tm('labOrdersLink')}
+            </Link>
+            <button
+              onClick={() => setShowAdd(true)}
+              className="px-4 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-sm font-medium rounded-xl transition-all"
+            >
+              {tm('add')}
+            </button>
+          </div>
         </div>
 
         {msg && (

@@ -106,4 +106,10 @@ describe('notificationActionPath', () => {
       notificationActionPath('WITHDRAWAL_REQUESTED', { withdrawalId: 'w-1' }, 'DOCTOR'),
     ).toBe('/dashboard/doctor/withdrawals')
   })
+
+  it('routes lab order notifications by role', () => {
+    expect(notificationActionPath('LAB_ORDER_RECEIVED', { orderId: 'l-1' }, 'FACILITY')).toBe('/dashboard/facility/labs')
+    expect(notificationActionPath('LAB_RESULT_UPLOADED', { orderId: 'l-1' }, 'DOCTOR')).toBe('/dashboard/doctor/labs')
+    expect(notificationActionPath('LAB_ORDER_CREATED', { orderId: 'l-1' }, 'CLIENT')).toBe('/dashboard/client/labs')
+  })
 })

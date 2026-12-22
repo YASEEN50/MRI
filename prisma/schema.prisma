@@ -330,6 +330,7 @@ model ClientProfile {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   medicalRecords MedicalRecord[]
+  labOrders      LabOrder[]
   instantConsultRequests InstantConsultRequest[]
 
   piCreditBalance Decimal @default(0) @db.Decimal(12, 4) // refund credit (π)
@@ -433,6 +434,8 @@ model DoctorProfile {
   referralsFrom  Referral[]      @relation("ReferralFrom")
   referralsTo    Referral[]      @relation("ReferralTo")
   medicalRecords MedicalRecord[]
+  labOrders      LabOrder[]
+  labPartners    LabPartner[]
   instantConsultRequests InstantConsultRequest[]
   withdrawalRequests     WithdrawalRequest[]
 
@@ -538,6 +541,8 @@ model FacilityProfile {
   availability Availability[]
   departments  FacilityDepartment[]
   onCallShifts OnCallShift[]
+  labOrders    LabOrder[]
+  labPartners  LabPartner[]
 
   @@index([userId])
   @@index([type])
@@ -691,6 +696,7 @@ model Appointment {
 
   reminders     AppointmentReminder[]
   medicalRecord MedicalRecord?
+  labOrders     LabOrder[]
 
   @@map("appointments")
 }
@@ -1191,6 +1197,7 @@ model MedicalRecord {
   client      ClientProfile  @relation(fields: [clientId], references: [id], onDelete: Cascade)
   doctor      DoctorProfile? @relation(fields: [doctorId], references: [id])
   appointment Appointment?   @relation(fields: [appointmentId], references: [id])
+  labOrder    LabOrder?
 
   @@index([clientId])
   @@index([doctorId])
@@ -1915,4 +1922,72 @@ model SupportTicketMessage {
   @@index([ticketId])
   @@index([createdAt])
   @@map("support_ticket_messages")
+}
+
+// =============================================================================
+// PARTNER LABS & LAB ORDERS (المختبرات الشريكة وطلبات التحاليل العابرة للحدود)
+// =============================================================================
+
+enum LabOrderStatus {
+  ORDERED
+  ACCEPTED
+  IN_PROGRESS
+  RESULT_UPLOADED
+  REVIEWED
+  CANCELLED
+}
+
+enum LabOrderPriority {
+  ROUTINE
+  URGENT
+  PRE_SURGERY
+}
+
+model LabPartner {
+  id            String   @id @default(uuid())
+  doctorId      String
+  labFacilityId String
+  notes         String?
+  createdAt     DateTime @default(now())
+
+  doctor      DoctorProfile   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  labFacility FacilityProfile @relation(fields: [labFacilityId], references: [id], onDelete: Cascade)
+
+  @@unique([doctorId, labFacilityId])
+  @@index([doctorId])
+  @@index([labFacilityId])
+  @@map("lab_partners")
+}
+
+model LabOrder {
+  id               String           @id @default(uuid())
+  orderCode        String           @unique
+  doctorId         String
+  clientId         String
+  facilityId       String?
+  appointmentId    String?
+  tests            String[]         @default([])
+  clinicalNotes    String?          @db.Text
+  labNotes         String?          @db.Text
+  priority         LabOrderPriority @default(ROUTINE)
+  status           LabOrderStatus   @default(ORDERED)
+  resultRecordId   String?          @unique
+  resultUploadedAt DateTime?
+  reviewedAt       DateTime?
+  cancelledReason  String?
+  dueDate          DateTime?
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  doctor       DoctorProfile    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  client       ClientProfile    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  facility     FacilityProfile? @relation(fields: [facilityId], references: [id], onDelete: SetNull)
+  appointment  Appointment?     @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  resultRecord MedicalRecord?   @relation(fields: [resultRecordId], references: [id], onDelete: SetNull)
+
+  @@index([doctorId, status])
+  @@index([clientId, createdAt(sort: Desc)])
+  @@index([facilityId, status])
+  @@index([status])
+  @@map("lab_orders")
 }

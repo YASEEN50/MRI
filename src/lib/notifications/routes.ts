@@ -232,6 +232,16 @@ export function notificationActionPath(
     if (typeof d.recordId === 'string') return `/dashboard/client/medical-records?rx=${d.recordId}`
     return '/dashboard/client/medical-records'
   }
+  if (
+    type === 'LAB_ORDER_CREATED' ||
+    type === 'LAB_ORDER_RECEIVED' ||
+    type === 'LAB_ORDER_STATUS' ||
+    type === 'LAB_RESULT_UPLOADED'
+  ) {
+    if (role === 'FACILITY') return '/dashboard/facility/labs'
+    if (role === 'DOCTOR') return '/dashboard/doctor/labs'
+    return '/dashboard/client/labs'
+  }
 
   return null
 }
