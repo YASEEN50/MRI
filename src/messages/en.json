@@ -29,7 +29,9 @@
     "moderation": "🔎 Moderation",
     "owner_users": "👥 Members",
     "labs": "Labs",
-    "referrals": "Referrals"
+    "referrals": "Referrals",
+    "availability": "Availability",
+    "reviews": "Reviews"
   },
   "home": {
     "hero_title": "Your Complete Medical Platform",
@@ -318,6 +320,9 @@
       "availability_subtitle": "Set days and times available for booking",
       "active_days": "{count} active days",
       "time_to": "to",
+      "from": "From",
+      "to": "To",
+      "min_short": "min",
       "slot_minutes": "{m} min",
       "save_availability": "Save Availability",
       "availability_saved": "Availability saved successfully ✅",

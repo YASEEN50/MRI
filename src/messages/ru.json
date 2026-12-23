@@ -29,7 +29,9 @@
     "moderation": "🔎 Модерация",
     "owner_users": "👥 Участники",
     "labs": "Лаборатории",
-    "referrals": "Направления"
+    "referrals": "Направления",
+    "availability": "Часы работы",
+    "reviews": "Отзывы"
   },
   "home": {
     "hero_title": "Ваша единая медицинская платформа",
@@ -318,6 +320,9 @@
       "availability_subtitle": "Set days and times available for booking",
       "active_days": "{count} active days",
       "time_to": "to",
+      "from": "С",
+      "to": "до",
+      "min_short": "мин",
       "slot_minutes": "{m} min",
       "save_availability": "Сохранить",
       "availability_saved": "Availability saved successfully ✅",

@@ -29,7 +29,9 @@
     "moderation": "🔎 内容审核",
     "owner_users": "👥 成员名录",
     "labs": "实验室",
-    "referrals": "转诊"
+    "referrals": "转诊",
+    "availability": "接诊时间",
+    "reviews": "评价"
   },
   "home": {
     "hero_title": "您的一站式医疗健康平台",
@@ -318,6 +320,9 @@
       "availability_subtitle": "Set days and times available for booking",
       "active_days": "{count} active days",
       "time_to": "to",
+      "from": "从",
+      "to": "至",
+      "min_short": "分钟",
       "slot_minutes": "{m} min",
       "save_availability": "保存",
       "availability_saved": "Availability saved successfully ✅",

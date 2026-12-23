@@ -29,7 +29,9 @@
     "moderation": "🔎 Denetim",
     "owner_users": "👥 Üyeler",
     "labs": "Laboratuvarlar",
-    "referrals": "Sevkler"
+    "referrals": "Sevkler",
+    "availability": "Müsaitlik",
+    "reviews": "Değerlendirmeler"
   },
   "home": {
     "hero_title": "Kapsamlı Sağlık Platformunuz",
@@ -318,6 +320,9 @@
       "availability_subtitle": "Set days and times available for booking",
       "active_days": "{count} active days",
       "time_to": "to",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "min_short": "dk",
       "slot_minutes": "{m} min",
       "save_availability": "Kaydet",
       "availability_saved": "Availability saved successfully ✅",

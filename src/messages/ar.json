@@ -29,7 +29,9 @@
     "moderation": "🔎 الإشراف",
     "owner_users": "👥 الأعضاء",
     "labs": "المختبرات",
-    "referrals": "الإحالات"
+    "referrals": "الإحالات",
+    "availability": "أوقات العمل",
+    "reviews": "التقييمات"
   },
   "home": {
     "hero_title": "منصتك الطبية الشاملة",
@@ -318,6 +320,9 @@
       "availability_subtitle": "حدد الأيام والأوقات المتاحة للحجز",
       "active_days": "{count} يوم نشط",
       "time_to": "إلى",
+      "from": "من",
+      "to": "إلى",
+      "min_short": "دقيقة",
       "slot_minutes": "{m} دقيقة",
       "save_availability": "حفظ أوقات العمل",
       "availability_saved": "تم حفظ أوقات العمل بنجاح ✅",

@@ -29,7 +29,9 @@
     "moderation": "🔎 Moderación",
     "owner_users": "👥 Miembros",
     "labs": "Laboratorios",
-    "referrals": "Derivaciones"
+    "referrals": "Derivaciones",
+    "availability": "Disponibilidad",
+    "reviews": "Reseñas"
   },
   "home": {
     "hero_title": "Tu plataforma médica integral",
@@ -318,6 +320,9 @@
       "availability_subtitle": "Set days and times available for booking",
       "active_days": "{count} active days",
       "time_to": "to",
+      "from": "De",
+      "to": "a",
+      "min_short": "min",
       "slot_minutes": "{m} min",
       "save_availability": "Guardar",
       "availability_saved": "Availability saved successfully ✅",

@@ -29,7 +29,9 @@
     "moderation": "🔎 Moderation",
     "owner_users": "👥 Mitglieder",
     "labs": "Labore",
-    "referrals": "Überweisungen"
+    "referrals": "Überweisungen",
+    "availability": "Verfügbarkeit",
+    "reviews": "Bewertungen"
   },
   "home": {
     "hero_title": "Ihre umfassende medizinische Plattform",
@@ -318,6 +320,9 @@
       "availability_subtitle": "Set days and times available for booking",
       "active_days": "{count} active days",
       "time_to": "to",
+      "from": "Von",
+      "to": "bis",
+      "min_short": "Min.",
       "slot_minutes": "{m} min",
       "save_availability": "Speichern",
       "availability_saved": "Availability saved successfully ✅",
