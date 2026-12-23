@@ -1,4 +1,4 @@
-import { PaidAdRefundStatus, PaidAdStatus, TransactionStatus, TransactionType } from '@prisma/client'
+import { PaidAdRefundStatus, PaidAdStatus, Prisma, TransactionStatus, TransactionType } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { sendA2UPayout } from '@/lib/pi/a2u-payout'
 import {
@@ -54,11 +54,11 @@ function paidAmount(ad: AdRow): number {
   )
 }
 
-async function notify(userId: string, title: string, body: string, type: string, data: Record<string, unknown>) {
+async function notify(userId: string, title: string, body: string, type: string, data: Prisma.InputJsonValue) {
   await prisma.notification.create({ data: { userId, title, body, type, data } }).catch(() => {})
 }
 
-async function notifyOwners(title: string, body: string, type: string, data: Record<string, unknown>) {
+async function notifyOwners(title: string, body: string, type: string, data: Prisma.InputJsonValue) {
   const owners = await prisma.user.findMany({
     where: { role: 'OWNER', deletedAt: null },
     select: { id: true },
