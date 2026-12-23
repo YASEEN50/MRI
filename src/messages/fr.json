@@ -305,7 +305,8 @@
       "medical_records": "📋 Dossiers médicaux",
       "book_new": "+ Nouveau rendez-vous",
       "find_doctor": "Trouver un médecin",
-      "reviews": "⭐ Avis"
+      "reviews": "⭐ Avis",
+      "following": "👥 Mes médecins et établissements"
     },
     "client": {
       "title": "Mes rendez-vous",
@@ -1007,6 +1008,14 @@
       "PAID_AD_REJECTED_REFUND_FAILED": {
         "title": "Échec du remboursement de l’annonce rejetée",
         "body": "La restitution du montant de l’annonce rejetée a temporairement échoué et sera réessayée depuis la section de révision des annonces."
+      },
+      "FOLLOW_PUBLICATION": {
+        "title": "Nouvelle publication d’un suivi",
+        "body": "Une personne que vous suivez a publié un article approuvé."
+      },
+      "FOLLOW_AVAILABILITY": {
+        "title": "Nouveaux créneaux d’un suivi",
+        "body": "Une personne que vous suivez a ouvert de nouveaux créneaux."
       }
     },
     "webPush": {
@@ -4057,5 +4066,51 @@
     "copyManual": "La copie automatique a échoué. Sélectionnez le lien et copiez-le manuellement.",
     "share": "Partager le lien de réservation",
     "shareText": "Réservez votre rendez-vous avec moi sur MRI :"
+  },
+  "follows": {
+    "follow": "Suivre",
+    "following": "Suivi",
+    "unfollow": "Ne plus suivre",
+    "followersCount": "{count} abonnés",
+    "errorRetry": "Échec, réessayez",
+    "like": "J’aime",
+    "unlike": "Retirer le j’aime",
+    "pageTitle": "Mes médecins et établissements",
+    "pageSubtitle": "Vos abonnements, leurs dernières publications et vos réglages de notifications au même endroit.",
+    "tabProfiles": "Mes médecins et établissements",
+    "tabFeed": "Fil de publications",
+    "tabSettings": "Réglages des notifications",
+    "searchPlaceholder": "Rechercher parmi vos abonnements…",
+    "sortLabel": "Trier",
+    "sortRecent": "Suivis récemment",
+    "sortName": "Nom",
+    "sortRating": "Mieux notés",
+    "emptyTitle": "Vous ne suivez encore personne",
+    "emptyBody": "Suivez votre médecin ou établissement pour recevoir ses publications et ses nouveaux créneaux, et le retrouver ici sans chercher.",
+    "browseDoctors": "Voir les médecins",
+    "browseFacilities": "Voir les établissements",
+    "noSearchResults": "Aucun résultat pour votre recherche.",
+    "latestPublication": "Dernière publication",
+    "bookNow": "Réserver",
+    "mute": "Couper les notifications",
+    "muted": "En sourdine",
+    "feedEmptyTitle": "Aucune publication pour le moment",
+    "feedEmptyBody": "Quand une personne que vous suivez publie, cela apparaîtra ici, du plus récent au plus ancien.",
+    "viaFacility": "via {name}",
+    "settingsTitle": "Notifications de suivi",
+    "settingMutedAll": "Couper toutes les notifications de suivi",
+    "settingMutedAllDesc": "Arrêter toutes les notifications de vos abonnements sans cesser de les suivre.",
+    "settingPublications": "Nouvelles publications",
+    "settingPublicationsDesc": "Me prévenir quand un suivi publie un article approuvé.",
+    "settingAvailability": "Nouveaux créneaux",
+    "settingAvailabilityDesc": "Me prévenir quand un suivi ouvre de nouveaux créneaux, au maximum une fois par jour et par médecin ou établissement.",
+    "settingsNote": "Vous pouvez aussi mettre un médecin ou un établissement précis en sourdine depuis votre liste, sans cesser de le suivre.",
+    "insightsTitle": "Vos abonnés et l’engagement de vos publications",
+    "insightsPrivacyNote": "Chiffres agrégés uniquement ; les noms et données des abonnés ne sont jamais affichés.",
+    "insightsFollowers": "Abonnés",
+    "insightsNew7Days": "Nouveaux (7 jours)",
+    "insightsNew30Days": "Nouveaux (30 jours)",
+    "insightsPublicationLikes": "J’aime des publications",
+    "insightsPublicationViews": "Vues des publications"
   }
 }
