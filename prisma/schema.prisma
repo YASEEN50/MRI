@@ -488,7 +488,6 @@ model DoctorCredential {
   updatedAt    DateTime  @updatedAt
 
   doctor DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
-  likes  PublicationLike[]
 
   @@index([doctorId])
   @@index([deletedAt])
@@ -806,6 +805,7 @@ model Publication {
   updatedAt   DateTime          @updatedAt
 
   doctor DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  likes  PublicationLike[]
 
   @@index([doctorId])
   @@index([type])
