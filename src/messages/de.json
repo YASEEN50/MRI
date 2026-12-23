@@ -305,7 +305,8 @@
       "medical_records": "📋 Patientenakte",
       "book_new": "+ Neuer Termin",
       "find_doctor": "Arzt finden",
-      "reviews": "⭐ Bewertungen"
+      "reviews": "⭐ Bewertungen",
+      "following": "👥 Meine Ärzte & Einrichtungen"
     },
     "client": {
       "title": "Meine Termine",
@@ -1007,6 +1008,14 @@
       "PAID_AD_REJECTED_REFUND_FAILED": {
         "title": "Erstattung der abgelehnten Anzeige fehlgeschlagen",
         "body": "Die Rückerstattung des Betrags der abgelehnten Anzeige ist vorübergehend fehlgeschlagen und wird im Bereich Anzeigenprüfung erneut versucht."
+      },
+      "FOLLOW_PUBLICATION": {
+        "title": "Neuer Beitrag eines Abonnements",
+        "body": "Jemand, dem Sie folgen, hat einen freigegebenen Beitrag veröffentlicht."
+      },
+      "FOLLOW_AVAILABILITY": {
+        "title": "Neue Termine eines Abonnements",
+        "body": "Jemand, dem Sie folgen, hat neue Buchungszeiten geöffnet."
       }
     },
     "webPush": {
@@ -4057,5 +4066,51 @@
     "copyManual": "Automatisches Kopieren fehlgeschlagen. Markieren Sie den Link und kopieren Sie ihn manuell.",
     "share": "Buchungslink teilen",
     "shareText": "Buchen Sie Ihren Termin bei mir auf MRI:"
+  },
+  "follows": {
+    "follow": "Folgen",
+    "following": "Gefolgt",
+    "unfollow": "Nicht mehr folgen",
+    "followersCount": "{count} Follower",
+    "errorRetry": "Nicht möglich, bitte erneut versuchen",
+    "like": "Gefällt mir",
+    "unlike": "Gefällt mir entfernen",
+    "pageTitle": "Meine Ärzte & Einrichtungen",
+    "pageSubtitle": "Wem Sie folgen, deren neueste Beiträge und Ihre Benachrichtigungseinstellungen an einem Ort.",
+    "tabProfiles": "Meine Ärzte & Einrichtungen",
+    "tabFeed": "Beiträge",
+    "tabSettings": "Benachrichtigungen",
+    "searchPlaceholder": "In Ihren Abonnements suchen…",
+    "sortLabel": "Sortieren",
+    "sortRecent": "Zuletzt gefolgt",
+    "sortName": "Name",
+    "sortRating": "Bestbewertet",
+    "emptyTitle": "Sie folgen noch niemandem",
+    "emptyBody": "Folgen Sie Ihrem Arzt oder Ihrer Einrichtung, um neue Beiträge und Termine zu erhalten und sie hier ohne Suche zu finden.",
+    "browseDoctors": "Ärzte ansehen",
+    "browseFacilities": "Einrichtungen ansehen",
+    "noSearchResults": "Keine Treffer für Ihre Suche.",
+    "latestPublication": "Neuester Beitrag",
+    "bookNow": "Jetzt buchen",
+    "mute": "Benachrichtigungen stumm",
+    "muted": "Stumm",
+    "feedEmptyTitle": "Noch keine Beiträge",
+    "feedEmptyBody": "Wenn jemand, dem Sie folgen, etwas Neues veröffentlicht, erscheint es hier, neueste zuerst.",
+    "viaFacility": "über {name}",
+    "settingsTitle": "Folge-Benachrichtigungen",
+    "settingMutedAll": "Alle Folge-Benachrichtigungen stumm schalten",
+    "settingMutedAllDesc": "Alle Benachrichtigungen Ihrer Abonnements stoppen, ohne ihnen zu entfolgen.",
+    "settingPublications": "Neue Beiträge",
+    "settingPublicationsDesc": "Benachrichtigen, wenn ein Abonnement einen freigegebenen Beitrag veröffentlicht.",
+    "settingAvailability": "Neue Termine",
+    "settingAvailabilityDesc": "Benachrichtigen, wenn ein Abonnement neue Buchungszeiten öffnet, höchstens einmal täglich pro Arzt oder Einrichtung.",
+    "settingsNote": "Sie können einen bestimmten Arzt oder eine Einrichtung auch in Ihrer Liste stumm schalten, ohne zu entfolgen.",
+    "insightsTitle": "Ihre Follower & Beitrags-Interaktion",
+    "insightsPrivacyNote": "Nur zusammengefasste Zahlen; Namen und Daten der Follower werden nie angezeigt.",
+    "insightsFollowers": "Follower",
+    "insightsNew7Days": "Neu (7 Tage)",
+    "insightsNew30Days": "Neu (30 Tage)",
+    "insightsPublicationLikes": "Beitrag-Likes",
+    "insightsPublicationViews": "Beitrag-Aufrufe"
   }
 }
