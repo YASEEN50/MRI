@@ -336,6 +336,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
               </div>
               <div className="p-5">
                 <AppointmentForm
+                  availability={doctor.availability}
                   doctorId={doctor.id}
                   doctorUserId={doctor.userId}
                   consultationFee={fee}

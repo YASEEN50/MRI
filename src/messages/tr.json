@@ -175,7 +175,10 @@
       "loginLink": "giriş yapın",
       "mustLoginAfter": "",
       "ownerSelfPreviewBanner": "Sahip önizleme modu: akışı test etmek için kendi demo profilinizden randevu alabilirsiniz.",
-      "ownerDemoBookAndPay": "Randevu Al ve Ödemeyi Test Et ({amount} π — Demo)"
+      "ownerDemoBookAndPay": "Randevu Al ve Ödemeyi Test Et ({amount} π — Demo)",
+      "workingHoursTitle": "Nöbet saatleri",
+      "noWorkingHours": "Çalışma saatleri henüz belirlenmedi, şu anda randevu alınamıyor.",
+      "chooseAvailableDay": "Bir nöbet günü seçin; devre dışı günler izin günleridir."
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Ödeme Politikası",

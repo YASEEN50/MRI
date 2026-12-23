@@ -175,7 +175,10 @@
       "loginLink": "anmelden",
       "mustLoginAfter": "zum Buchen",
       "ownerSelfPreviewBanner": "Inhaber-Vorschau: Sie können Ihr eigenes Demo-Profil buchen und testen.",
-      "ownerDemoBookAndPay": "Buchen & Zahlung simulieren ({amount} π — Demo)"
+      "ownerDemoBookAndPay": "Buchen & Zahlung simulieren ({amount} π — Demo)",
+      "workingHoursTitle": "Dienstzeiten",
+      "noWorkingHours": "Die Arbeitszeiten sind noch nicht festgelegt, eine Buchung ist derzeit nicht möglich.",
+      "chooseAvailableDay": "Wählen Sie einen Diensttag; deaktivierte Tage sind freie Tage."
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Zahlungsrichtlinie",

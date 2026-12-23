@@ -175,7 +175,10 @@
       "loginLink": "تسجيل الدخول",
       "mustLoginAfter": "للحجز",
       "ownerSelfPreviewBanner": "وضع المعاينة للمالك: يمكنك الحجز مع ملفك التجريبي لاختبار خطوات الحجز والدفع وسير العمل.",
-      "ownerDemoBookAndPay": "حجز وتجربة الدفع ({amount} π — معاينة المالك)"
+      "ownerDemoBookAndPay": "حجز وتجربة الدفع ({amount} π — معاينة المالك)",
+      "workingHoursTitle": "أوقات المناوبة",
+      "noWorkingHours": "لم يضبط الطبيب أوقات مناوبة بعد، فلا يمكن الحجز حالياً.",
+      "chooseAvailableDay": "اختر يوماً من أيام المناوبة؛ الأيام المعطّلة إجازة."
     },
     "deposit": {
       "paymentPolicyTitle": "💳 سياسة الدفع",

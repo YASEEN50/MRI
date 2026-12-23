@@ -175,7 +175,10 @@
       "loginLink": "登录",
       "mustLoginAfter": "后再预约",
       "ownerSelfPreviewBanner": "所有者预览模式：您可以预约自己的演示档案以测试预约和支付流程。",
-      "ownerDemoBookAndPay": "预约并模拟支付（{amount} π — 演示）"
+      "ownerDemoBookAndPay": "预约并模拟支付（{amount} π — 演示）",
+      "workingHoursTitle": "值班时间",
+      "noWorkingHours": "尚未设置工作时间，目前无法预约。",
+      "chooseAvailableDay": "请选择值班日；灰色的日期为休息日。"
     },
     "deposit": {
       "paymentPolicyTitle": "💳 支付政策",

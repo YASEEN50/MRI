@@ -175,7 +175,10 @@
       "loginLink": "vous connecter",
       "mustLoginAfter": "pour réserver",
       "ownerSelfPreviewBanner": "Mode aperçu propriétaire : vous pouvez réserver votre propre profil démo.",
-      "ownerDemoBookAndPay": "Réserver et simuler le paiement ({amount} π — Démo)"
+      "ownerDemoBookAndPay": "Réserver et simuler le paiement ({amount} π — Démo)",
+      "workingHoursTitle": "Horaires de garde",
+      "noWorkingHours": "Les horaires ne sont pas encore définis, la réservation n'est pas disponible pour le moment.",
+      "chooseAvailableDay": "Choisissez un jour de garde ; les jours désactivés sont des jours de repos."
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Politique de paiement",

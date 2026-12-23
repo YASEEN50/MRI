@@ -22,7 +22,17 @@ interface BookableSlot {
   duration: number
 }
 
+export interface BookableAvailability {
+  dayOfWeek: string
+  startTime: string
+  endTime: string
+  slotMinutes: number
+}
+
+const DAY_ORDER = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'] as const
+
 interface AppointmentFormProps {
+  availability?: BookableAvailability[]
   doctorId?: string
   facilityId?: string
   doctorUserId?: string
@@ -34,6 +44,7 @@ interface AppointmentFormProps {
 }
 
 export default function AppointmentForm({
+  availability,
   doctorId,
   facilityId,
   doctorUserId,
@@ -49,6 +60,7 @@ export default function AppointmentForm({
   const tf = useTranslations('appointment.form')
   const tv = useTranslations('appointment.video')
   const ts = useTranslations('appointment.surgery')
+  const tDays = useTranslations('dashboard.days')
   const { dateLocale } = useAppLocale()
 
   const [type, setType] = useState<'IN_PERSON' | 'ONLINE'>('IN_PERSON')
@@ -92,6 +104,25 @@ export default function AppointmentForm({
   const tomorrow = new Date()
   tomorrow.setDate(tomorrow.getDate() + 1)
   const minDate = tomorrow.toISOString().split('T')[0]
+
+  const hasAvailability = Array.isArray(availability)
+  const dutyDays = useMemo(
+    () => new Set((availability ?? []).map(a => a.dayOfWeek)),
+    [availability],
+  )
+  const next14Days = useMemo(() => {
+    const days: Array<{ value: string; dayOfWeek: string; dayNum: number; onDuty: boolean }> = []
+    const base = new Date()
+    base.setDate(base.getDate() + 1)
+    for (let i = 0; i < 14; i++) {
+      const d = new Date(base)
+      d.setDate(base.getDate() + i)
+      const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+      const dayOfWeek = DAY_ORDER[d.getDay()]
+      days.push({ value, dayOfWeek, dayNum: d.getDate(), onDuty: dutyDays.has(dayOfWeek) })
+    }
+    return days
+  }, [dutyDays])
 
   const slotsUrl = doctorId
     ? `/api/doctors/${doctorId}/slots`
@@ -374,15 +405,67 @@ export default function AppointmentForm({
         <p className="text-sky-400/80 text-xs">{tv('booking_hint')}</p>
       )}
 
+      {hasAvailability && (
+        <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] px-3.5 py-3">
+          <p className="text-xs font-semibold text-emerald-300 mb-1.5">🕐 {tf('workingHoursTitle')}</p>
+          {availability!.length === 0 ? (
+            <p className="text-xs text-slate-400">{tf('noWorkingHours')}</p>
+          ) : (
+            <ul className="space-y-1">
+              {[...availability!]
+                .sort((a, b) => DAY_ORDER.indexOf(a.dayOfWeek as typeof DAY_ORDER[number]) - DAY_ORDER.indexOf(b.dayOfWeek as typeof DAY_ORDER[number]))
+                .map((a, i) => (
+                  <li key={`${a.dayOfWeek}-${a.startTime}-${i}`} className="flex items-center justify-between text-xs text-slate-300">
+                    <span>{tDays(a.dayOfWeek as typeof DAY_ORDER[number])}</span>
+                    <span dir="ltr" className="font-medium text-slate-200">{a.startTime} - {a.endTime}</span>
+                  </li>
+                ))}
+            </ul>
+          )}
+        </div>
+      )}
+
       <div>
         <label className="block text-sm font-medium text-slate-300 mb-1.5">{t('date')}</label>
-        <input
-          type="date"
-          value={date}
-          min={minDate}
-          onChange={e => setDate(e.target.value)}
-          className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/60 transition-all"
-        />
+        {hasAvailability ? (
+          availability!.length === 0 ? (
+            <p className="text-slate-500 text-sm py-2">{tf('noWorkingHours')}</p>
+          ) : (
+            <>
+              <p className="text-xs text-slate-500 mb-2">{tf('chooseAvailableDay')}</p>
+              <div className="grid grid-cols-7 gap-1.5" role="group" aria-label={t('date')}>
+                {next14Days.map(d => (
+                  <button
+                    key={d.value}
+                    type="button"
+                    disabled={!d.onDuty}
+                    onClick={() => setDate(d.value)}
+                    aria-pressed={date === d.value}
+                    title={tDays(d.dayOfWeek as typeof DAY_ORDER[number])}
+                    className={`py-2 rounded-lg border text-center transition-all ${
+                      !d.onDuty
+                        ? 'border-white/5 bg-white/[0.02] text-slate-600 line-through cursor-not-allowed opacity-50'
+                        : date === d.value
+                          ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
+                          : 'border-white/10 bg-white/5 text-slate-300 hover:border-emerald-500/40'
+                    }`}
+                  >
+                    <span className="block text-[10px] leading-tight">{tDays(d.dayOfWeek as typeof DAY_ORDER[number]).slice(0, 3)}</span>
+                    <span className="block text-sm font-semibold leading-tight">{d.dayNum}</span>
+                  </button>
+                ))}
+              </div>
+            </>
+          )
+        ) : (
+          <input
+            type="date"
+            value={date}
+            min={minDate}
+            onChange={e => setDate(e.target.value)}
+            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-emerald-500/60 transition-all"
+          />
+        )}
       </div>
 
       {date && (

@@ -175,7 +175,10 @@
       "loginLink": "войдите",
       "mustLoginAfter": "для записи",
       "ownerSelfPreviewBanner": "Режим владельца: вы можете записаться к своему демо-профилю для проверки.",
-      "ownerDemoBookAndPay": "Записаться и симулировать оплату ({amount} π — Демо)"
+      "ownerDemoBookAndPay": "Записаться и симулировать оплату ({amount} π — Демо)",
+      "workingHoursTitle": "Часы дежурства",
+      "noWorkingHours": "Рабочие часы ещё не заданы, поэтому запись сейчас недоступна.",
+      "chooseAvailableDay": "Выберите день дежурства; отключённые дни — выходные."
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Политика оплаты",

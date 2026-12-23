@@ -175,7 +175,10 @@
       "loginLink": "iniciar sesión",
       "mustLoginAfter": "para reservar",
       "ownerSelfPreviewBanner": "Modo propietario: puedes reservar tu propio perfil demo para probar el flujo.",
-      "ownerDemoBookAndPay": "Reservar y simular pago ({amount} π — Demo)"
+      "ownerDemoBookAndPay": "Reservar y simular pago ({amount} π — Demo)",
+      "workingHoursTitle": "Horario de guardia",
+      "noWorkingHours": "Aún no se ha definido el horario, por lo que no se puede reservar ahora.",
+      "chooseAvailableDay": "Elige un día de guardia; los días desactivados son días libres."
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Política de pago",

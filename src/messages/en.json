@@ -175,7 +175,10 @@
       "loginLink": "sign in",
       "mustLoginAfter": "to book",
       "ownerSelfPreviewBanner": "Owner preview mode: you can book your own demo profile to test booking and payment flows.",
-      "ownerDemoBookAndPay": "Book & Simulate Payment ({amount} π — Owner Demo)"
+      "ownerDemoBookAndPay": "Book & Simulate Payment ({amount} π — Owner Demo)",
+      "workingHoursTitle": "On-duty hours",
+      "noWorkingHours": "Working hours are not set yet, so booking is not available right now.",
+      "chooseAvailableDay": "Choose an on-duty day; disabled days are days off."
     },
     "deposit": {
       "paymentPolicyTitle": "💳 Payment Policy",
