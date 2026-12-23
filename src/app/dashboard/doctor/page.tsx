@@ -11,6 +11,7 @@ import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 import CopyPublicLink from '@/components/profile/CopyPublicLink'
+import FollowerInsights from '@/components/follows/FollowerInsights'
 
 interface HubAnalytics {
   overview?: {
@@ -246,7 +247,8 @@ export default function UnifiedDoctorDashboard() {
           </div>
         </div>
 
-        {settings?.id && <CopyPublicLink role="DOCTOR" profileId={settings.id} className="mb-8" />}
+        {settings?.id && <CopyPublicLink role="DOCTOR" profileId={settings.id} className="mb-4" />}
+        <FollowerInsights className="mb-8" />
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="rounded-2xl p-4 bg-white/[0.03] border border-white/[0.08]">

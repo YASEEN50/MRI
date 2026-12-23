@@ -8,6 +8,7 @@ import {
   notifyDoctorPublicationApproved,
   notifyDoctorPublicationRejected,
 } from '@/lib/notifications/service'
+import { notifyFollowersOfPublication } from '@/lib/follows/service'
 
 const ReviewSchema = z.object({
   action: z.enum(['approve', 'reject']),
@@ -52,6 +53,11 @@ export async function POST(
     if (pub.doctor?.userId) {
       if (isApprove) {
         await notifyDoctorPublicationApproved(pub.doctor.userId, id, pub.title)
+        await notifyFollowersOfPublication({
+          doctorId: pub.doctorId,
+          publicationId: id,
+          publicationTitle: pub.title,
+        }).catch((err) => console.error('[followers] publication notify failed:', err))
       } else {
         await notifyDoctorPublicationRejected(
           pub.doctor.userId, id, pub.title, parsed.data.notes,

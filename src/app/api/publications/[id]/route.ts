@@ -5,6 +5,9 @@ import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, PublicationStatus } from '@prisma/client'
 import { notifyAdminsPublicationPendingReview } from '@/lib/notifications/service'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
+import { getFollowState } from '@/lib/follows/service'
 
 export async function GET(
   _req: NextRequest,
@@ -20,7 +23,7 @@ export async function GET(
           select: {
             id: true, firstName: true, lastName: true,
             specialization: true, avatarUrl: true, bio: true,
-            city: true, averageRating: true, totalReviews: true,
+            city: true, averageRating: true, totalReviews: true, userId: true,
           },
         },
       },
@@ -35,6 +38,25 @@ export async function GET(
       data:  { viewCount: { increment: 1 } },
     })
 
+    const session = await getServerSession(authOptions)
+    const viewerUserId = session?.user?.id ?? null
+    const [myLike, authorFollow] = await Promise.all([
+      viewerUserId
+        ? prisma.publicationLike.findUnique({
+            where: { userId_publicationId: { userId: viewerUserId, publicationId: id } },
+            select: { id: true },
+          })
+        : Promise.resolve(null),
+      pub.doctor
+        ? getFollowState({
+            viewerUserId,
+            targetType: 'DOCTOR',
+            targetId: pub.doctor.id,
+            targetOwnerUserId: pub.doctor.userId,
+          })
+        : Promise.resolve(null),
+    ])
+
     return ok({
       id:          pub.id,
       title:       pub.title,
@@ -45,6 +67,9 @@ export async function GET(
       coverUrl:    pub.coverUrl,
       viewCount:   pub.viewCount + 1,
       likeCount:   pub.likeCount,
+      liked:       Boolean(myLike),
+      isAuthenticated: Boolean(viewerUserId),
+      authorFollow,
       publishedAt: pub.publishedAt,
       author: pub.doctor ? {
         id:             pub.doctor.id,

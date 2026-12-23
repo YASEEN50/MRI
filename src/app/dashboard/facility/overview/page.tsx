@@ -8,6 +8,7 @@ import DashboardShell from '@/components/dashboard/DashboardShell'
 import Link from 'next/link'
 import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 import CopyPublicLink from '@/components/profile/CopyPublicLink'
+import FollowerInsights from '@/components/follows/FollowerInsights'
 
 interface OverviewStats {
   facilityId: string
@@ -137,6 +138,8 @@ export default function FacilityOverviewPage() {
             </div>
           )}
         </div>
+
+        <FollowerInsights className="mb-6" />
 
         {loading ? (
           <div className="flex justify-center py-20">

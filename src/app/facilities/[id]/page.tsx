@@ -7,6 +7,10 @@ import AppointmentForm from '@/components/appointments/AppointmentForm'
 import Link from 'next/link'
 import Image from 'next/image'
 import { prisma } from '@/lib/prisma'
+import FollowButton from '@/components/follows/FollowButton'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
+import { getFollowState } from '@/lib/follows/service'
 
 const FACILITY_TYPE_STYLE: Record<string, { icon: string; color: string }> = {
   HOSPITAL:             { icon: '🏥', color: '#3b82f6' },
@@ -85,6 +89,15 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
     }),
   ])
 
+  const session = await getServerSession(authOptions)
+  const viewerUserId = session?.user?.id ?? null
+  const followState = await getFollowState({
+    viewerUserId,
+    targetType: 'FACILITY',
+    targetId: facility.id,
+    targetOwnerUserId: facility.userId,
+  })
+
   const typeInfo  = FACILITY_TYPE_STYLE[facility.type] ?? { icon: '🏥', color: '#10b981' }
   const rating    = Number(facility.averageRating)
 
@@ -154,6 +167,17 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                 </span>
                 <span className="text-slate-600">·</span>
                 <span className="text-slate-400 text-sm">📍 {facility.city}</span>
+              </div>
+
+              <div className="mb-4">
+                <FollowButton
+                  targetType="FACILITY"
+                  targetId={facility.id}
+                  initialFollowing={followState.following}
+                  initialFollowerCount={followState.followerCount}
+                  isAuthenticated={Boolean(viewerUserId)}
+                  isSelf={followState.isSelf}
+                />
               </div>
 
               <div className="flex flex-wrap gap-3">

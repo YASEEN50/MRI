@@ -8,6 +8,9 @@ import { prisma } from '@/lib/prisma'
 import { buildDoctorTextSearch } from '@/lib/doctors/search-text'
 import { listPublicDoctors } from '@/lib/premio/list-doctors'
 import { doctorProfilePublicWhere, expireStalePremios } from '@/lib/premio/active-premio'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
+import { getFollowStatesForCards } from '@/lib/follows/service'
 
 interface PageProps {
   searchParams: Promise<{ search?: string; specialization?: string; city?: string; page?: string }>
@@ -38,6 +41,14 @@ export default async function DoctorsPage({ searchParams }: PageProps) {
     }),
     prisma.doctorProfile.count({ where }),
   ])
+
+  const session = await getServerSession(authOptions)
+  const viewerUserId = session?.user?.id ?? null
+  const followStates = await getFollowStatesForCards({
+    viewerUserId,
+    targetType: 'DOCTOR',
+    targetIds: doctors.map((d) => d.id),
+  })
 
   const qs = (p: number) => {
     const parts = [`page=${p}`]
@@ -93,6 +104,9 @@ export default async function DoctorsPage({ searchParams }: PageProps) {
                 totalReviews={d.totalReviews}
                 yearsOfExperience={d.yearsOfExperience}
                 premioTier={d.premioTier}
+                followState={followStates.get(d.id)}
+                isAuthenticated={Boolean(viewerUserId)}
+                isSelf={viewerUserId === d.userId}
               />
             ))}
           </div>

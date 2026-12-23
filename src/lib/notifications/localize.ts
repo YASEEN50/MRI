@@ -74,6 +74,8 @@ export const NOTIFICATION_TYPE_ICONS: Record<string, string> = {
   SURGERY_SCHEDULED: '🏥',
   SURGERY_CLEARED_FOR_TRAVEL: '✈️',
   SURGERY_TRAVEL_UPDATED: '🧳',
+  FOLLOW_PUBLICATION: '📝',
+  FOLLOW_AVAILABILITY: '🗓️',
   DEFAULT: '🔔',
 }
 

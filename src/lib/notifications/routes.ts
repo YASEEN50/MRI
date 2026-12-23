@@ -60,6 +60,21 @@ export function notificationActionPath(
     return '/dashboard/facility/overview'
   }
 
+  if (type === 'FOLLOW_PUBLICATION') {
+    if (d && typeof d.publicationId === 'string') return `/publications/${d.publicationId}`
+    return '/dashboard/client/following'
+  }
+
+  if (type === 'FOLLOW_AVAILABILITY') {
+    if (d && d.targetType === 'DOCTOR' && typeof d.targetId === 'string') {
+      return `/doctors/${d.targetId}?book=true`
+    }
+    if (d && d.targetType === 'FACILITY' && typeof d.targetId === 'string') {
+      return `/facilities/${d.targetId}`
+    }
+    return '/dashboard/client/following'
+  }
+
   if (type === 'PUBLICATION_APPROVED' || type === 'PUBLICATION_REJECTED') {
     return '/dashboard/doctor/publications'
   }

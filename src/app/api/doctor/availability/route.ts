@@ -5,6 +5,8 @@ import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { Role, DayOfWeek } from '@prisma/client'
 import { z } from 'zod'
+import { newlyOpenedSlots } from '@/lib/follows/rules'
+import { notifyFollowersOfNewAvailability } from '@/lib/follows/service'
 
 const SlotSchema = z.object({
   day:         z.nativeEnum(DayOfWeek),
@@ -63,6 +65,11 @@ export async function POST(req: NextRequest) {
     })
     if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
 
+    const previousSlots = await prisma.availability.findMany({
+      where: { doctorId: doctor.id },
+      select: { dayOfWeek: true, startTime: true, endTime: true, isActive: true },
+    })
+
     // حذف الأوقات القديمة وإنشاء الجديدة في transaction
     await prisma.$transaction([
       prisma.availability.deleteMany({ where: { doctorId: doctor.id } }),
@@ -77,6 +84,18 @@ export async function POST(req: NextRequest) {
         })),
       }),
     ])
+
+    const opened = newlyOpenedSlots(
+      previousSlots,
+      parsed.data.map((s: any) => ({
+        dayOfWeek: s.day, startTime: s.startTime, endTime: s.endTime, isActive: s.isActive,
+      })),
+    )
+    if (opened.length > 0) {
+      await notifyFollowersOfNewAvailability({
+        targetType: 'DOCTOR', targetId: doctor.id, openedSlots: opened,
+      }).catch((err) => console.error('[followers] availability notify failed:', err))
+    }
 
     return ok({ message: 'تم حفظ أوقات العمل بنجاح' })
   } catch (err) {

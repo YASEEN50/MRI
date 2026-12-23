@@ -111,6 +111,10 @@ export default function ClientAppointmentsPage() {
               className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-xs transition-all">
               {tn('medical_records')}
             </Link>
+            <Link href="/dashboard/client/following"
+              className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-xs transition-all">
+              {tn('following')}
+            </Link>
             <Link href="/dashboard/client/chat"
               className="px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-xs transition-all">
               {tn('chat')}

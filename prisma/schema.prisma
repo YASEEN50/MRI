@@ -277,6 +277,9 @@ model User {
   supportTickets       SupportTicket[]       @relation("SupportTickets")
   supportTicketsAssigned SupportTicket[]     @relation("SupportAssigned")
   supportMessages      SupportTicketMessage[] @relation("SupportMessages")
+  profileFollows       ProfileFollow[] @relation("ProfileFollower")
+  publicationLikes     PublicationLike[]
+  followNotificationSettings FollowNotificationSettings?
 
   @@map("users")
 }
@@ -463,6 +466,7 @@ model DoctorProfile {
   labPartners    LabPartner[]
   instantConsultRequests InstantConsultRequest[]
   withdrawalRequests     WithdrawalRequest[]
+  followers              ProfileFollow[] @relation("DoctorFollowers")
 
   @@map("doctor_profiles")
 }
@@ -484,6 +488,7 @@ model DoctorCredential {
   updatedAt    DateTime  @updatedAt
 
   doctor DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  likes  PublicationLike[]
 
   @@index([doctorId])
   @@index([deletedAt])
@@ -569,6 +574,7 @@ model FacilityProfile {
   labOrders    LabOrder[]
   labPartners  LabPartner[]
   referralsReceived Referral[] @relation("ReferralToFacility")
+  followers         ProfileFollow[] @relation("FacilityFollowers")
 
   @@index([userId])
   @@index([type])
@@ -2085,4 +2091,72 @@ model LabOrder {
   @@index([facilityId, status])
   @@index([status])
   @@map("lab_orders")
+}
+
+// =============================================================================
+// PROFILE FOLLOWS (doctor / facility) + PUBLICATION LIKES
+// =============================================================================
+
+enum FollowTargetType {
+  DOCTOR
+  FACILITY
+}
+
+/// A user following a doctor or a facility. Exactly one of doctorId /
+/// facilityId is set, matching targetType (enforced by a CHECK constraint
+/// in the migration). Follower identities are never exposed to the
+/// followed profile — only aggregate counts.
+model ProfileFollow {
+  id                 String           @id @default(uuid())
+  followerId         String
+  targetType         FollowTargetType
+  doctorId           String?
+  facilityId         String?
+  /// Per-target mute: keep following, stop its notifications.
+  notificationsMuted Boolean          @default(false)
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+
+  follower User             @relation("ProfileFollower", fields: [followerId], references: [id], onDelete: Cascade)
+  doctor   DoctorProfile?   @relation("DoctorFollowers", fields: [doctorId], references: [id], onDelete: Cascade)
+  facility FacilityProfile? @relation("FacilityFollowers", fields: [facilityId], references: [id], onDelete: Cascade)
+
+  @@unique([followerId, doctorId])
+  @@unique([followerId, facilityId])
+  @@index([followerId, createdAt(sort: Desc)])
+  @@index([doctorId, createdAt(sort: Desc)])
+  @@index([facilityId, createdAt(sort: Desc)])
+  @@map("profile_follows")
+}
+
+/// Global follow-notification preferences for a user.
+model FollowNotificationSettings {
+  id                   String   @id @default(uuid())
+  userId               String   @unique
+  mutedAll             Boolean  @default(false)
+  notifyPublications   Boolean  @default(true)
+  notifyAvailability   Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("follow_notification_settings")
+}
+
+/// One like per user per publication; Publication.likeCount is the
+/// denormalized counter kept in sync transactionally.
+model PublicationLike {
+  id            String   @id @default(uuid())
+  userId        String
+  publicationId String
+  createdAt     DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  publication Publication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, publicationId])
+  @@index([publicationId, createdAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@map("publication_likes")
 }

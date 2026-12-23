@@ -10,6 +10,10 @@ import { prisma } from '@/lib/prisma'
 import { doctorProfilePublicWhere, expireStalePremios } from '@/lib/premio/active-premio'
 import { getDoctorPremioTierByProfileId } from '@/lib/premio/list-doctors'
 import PremioBadge from '@/components/premio/PremioBadge'
+import FollowButton from '@/components/follows/FollowButton'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
+import { getFollowState } from '@/lib/follows/service'
 
 const LANGUAGE_LABELS: Record<string, string> = {
   ar: 'العربية', en: 'English', fr: 'Français',
@@ -55,6 +59,14 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
   if (!doctor) notFound()
 
   const premioTier = await getDoctorPremioTierByProfileId(id)
+  const session = await getServerSession(authOptions)
+  const viewerUserId = session?.user?.id ?? null
+  const followState = await getFollowState({
+    viewerUserId,
+    targetType: 'DOCTOR',
+    targetId: doctor.id,
+    targetOwnerUserId: doctor.userId,
+  })
   const rating    = Number(doctor.averageRating)
   const fee       = doctor.consultationFee ? Number(doctor.consultationFee) : null
   const initials  = `${doctor.firstName[0]}${doctor.lastName?.[0] ?? ''}`
@@ -130,6 +142,17 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                 )}
                 <span className="text-slate-600">·</span>
                 <span className="text-slate-400 text-sm">{t('appointmentsCount', { count: doctor.totalAppointments })}</span>
+              </div>
+
+              <div className="mb-4">
+                <FollowButton
+                  targetType="DOCTOR"
+                  targetId={doctor.id}
+                  initialFollowing={followState.following}
+                  initialFollowerCount={followState.followerCount}
+                  isAuthenticated={Boolean(viewerUserId)}
+                  isSelf={followState.isSelf}
+                />
               </div>
 
               {/* Languages */}

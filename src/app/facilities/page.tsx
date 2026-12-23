@@ -5,6 +5,9 @@ import Navbar from '@/components/common/Navbar'
 import FacilityCard from '@/components/facilities/FacilityCard'
 import { prisma } from '@/lib/prisma'
 import { ApprovalStatus, FacilityType } from '@prisma/client'
+import { getServerSession } from 'next-auth'
+import { authOptions } from '@/lib/auth'
+import { getFollowStatesForCards } from '@/lib/follows/service'
 
 interface PageProps { searchParams: Promise<{ type?: string; city?: string; page?: string }> }
 
@@ -22,6 +25,14 @@ export default async function FacilitiesPage({ searchParams }: PageProps) {
     prisma.facilityProfile.findMany({ where, orderBy: [{ averageRating: 'desc' }], skip: (page-1)*limit, take: limit }),
     prisma.facilityProfile.count({ where }),
   ])
+
+  const session = await getServerSession(authOptions)
+  const viewerUserId = session?.user?.id ?? null
+  const followStates = await getFollowStatesForCards({
+    viewerUserId,
+    targetType: 'FACILITY',
+    targetIds: facilities.map((f: any) => f.id),
+  })
 
   const buildPageHref = (p: number) => {
     const qs = new URLSearchParams()
@@ -59,7 +70,8 @@ export default async function FacilitiesPage({ searchParams }: PageProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {facilities.map((f: any) => (
               <FacilityCard key={f.id} id={f.id} name={f.name} type={f.type} city={f.city}
-                averageRating={Number(f.averageRating)} totalReviews={f.totalReviews} phone={f.phone ?? undefined} />
+                averageRating={Number(f.averageRating)} totalReviews={f.totalReviews} phone={f.phone ?? undefined}
+                followState={followStates.get(f.id)} isAuthenticated={Boolean(viewerUserId)} isSelf={viewerUserId === f.userId} />
             ))}
           </div>
         )}

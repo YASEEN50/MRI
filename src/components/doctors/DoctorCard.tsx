@@ -8,6 +8,7 @@ import Badge from '@/components/ui/Badge'
 import PremioBadge from '@/components/premio/PremioBadge'
 import { cn } from '@/lib/cn'
 import type { PremioTier } from '@/lib/premio/tiers'
+import FollowButton from '@/components/follows/FollowButton'
 
 interface DoctorCardProps {
   id: string
@@ -21,6 +22,9 @@ interface DoctorCardProps {
   avatarUrl?: string
   isVerified?: boolean
   premioTier?: PremioTier | null
+  followState?: { following: boolean; followerCount: number }
+  isAuthenticated?: boolean
+  isSelf?: boolean
 }
 
 function StarRating({ rating }: { rating: number }) {
@@ -38,7 +42,7 @@ function StarRating({ rating }: { rating: number }) {
 export default function DoctorCard({
   id, fullName, specialization, city,
   consultationFee, averageRating, totalReviews, yearsOfExperience, avatarUrl,
-  isVerified = true, premioTier,
+  isVerified = true, premioTier, followState, isAuthenticated = false, isSelf = false,
 }: DoctorCardProps) {
   const t = useTranslations()
   return (
@@ -85,6 +89,20 @@ export default function DoctorCard({
         <p className="text-sm font-semibold text-accent mt-2">
           {consultationFee} {t('common.pi')}
         </p>
+      )}
+
+      {followState && (
+        <div className="mt-3">
+          <FollowButton
+            targetType="DOCTOR"
+            targetId={id}
+            initialFollowing={followState.following}
+            initialFollowerCount={followState.followerCount}
+            isAuthenticated={isAuthenticated}
+            isSelf={isSelf}
+            variant="compact"
+          />
+        </div>
       )}
 
       <div className="flex gap-2 mt-4">

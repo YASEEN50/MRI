@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import Badge from '@/components/ui/Badge'
+import FollowButton from '@/components/follows/FollowButton'
 
 interface FacilityCardProps {
   id: string
@@ -15,10 +16,14 @@ interface FacilityCardProps {
   totalReviews: number
   phone?: string
   logoUrl?: string
+  followState?: { following: boolean; followerCount: number }
+  isAuthenticated?: boolean
+  isSelf?: boolean
 }
 
 export default function FacilityCard({
   id, name, type, city, averageRating, totalReviews, phone, logoUrl,
+  followState, isAuthenticated = false, isSelf = false,
 }: FacilityCardProps) {
   const t = useTranslations()
   const typeLabel = t(`facilities.types.${type}` as 'facilities.types.CLINIC')
@@ -53,6 +58,20 @@ export default function FacilityCard({
         <span className="text-xs text-slate-500">({totalReviews})</span>
         {phone && <span className="text-xs text-slate-500 ms-auto" dir="ltr">{phone}</span>}
       </div>
+
+      {followState && (
+        <div className="mt-3">
+          <FollowButton
+            targetType="FACILITY"
+            targetId={id}
+            initialFollowing={followState.following}
+            initialFollowerCount={followState.followerCount}
+            isAuthenticated={isAuthenticated}
+            isSelf={isSelf}
+            variant="compact"
+          />
+        </div>
+      )}
 
       <Link href={`/facilities/${id}`}
         className="block mt-4 text-center py-2 text-sm bg-primary/15 hover:bg-primary/25 border border-primary/25 text-primary-400 hover:text-white rounded-xl transition-all font-medium">

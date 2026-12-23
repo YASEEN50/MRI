@@ -8,6 +8,8 @@ import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import Link from 'next/link'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import PublicationLikeButton from '@/components/follows/PublicationLikeButton'
+import FollowButton from '@/components/follows/FollowButton'
 
 export default function PublicationDetailPage() {
   const params = useParams()
@@ -82,7 +84,12 @@ export default function PublicationDetailPage() {
           )}
           <div className="ms-auto flex items-center gap-4 text-slate-400 text-xs">
             <span>👁 {t('viewsCount', { count: pub.viewCount })}</span>
-            <span>❤️ {pub.likeCount}</span>
+            <PublicationLikeButton
+              publicationId={pub.id}
+              initialLiked={Boolean(pub.liked)}
+              initialLikeCount={pub.likeCount}
+              isAuthenticated={Boolean(pub.isAuthenticated)}
+            />
             {pub.publishedAt && (
               <span>{new Date(pub.publishedAt).toLocaleDateString(dateLocale)}</span>
             )}
@@ -120,6 +127,19 @@ export default function PublicationDetailPage() {
                   <span>⭐ {Number(pub.author.rating).toFixed(1)}</span>
                   <span>{t('reviewsCount', { count: pub.author.reviews })}</span>
                 </div>
+                {pub.author.id && pub.authorFollow && (
+                  <div className="mt-3">
+                    <FollowButton
+                      targetType="DOCTOR"
+                      targetId={pub.author.id}
+                      initialFollowing={Boolean(pub.authorFollow.following)}
+                      initialFollowerCount={Number(pub.authorFollow.followerCount ?? 0)}
+                      isAuthenticated={Boolean(pub.isAuthenticated)}
+                      isSelf={Boolean(pub.authorFollow.isSelf)}
+                      variant="compact"
+                    />
+                  </div>
+                )}
                 {pub.author.id && (
                   <Link href={`/doctors/${pub.author.id}`}
                     className="inline-block mt-3 px-4 py-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-400 rounded-xl text-xs font-medium transition-all">
