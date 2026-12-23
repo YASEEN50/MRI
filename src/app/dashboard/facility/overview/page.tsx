@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import Link from 'next/link'
 import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
+import CopyPublicLink from '@/components/profile/CopyPublicLink'
 
 interface OverviewStats {
   facilityId: string
@@ -125,12 +126,15 @@ export default function FacilityOverviewPage() {
             </p>
           </div>
           {stats?.facilityId && (
-            <Link
-              href={`/facilities/${stats.facilityId}`}
-              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-teal-400 text-xs font-medium"
-            >
-              {tf('settings_view_public')} →
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href={`/facilities/${stats.facilityId}`}
+                className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-teal-400 text-xs font-medium"
+              >
+                {tf('settings_view_public')} →
+              </Link>
+              <CopyPublicLink role="FACILITY" profileId={stats.facilityId} variant="compact" />
+            </div>
           )}
         </div>
 

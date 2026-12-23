@@ -2669,6 +2669,7 @@
     }
   },
   "advertisePage": {
+    "linkPrefilledHint": "Prérempli avec le lien de votre page publique. Vous pouvez le remplacer par un autre lien.",
     "title": "Publicité payante sur MRI",
     "subtitle": "Choisissez l'emplacement et le niveau de mise en avant, puis ajoutez une image nette (optionnel). Un budget plus élevé augmente la priorité de rotation et les impressions estimées.",
     "chooseDuration": "Choisir la durée",
@@ -4047,5 +4048,14 @@
     "paidReferral": "Orientation payée — couverte par votre paiement initial, sans frais supplémentaires",
     "unpaidTransfer": "Transfert non payé — vous payez les honoraires du nouveau médecin",
     "awaitingReceiver": "Vous avez approuvé. En attente de l'accord du médecin/établissement recevant avant activation."
+  },
+  "publicProfileLink": {
+    "title": "Lien de ma page de réservation",
+    "desc": "C'est le lien de votre page publique de réservation. Partagez-le avec vos patients sur WhatsApp, Telegram ou ailleurs pour qu'ils ouvrent votre page et réservent directement, et utilisez-le aussi dans votre annonce.",
+    "copy": "Copier le lien de ma page",
+    "copied": "Copié",
+    "copyManual": "La copie automatique a échoué. Sélectionnez le lien et copiez-le manuellement.",
+    "share": "Partager le lien de réservation",
+    "shareText": "Réservez votre rendez-vous avec moi sur MRI :"
   }
 }

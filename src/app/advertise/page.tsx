@@ -10,6 +10,7 @@ import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
 import AdMediaDisplay from '@/components/ads/AdMediaDisplay'
 import { payForAdvertisement, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
 import { useAppLocale } from '@/hooks/useAppLocale'
+import { absolutePublicProfileUrl } from '@/lib/profile/public-link'
 import {
   AD_BANNER_THEMES,
   AD_MAX_IMAGE_BYTES,
@@ -91,6 +92,8 @@ export default function AdvertisePage() {
     advertiserPhone: '',
     imageUrl: '',
   })
+  const [linkPrefilled, setLinkPrefilled] = useState(false)
+  const linkEditedRef = useRef(false)
   const [submitting, setSubmitting] = useState(false)
   const [paymentConsent, setPaymentConsent] = useState(false)
   const [result, setResult] = useState<{ type: 'success' | 'error'; msg: string } | null>(null)
@@ -109,6 +112,28 @@ export default function AdvertisePage() {
       })
       .catch(() => {})
   }, [])
+
+  // Doctors / facilities advertising themselves get their public page
+  // link prefilled; the field stays editable for an external link.
+  useEffect(() => {
+    const role = session?.user?.role
+    if (status !== 'authenticated' || (role !== 'DOCTOR' && role !== 'FACILITY')) return
+    let active = true
+    const endpoint = role === 'DOCTOR' ? '/api/profile' : '/api/facility/profile'
+    fetch(endpoint, { credentials: 'include' })
+      .then((r) => r.json())
+      .then((json) => {
+        if (!active || linkEditedRef.current) return
+        const url = absolutePublicProfileUrl(window.location.origin, role, json?.data?.id)
+        if (!url) return
+        setForm((f) => (f.linkUrl ? f : { ...f, linkUrl: url }))
+        setLinkPrefilled(true)
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [session, status])
 
   useEffect(() => {
     if (session?.user?.email && !form.advertiserEmail) {
@@ -213,6 +238,8 @@ export default function AdvertisePage() {
       const { id, pricePi } = payload as { id: string; pricePi: number }
       await payForAdvertisement(id, pricePi, adPlan, form.title)
       setResult({ type: 'success', msg: t('paymentSuccess') })
+      setLinkPrefilled(false)
+      linkEditedRef.current = false
       setUploadedImage(null)
       setForm({
         title: '',
@@ -455,10 +482,17 @@ export default function AdvertisePage() {
                 type="url"
                 required
                 value={form.linkUrl}
-                onChange={(e) => setForm((f) => ({ ...f, linkUrl: e.target.value }))}
+                onChange={(e) => {
+                  linkEditedRef.current = true
+                  setForm((f) => ({ ...f, linkUrl: e.target.value }))
+                }}
                 placeholder="https://..."
+                dir="ltr"
                 className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-primary/40"
               />
+              {linkPrefilled && (
+                <p className="text-emerald-300/90 text-xs mt-1.5">{t('linkPrefilledHint')}</p>
+              )}
             </div>
           </div>
 

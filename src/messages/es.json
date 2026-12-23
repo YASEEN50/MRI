@@ -2669,6 +2669,7 @@
     }
   },
   "advertisePage": {
+    "linkPrefilledHint": "Completado automáticamente con el enlace de tu página pública. Puedes cambiarlo por otro enlace.",
     "title": "Anuncio pagado en MRI",
     "subtitle": "Elige la ubicación y el nivel de impulso, y añade una imagen nítida (opcional). Una mayor inversión aumenta la prioridad de rotación y las impresiones estimadas.",
     "chooseDuration": "Elige la duración",
@@ -4047,5 +4048,14 @@
     "paidReferral": "Derivación pagada — cubierta por su pago original, sin cargo extra",
     "unpaidTransfer": "Transferencia no pagada — usted paga la tarifa del nuevo médico",
     "awaitingReceiver": "Usted aprobó. Esperando la aprobación del médico/centro receptor antes de la activación."
+  },
+  "publicProfileLink": {
+    "title": "Enlace de mi página de reservas",
+    "desc": "Este es el enlace de tu página pública de reservas. Compártelo con tus pacientes en WhatsApp, Telegram o donde sea para que abran tu página y reserven directamente, y úsalo también en tu anuncio.",
+    "copy": "Copiar el enlace de mi página",
+    "copied": "Copiado",
+    "copyManual": "La copia automática falló. Selecciona el enlace y cópialo manualmente.",
+    "share": "Compartir enlace de reservas",
+    "shareText": "Reserva tu cita conmigo en MRI:"
   }
 }

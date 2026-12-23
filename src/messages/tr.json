@@ -2669,6 +2669,7 @@
     }
   },
   "advertisePage": {
+    "linkPrefilledHint": "Herkese açık sayfanızın bağlantısıyla otomatik dolduruldu. Başka bir bağlantıyla değiştirebilirsiniz.",
     "title": "MRI’da Ücretli Reklam",
     "subtitle": "Reklam yerleşiminizi ve görünürlük desteğinizi seçin, isteğe bağlı olarak net bir görsel ekleyin. Daha yüksek bütçe, dönüşüm önceliğini ve tahmini görüntülenmeyi artırır.",
     "chooseDuration": "Reklam Süresini Seçin",
@@ -4047,5 +4048,14 @@
     "paidReferral": "Ücretli sevk — ilk ödemeniz kapsamında, ek ücret yok",
     "unpaidTransfer": "Ücretsiz aktarım — yeni doktorun ücretini siz ödersiniz",
     "awaitingReceiver": "Onayladınız. Etkinleştirme, kabul eden doktor/kurum onayını bekliyor."
+  },
+  "publicProfileLink": {
+    "title": "Randevu sayfamın bağlantısı",
+    "desc": "Bu, herkese açık randevu sayfanızın bağlantısıdır. Hastalarınızla WhatsApp, Telegram veya herhangi bir yerde paylaşın; sayfanızı açıp doğrudan randevu alsınlar. İlanınızda da kullanın.",
+    "copy": "Sayfamın bağlantısını kopyala",
+    "copied": "Kopyalandı",
+    "copyManual": "Otomatik kopyalama başarısız oldu. Bağlantıyı seçip elle kopyalayın.",
+    "share": "Randevu bağlantısını paylaş",
+    "shareText": "MRI üzerinden benimle randevunuzu alın:"
   }
 }

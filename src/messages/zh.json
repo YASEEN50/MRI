@@ -2669,6 +2669,7 @@
     }
   },
   "advertisePage": {
+    "linkPrefilledHint": "已自动填入您的公开页面链接，您可以将其改为其他链接。",
     "title": "MRI 付费广告",
     "subtitle": "选择展示位置与推广等级，并可上传清晰图片（可选）。预算越高，轮播优先级和预估曝光量越高。",
     "chooseDuration": "选择展示时长",
@@ -4047,5 +4048,14 @@
     "paidReferral": "付费转诊 — 已包含在您原付款中，无额外费用",
     "unpaidTransfer": "未付费转诊 — 您支付新医生的费用",
     "awaitingReceiver": "您已批准。启用前等待接收医生/机构批准。"
+  },
+  "publicProfileLink": {
+    "title": "我的预约页面链接",
+    "desc": "这是您的公开预约页面链接。通过 WhatsApp、Telegram 或其他方式分享给您的患者，他们即可打开您的页面直接预约，也可用于您的广告。",
+    "copy": "复制我的页面链接",
+    "copied": "已复制",
+    "copyManual": "自动复制失败，请选中链接手动复制。",
+    "share": "分享预约链接",
+    "shareText": "在 MRI 预约与我的就诊："
   }
 }

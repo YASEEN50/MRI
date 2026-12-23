@@ -2669,6 +2669,7 @@
     }
   },
   "advertisePage": {
+    "linkPrefilledHint": "Prefilled with your public page link. You can change it to any other link.",
     "title": "Paid Ad on MRI",
     "subtitle": "Pick your ad placement and visibility boost, and add a crisp image (optional). Higher spend increases rotation priority and estimated impressions.",
     "chooseDuration": "Choose Ad Duration",
@@ -4047,5 +4048,14 @@
     "paidReferral": "Paid referral — covered by your original payment, no extra charge",
     "unpaidTransfer": "Unpaid transfer — you pay the new doctor's fee",
     "awaitingReceiver": "You approved. Awaiting the receiving doctor/facility approval before activation."
+  },
+  "publicProfileLink": {
+    "title": "My booking page link",
+    "desc": "This is your public booking page link. Share it with your patients on WhatsApp, Telegram or anywhere so they open your page and book directly, and use it in your ad too.",
+    "copy": "Copy my page link",
+    "copied": "Copied",
+    "copyManual": "Automatic copy failed. Select the link and copy it manually.",
+    "share": "Share booking link",
+    "shareText": "Book your appointment with me on MRI:"
   }
 }

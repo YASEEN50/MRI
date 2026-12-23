@@ -9,6 +9,7 @@ import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
 import { useRequireAuth } from '@/hooks/useRequireAuth'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
+import CopyPublicLink from '@/components/profile/CopyPublicLink'
 
 const LANGUAGE_CODES = ['ar', 'en', 'fr', 'de', 'tr'] as const
 
@@ -30,6 +31,7 @@ export default function DoctorSettingsPage() {
   const [city, setCity] = useState('')
   const [address, setAddress] = useState('')
   const [consultationFee, setConsultationFee] = useState('')
+  const [profileId, setProfileId] = useState<string | null>(null)
 
   useEffect(() => {
     if (authLoading) return
@@ -41,6 +43,7 @@ export default function DoctorSettingsPage() {
         if (!active) return
         if (json.success && json.data) {
           const d = json.data
+          setProfileId(typeof d.id === 'string' ? d.id : null)
           setFullName(`${d.firstName ?? ''} ${d.lastName ?? ''}`.trim())
           setSpecialization(d.specialization ?? '')
           setSubSpecialization(d.subSpecialization ?? '')
@@ -161,6 +164,8 @@ export default function DoctorSettingsPage() {
           {notice.text}
         </div>
       )}
+
+      {profileId && <CopyPublicLink role="DOCTOR" profileId={profileId} className="mb-6" />}
 
       <form onSubmit={handleSave} className="space-y-6">
         <div className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-6 space-y-4">

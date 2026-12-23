@@ -2669,6 +2669,7 @@
     }
   },
   "advertisePage": {
+    "linkPrefilledHint": "Automatisch mit dem Link zu Ihrer öffentlichen Seite ausgefüllt. Sie können ihn durch einen anderen Link ersetzen.",
     "title": "Bezahlte Anzeige auf MRI",
     "subtitle": "Wählen Sie Platzierung und Sichtbarkeits-Boost und fügen Sie optional ein klares Bild hinzu. Ein höheres Budget erhöht die Rotationspriorität und die geschätzten Impressionen.",
     "chooseDuration": "Laufzeit wählen",
@@ -4047,5 +4048,14 @@
     "paidReferral": "Bezahlte Überweisung — durch Ihre ursprüngliche Zahlung gedeckt, keine Zusatzkosten",
     "unpaidTransfer": "Unbezahlte Überweisung — Sie zahlen die Gebühr des neuen Arztes",
     "awaitingReceiver": "Sie haben zugestimmt. Aktivierung wartet auf Zustimmung des empfangenden Arztes/der Einrichtung."
+  },
+  "publicProfileLink": {
+    "title": "Link zu meiner Buchungsseite",
+    "desc": "Dies ist der Link zu Ihrer öffentlichen Buchungsseite. Teilen Sie ihn mit Ihren Patienten per WhatsApp, Telegram oder anderswo, damit sie Ihre Seite öffnen und direkt buchen, und nutzen Sie ihn auch in Ihrer Anzeige.",
+    "copy": "Link zu meiner Seite kopieren",
+    "copied": "Kopiert",
+    "copyManual": "Automatisches Kopieren fehlgeschlagen. Markieren Sie den Link und kopieren Sie ihn manuell.",
+    "share": "Buchungslink teilen",
+    "shareText": "Buchen Sie Ihren Termin bei mir auf MRI:"
   }
 }

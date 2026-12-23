@@ -9,6 +9,7 @@ import { useTranslations } from 'next-intl'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
 import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
+import CopyPublicLink from '@/components/profile/CopyPublicLink'
 
 interface FacilityProfile {
   id: string
@@ -358,6 +359,8 @@ export default function FacilitySettingsPage() {
                 {saving ? '...' : tf('settings_save_btn')}
               </button>
             </form>
+
+            <CopyPublicLink role="FACILITY" profileId={profile.id} className="mt-6" />
 
             <div className="mt-6 flex flex-wrap gap-4 text-sm">
               <Link
