@@ -29,6 +29,7 @@ export default function DoctorSchedulePage() {
   const tn = useTranslations('dashboard.nav')
   const tx = useTranslations('doctorScheduleExtra')
   const ts = useTranslations('appointment.surgery')
+  const tCase = useTranslations('caseFile')
   const { dateLocale } = useAppLocale()
   const { data: session } = useSession()
   const [purposeFilter, setPurposeFilter] = useState<'all' | 'SURGERY'>('all')
@@ -254,6 +255,12 @@ export default function DoctorSchedulePage() {
                       <SurgeryTravelPanel apt={apt} mode="provider" dateLocale={dateLocale} onUpdated={refetch} />
                     </div>
                     <div className="flex flex-col gap-2">
+                      <Link
+                        href={`/dashboard/case/${apt.id}`}
+                        className="px-3 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 rounded-lg text-xs font-medium transition-all text-center"
+                      >
+                        {tCase('open')}
+                      </Link>
                       <VideoJoinButton
                         videoJoinPath={apt.videoJoinPath}
                         canJoinVideo={apt.canJoinVideo}

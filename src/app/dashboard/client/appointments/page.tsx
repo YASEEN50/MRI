@@ -245,6 +245,7 @@ function AppointmentCard({
   const t = useTranslations()
   const td = useTranslations('dashboard')
   const tx = useTranslations('dashboardExtra')
+  const tCase = useTranslations('caseFile')
   const date = new Date(apt.scheduledAt)
 
   const paymentStatus = apt.isPaid
@@ -308,6 +309,12 @@ function AppointmentCard({
         </div>
 
         <div className="flex flex-col gap-2 flex-shrink-0">
+          <Link
+            href={`/dashboard/case/${apt.id}`}
+            className="px-3 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 rounded-lg text-xs font-medium transition-all text-center"
+          >
+            {tCase('open')}
+          </Link>
           <VideoJoinButton
             videoJoinPath={apt.videoJoinPath}
             canJoinVideo={apt.canJoinVideo}
