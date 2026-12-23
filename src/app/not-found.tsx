@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { getLocaleMeta } from '@/i18n/locales'
 import NotFoundInstantRecovery from '@/components/common/NotFoundInstantRecovery'
+import StaleNavigationRecovery from '@/components/common/StaleNavigationRecovery'
 
 export default async function NotFound() {
   const locale = await getLocale()
@@ -11,6 +12,7 @@ export default async function NotFound() {
 
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4" dir={dir}>
+      <StaleNavigationRecovery />
       <div className="text-center max-w-md">
         <div className="text-8xl font-bold text-white/5 mb-2" style={{ fontSize: '120px' }}>404</div>
         <h1 className="text-2xl font-bold text-white mb-2">{t('title')}</h1>

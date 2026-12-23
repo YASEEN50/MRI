@@ -41,3 +41,13 @@ production build (`vercel-build:migrate`).
   when slots are newly opened (added/extended/reactivated), capped to
   one notification per target per follower per 24 hours. Global,
   per-kind and per-target mutes are all honored.
+
+## Stale-navigation 404 recovery (2026-12-23)
+
+Transient 404 on "Instant" in Pi Browser after a Jitsi call, around a
+fresh deployment. Diagnosis by Google Gemini (stale router cache / RSC
+build mismatch in a long-lived webview session), reviewed and narrowed:
+the 404 page hard-reloads once per session only for known app routes
+(`StaleNavigationRecovery`), and stale chunk errors reload once per
+minute (`ChunkErrorRecovery`). Genuine unknown URLs are untouched.
+Rules and tests: `src/lib/navigation/stale-recovery-rules.ts`.

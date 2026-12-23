@@ -6,6 +6,7 @@ import { ClientLocaleProvider } from '@/components/i18n/ClientLocaleProvider'
 import { isRtlLocale } from '@/i18n/locales'
 import { SessionProvider } from '@/components/common/SessionProvider'
 import ScrollRestoration from '@/components/common/ScrollRestoration'
+import ChunkErrorRecovery from '@/components/common/ChunkErrorRecovery'
 import { PiAuthProvider } from '@/components/auth/PiAuthProvider'
 import { PiSdkScript } from '@/components/auth/PiSdkScript'
 import { PiPushProvider } from '@/components/notifications/PiPushProvider'
@@ -85,6 +86,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <Suspense fallback={null}>
                 <ScrollRestoration />
               </Suspense>
+              <ChunkErrorRecovery />
               {children}
               <MobileBottomNav />
               <PiPushProvider />
