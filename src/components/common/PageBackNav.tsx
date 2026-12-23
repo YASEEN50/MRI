@@ -58,6 +58,10 @@ export default function PageBackNav({ locale }: PageBackNavProps) {
                 {crumb.href && !isLast ? (
                   <Link
                     href={crumb.href}
+                    onClick={() => {
+                      const [path, query = ''] = crumb.href!.split('?')
+                      markScrollRestoreOnNextNav(path, query)
+                    }}
                     className="text-slate-400 hover:text-accent transition-colors truncate max-w-[9rem] sm:max-w-none"
                   >
                     {crumb.label}
