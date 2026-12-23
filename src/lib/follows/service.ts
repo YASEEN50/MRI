@@ -22,7 +22,9 @@ export interface FollowState {
 }
 
 function targetWhere(targetType: FollowTargetType, targetId: string) {
-  return targetType === 'DOCTOR' ? { doctorId: targetId } : { facilityId: targetId }
+  return targetType === 'DOCTOR'
+    ? { targetType, doctorId: targetId }
+    : { targetType, facilityId: targetId }
 }
 
 export async function resolveFollowTarget(targetType: FollowTargetType, targetId: string) {
@@ -49,6 +51,11 @@ export async function getFollowState(params: {
   targetOwnerUserId?: string
 }): Promise<FollowState> {
   const where = targetWhere(params.targetType, params.targetId)
+  let ownerUserId = params.targetOwnerUserId
+  if (params.viewerUserId && !ownerUserId) {
+    const target = await resolveFollowTarget(params.targetType, params.targetId)
+    ownerUserId = target?.ownerUserId
+  }
   const [followerCount, mine] = await Promise.all([
     prisma.profileFollow.count({ where }),
     params.viewerUserId
@@ -62,9 +69,7 @@ export async function getFollowState(params: {
     following: Boolean(mine),
     followerCount,
     isSelf: Boolean(
-      params.viewerUserId &&
-        params.targetOwnerUserId &&
-        isSelfFollow(params.viewerUserId, params.targetOwnerUserId),
+      params.viewerUserId && ownerUserId && isSelfFollow(params.viewerUserId, ownerUserId),
     ),
     notificationsMuted: mine?.notificationsMuted ?? false,
   }
@@ -125,34 +130,44 @@ export async function toggleFollow(params: {
   }
 
   const where = targetWhere(params.targetType, params.targetId)
-  const existing = await prisma.profileFollow.findFirst({
-    where: { followerId: params.followerUserId, ...where },
-    select: { id: true },
+
+  const result = await prisma.$transaction(async (tx) => {
+    const existing = await tx.profileFollow.findFirst({
+      where: { followerId: params.followerUserId, ...where },
+      select: { id: true },
+    })
+
+    let following: boolean
+    if (existing) {
+      // deleteMany avoids P2025 if a concurrent request already deleted it.
+      await tx.profileFollow.deleteMany({
+        where: { id: existing.id, followerId: params.followerUserId },
+      })
+      following = false
+    } else {
+      try {
+        await tx.profileFollow.create({
+          data: {
+            followerId: params.followerUserId,
+            targetType: params.targetType,
+            doctorId: params.targetType === 'DOCTOR' ? params.targetId : null,
+            facilityId: params.targetType === 'FACILITY' ? params.targetId : null,
+          },
+        })
+      } catch (err) {
+        // Unique pair raced with a parallel request: already following.
+        if (!(err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')) {
+          throw err
+        }
+      }
+      following = true
+    }
+
+    const followerCount = await tx.profileFollow.count({ where })
+    return { following, followerCount }
   })
 
-  let following: boolean
-  if (existing) {
-    await prisma.profileFollow.delete({ where: { id: existing.id } })
-    following = false
-  } else {
-    try {
-      await prisma.profileFollow.create({
-        data: {
-          followerId: params.followerUserId,
-          targetType: params.targetType,
-          doctorId: params.targetType === 'DOCTOR' ? params.targetId : null,
-          facilityId: params.targetType === 'FACILITY' ? params.targetId : null,
-        },
-      })
-    } catch (err) {
-      // Unique pair raced with a parallel request: already following.
-      if (!(err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')) throw err
-    }
-    following = true
-  }
-
-  const followerCount = await prisma.profileFollow.count({ where })
-  return { ok: true, following, followerCount }
+  return { ok: true, ...result }
 }
 
 export async function setFollowMuted(params: {
@@ -210,9 +225,23 @@ export async function getFollowerInsights(targetType: FollowTargetType, targetId
   let publicationLikes = 0
   let publicationViews = 0
   let publications = 0
-  if (targetType === 'DOCTOR') {
+  // Facility engagement aggregates its active doctors' publications.
+  const doctorIds =
+    targetType === 'DOCTOR'
+      ? [targetId]
+      : (
+          await prisma.doctorFacility.findMany({
+            where: { facilityId: targetId, isActive: true },
+            select: { doctorId: true },
+          })
+        ).map((link) => link.doctorId)
+  if (doctorIds.length > 0) {
     const aggregate = await prisma.publication.aggregate({
-      where: { doctorId: targetId, status: PublicationStatus.PUBLISHED, deletedAt: null },
+      where: {
+        doctorId: { in: doctorIds },
+        status: PublicationStatus.PUBLISHED,
+        deletedAt: null,
+      },
       _sum: { likeCount: true, viewCount: true },
       _count: { _all: true },
     })
@@ -259,93 +288,110 @@ export async function notifyFollowers(params: NotifyFollowersParams): Promise<nu
     },
   })
 
-  const eligible = follows.filter(
-    (follow) =>
-      follow.follower.isActive &&
-      !follow.follower.deletedAt &&
-      shouldNotifyFollower({
-        prefs: follow.follower.followNotificationSettings,
-        targetMuted: follow.notificationsMuted,
-        kind: params.kind,
-      }),
-  )
-  if (eligible.length === 0) return 0
+  const eligibleIds = follows
+    .filter(
+      (follow) =>
+        follow.follower.isActive &&
+        !follow.follower.deletedAt &&
+        shouldNotifyFollower({
+          prefs: follow.follower.followNotificationSettings,
+          targetMuted: follow.notificationsMuted,
+          kind: params.kind,
+        }),
+    )
+    .map((f) => f.followerId)
+  if (eligibleIds.length === 0) return 0
 
-  const dedupeKey = followNotificationDedupeKey(params.kind, params.sourceId)
+  const dedupeKey = followNotificationDedupeKey(params.kind, params.sourceId, params.targetType)
   const type = params.kind === 'publication' ? 'FOLLOW_PUBLICATION' : 'FOLLOW_AVAILABILITY'
-  const eligibleIds = eligible.map((f) => f.followerId)
+  const lockKey =
+    params.kind === 'publication'
+      ? `follow:publication:${params.sourceId}`
+      : `follow:availability:${params.targetType}:${params.targetId}`
 
-  // Dedupe / cooldown: look at recent notifications of this type for the
-  // eligible followers and skip anyone already notified for this source
-  // (publication) or within the cooldown window for this target.
-  const since =
-    params.kind === 'availability'
-      ? new Date(Date.now() - 24 * 60 * 60 * 1000)
-      : undefined
-  const recent = await prisma.notification.findMany({
-    where: {
-      userId: { in: eligibleIds },
-      type,
-      ...(since ? { createdAt: { gte: since } } : {}),
-    },
-    select: { userId: true, data: true, createdAt: true },
-  })
+  return prisma.$transaction(async (tx) => {
+    // Serialize concurrent fan-outs for the same source/target so the
+    // dedupe check and the insert cannot race into duplicates.
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`
 
-  const now = new Date()
-  const alreadyNotified = new Set<string>()
-  for (const notification of recent) {
-    const data = notification.data as Record<string, unknown> | null
-    if (!data) continue
-    if (params.kind === 'publication' && data.dedupeKey === dedupeKey) {
-      alreadyNotified.add(notification.userId)
+    const now = new Date()
+    const since =
+      params.kind === 'availability' ? new Date(now.getTime() - 24 * 60 * 60 * 1000) : undefined
+    const alreadyNotified = new Set<string>()
+
+    for (let i = 0; i < eligibleIds.length; i += NOTIFICATION_BATCH_SIZE) {
+      const chunk = eligibleIds.slice(i, i + NOTIFICATION_BATCH_SIZE)
+      const recent = await tx.notification.findMany({
+        where: {
+          userId: { in: chunk },
+          type,
+          ...(since ? { createdAt: { gte: since } } : {}),
+          ...(params.kind === 'publication'
+            ? { data: { path: ['dedupeKey'], equals: dedupeKey } }
+            : {
+                AND: [
+                  { data: { path: ['targetType'], equals: params.targetType } },
+                  { data: { path: ['targetId'], equals: params.targetId } },
+                ],
+              }),
+        },
+        select: { userId: true, createdAt: true },
+      })
+      for (const notification of recent) {
+        if (
+          params.kind === 'publication' ||
+          isWithinAvailabilityCooldown(notification.createdAt, now)
+        ) {
+          alreadyNotified.add(notification.userId)
+        }
+      }
     }
-    if (
-      params.kind === 'availability' &&
-      data.targetId === params.targetId &&
-      isWithinAvailabilityCooldown(notification.createdAt, now)
-    ) {
-      alreadyNotified.add(notification.userId)
+
+    const recipients = eligibleIds.filter((id) => !alreadyNotified.has(id))
+    if (recipients.length === 0) return 0
+
+    for (let i = 0; i < recipients.length; i += NOTIFICATION_BATCH_SIZE) {
+      const chunk = recipients.slice(i, i + NOTIFICATION_BATCH_SIZE)
+      await tx.notification.createMany({
+        data: chunk.map((userId) => ({
+          userId,
+          title: params.title,
+          body: params.body,
+          type,
+          data: {
+            dedupeKey,
+            targetType: params.targetType,
+            targetId: params.targetId,
+            targetName: params.targetName,
+            ...(params.kind === 'publication' ? { publicationId: params.sourceId } : {}),
+            actionPath: params.actionPath,
+          } as Prisma.InputJsonValue,
+        })),
+      })
     }
-  }
-
-  const recipients = eligibleIds.filter((id) => !alreadyNotified.has(id))
-  if (recipients.length === 0) return 0
-
-  await prisma.notification.createMany({
-    data: recipients.map((userId) => ({
-      userId,
-      title: params.title,
-      body: params.body,
-      type,
-      data: {
-        dedupeKey,
-        targetType: params.targetType,
-        targetId: params.targetId,
-        targetName: params.targetName,
-        ...(params.kind === 'publication' ? { publicationId: params.sourceId } : {}),
-        actionPath: params.actionPath,
-      } as Prisma.InputJsonValue,
-    })),
+    return recipients.length
   })
-  return recipients.length
 }
+
+const NOTIFICATION_BATCH_SIZE = 500
 
 export async function notifyFollowersOfPublication(params: {
   doctorId: string
   publicationId: string
   publicationTitle: string
 }): Promise<void> {
-  const doctor = await prisma.doctorProfile.findUnique({
-    where: { id: params.doctorId },
-    select: { firstName: true, lastName: true },
-  })
+  const doctor = await resolveFollowTarget('DOCTOR', params.doctorId)
   if (!doctor) return
-  const name = `د. ${doctor.firstName} ${doctor.lastName}`.trim()
+  const name = doctor.name
 
-  // Followers of the doctor, plus followers of facilities the doctor
-  // actively works at (facility followers see its doctors' posts).
+  // Followers of the doctor, plus followers of approved facilities the
+  // doctor actively works at (facility followers see its doctors' posts).
   const facilityLinks = await prisma.doctorFacility.findMany({
-    where: { doctorId: params.doctorId, isActive: true },
+    where: {
+      doctorId: params.doctorId,
+      isActive: true,
+      facility: { deletedAt: null, approvalStatus: ApprovalStatus.APPROVED },
+    },
     select: { facilityId: true, facility: { select: { name: true } } },
   })
 
@@ -394,5 +440,60 @@ export async function notifyFollowersOfNewAvailability(params: {
       params.targetType === 'DOCTOR'
         ? `/doctors/${params.targetId}?book=true`
         : `/facilities/${params.targetId}`,
+  })
+}
+
+/**
+ * Race-safe publication like toggle backed by the PublicationLike unique
+ * pair. The counter is recounted inside the transaction so it stays
+ * exact under concurrent requests.
+ */
+export async function togglePublicationLike(params: {
+  userId: string
+  publicationId: string
+}): Promise<
+  { ok: true; liked: boolean; likeCount: number } | { ok: false; code: 'NOT_FOUND' }
+> {
+  const publication = await prisma.publication.findFirst({
+    where: { id: params.publicationId, status: PublicationStatus.PUBLISHED, deletedAt: null },
+    select: { id: true },
+  })
+  if (!publication) return { ok: false, code: 'NOT_FOUND' }
+
+  return prisma.$transaction(async (tx) => {
+    const existing = await tx.publicationLike.findUnique({
+      where: {
+        userId_publicationId: { userId: params.userId, publicationId: params.publicationId },
+      },
+      select: { id: true },
+    })
+
+    let liked: boolean
+    if (existing) {
+      await tx.publicationLike.deleteMany({
+        where: { userId: params.userId, publicationId: params.publicationId },
+      })
+      liked = false
+    } else {
+      try {
+        await tx.publicationLike.create({
+          data: { userId: params.userId, publicationId: params.publicationId },
+        })
+      } catch (err) {
+        if (!(err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002')) {
+          throw err
+        }
+      }
+      liked = true
+    }
+
+    const likeCount = await tx.publicationLike.count({
+      where: { publicationId: params.publicationId },
+    })
+    await tx.publication.update({
+      where: { id: params.publicationId },
+      data: { likeCount },
+    })
+    return { ok: true as const, liked, likeCount }
   })
 }

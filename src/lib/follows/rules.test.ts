@@ -51,7 +51,12 @@ describe('follow notification rules', () => {
 
   it('builds stable dedupe keys', () => {
     expect(followNotificationDedupeKey('publication', 'p1')).toBe('follow:publication:p1')
-    expect(followNotificationDedupeKey('availability', 'd1')).toBe('follow:availability:d1')
+    expect(followNotificationDedupeKey('availability', 'd1', 'DOCTOR')).toBe(
+      'follow:availability:DOCTOR:d1',
+    )
+    expect(followNotificationDedupeKey('availability', 'd1', 'FACILITY')).toBe(
+      'follow:availability:FACILITY:d1',
+    )
   })
 
   it('caps availability notifications to one per day', () => {
@@ -77,6 +82,12 @@ describe('newly opened availability slots', () => {
     expect(newlyOpenedSlots([slot('SUNDAY')], [slot('SUNDAY', '09:00', '12:00', false)])).toEqual([])
   })
 
+  it('normalizes time formats and dedupes repeated slots', () => {
+    const previous = [slot('SUNDAY', '9:00', '12:00:00')]
+    const next = [slot('sunday', '09:00', '12:00'), slot('MONDAY'), slot('MONDAY')]
+    expect(newlyOpenedSlots(previous, next).map((s) => s.dayOfWeek)).toEqual(['MONDAY'])
+  })
+
   it('detects added days, extended hours and reactivated slots', () => {
     const previous = [slot('SUNDAY'), slot('MONDAY', '09:00', '12:00', false)]
     const next = [slot('SUNDAY'), slot('MONDAY'), slot('TUESDAY', '16:00', '20:00')]
@@ -87,6 +98,10 @@ describe('newly opened availability slots', () => {
 describe('follower growth', () => {
   it('computes joined count and percentage', () => {
     expect(followerGrowth({ total: 120, joinedInWindow: 20 })).toEqual({ joined: 20, percent: 20 })
+  })
+
+  it('clamps joined count when older followers unfollowed in the window', () => {
+    expect(followerGrowth({ total: 10, joinedInWindow: 15 })).toEqual({ joined: 10, percent: null })
   })
 
   it('returns null percent when there was no prior base', () => {

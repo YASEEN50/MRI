@@ -45,7 +45,13 @@ export function shouldNotifyFollower(params: {
 export function followNotificationDedupeKey(
   kind: FollowNotificationKind,
   sourceId: string,
+  targetType?: FollowTargetType,
 ): string {
+  // Publications dedupe across doctor + facility follows by publicationId;
+  // availability dedupes per targetType + targetId to avoid ID collisions.
+  if (kind === 'availability' && targetType) {
+    return `follow:${kind}:${targetType}:${sourceId}`
+  }
   return `follow:${kind}:${sourceId}`
 }
 
@@ -67,8 +73,15 @@ export interface AvailabilitySlotLike {
   isActive: boolean
 }
 
+function normalizeTime(value: string): string {
+  const trimmed = value.trim()
+  const match = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(trimmed)
+  if (!match) return trimmed
+  return `${match[1].padStart(2, '0')}:${match[2]}`
+}
+
 function slotKey(slot: AvailabilitySlotLike): string {
-  return `${slot.dayOfWeek}|${slot.startTime}|${slot.endTime}`
+  return `${slot.dayOfWeek.trim().toUpperCase()}|${normalizeTime(slot.startTime)}|${normalizeTime(slot.endTime)}`
 }
 
 /**
@@ -82,7 +95,16 @@ export function newlyOpenedSlots(
   next: AvailabilitySlotLike[],
 ): AvailabilitySlotLike[] {
   const previouslyActive = new Set(previous.filter((s) => s.isActive).map(slotKey))
-  return next.filter((s) => s.isActive && !previouslyActive.has(slotKey(s)))
+  const seenNext = new Set<string>()
+  const opened: AvailabilitySlotLike[] = []
+  for (const slot of next) {
+    if (!slot.isActive) continue
+    const key = slotKey(slot)
+    if (previouslyActive.has(key) || seenNext.has(key)) continue
+    seenNext.add(key)
+    opened.push(slot)
+  }
+  return opened
 }
 
 /** Follower growth over a window, as a count and a rounded percentage. */
@@ -90,10 +112,11 @@ export function followerGrowth(params: {
   total: number
   joinedInWindow: number
 }): { joined: number; percent: number | null } {
-  const before = params.total - params.joinedInWindow
+  const joined = Math.max(0, Math.min(params.joinedInWindow, params.total))
+  const before = Math.max(0, params.total - joined)
   return {
-    joined: params.joinedInWindow,
-    percent: before > 0 ? Math.round((params.joinedInWindow / before) * 100) : null,
+    joined,
+    percent: before > 0 ? Math.round((joined / before) * 100) : null,
   }
 }
 
@@ -119,12 +142,14 @@ export function filterAndSortFollows<T extends SortableFollow>(
     case 'name':
       return filtered.sort((a, b) => a.name.localeCompare(b.name))
     case 'rating':
-      return filtered.sort((a, b) => b.rating - a.rating)
+      return filtered.sort((a, b) => b.rating - a.rating || a.name.localeCompare(b.name))
     case 'recent':
     default:
-      return filtered.sort(
-        (a, b) => new Date(b.followedAt).getTime() - new Date(a.followedAt).getTime(),
-      )
+      return filtered.sort((a, b) => {
+        const at = new Date(a.followedAt).getTime()
+        const bt = new Date(b.followedAt).getTime()
+        return (Number.isNaN(bt) ? 0 : bt) - (Number.isNaN(at) ? 0 : at)
+      })
   }
 }
 
