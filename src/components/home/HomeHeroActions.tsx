@@ -79,7 +79,7 @@ export default async function HomeHeroActions({ role, isLoggedIn }: HomeHeroActi
           {dashboard.label}
         </Link>
       ) : (
-        <Link href="/register" className={secondaryBtn}>
+        <Link href="/register?site=full" className={secondaryBtn}>
           <HomeIcon name="plus" className="w-4 h-4 text-accent" />
           {t('hero_cta_secondary')}
         </Link>

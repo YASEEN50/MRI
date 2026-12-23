@@ -486,7 +486,7 @@ export default function AppointmentForm({
       {!session && (
         <p className="text-center text-slate-500 text-xs">
           {tf('mustLoginBefore')}{' '}
-          <a href="/login" className="text-emerald-400 hover:underline">
+          <a href="/login?site=full" className="text-emerald-400 hover:underline">
             {tf('loginLink')}
           </a>
           {tf('mustLoginAfter') ? ` ${tf('mustLoginAfter')}` : ''}

@@ -21,7 +21,7 @@ function VerifyEmailContent() {
           <h1 className="text-2xl font-bold text-white mb-2">{t('successTitle')}</h1>
           <p className="text-slate-400 mb-6 text-sm">{t('successSubtitle')}</p>
           <Link
-            href="/login"
+            href="/login?site=full"
             className="inline-block px-6 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold text-sm transition-all hover:from-emerald-400 hover:to-teal-500"
           >
             {t('loginBtn')}
@@ -47,7 +47,7 @@ function VerifyEmailContent() {
             <p className="text-slate-400 mb-6 text-sm">{errorMessages[error] ?? t('defaultError')}</p>
             <div className="flex gap-3 justify-center">
               <Link
-                href="/login"
+                href="/login?site=full"
                 className="px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all"
               >
                 {t('loginBtn')}

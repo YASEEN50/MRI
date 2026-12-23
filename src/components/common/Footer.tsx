@@ -27,8 +27,8 @@ export default function Footer(_props: FooterProps) {
   ]
   const aboutLinks = [
     { href: '/about', label: t('links.about') },
-    { href: '/register', label: t('links.register') },
-    { href: '/login', label: t('links.login') },
+    { href: '/register?site=full', label: t('links.register') },
+    { href: '/login?site=full', label: t('links.login') },
   ]
 
   return (

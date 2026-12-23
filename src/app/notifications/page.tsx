@@ -260,7 +260,7 @@ export default function NotificationsPage() {
           <div className="bg-surface-elevated border border-white/10 rounded-2xl p-10 text-center">
             <p className="text-slate-300 text-sm mb-4">{t('ui.signInRequired')}</p>
             <Link
-              href="/login"
+              href="/login?site=full"
               className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors"
             >
               {t('ui.signInButton')}

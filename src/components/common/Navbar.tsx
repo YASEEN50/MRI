@@ -307,10 +307,10 @@ export default function Navbar(_props: NavbarProps) {
               </div>
             ) : (
               <div className="flex items-center gap-1.5">
-                <Link href="/login" className="px-3 py-1.5 text-sm text-slate-400 hover:text-white transition-colors hidden sm:block">
+                <Link href="/login?site=full" className="px-3 py-1.5 text-sm text-slate-400 hover:text-white transition-colors hidden sm:block">
                   {t('nav.login')}
                 </Link>
-                <Link href="/register"
+                <Link href="/register?site=full"
                   className="px-3 py-1.5 text-sm bg-primary hover:bg-primary-400 text-white rounded-lg font-medium transition-all shadow-glow-primary">
                   {t('nav.register')}
                 </Link>
