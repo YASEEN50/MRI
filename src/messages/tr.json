@@ -305,7 +305,8 @@
       "medical_records": "📋 Tıbbi Kayıtlar",
       "book_new": "+ Yeni Randevu",
       "find_doctor": "Doktor Bul",
-      "reviews": "⭐ Değerlendirmeler"
+      "reviews": "⭐ Değerlendirmeler",
+      "following": "👥 Doktorlarım ve kurumlarım"
     },
     "client": {
       "title": "Randevularım",
@@ -1007,6 +1008,14 @@
       "PAID_AD_REJECTED_REFUND_FAILED": {
         "title": "Reddedilen reklamın iadesi başarısız oldu",
         "body": "Reddedilen reklam tutarının iadesi geçici olarak başarısız oldu ve reklam inceleme bölümünden yeniden denenecek."
+      },
+      "FOLLOW_PUBLICATION": {
+        "title": "Takip ettiğinizden yeni gönderi",
+        "body": "Takip ettiğiniz biri onaylı yeni bir gönderi yayınladı."
+      },
+      "FOLLOW_AVAILABILITY": {
+        "title": "Takip ettiğinizden yeni randevular",
+        "body": "Takip ettiğiniz biri yeni randevu saatleri açtı."
       }
     },
     "webPush": {
@@ -4057,5 +4066,51 @@
     "copyManual": "Otomatik kopyalama başarısız oldu. Bağlantıyı seçip elle kopyalayın.",
     "share": "Randevu bağlantısını paylaş",
     "shareText": "MRI üzerinden benimle randevunuzu alın:"
+  },
+  "follows": {
+    "follow": "Takip et",
+    "following": "Takip ediliyor",
+    "unfollow": "Takibi bırak",
+    "followersCount": "{count} takipçi",
+    "errorRetry": "Tamamlanamadı, tekrar deneyin",
+    "like": "Beğen",
+    "unlike": "Beğeniyi kaldır",
+    "pageTitle": "Doktorlarım ve kurumlarım",
+    "pageSubtitle": "Takip ettikleriniz, son gönderileri ve takip bildirim ayarlarınız tek yerde.",
+    "tabProfiles": "Doktorlarım ve kurumlarım",
+    "tabFeed": "Gönderi akışı",
+    "tabSettings": "Bildirim ayarları",
+    "searchPlaceholder": "Takip ettiklerinizde ara…",
+    "sortLabel": "Sırala",
+    "sortRecent": "Son takip edilenler",
+    "sortName": "İsim",
+    "sortRating": "En yüksek puan",
+    "emptyTitle": "Henüz kimseyi takip etmiyorsunuz",
+    "emptyBody": "Doktorunuzu veya kurumunuzu takip edin; yeni gönderi ve randevu açılışları size ulaşsın, aramadan burada bulun.",
+    "browseDoctors": "Doktorlara göz at",
+    "browseFacilities": "Kurumlara göz at",
+    "noSearchResults": "Aramanızla eşleşen sonuç yok.",
+    "latestPublication": "Son gönderi",
+    "bookNow": "Hemen randevu al",
+    "mute": "Bildirimleri sessize al",
+    "muted": "Sessizde",
+    "feedEmptyTitle": "Henüz gönderi yok",
+    "feedEmptyBody": "Takip ettiğiniz biri yeni gönderi yayınladığında burada en yeni önce görünür.",
+    "viaFacility": "{name} üzerinden",
+    "settingsTitle": "Takip bildirimleri",
+    "settingMutedAll": "Tüm takip bildirimlerini sessize al",
+    "settingMutedAllDesc": "Takibi bırakmadan takip ettiklerinizden gelen tüm bildirimleri durdurun.",
+    "settingPublications": "Yeni gönderiler",
+    "settingPublicationsDesc": "Takip ettiğim biri onaylı gönderi yayınladığında bildir.",
+    "settingAvailability": "Yeni randevu açılışları",
+    "settingAvailabilityDesc": "Takip ettiğim biri yeni randevu saatleri açtığında bildir; doktor veya kurum başına günde en fazla bir kez.",
+    "settingsNote": "Belirli bir doktoru veya kurumu, takibi bırakmadan listenizden de sessize alabilirsiniz.",
+    "insightsTitle": "Takipçileriniz ve gönderi etkileşimi",
+    "insightsPrivacyNote": "Yalnızca toplu sayılar; takipçi adları ve verileri asla gösterilmez.",
+    "insightsFollowers": "Takipçiler",
+    "insightsNew7Days": "Son 7 günde yeni",
+    "insightsNew30Days": "Son 30 günde yeni",
+    "insightsPublicationLikes": "Gönderi beğenileri",
+    "insightsPublicationViews": "Gönderi görüntülenmeleri"
   }
 }
