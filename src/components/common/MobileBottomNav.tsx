@@ -156,6 +156,7 @@ export default function MobileBottomNav() {
                 <Link
                   key={item.key}
                   href={item.href}
+                  prefetch={false}
                   aria-current={active ? 'page' : undefined}
                   className="flex flex-col items-center justify-end pb-1.5 -mt-5 group"
                 >
@@ -182,6 +183,7 @@ export default function MobileBottomNav() {
               <Link
                 key={item.key}
                 href={item.href}
+                prefetch={false}
                 aria-current={active ? 'page' : undefined}
                 className={`relative flex flex-col items-center justify-center h-full gap-1 transition-colors ${
                   active ? 'text-accent' : 'text-slate-400 hover:text-slate-200'

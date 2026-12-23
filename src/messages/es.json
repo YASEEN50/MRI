@@ -2304,13 +2304,13 @@
     "ignoreBtn": "Ignorar",
     "rejectBtn": "Rechazar",
     "continueChat": "Continuar chat",
-    "patientRecordsBtn": "📂 Expediente",
+    "patientRecordsBtn": "📂 Historial y análisis",
     "issueRxBtn": "💊 Emitir informe / receta",
     "rxSavedToast": "✅ Informe y receta enviados al paciente"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "Tus ingresos (tras 5% comisión)",
-    "patientRecordsBtn": "📂 Expediente",
+    "patientRecordsBtn": "📂 Historial y análisis",
     "editRxBtn": "💊 Editar receta / informe",
     "issueRxBtn": "💊 Emitir informe / receta",
     "rxSavedToast": "✅ Informe y receta guardados, paciente notificado",
@@ -4020,7 +4020,7 @@
   "caseFile": {
     "title": "Expediente del caso",
     "subtitle": "Todo tu proceso de atención en una página: cita, análisis, resultados, receta, cirugía y viaje.",
-    "open": "📁 Expediente del caso",
+    "open": "📁 Ruta unificada del caso",
     "appointment": "Cita",
     "patient": "Paciente",
     "doctor": "Médico",

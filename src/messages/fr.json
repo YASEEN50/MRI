@@ -2304,13 +2304,13 @@
     "ignoreBtn": "Ignorer",
     "rejectBtn": "Refuser",
     "continueChat": "Continuer le chat",
-    "patientRecordsBtn": "📂 Dossier patient",
+    "patientRecordsBtn": "📂 Dossier et analyses",
     "issueRxBtn": "💊 Émettre rapport / ordonnance",
     "rxSavedToast": "✅ Rapport et ordonnance émis et envoyés au patient"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "Vos gains (après 5 % de frais)",
-    "patientRecordsBtn": "📂 Dossier patient",
+    "patientRecordsBtn": "📂 Dossier et analyses",
     "editRxBtn": "💊 Modifier ordonnance / rapport",
     "issueRxBtn": "💊 Émettre rapport / ordonnance",
     "rxSavedToast": "✅ Rapport et ordonnance enregistrés, patient notifié",
@@ -4020,7 +4020,7 @@
   "caseFile": {
     "title": "Dossier du cas",
     "subtitle": "Tout votre parcours de soins sur une page : rendez-vous, analyses, résultats, ordonnance, chirurgie et voyage.",
-    "open": "📁 Dossier du cas",
+    "open": "📁 Parcours unifié du cas",
     "appointment": "Rendez-vous",
     "patient": "Patient",
     "doctor": "Médecin",

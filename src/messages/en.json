@@ -2304,13 +2304,13 @@
     "ignoreBtn": "Ignore",
     "rejectBtn": "Decline",
     "continueChat": "Continue chat",
-    "patientRecordsBtn": "📂 Patient Records",
+    "patientRecordsBtn": "📂 Patient Records & Labs",
     "issueRxBtn": "💊 Issue Report / Rx",
     "rxSavedToast": "✅ Report and prescription issued and sent to patient"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "Your earnings (after 5% fee)",
-    "patientRecordsBtn": "📂 Patient Records",
+    "patientRecordsBtn": "📂 Patient Records & Labs",
     "editRxBtn": "💊 Edit Rx / Report",
     "issueRxBtn": "💊 Issue Report / Rx",
     "rxSavedToast": "✅ Report and prescription saved and patient notified",
@@ -4020,7 +4020,7 @@
   "caseFile": {
     "title": "Case file",
     "subtitle": "Your whole care path on one page: appointment, lab orders, results, prescription, surgery and travel decision.",
-    "open": "📁 Case file",
+    "open": "📁 Unified case path",
     "appointment": "Appointment",
     "patient": "Patient",
     "doctor": "Doctor",

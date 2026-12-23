@@ -2304,13 +2304,13 @@
     "ignoreBtn": "忽略",
     "rejectBtn": "拒绝",
     "continueChat": "继续聊天",
-    "patientRecordsBtn": "📂 患者病历",
+    "patientRecordsBtn": "📂 患者病历与检验报告",
     "issueRxBtn": "💊 开具报告 / 处方",
     "rxSavedToast": "✅ 报告和处方已发送给患者"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "您的净收益（扣除 5% 服务费）",
-    "patientRecordsBtn": "📂 患者病历",
+    "patientRecordsBtn": "📂 患者病历与检验报告",
     "editRxBtn": "💊 编辑处方 / 报告",
     "issueRxBtn": "💊 开具报告 / 处方",
     "rxSavedToast": "✅ 报告与处方已保存并通知患者",
@@ -4020,7 +4020,7 @@
   "caseFile": {
     "title": "病例档案",
     "subtitle": "您的整个就医过程汇于一页：预约、化验单、结果、处方、手术与出行决定。",
-    "open": "📁 病例档案",
+    "open": "📁 统一病例路径",
     "appointment": "预约",
     "patient": "患者",
     "doctor": "医生",

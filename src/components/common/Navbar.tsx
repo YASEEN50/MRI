@@ -5,7 +5,7 @@ import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Role } from '@prisma/client'
 import SearchBar from '@/components/common/SearchBar'
 import NotificationBell from '@/components/NotificationBell'
@@ -118,6 +118,7 @@ export default function Navbar(_props: NavbarProps) {
   const t = useTranslations()
   const ts = useTranslations('shellExtra')
   const router = useRouter()
+  const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
   const role = session?.user?.role as Role | undefined
@@ -200,7 +201,9 @@ export default function Navbar(_props: NavbarProps) {
               </div>
             )}
 
-            <LanguageDropdown variant="compact" />
+            {pathname !== '/' && pathname !== '/profile' && (
+              <LanguageDropdown variant="compact" />
+            )}
 
             {isLoggedIn ? (
               <div className="relative">

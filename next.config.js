@@ -82,6 +82,10 @@ const nextConfig = {
   async redirects() {
     return [
       { source: '/privacypolicy', destination: '/privacy', permanent: true },
+      // Instant-consult aliases: old/bookmarked/short paths must never 404.
+      { source: '/instant-consult', destination: '/consult-now', permanent: false },
+      { source: '/consult', destination: '/consult-now', permanent: false },
+      { source: '/dashboard/doctor/instant', destination: '/dashboard/doctor/instant-consult', permanent: false },
       { source: '/terms-of-service', destination: '/terms', permanent: true },
       // Legacy Pi shell HTML → Next.js app (auth pages stay static — see docs/PI_ROUTES.md)
       { source: '/pi-doctors.html', destination: '/doctors', permanent: false },

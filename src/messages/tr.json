@@ -2304,13 +2304,13 @@
     "ignoreBtn": "Yoksay",
     "rejectBtn": "Reddet",
     "continueChat": "Sohbete devam et",
-    "patientRecordsBtn": "📂 Hasta Dosyası",
+    "patientRecordsBtn": "📂 Hasta Kayıtları ve Tahliller",
     "issueRxBtn": "💊 Rapor / Reçete Yaz",
     "rxSavedToast": "✅ Rapor ve reçete hastaya gönderildi"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "Kazancınız (%5 komisyon sonrası)",
-    "patientRecordsBtn": "📂 Hasta Dosyası",
+    "patientRecordsBtn": "📂 Hasta Kayıtları ve Tahliller",
     "editRxBtn": "💊 Reçeteyi / Raporu Düzenle",
     "issueRxBtn": "💊 Rapor / Reçete Yaz",
     "rxSavedToast": "✅ Rapor ve reçete kaydedildi, hasta bilgilendirildi",
@@ -4020,7 +4020,7 @@
   "caseFile": {
     "title": "Vaka dosyası",
     "subtitle": "Tüm bakım süreciniz tek sayfada: randevu, laboratuvar istekleri, sonuçlar, reçete, ameliyat ve seyahat kararı.",
-    "open": "📁 Vaka dosyası",
+    "open": "📁 Birleşik vaka yolu",
     "appointment": "Randevu",
     "patient": "Hasta",
     "doctor": "Doktor",

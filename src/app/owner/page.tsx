@@ -74,7 +74,6 @@ export default function OwnerDashboard() {
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [statsError, setStatsError] = useState(false)
-  const [financeError, setFinanceError] = useState(false)
   const [enteringPreview, setEnteringPreview] = useState<'DOCTOR' | 'FACILITY' | 'CLIENT' | null>(null)
   const [previewErr, setPreviewErr] = useState('')
 
@@ -113,7 +112,6 @@ export default function OwnerDashboard() {
   const loadDashboardData = useCallback(async (isManual = false) => {
     if (isManual) setRefreshing(true)
     setStatsError(false)
-    setFinanceError(false)
     try {
       const [sRes, fRes] = await Promise.all([
         fetch('/api/admin/stats', { cache: 'no-store' }).catch(() => null),
@@ -134,11 +132,7 @@ export default function OwnerDashboard() {
         const fJson = await fRes.json().catch(() => null)
         if (fJson?.success && fJson.data?.summary) {
           setFinance(fJson.data.summary)
-        } else {
-          setFinanceError(true)
         }
-      } else {
-        setFinanceError(true)
       }
     } finally {
       setLoading(false)
@@ -337,72 +331,6 @@ export default function OwnerDashboard() {
             </button>
           </div>
         )}
-
-        {financeError && (
-          <div className="mb-4 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-amber-300 text-sm">{to('finance_error')}</p>
-            <button
-              type="button"
-              onClick={() => void loadDashboardData(true)}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 transition-colors"
-            >
-              {to('retry')}
-            </button>
-          </div>
-        )}
-
-        <div className="rounded-2xl p-5 mb-6 bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-indigo-500/10 border border-emerald-500/25">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div className="flex items-center gap-2 text-emerald-300">
-              <DashboardIcon name="gem" className="w-5 h-5" />
-              <h2 className="text-white font-semibold text-sm sm:text-base">{to('treasury_title')}</h2>
-            </div>
-            <Link
-              href="/owner/finance"
-              className="text-xs px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 transition-all"
-            >
-              {to('treasury_details')} {arrow}
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="rounded-xl p-3.5 bg-white/[0.04] border border-white/[0.08]">
-              <p className="text-xs text-slate-400">{to('treasury_net_revenue')}</p>
-              <p className="text-xl font-bold text-emerald-400 mt-1 tabular-nums" dir="ltr">
-                {(finance?.totalPlatformRevenue ?? stats?.platformRevenue ?? 0).toFixed(4)} π
-              </p>
-              <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
-                {to('treasury_fee_rate')}: {((finance?.platformFeeRate ?? 0.05) * 100).toFixed(1)}%
-              </p>
-            </div>
-            <div className="rounded-xl p-3.5 bg-white/[0.04] border border-white/[0.08]">
-              <p className="text-xs text-slate-400">{to('treasury_gross')}</p>
-              <p className="text-xl font-bold text-white mt-1 tabular-nums" dir="ltr">
-                {(finance?.grossVolumePi ?? 0).toFixed(4)} π
-              </p>
-              <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
-                {to('treasury_escrow')}: {(finance?.escrowPendingPi ?? 0).toFixed(4)} π
-              </p>
-            </div>
-            <div className="rounded-xl p-3.5 bg-white/[0.04] border border-white/[0.08]">
-              <p className="text-xs text-slate-400">{to('treasury_doctor_payable')}</p>
-              <p className="text-xl font-bold text-amber-300 mt-1 tabular-nums" dir="ltr">
-                {(finance?.doctorPayableBalancePi ?? 0).toFixed(4)} π
-              </p>
-              <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
-                {finance?.pendingWithdrawalsCount ?? 0} {to('treasury_withdrawals_pending')}
-              </p>
-            </div>
-            <div className="rounded-xl p-3.5 bg-white/[0.04] border border-white/[0.08]">
-              <p className="text-xs text-slate-400">{to('treasury_pending_payouts')}</p>
-              <p className="text-xl font-bold text-sky-300 mt-1 tabular-nums" dir="ltr">
-                {((finance?.pendingWithdrawalsPi ?? 0) + (finance?.pendingRefundsPi ?? 0)).toFixed(4)} π
-              </p>
-              <p className="text-[11px] text-slate-500 mt-0.5 tabular-nums">
-                {finance?.pendingRefundsCount ?? 0} {to('treasury_refunds_pending')}
-              </p>
-            </div>
-          </div>
-        </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
           {statCards.map((c) => {

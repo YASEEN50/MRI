@@ -2304,13 +2304,13 @@
     "ignoreBtn": "Ignorieren",
     "rejectBtn": "Ablehnen",
     "continueChat": "Chat fortsetzen",
-    "patientRecordsBtn": "📂 Patientenakte",
+    "patientRecordsBtn": "📂 Patientenakte & Befunde",
     "issueRxBtn": "💊 Bericht / Rezept erstellen",
     "rxSavedToast": "✅ Bericht und Rezept gesendet"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "Ihre Einnahmen (nach 5 % Gebühr)",
-    "patientRecordsBtn": "📂 Patientenakte",
+    "patientRecordsBtn": "📂 Patientenakte & Befunde",
     "editRxBtn": "💊 Rezept / Bericht bearbeiten",
     "issueRxBtn": "💊 Bericht / Rezept erstellen",
     "rxSavedToast": "✅ Bericht & Rezept gespeichert, Patient benachrichtigt",
@@ -4020,7 +4020,7 @@
   "caseFile": {
     "title": "Fallakte",
     "subtitle": "Ihr gesamter Behandlungsweg auf einer Seite: Termin, Laboraufträge, Ergebnisse, Rezept, Operation und Reise.",
-    "open": "📁 Fallakte",
+    "open": "📁 Einheitlicher Fallverlauf",
     "appointment": "Termin",
     "patient": "Patient",
     "doctor": "Arzt",

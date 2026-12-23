@@ -2304,13 +2304,13 @@
     "ignoreBtn": "تجاهل",
     "rejectBtn": "رفض",
     "continueChat": "متابعة المحادثة",
-    "patientRecordsBtn": "📂 ملف المريض",
+    "patientRecordsBtn": "📂 ملف وتحاليل المريض",
     "issueRxBtn": "💊 إصدار تقرير / وصفة طبية",
     "rxSavedToast": "✅ تم إصدار التقرير والوصفة وإرسالها للمريض"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "مستحقاتك (بعد عمولة 5%)",
-    "patientRecordsBtn": "📂 ملف المريض",
+    "patientRecordsBtn": "📂 ملف وتحاليل المريض",
     "editRxBtn": "💊 تعديل الوصفة / التقرير",
     "issueRxBtn": "💊 إصدار تقرير / وصفة",
     "rxSavedToast": "✅ تم حفظ التقرير والوصفة وإرسال إشعار للمريض",
@@ -4020,7 +4020,7 @@
   "caseFile": {
     "title": "ملف الحالة",
     "subtitle": "كل مسار حالتك في صفحة واحدة: الموعد والفحوصات والنتائج والوصفة وقرار الجراحة والسفر.",
-    "open": "📁 ملف الحالة",
+    "open": "📁 مسار الحالة الموحّد",
     "appointment": "الموعد",
     "patient": "المريض",
     "doctor": "الطبيب",
