@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>إنشاء حساب — MRI</title>
-  <link rel="stylesheet" href="/pi-login.css?v=3" />
+  <link rel="stylesheet" href="/pi-login.css?v=4" />
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <script src="/pi-auth.js"></script>
 </head>
@@ -16,6 +16,7 @@
   <div class="pi-auth-glow-orb"></div>
 
   <div class="pi-auth-wrap">
+    <div id="langBar" role="group" aria-label="Language" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:18px"></div>
     <div class="pi-auth-brand">
       <div class="pi-auth-logo" aria-hidden="true">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -24,49 +25,313 @@
         </svg>
       </div>
       <h1 class="pi-auth-title">MRI</h1>
-      <p class="pi-auth-subtitle">إنشاء حساب عبر Pi Network</p>
+      <p id="brandSub" class="pi-auth-subtitle">إنشاء حساب عبر Pi Network</p>
     </div>
 
     <div class="pi-auth-card">
-      <h2>انضم إلى المنصة</h2>
-      <p class="pi-auth-hint">اختر نوع حسابك ثم وافق على المصادقة في Pi</p>
+      <h2 id="joinTitle">انضم إلى المنصة</h2>
+      <p id="hint" class="pi-auth-hint">اختر نوع حسابك ثم وافق على المصادقة في Pi</p>
 
-      <label class="pi-auth-label" for="role">نوع الحساب</label>
+      <label id="roleLabel" class="pi-auth-label" for="role">نوع الحساب</label>
       <select id="role" class="pi-auth-select">
-        <option value="CLIENT">مريض / عميل</option>
-        <option value="DOCTOR">طبيب</option>
-        <option value="FACILITY">منشأة طبية</option>
+        <option id="optClient" value="CLIENT">مريض / عميل</option>
+        <option id="optDoctor" value="DOCTOR">طبيب</option>
+        <option id="optFacility" value="FACILITY">منشأة طبية</option>
       </select>
 
       <button id="registerBtn" type="button" class="pi-auth-btn pi-auth-btn-pi" style="margin-top:16px">
-        <span>π</span> إنشاء حساب بـ Pi
+        <span>π</span> <span id="registerBtnText">إنشاء حساب بـ Pi</span>
       </button>
 
       <div class="pi-auth-trust">
-        <span>🔒 Pi فقط</span>
-        <span>✓ موثوق</span>
+        <span id="trustPiOnly">🔒 Pi فقط</span>
+        <span id="trustVerified">✓ موثوق</span>
       </div>
     </div>
 
     <p id="err" class="pi-auth-error"></p>
-    <a class="pi-auth-footer-link" href="/login">لديك حساب؟ <strong style="color:var(--pi-accent)">تسجيل الدخول</strong></a>
-    <a class="pi-auth-back pi-auth-text-center" href="/" style="display:block">← العودة للرئيسية</a>
+    <a id="loginLink" class="pi-auth-footer-link" href="/login"><span id="hasAccountText">لديك حساب؟</span> <strong id="signInText" style="color:var(--pi-accent)">تسجيل الدخول</strong></a>
+    <a id="backLink" class="pi-auth-back pi-auth-text-center" href="/" style="display:block">← العودة للرئيسية</a>
   </div>
 
   <script>
   (function () {
+
+  var LOCALES = [
+  {
+    "code": "ar",
+    "flag": "🇸🇦",
+    "label": "العربية",
+    "dir": "rtl",
+    "title": "إنشاء حساب — MRI",
+    "sub": "إنشاء حساب عبر Pi Network",
+    "join": "انضم إلى المنصة",
+    "hint": "اختر نوع حسابك ثم وافق على المصادقة في Pi",
+    "roleLabel": "نوع الحساب",
+    "client": "مريض / عميل",
+    "doctor": "طبيب",
+    "facility": "منشأة طبية",
+    "create": "إنشاء حساب بـ Pi",
+    "creating": "جاري الإنشاء...",
+    "failed": "حدث خطأ",
+    "piOnly": "🔒 Pi فقط",
+    "verified": "✓ موثوق",
+    "hasAccount": "لديك حساب؟",
+    "signIn": "تسجيل الدخول",
+    "back": "← العودة للرئيسية"
+  },
+  {
+    "code": "en",
+    "flag": "🇺🇸",
+    "label": "English",
+    "dir": "ltr",
+    "title": "Create Account — MRI",
+    "sub": "Create a new account via Pi Network",
+    "join": "Join the platform",
+    "hint": "Choose your account type, then approve authentication in Pi Browser",
+    "roleLabel": "Choose account type",
+    "client": "Patient / Client",
+    "doctor": "Doctor",
+    "facility": "Facility",
+    "create": "Create new account with Pi",
+    "creating": "Creating account...",
+    "failed": "Account creation failed",
+    "piOnly": "🔒 Pi only",
+    "verified": "✓ Verified",
+    "hasAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "back": "← Back to Home"
+  },
+  {
+    "code": "fr",
+    "flag": "🇫🇷",
+    "label": "Français",
+    "dir": "ltr",
+    "title": "Créer un compte — MRI",
+    "sub": "Créer un nouveau compte via Pi Network",
+    "join": "Rejoignez la plateforme",
+    "hint": "Choisissez votre type de compte puis validez l’authentification dans Pi Browser",
+    "roleLabel": "Choisir le type de compte",
+    "client": "Patient / Client",
+    "doctor": "Médecin",
+    "facility": "Établissement",
+    "create": "Créer un compte avec Pi",
+    "creating": "Création du compte...",
+    "failed": "Échec de création du compte",
+    "piOnly": "🔒 Pi uniquement",
+    "verified": "✓ Vérifié",
+    "hasAccount": "Déjà inscrit ?",
+    "signIn": "Se connecter",
+    "back": "← Retour à l’accueil"
+  },
+  {
+    "code": "es",
+    "flag": "🇪🇸",
+    "label": "Español",
+    "dir": "ltr",
+    "title": "Crear cuenta — MRI",
+    "sub": "Crear una nueva cuenta mediante Pi Network",
+    "join": "Únete a la plataforma",
+    "hint": "Elige tu tipo de cuenta y aprueba la autenticación en Pi Browser",
+    "roleLabel": "Elige el tipo de cuenta",
+    "client": "Paciente / Cliente",
+    "doctor": "Médico",
+    "facility": "Centro",
+    "create": "Crear nueva cuenta con Pi",
+    "creating": "Creando cuenta...",
+    "failed": "No se pudo crear la cuenta",
+    "piOnly": "🔒 Solo Pi",
+    "verified": "✓ Verificado",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "signIn": "Iniciar sesión",
+    "back": "← Volver al inicio"
+  },
+  {
+    "code": "de",
+    "flag": "🇩🇪",
+    "label": "Deutsch",
+    "dir": "ltr",
+    "title": "Konto erstellen — MRI",
+    "sub": "Neues Konto über Pi Network erstellen",
+    "join": "Treten Sie der Plattform bei",
+    "hint": "Wählen Sie Ihren Kontotyp und bestätigen Sie die Authentifizierung im Pi Browser",
+    "roleLabel": "Kontotyp wählen",
+    "client": "Patient / Kunde",
+    "doctor": "Arzt",
+    "facility": "Einrichtung",
+    "create": "Neues Konto mit Pi erstellen",
+    "creating": "Konto wird erstellt...",
+    "failed": "Kontoerstellung fehlgeschlagen",
+    "piOnly": "🔒 Nur Pi",
+    "verified": "✓ Verifiziert",
+    "hasAccount": "Bereits ein Konto?",
+    "signIn": "Anmelden",
+    "back": "← Zur Startseite"
+  },
+  {
+    "code": "tr",
+    "flag": "🇹🇷",
+    "label": "Türkçe",
+    "dir": "ltr",
+    "title": "Hesap Oluştur — MRI",
+    "sub": "Pi Network üzerinden yeni hesap oluşturun",
+    "join": "Platforma katılın",
+    "hint": "Hesap türünüzü seçin ve Pi Browser üzerinden doğrulamayı onaylayın",
+    "roleLabel": "Hesap türünü seçin",
+    "client": "Hasta / Danışan",
+    "doctor": "Doktor",
+    "facility": "Kurum",
+    "create": "Pi ile yeni hesap oluştur",
+    "creating": "Hesap oluşturuluyor...",
+    "failed": "Hesap oluşturulamadı",
+    "piOnly": "🔒 Yalnızca Pi",
+    "verified": "✓ Doğrulandı",
+    "hasAccount": "Zaten hesabınız var mı?",
+    "signIn": "Giriş yap",
+    "back": "← Ana Sayfaya Dön"
+  },
+  {
+    "code": "ru",
+    "flag": "🇷🇺",
+    "label": "Русский",
+    "dir": "ltr",
+    "title": "Создать аккаунт — MRI",
+    "sub": "Создание нового аккаунта через Pi Network",
+    "join": "Присоединяйтесь к платформе",
+    "hint": "Выберите тип аккаунта и подтвердите вход в Pi Browser",
+    "roleLabel": "Выберите тип аккаунта",
+    "client": "Пациент / Клиент",
+    "doctor": "Врач",
+    "facility": "Учреждение",
+    "create": "Создать аккаунт через Pi",
+    "creating": "Создание аккаунта...",
+    "failed": "Не удалось создать аккаунт",
+    "piOnly": "🔒 Только Pi",
+    "verified": "✓ Проверено",
+    "hasAccount": "Уже есть аккаунт?",
+    "signIn": "Войти",
+    "back": "← На главную"
+  },
+  {
+    "code": "zh",
+    "flag": "🇨🇳",
+    "label": "中文",
+    "dir": "ltr",
+    "title": "创建账户 — MRI",
+    "sub": "通过 Pi Network 创建新账户",
+    "join": "加入平台",
+    "hint": "选择账户类型，并在 Pi Browser 中确认授权",
+    "roleLabel": "选择账户类型",
+    "client": "患者 / 用户",
+    "doctor": "医生",
+    "facility": "医疗机构",
+    "create": "使用 Pi 创建新账户",
+    "creating": "正在创建账户...",
+    "failed": "创建账户失败",
+    "piOnly": "🔒 仅限 Pi",
+    "verified": "✓ 已认证",
+    "hasAccount": "已有账户？",
+    "signIn": "登录",
+    "back": "← 返回首页"
+  }
+]
+  function readSavedLocale() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang')
+      if (q) return q
+    } catch (e) {}
+    try {
+      var ls = window.localStorage.getItem('mri_locale')
+      if (ls) return ls
+    } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\s*)locale=([^;]+)/)
+    return m ? decodeURIComponent(m[1]) : 'ar'
+  }
+  function findLocale(code) {
+    var norm = String(code || '').toLowerCase().split('-')[0]
+    for (var i = 0; i < LOCALES.length; i++) {
+      if (LOCALES[i].code === norm) return LOCALES[i]
+    }
+    return LOCALES[0]
+  }
+  function persistLocale(code) {
+    try { window.localStorage.setItem('mri_locale', code) } catch (e) {}
+    var flags = window.location.protocol === 'https:' ? ';SameSite=None;Secure' : ';SameSite=Lax'
+    document.cookie = 'locale=' + code + ';path=/;max-age=31536000' + flags
+    try {
+      fetch('/api/locale', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale: code })
+      }).catch(function () {})
+    } catch (e) {}
+  }
+  var activeLoc = findLocale(readSavedLocale())
+  var langBar = document.getElementById('langBar')
+  function renderLangBar() {
+    if (!langBar) return
+    langBar.innerHTML = ''
+    for (var i = 0; i < LOCALES.length; i++) {
+      (function (loc) {
+        var b = document.createElement('button')
+        b.type = 'button'
+        b.textContent = loc.flag + ' ' + loc.label
+        var isSel = loc.code === activeLoc.code
+        b.setAttribute('aria-pressed', isSel ? 'true' : 'false')
+        b.style.cssText = 'cursor:pointer;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;border:1px solid ' +
+          (isSel ? 'rgba(52,211,153,0.65)' : 'rgba(255,255,255,0.14)') +
+          ';background:' + (isSel ? 'rgba(16,185,129,0.22)' : 'rgba(255,255,255,0.06)') +
+          ';color:' + (isSel ? '#a7f3d0' : '#cbd5e1') + ';transition:all .15s'
+        b.addEventListener('click', function () { applyLocale(loc.code, true) })
+        langBar.appendChild(b)
+      })(LOCALES[i])
+    }
+  }
+
     var btn = document.getElementById('registerBtn')
     var errEl = document.getElementById('err')
     var roleEl = document.getElementById('role')
 
+    function setText(id, text) {
+      var el = document.getElementById(id)
+      if (el) el.textContent = text
+    }
+    function applyLocale(code, persist) {
+      activeLoc = findLocale(code)
+      document.documentElement.lang = activeLoc.code
+      document.documentElement.dir = activeLoc.dir
+      document.title = activeLoc.title
+      setText('brandSub', activeLoc.sub)
+      setText('joinTitle', activeLoc.join)
+      setText('hint', activeLoc.hint)
+      setText('roleLabel', activeLoc.roleLabel)
+      setText('optClient', activeLoc.client)
+      setText('optDoctor', activeLoc.doctor)
+      setText('optFacility', activeLoc.facility)
+      setText('registerBtnText', activeLoc.create)
+      setText('trustPiOnly', activeLoc.piOnly)
+      setText('trustVerified', activeLoc.verified)
+      setText('hasAccountText', activeLoc.hasAccount)
+      setText('signInText', activeLoc.signIn)
+      setText('backLink', activeLoc.back)
+      var loginLink = document.getElementById('loginLink')
+      if (loginLink) loginLink.href = '/login?lang=' + activeLoc.code
+      var backLink = document.getElementById('backLink')
+      if (backLink) backLink.href = '/?lang=' + activeLoc.code
+      renderLangBar()
+      if (persist) persistLocale(activeLoc.code)
+    }
+    applyLocale(activeLoc.code, true)
+
     btn.addEventListener('click', function () {
       errEl.textContent = ''
       btn.disabled = true
-      btn.innerHTML = '<span class="pi-auth-spinner"></span> جاري الإنشاء...'
+      btn.innerHTML = '<span class="pi-auth-spinner"></span> ' + activeLoc.creating
       window.PiAuth.signUp(roleEl.value).catch(function (e) {
-        errEl.textContent = e.message || 'حدث خطأ'
+        errEl.textContent = e.message || activeLoc.failed
         btn.disabled = false
-        btn.innerHTML = '<span>π</span> إنشاء حساب بـ Pi'
+        btn.innerHTML = '<span>π</span> <span id="registerBtnText">' + activeLoc.create + '</span>'
       })
     })
   })()

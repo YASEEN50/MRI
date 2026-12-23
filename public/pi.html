@@ -58,6 +58,10 @@
   ]
   function readSavedLocale() {
     try {
+      var q = new URLSearchParams(window.location.search).get('lang')
+      if (q) return q
+    } catch (e) {}
+    try {
       var ls = window.localStorage.getItem('mri_locale')
       if (ls) return ls
     } catch (e) {}
@@ -102,7 +106,7 @@
     if (wel) wel.textContent = activeLoc.welcome
     if (st && st.className === 'pi-auth-hint') st.textContent = activeLoc.hint
     if (lb) lb.textContent = activeLoc.login
-    if (rb) rb.textContent = activeLoc.register
+    if (rb) { rb.textContent = activeLoc.register; rb.href = '/register?lang=' + activeLoc.code }
     if (ts) ts.textContent = activeLoc.secure
     if (tv) tv.textContent = activeLoc.verified
     if (langBar) {

@@ -16,6 +16,7 @@
   <div class="pi-auth-glow-orb"></div>
 
   <div class="pi-auth-wrap">
+    <div id="langBar" role="group" aria-label="Language" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:18px"></div>
     <div class="pi-auth-brand">
       <div class="pi-auth-logo" aria-hidden="true">
         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -24,15 +25,15 @@
         </svg>
       </div>
       <h1 class="pi-auth-title">MRI</h1>
-      <p class="pi-auth-subtitle">تسجيل الدخول بـ Pi Network</p>
+      <p id="brandSub" class="pi-auth-subtitle">تسجيل الدخول بـ Pi Network</p>
     </div>
 
     <div class="pi-auth-card">
-      <h2>مرحباً بك</h2>
+      <h2 id="welcomeTitle">مرحباً بك</h2>
       <p id="hint" class="pi-auth-hint">اضغط الزر ووافق على طلب المصادقة في Pi Network</p>
 
       <button id="loginBtn" type="button" class="pi-auth-btn pi-auth-btn-pi">
-        <span>π</span> تسجيل الدخول بـ Pi
+        <span>π</span> <span id="loginBtnText">تسجيل الدخول بـ Pi</span>
       </button>
 
       <button id="continueBtn" type="button" class="pi-auth-btn pi-auth-btn-outline" style="display:none;margin-top:10px">
@@ -40,43 +41,294 @@
       </button>
 
       <div class="pi-auth-trust">
-        <span>🔒 Pi فقط</span>
+        <span id="trustPiOnly">🔒 Pi فقط</span>
         <span>🟣 Pi Network</span>
-        <span>✓ موثوق</span>
+        <span id="trustVerified">✓ موثوق</span>
       </div>
     </div>
 
     <p id="err" class="pi-auth-error"></p>
-    <a class="pi-auth-footer-link" href="/register">ليس لديك حساب؟ <strong style="color:var(--pi-accent)">إنشاء حساب بـ Pi</strong></a>
-    <a class="pi-auth-back pi-auth-text-center" href="/pi-app.html" style="display:block;margin-top:8px">← العودة للقائمة الرئيسية</a>
+    <a id="registerLink" class="pi-auth-footer-link" href="/register"><span id="noAccountText">ليس لديك حساب؟</span> <strong id="createText" style="color:var(--pi-accent)">إنشاء حساب بـ Pi</strong></a>
+    <a id="backLink" class="pi-auth-back pi-auth-text-center" href="/pi-app.html" style="display:block;margin-top:8px">← العودة للقائمة الرئيسية</a>
   </div>
 
   <script>
   (function () {
+
+  var LOCALES = [
+  {
+    "code": "ar",
+    "flag": "🇸🇦",
+    "label": "العربية",
+    "dir": "rtl",
+    "title": "تسجيل الدخول — MRI",
+    "sub": "تسجيل الدخول بـ Pi Network",
+    "welcome": "مرحباً بك",
+    "hint": "اضغط الزر ووافق على طلب المصادقة في Pi Network",
+    "login": "تسجيل الدخول بـ Pi",
+    "continueBtn": "متابعة إلى لوحة التحكم",
+    "piOnly": "🔒 Pi فقط",
+    "verified": "✓ موثوق",
+    "noAccount": "ليس لديك حساب؟",
+    "create": "إنشاء حساب بـ Pi",
+    "back": "← العودة للقائمة الرئيسية",
+    "signingIn": "جاري تسجيل الدخول بـ Pi...",
+    "verifying": "جاري التحقق...",
+    "activeSession": "لديك جلسة نشطة — يمكنك المتابعة مباشرة",
+    "failed": "حدث خطأ"
+  },
+  {
+    "code": "en",
+    "flag": "🇺🇸",
+    "label": "English",
+    "dir": "ltr",
+    "title": "Sign In — MRI",
+    "sub": "Sign in with Pi Network",
+    "welcome": "Welcome",
+    "hint": "Tap the button and approve authentication in Pi Network",
+    "login": "Sign in with Pi",
+    "continueBtn": "Continue to dashboard",
+    "piOnly": "🔒 Pi only",
+    "verified": "✓ Verified",
+    "noAccount": "Don't have an account?",
+    "create": "Create account with Pi",
+    "back": "← Back to main menu",
+    "signingIn": "Signing in with Pi...",
+    "verifying": "Verifying...",
+    "activeSession": "You have an active session — you can continue directly",
+    "failed": "Sign in failed"
+  },
+  {
+    "code": "fr",
+    "flag": "🇫🇷",
+    "label": "Français",
+    "dir": "ltr",
+    "title": "Connexion — MRI",
+    "sub": "Se connecter avec Pi Network",
+    "welcome": "Bienvenue",
+    "hint": "Appuyez sur le bouton et approuvez l’authentification dans Pi Network",
+    "login": "Se connecter avec Pi",
+    "continueBtn": "Continuer vers le tableau de bord",
+    "piOnly": "🔒 Pi uniquement",
+    "verified": "✓ Vérifié",
+    "noAccount": "Pas encore de compte ?",
+    "create": "Créer un compte avec Pi",
+    "back": "← Retour au menu principal",
+    "signingIn": "Connexion avec Pi...",
+    "verifying": "Vérification...",
+    "activeSession": "Session active — vous pouvez continuer directement",
+    "failed": "Échec de la connexion"
+  },
+  {
+    "code": "es",
+    "flag": "🇪🇸",
+    "label": "Español",
+    "dir": "ltr",
+    "title": "Iniciar sesión — MRI",
+    "sub": "Inicia sesión con Pi Network",
+    "welcome": "Bienvenido",
+    "hint": "Toca el botón y aprueba la autenticación en Pi Network",
+    "login": "Iniciar sesión con Pi",
+    "continueBtn": "Continuar al panel",
+    "piOnly": "🔒 Solo Pi",
+    "verified": "✓ Verificado",
+    "noAccount": "¿No tienes cuenta?",
+    "create": "Crear cuenta con Pi",
+    "back": "← Volver al menú principal",
+    "signingIn": "Iniciando sesión con Pi...",
+    "verifying": "Verificando...",
+    "activeSession": "Tienes una sesión activa: puedes continuar directamente",
+    "failed": "Error al iniciar sesión"
+  },
+  {
+    "code": "de",
+    "flag": "🇩🇪",
+    "label": "Deutsch",
+    "dir": "ltr",
+    "title": "Anmelden — MRI",
+    "sub": "Mit Pi Network anmelden",
+    "welcome": "Willkommen",
+    "hint": "Tippen Sie auf die Schaltfläche und bestätigen Sie in Pi Network",
+    "login": "Mit Pi anmelden",
+    "continueBtn": "Weiter zum Dashboard",
+    "piOnly": "🔒 Nur Pi",
+    "verified": "✓ Verifiziert",
+    "noAccount": "Noch kein Konto?",
+    "create": "Konto mit Pi erstellen",
+    "back": "← Zurück zum Hauptmenü",
+    "signingIn": "Anmeldung mit Pi...",
+    "verifying": "Überprüfung...",
+    "activeSession": "Aktive Sitzung — Sie können direkt fortfahren",
+    "failed": "Anmeldung fehlgeschlagen"
+  },
+  {
+    "code": "tr",
+    "flag": "🇹🇷",
+    "label": "Türkçe",
+    "dir": "ltr",
+    "title": "Giriş Yap — MRI",
+    "sub": "Pi Network ile giriş yapın",
+    "welcome": "Hoş geldiniz",
+    "hint": "Düğmeye dokunun ve Pi Network doğrulamasını onaylayın",
+    "login": "Pi ile giriş yap",
+    "continueBtn": "Panele devam et",
+    "piOnly": "🔒 Yalnızca Pi",
+    "verified": "✓ Doğrulandı",
+    "noAccount": "Hesabınız yok mu?",
+    "create": "Pi ile hesap oluştur",
+    "back": "← Ana menüye dön",
+    "signingIn": "Pi ile giriş yapılıyor...",
+    "verifying": "Doğrulanıyor...",
+    "activeSession": "Aktif oturumunuz var — doğrudan devam edebilirsiniz",
+    "failed": "Giriş başarısız oldu"
+  },
+  {
+    "code": "ru",
+    "flag": "🇷🇺",
+    "label": "Русский",
+    "dir": "ltr",
+    "title": "Вход — MRI",
+    "sub": "Войдите через Pi Network",
+    "welcome": "Добро пожаловать",
+    "hint": "Нажмите кнопку и подтвердите вход в Pi Network",
+    "login": "Войти через Pi",
+    "continueBtn": "Перейти в панель управления",
+    "piOnly": "🔒 Только Pi",
+    "verified": "✓ Проверено",
+    "noAccount": "Нет аккаунта?",
+    "create": "Создать аккаунт через Pi",
+    "back": "← Вернуться в главное меню",
+    "signingIn": "Вход через Pi...",
+    "verifying": "Проверка...",
+    "activeSession": "У вас активная сессия — можно продолжить сразу",
+    "failed": "Не удалось войти"
+  },
+  {
+    "code": "zh",
+    "flag": "🇨🇳",
+    "label": "中文",
+    "dir": "ltr",
+    "title": "登录 — MRI",
+    "sub": "使用 Pi Network 登录",
+    "welcome": "欢迎使用",
+    "hint": "点击按钮并在 Pi Network 中确认授权",
+    "login": "使用 Pi 登录",
+    "continueBtn": "继续进入控制台",
+    "piOnly": "🔒 仅限 Pi",
+    "verified": "✓ 已认证",
+    "noAccount": "还没有账户？",
+    "create": "使用 Pi 创建账户",
+    "back": "← 返回主菜单",
+    "signingIn": "正在通过 Pi 登录...",
+    "verifying": "正在验证...",
+    "activeSession": "您有有效会话，可直接继续",
+    "failed": "登录失败"
+  }
+]
+  function readSavedLocale() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang')
+      if (q) return q
+    } catch (e) {}
+    try {
+      var ls = window.localStorage.getItem('mri_locale')
+      if (ls) return ls
+    } catch (e) {}
+    var m = document.cookie.match(/(?:^|;\s*)locale=([^;]+)/)
+    return m ? decodeURIComponent(m[1]) : 'ar'
+  }
+  function findLocale(code) {
+    var norm = String(code || '').toLowerCase().split('-')[0]
+    for (var i = 0; i < LOCALES.length; i++) {
+      if (LOCALES[i].code === norm) return LOCALES[i]
+    }
+    return LOCALES[0]
+  }
+  function persistLocale(code) {
+    try { window.localStorage.setItem('mri_locale', code) } catch (e) {}
+    var flags = window.location.protocol === 'https:' ? ';SameSite=None;Secure' : ';SameSite=Lax'
+    document.cookie = 'locale=' + code + ';path=/;max-age=31536000' + flags
+    try {
+      fetch('/api/locale', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale: code })
+      }).catch(function () {})
+    } catch (e) {}
+  }
+  var activeLoc = findLocale(readSavedLocale())
+  var langBar = document.getElementById('langBar')
+  function renderLangBar() {
+    if (!langBar) return
+    langBar.innerHTML = ''
+    for (var i = 0; i < LOCALES.length; i++) {
+      (function (loc) {
+        var b = document.createElement('button')
+        b.type = 'button'
+        b.textContent = loc.flag + ' ' + loc.label
+        var isSel = loc.code === activeLoc.code
+        b.setAttribute('aria-pressed', isSel ? 'true' : 'false')
+        b.style.cssText = 'cursor:pointer;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;border:1px solid ' +
+          (isSel ? 'rgba(52,211,153,0.65)' : 'rgba(255,255,255,0.14)') +
+          ';background:' + (isSel ? 'rgba(16,185,129,0.22)' : 'rgba(255,255,255,0.06)') +
+          ';color:' + (isSel ? '#a7f3d0' : '#cbd5e1') + ';transition:all .15s'
+        b.addEventListener('click', function () { applyLocale(loc.code, true) })
+        langBar.appendChild(b)
+      })(LOCALES[i])
+    }
+  }
+
     var btn = document.getElementById('loginBtn')
     var continueBtn = document.getElementById('continueBtn')
     var errEl = document.getElementById('err')
     var hintEl = document.getElementById('hint')
     var pendingPath = null
 
+    function setText(id, text) {
+      var el = document.getElementById(id)
+      if (el) el.textContent = text
+    }
+    function applyLocale(code, persist) {
+      activeLoc = findLocale(code)
+      document.documentElement.lang = activeLoc.code
+      document.documentElement.dir = activeLoc.dir
+      document.title = activeLoc.title
+      setText('brandSub', activeLoc.sub)
+      setText('welcomeTitle', activeLoc.welcome)
+      if (hintEl.className === 'pi-auth-hint') hintEl.textContent = activeLoc.hint
+      setText('loginBtnText', activeLoc.login)
+      continueBtn.textContent = activeLoc.continueBtn
+      setText('trustPiOnly', activeLoc.piOnly)
+      setText('trustVerified', activeLoc.verified)
+      setText('noAccountText', activeLoc.noAccount)
+      setText('createText', activeLoc.create)
+      setText('backLink', activeLoc.back)
+      var registerLink = document.getElementById('registerLink')
+      if (registerLink) registerLink.href = '/register?lang=' + activeLoc.code
+      renderLangBar()
+      if (persist) persistLocale(activeLoc.code)
+    }
+    applyLocale(activeLoc.code, true)
+
     function setLoading(msg) {
       hintEl.className = 'pi-auth-hint loading pi-auth-status'
-      hintEl.innerHTML = '<span class="pi-auth-spinner"></span> ' + (msg || 'جاري تسجيل الدخول بـ Pi...')
+      hintEl.innerHTML = '<span class="pi-auth-spinner"></span> ' + (msg || activeLoc.signingIn)
     }
 
     function fail(msg) {
       errEl.textContent = msg
       btn.disabled = false
-      btn.innerHTML = '<span>π</span> تسجيل الدخول بـ Pi'
+      btn.innerHTML = '<span>π</span> <span id="loginBtnText">' + activeLoc.login + '</span>'
       hintEl.className = 'pi-auth-hint'
-      hintEl.textContent = 'اضغط الزر ووافق على طلب المصادقة في Pi Network'
+      hintEl.textContent = activeLoc.hint
     }
 
     function showContinue(path) {
       pendingPath = path
       continueBtn.style.display = 'block'
       hintEl.className = 'pi-auth-hint'
-      hintEl.textContent = 'لديك جلسة نشطة — يمكنك المتابعة مباشرة'
+      hintEl.textContent = activeLoc.activeSession
     }
 
     continueBtn.addEventListener('click', function () {
@@ -86,16 +338,16 @@
     btn.addEventListener('click', function () {
       errEl.textContent = ''
       btn.disabled = true
-      btn.innerHTML = '<span class="pi-auth-spinner"></span> جاري التحقق...'
+      btn.innerHTML = '<span class="pi-auth-spinner"></span> ' + activeLoc.verifying
       setLoading()
       window.PiAuth.signIn().catch(function (e) {
-        fail(e.message || 'حدث خطأ')
+        fail(e.message || activeLoc.failed)
       })
     })
 
     window.PiAuth.runOnLoad().catch(function () {
       hintEl.className = 'pi-auth-hint'
-      hintEl.textContent = 'اضغط الزر ووافق على طلب المصادقة في Pi Network'
+      hintEl.textContent = activeLoc.hint
     })
   })()
   </script>
