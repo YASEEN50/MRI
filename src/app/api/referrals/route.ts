@@ -5,7 +5,10 @@ import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { serializeReferrals } from '@/lib/referrals/serialize'
-import { notifyReferralConsentRequested } from '@/lib/referrals/notifications'
+import {
+  notifyReferralConsentRequested,
+  notifyReferralReceiverConsentRequested,
+} from '@/lib/referrals/notifications'
 
 const CreateSchema = z
   .object({
@@ -16,6 +19,9 @@ const CreateSchema = z
     reason: z.string().min(5).max(500),
     notes: z.string().max(1000).optional(),
     appointmentId: z.string().uuid().optional(),
+    // true = paid referral covered by the original payment;
+    // false = unpaid transfer, patient pays the receiver fee.
+    isPaidReferral: z.boolean().default(false),
   })
   .superRefine((data, ctx) => {
     if (data.targetType === 'DOCTOR' && !data.toDoctorId) {
@@ -77,11 +83,20 @@ export async function GET(req: NextRequest) {
     if (direction === 'sent') where.fromDoctorId = doctor.id
     else if (direction === 'received') {
       where.toDoctorId = doctor.id
-      where.patientConsentStatus = 'APPROVED'
+      where.OR = [
+        { receiverConsentStatus: 'PENDING' },
+        { patientConsentStatus: 'APPROVED' },
+      ]
     } else {
       where.OR = [
         { fromDoctorId: doctor.id },
-        { toDoctorId: doctor.id, patientConsentStatus: 'APPROVED' },
+        {
+          toDoctorId: doctor.id,
+          OR: [
+            { receiverConsentStatus: 'PENDING' },
+            { patientConsentStatus: 'APPROVED' },
+          ],
+        },
       ]
     }
     if (validStatus) where.status = validStatus
@@ -114,7 +129,8 @@ export async function POST(req: NextRequest) {
     const parsed = CreateSchema.safeParse(body)
     if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
-    const { targetType, toDoctorId, toFacilityId, clientId, reason, notes, appointmentId } = parsed.data
+    const { targetType, toDoctorId, toFacilityId, clientId, reason, notes, isPaidReferral } = parsed.data
+    let { appointmentId } = parsed.data
 
     const hasClientRelation = await prisma.appointment.findFirst({
       where: {
@@ -129,6 +145,26 @@ export async function POST(req: NextRequest) {
       return fail('يمكنك إحالة مرضى لديك موعد مؤكد أو مكتمل معهم فقط', { code: 'BAD_REQUEST', status: 400 })
     }
 
+    let coveredFeeAmount: number | undefined
+    if (isPaidReferral) {
+      const paidAppointment = await prisma.appointment.findFirst({
+        where: {
+          ...(appointmentId ? { id: appointmentId } : {}),
+          clientId,
+          doctorId: doctor.id,
+          deletedAt: null,
+          isPaid: true,
+        },
+        orderBy: { paidAt: 'desc' },
+        select: { id: true, fee: true, depositAmount: true },
+      })
+      if (!paidAppointment) {
+        return fail('الإحالة المدفوعة تتطلب موعداً مدفوعاً أصلاً مع هذا المريض', { code: 'BAD_REQUEST', status: 400 })
+      }
+      appointmentId = paidAppointment.id
+      coveredFeeAmount = Number(paidAppointment.fee ?? paidAppointment.depositAmount ?? 0) || undefined
+    }
+
     if (targetType === 'DOCTOR') {
       if (!toDoctorId) return fail('الطبيب المستهدف مطلوب', { code: 'BAD_REQUEST', status: 400 })
       if (toDoctorId === doctor.id) {
@@ -136,7 +172,7 @@ export async function POST(req: NextRequest) {
       }
       const toDoctor = await prisma.doctorProfile.findFirst({
         where: { id: toDoctorId, approvalStatus: ApprovalStatus.APPROVED, deletedAt: null },
-        select: { id: true },
+        select: { id: true, consultationFee: true },
       })
       if (!toDoctor) return fail('الطبيب المستهدف غير متاح', { code: 'BAD_REQUEST', status: 400 })
 
@@ -150,6 +186,15 @@ export async function POST(req: NextRequest) {
       })
       if (duplicate) return fail('توجد إحالة نشطة لهذا المريض مع نفس الطبيب', { code: 'BAD_REQUEST', status: 400 })
 
+      const patientFeeAmount = isPaidReferral
+        ? undefined
+        : toDoctor.consultationFee
+          ? Number(toDoctor.consultationFee)
+          : undefined
+      if (!isPaidReferral && !patientFeeAmount) {
+        return fail('التحويل غير المدفوع يتطلب أن يكون للطبيب الجديد سعر استشارة محدد ليراه المريض قبل الموافقة', { code: 'BAD_REQUEST', status: 400 })
+      }
+
       const referral = await prisma.referral.create({
         data: {
           fromDoctorId: doctor.id,
@@ -159,11 +204,15 @@ export async function POST(req: NextRequest) {
           reason,
           notes,
           appointmentId,
+          isPaidReferral,
+          coveredFeeAmount,
+          patientFeeAmount,
         },
         include: REFERRAL_INCLUDE,
       })
 
       notifyReferralConsentRequested(referral.id).catch(console.error)
+      notifyReferralReceiverConsentRequested(referral.id).catch(console.error)
       const [serialized] = await serializeReferrals([referral])
       return created(serialized)
     }
@@ -185,6 +234,9 @@ export async function POST(req: NextRequest) {
       },
     })
     if (duplicate) return fail('توجد إحالة نشطة لهذا المريض مع نفس المنشأة', { code: 'BAD_REQUEST', status: 400 })
+    if (!isPaidReferral) {
+      return fail('التحويل غير المدفوع متاح إلى طبيب بسعر استشارة محدد فقط، أو اختر إحالة مدفوعة للمنشأة', { code: 'BAD_REQUEST', status: 400 })
+    }
 
     const referral = await prisma.referral.create({
       data: {
@@ -195,11 +247,14 @@ export async function POST(req: NextRequest) {
         reason,
         notes,
         appointmentId,
+        isPaidReferral,
+        coveredFeeAmount,
       },
       include: REFERRAL_INCLUDE,
     })
 
     notifyReferralConsentRequested(referral.id).catch(console.error)
+    notifyReferralReceiverConsentRequested(referral.id).catch(console.error)
     const [serialized] = await serializeReferrals([referral])
     return created(serialized)
   } catch (err) {

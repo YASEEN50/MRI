@@ -385,7 +385,13 @@
       "target_doctor": "To Doctor",
       "target_facility": "To Hospital / Lab",
       "select_facility": "Select Hospital or Lab",
-      "awaiting_patient_consent": "Awaiting patient consent"
+      "awaiting_patient_consent": "Awaiting patient consent",
+      "paid_referral": "Paid referral (covered by original payment)",
+      "unpaid_transfer": "Unpaid transfer (patient pays your fee)",
+      "referral_type": "Referral type",
+      "awaiting_receiver_consent": "Awaiting your approval",
+      "awaiting_patient_consent_badge": "Awaiting patient consent",
+      "reject": "Reject"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -3996,6 +4002,10 @@
     "consentReject": "Reject referral",
     "consentApproved": "You approved on",
     "consentRejected": "You rejected on",
-    "consentError": "Could not save your decision. Please try again."
+    "consentError": "Could not save your decision. Please try again.",
+    "referralType": "Referral type",
+    "paidReferral": "Paid referral — covered by your original payment, no extra charge",
+    "unpaidTransfer": "Unpaid transfer — you pay the new doctor's fee",
+    "awaitingReceiver": "You approved. Awaiting the receiving doctor/facility approval before activation."
   }
 }

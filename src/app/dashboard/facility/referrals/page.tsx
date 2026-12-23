@@ -11,6 +11,8 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 interface ReferralItem {
   id: string
   status: string
+  receiverConsentStatus?: string
+  isPaidReferral?: boolean
   reason: string
   notes?: string | null
   resultNotes?: string | null
@@ -60,6 +62,21 @@ export default function FacilityReferralsPage() {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ status }),
+    })
+    const data = await res.json()
+    if (!res.ok || data.success === false) {
+      setErr(data.error?.message ?? tc('error'))
+      return
+    }
+    void fetchReferrals()
+  }
+
+  async function decideReceiverConsent(id: string, decision: 'APPROVED' | 'REJECTED') {
+    setErr('')
+    const res = await fetch(`/api/referrals/${id}/receiver-consent`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision }),
     })
     const data = await res.json()
     if (!res.ok || data.success === false) {
@@ -122,14 +139,23 @@ export default function FacilityReferralsPage() {
                     {ref.notes && <p className="text-slate-500 text-xs mt-1">{tr('notes')}: {ref.notes}</p>}
                   </div>
                   <div className="flex flex-col gap-2 flex-shrink-0">
-                    {ref.status === 'PENDING' && (
-                      <button
-                        type="button"
-                        onClick={() => void updateStatus(ref.id, 'ACCEPTED')}
-                        className="px-3 py-1.5 bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-lg text-xs font-medium"
-                      >
-                        {tr('accept')}
-                      </button>
+                    {ref.receiverConsentStatus === 'PENDING' && ref.status === 'PENDING' && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => void decideReceiverConsent(ref.id, 'APPROVED')}
+                          className="px-3 py-1.5 bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-lg text-xs font-medium"
+                        >
+                          {tr('accept')}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void decideReceiverConsent(ref.id, 'REJECTED')}
+                          className="px-3 py-1.5 bg-red-500/10 border border-red-500/20 text-red-400 rounded-lg text-xs"
+                        >
+                          {tr('reject')}
+                        </button>
+                      </>
                     )}
                     {ref.status === 'ACCEPTED' && (
                       <button

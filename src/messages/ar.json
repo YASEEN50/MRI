@@ -385,7 +385,13 @@
       "target_doctor": "إلى طبيب",
       "target_facility": "إلى مستشفى / مختبر",
       "select_facility": "اختر المستشفى أو المختبر",
-      "awaiting_patient_consent": "بانتظار موافقة المريض"
+      "awaiting_patient_consent": "بانتظار موافقة المريض",
+      "paid_referral": "إحالة مدفوعة (ضمن الدفع الأصلي)",
+      "unpaid_transfer": "تحويل غير مدفوع (المريض يدفع رسومك)",
+      "referral_type": "نوع الإحالة",
+      "awaiting_receiver_consent": "بانتظار موافقتك",
+      "awaiting_patient_consent_badge": "بانتظار موافقة المريض",
+      "reject": "رفض"
     },
     "facility": {
       "overview_title": "لوحة تحكم المنشأة",
@@ -3996,6 +4002,10 @@
     "consentReject": "رفض الإحالة",
     "consentApproved": "وافقت بتاريخ",
     "consentRejected": "رفضت بتاريخ",
-    "consentError": "تعذّر حفظ قرارك، حاول مرة أخرى."
+    "consentError": "تعذّر حفظ قرارك، حاول مرة أخرى.",
+    "referralType": "نوع الإحالة",
+    "paidReferral": "إحالة مدفوعة — ضمن ما دفعته أصلًا، دون مبلغ إضافي",
+    "unpaidTransfer": "تحويل غير مدفوع — تدفع رسوم الطبيب الجديد",
+    "awaitingReceiver": "وافقت أنت، وبانتظار موافقة الطبيب/المنشأة المُحال إليها قبل التفعيل."
   }
 }

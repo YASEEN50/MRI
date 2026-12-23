@@ -385,7 +385,13 @@
       "target_doctor": "A médico",
       "target_facility": "A hospital / laboratorio",
       "select_facility": "Seleccionar centro",
-      "awaiting_patient_consent": "Esperando el consentimiento del paciente"
+      "awaiting_patient_consent": "Esperando el consentimiento del paciente",
+      "paid_referral": "Derivación pagada (cubierta por el pago original)",
+      "unpaid_transfer": "Transferencia no pagada (el paciente paga su tarifa)",
+      "referral_type": "Tipo de derivación",
+      "awaiting_receiver_consent": "Esperando su aprobación",
+      "awaiting_patient_consent_badge": "Esperando el consentimiento del paciente",
+      "reject": "Rechazar"
     },
     "facility": {
       "overview_title": "Panel del centro",
@@ -3996,6 +4002,10 @@
     "consentReject": "Rechazar derivación",
     "consentApproved": "Usted aprobó el",
     "consentRejected": "Usted rechazó el",
-    "consentError": "No se pudo guardar su decisión. Inténtelo de nuevo."
+    "consentError": "No se pudo guardar su decisión. Inténtelo de nuevo.",
+    "referralType": "Tipo de derivación",
+    "paidReferral": "Derivación pagada — cubierta por su pago original, sin cargo extra",
+    "unpaidTransfer": "Transferencia no pagada — usted paga la tarifa del nuevo médico",
+    "awaitingReceiver": "Usted aprobó. Esperando la aprobación del médico/centro receptor antes de la activación."
   }
 }

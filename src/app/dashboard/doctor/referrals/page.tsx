@@ -9,6 +9,9 @@ interface ReferralItem {
   targetType?: 'DOCTOR' | 'FACILITY'
   status: string
   patientConsentStatus?: string
+  receiverConsentStatus?: string
+  isPaidReferral?: boolean
+  patientFeeAmount?: number | null
   reason: string
   notes?: string
   resultNotes?: string
@@ -53,6 +56,7 @@ export default function DoctorReferralsPage() {
     toFacilityId: '',
     reason: '',
     notes: '',
+    isPaidReferral: false,
   })
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState('')
@@ -111,6 +115,17 @@ export default function DoctorReferralsPage() {
     else void fetchReferrals()
   }
 
+  async function decideReceiverConsent(id: string, decision: 'APPROVED' | 'REJECTED') {
+    const res = await fetch(`/api/referrals/${id}/receiver-consent`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ decision }),
+    })
+    const data = await res.json()
+    if (!res.ok || data.success === false || data.data?.error) setErr(data.error?.message ?? data.data?.message ?? tc('error'))
+    else void fetchReferrals()
+  }
+
   async function handleCreate() {
     const hasTarget = form.targetType === 'DOCTOR' ? !!form.toDoctorId : !!form.toFacilityId
     if (!form.clientId || !hasTarget || form.reason.length < 5) return
@@ -124,6 +139,7 @@ export default function DoctorReferralsPage() {
         toFacilityId: form.targetType === 'FACILITY' ? form.toFacilityId : undefined,
         reason: form.reason,
         notes: form.notes || undefined,
+        isPaidReferral: form.isPaidReferral,
       }
       const res = await fetch('/api/referrals', {
         method: 'POST',
@@ -136,7 +152,7 @@ export default function DoctorReferralsPage() {
       } else {
         setMsg(tr('created'))
         setShowForm(false)
-        setForm({ targetType: 'DOCTOR', clientId: '', toDoctorId: '', toFacilityId: '', reason: '', notes: '' })
+        setForm({ targetType: 'DOCTOR', clientId: '', toDoctorId: '', toFacilityId: '', reason: '', notes: '', isPaidReferral: false })
         void fetchReferrals()
       }
     } catch {
@@ -201,6 +217,9 @@ export default function DoctorReferralsPage() {
                       <span className={`px-2.5 py-1 text-xs font-medium rounded-full border ${STATUS_COLORS[ref.status] ?? ''}`}>
                         {tr(`status.${ref.status}` as 'status.PENDING')}
                       </span>
+                      <span className="px-2.5 py-1 text-xs font-medium rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">
+                        {ref.isPaidReferral ? tr('paid_referral') : `${tr('unpaid_transfer')}${ref.patientFeeAmount ? ` · ${ref.patientFeeAmount} π` : ''}`}
+                      </span>
                       {isSender && ref.patientConsentStatus === 'PENDING' && (
                         <span className="px-2.5 py-1 text-xs font-medium rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300">
                           {tr('awaiting_patient_consent')}
@@ -225,11 +244,17 @@ export default function DoctorReferralsPage() {
                     {ref.resultNotes && <p className="text-slate-500 text-xs mt-1">{tr('result_notes')}: {ref.resultNotes}</p>}
                   </div>
                   <div className="flex flex-col gap-2 flex-shrink-0">
-                    {isReceiver && ref.status === 'PENDING' && (
-                      <button onClick={() => void updateStatus(ref.id, 'ACCEPTED')}
-                        className="px-3 py-1.5 bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-lg text-xs font-medium">
-                        {tr('accept')}
-                      </button>
+                    {isReceiver && ref.receiverConsentStatus === 'PENDING' && ref.status === 'PENDING' && (
+                      <>
+                        <button onClick={() => void decideReceiverConsent(ref.id, 'APPROVED')}
+                          className="px-3 py-1.5 bg-blue-500/20 border border-blue-500/30 text-blue-400 rounded-lg text-xs font-medium">
+                          {tr('accept')}
+                        </button>
+                        <button onClick={() => void decideReceiverConsent(ref.id, 'REJECTED')}
+                          className="px-3 py-1.5 bg-red-500/10 border border-red-500/20 text-red-400 rounded-lg text-xs">
+                          {tr('reject')}
+                        </button>
+                      </>
                     )}
                     {isReceiver && ref.status === 'ACCEPTED' && (
                       <button onClick={() => void updateStatus(ref.id, 'COMPLETED')}
@@ -322,6 +347,21 @@ export default function DoctorReferralsPage() {
                   </select>
                 </div>
               )}
+              <div>
+                <label className="text-slate-300 text-sm mb-2 block">{tr('referral_type')}</label>
+                <div className="flex flex-col gap-2">
+                  {[false, true].map(paid => (
+                    <button
+                      key={String(paid)}
+                      type="button"
+                      onClick={() => setForm(p => ({ ...p, isPaidReferral: paid }))}
+                      className={`px-4 py-2.5 rounded-xl text-sm text-start border ${form.isPaidReferral === paid ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-white/5 text-slate-400 border-white/10'}`}
+                    >
+                      {paid ? tr('paid_referral') : tr('unpaid_transfer')}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div>
                 <label className="text-slate-300 text-sm mb-2 block">{tr('reason')} *</label>
                 <textarea

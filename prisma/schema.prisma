@@ -1376,6 +1376,17 @@ model Referral {
   status           ReferralStatus     @default(PENDING)
   patientConsentStatus ReferralConsentStatus @default(PENDING)
   patientConsentAt     DateTime?
+  // Paid referral: covered by what the patient already paid for the
+  // original appointment; no extra patient charge. Activation needs
+  // BOTH the patient consent above and the receiver consent below.
+  isPaidReferral       Boolean @default(false)
+  coveredFeeAmount     Decimal? @db.Decimal(10, 4)
+  // Unpaid transfer: snapshot of the receiving doctor's consultation fee
+  // shown to the patient before consent; nothing is charged at consent or
+  // activation, payment happens through the normal booking Pi flow.
+  patientFeeAmount     Decimal? @db.Decimal(10, 4)
+  receiverConsentStatus ReferralConsentStatus @default(PENDING)
+  receiverConsentAt    DateTime?
   resultNotes      String?
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt

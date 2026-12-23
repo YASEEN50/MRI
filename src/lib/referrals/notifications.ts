@@ -145,4 +145,55 @@ export async function notifyReferralConsentDecided(referralId: string, approved:
   )
 }
 
+
+export async function notifyReferralReceiverConsentRequested(referralId: string) {
+  const ref = await prisma.referral.findUnique({
+    where: { id: referralId },
+    include: {
+      fromDoctor: { select: { firstName: true, lastName: true } },
+      toDoctor: { select: { userId: true } },
+      toFacility: { select: { userId: true } },
+    },
+  })
+  const recipientUserId = ref?.toDoctor?.userId ?? ref?.toFacility?.userId
+  if (!ref || !recipientUserId) return
+  const fromName = `د. ${ref.fromDoctor.firstName} ${ref.fromDoctor.lastName}`
+  const terms = ref.isPaidReferral
+    ? 'إحالة مدفوعة ضمن ما دفعه المريض أصلاً، دون مبلغ إضافي منه.'
+    : `تحويل غير مدفوع: يدفع المريض رسومك (${ref.patientFeeAmount ?? '—'} π) بنفسه بعد موافقته على السعر.`
+  await createNotification(
+    recipientUserId,
+    '📋 طلب قبول إحالة',
+    `${fromName} يقترح إحالة مريض إليك. ${terms} السبب: ${ref.reason}`,
+    'REFERRAL_RECEIVER_CONSENT_REQUESTED',
+    { referralId },
+  )
+}
+
+export async function notifyReferralActivated(referralId: string) {
+  const ref = await prisma.referral.findUnique({
+    where: { id: referralId },
+    include: {
+      fromDoctor: { select: { userId: true } },
+      toDoctor: { select: { userId: true, firstName: true, lastName: true } },
+      toFacility: { select: { userId: true, name: true } },
+    },
+  })
+  if (!ref) return
+  const toName = ref.toDoctor
+    ? `د. ${ref.toDoctor.firstName} ${ref.toDoctor.lastName}`
+    : (ref.toFacility?.name ?? 'المنشأة الطبية')
+  const recipients = [ref.clientId, ref.fromDoctor.userId, ref.toDoctor?.userId ?? ref.toFacility?.userId]
+    .filter((v): v is string => Boolean(v))
+  for (const userId of [...new Set(recipients)]) {
+    await createNotification(
+      userId,
+      '✅ تم تفعيل الإحالة',
+      `وافق المريض و${toName} على الإحالة، وتم تفعيلها.`,
+      'REFERRAL_ACTIVATED',
+      { referralId },
+    )
+  }
+}
+
 export { REFERRAL_REWARD_PI }

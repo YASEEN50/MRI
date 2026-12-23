@@ -5,8 +5,8 @@ import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import {
+  notifyReferralActivated,
   notifyReferralConsentDecided,
-  notifyReferralCreated,
 } from '@/lib/referrals/notifications'
 
 const ConsentSchema = z.object({
@@ -31,7 +31,7 @@ export async function PUT(
 
     const referral = await prisma.referral.findUnique({
       where: { id },
-      select: { id: true, clientId: true, status: true, patientConsentStatus: true },
+      select: { id: true, clientId: true, status: true, patientConsentStatus: true, receiverConsentStatus: true },
     })
     // Same response for missing and not-yours: do not leak existence.
     if (!referral || referral.clientId !== auth.context.userId) {
@@ -52,12 +52,19 @@ export async function PUT(
           ? ReferralConsentStatus.APPROVED
           : ReferralConsentStatus.REJECTED,
         patientConsentAt: new Date(),
-        ...(approved ? {} : { status: ReferralStatus.CANCELLED }),
+        // Activation only when BOTH patient and receiver approved.
+        ...(approved
+          ? referral.receiverConsentStatus === ReferralConsentStatus.APPROVED
+            ? { status: ReferralStatus.ACCEPTED }
+            : {}
+          : { status: ReferralStatus.CANCELLED }),
       },
       select: { id: true, status: true, patientConsentStatus: true, patientConsentAt: true },
     })
 
-    if (approved) notifyReferralCreated(id).catch(console.error)
+    if (approved && referral.receiverConsentStatus === ReferralConsentStatus.APPROVED) {
+      notifyReferralActivated(id).catch(console.error)
+    }
     notifyReferralConsentDecided(id, approved).catch(console.error)
 
     return ok(updated)

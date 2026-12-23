@@ -170,6 +170,10 @@ export default async function CaseFilePage({
         status: true,
         patientConsentStatus: true,
         patientConsentAt: true,
+        isPaidReferral: true,
+        coveredFeeAmount: true,
+        patientFeeAmount: true,
+        receiverConsentStatus: true,
         createdAt: true,
         toDoctor: { select: { firstName: true, lastName: true, specialization: true } },
         toFacility: { select: { name: true } },
@@ -359,7 +363,20 @@ export default async function CaseFilePage({
                     value={referral.toDoctor?.specialization ?? undefined}
                   />
                   <Row label={t('reason')} value={referral.reason} />
+                  <Row
+                    label={t('referralType')}
+                    value={
+                      referral.isPaidReferral
+                        ? t('paidReferral')
+                        : `${t('unpaidTransfer')}${referral.patientFeeAmount ? ` · ${Number(referral.patientFeeAmount)} π` : ''}`
+                    }
+                  />
                   <Row label={t('date')} value={fmtDate(referral.createdAt)} />
+                  {isPatientViewer &&
+                    referral.patientConsentStatus === 'APPROVED' &&
+                    referral.receiverConsentStatus === 'PENDING' && (
+                      <p className="mt-2 text-sm text-amber-300">{t('awaitingReceiver')}</p>
+                    )}
                   {isPatientViewer && referral.patientConsentStatus === 'PENDING' && (
                     <ReferralConsentActions referralId={referral.id} />
                   )}

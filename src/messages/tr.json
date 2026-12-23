@@ -385,7 +385,13 @@
       "target_doctor": "Doktora",
       "target_facility": "Hastane / Laboratuvara",
       "select_facility": "Tesis seçin",
-      "awaiting_patient_consent": "Hasta onayı bekleniyor"
+      "awaiting_patient_consent": "Hasta onayı bekleniyor",
+      "paid_referral": "Ücretli sevk (ilk ödeme kapsamında)",
+      "unpaid_transfer": "Ücretsiz aktarım (hasta ücretinizi öder)",
+      "referral_type": "Sevk türü",
+      "awaiting_receiver_consent": "Onayınız bekleniyor",
+      "awaiting_patient_consent_badge": "Hasta onayı bekleniyor",
+      "reject": "Reddet"
     },
     "facility": {
       "overview_title": "Kurum Kontrol Paneli",
@@ -3996,6 +4002,10 @@
     "consentReject": "Sevki reddet",
     "consentApproved": "Onayladığınız tarih",
     "consentRejected": "Reddettiğiniz tarih",
-    "consentError": "Kararınız kaydedilemedi. Lütfen tekrar deneyin."
+    "consentError": "Kararınız kaydedilemedi. Lütfen tekrar deneyin.",
+    "referralType": "Sevk türü",
+    "paidReferral": "Ücretli sevk — ilk ödemeniz kapsamında, ek ücret yok",
+    "unpaidTransfer": "Ücretsiz aktarım — yeni doktorun ücretini siz ödersiniz",
+    "awaitingReceiver": "Onayladınız. Etkinleştirme, kabul eden doktor/kurum onayını bekliyor."
   }
 }

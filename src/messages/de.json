@@ -385,7 +385,13 @@
       "target_doctor": "An Arzt",
       "target_facility": "An Krankenhaus / Labor",
       "select_facility": "Einrichtung wählen",
-      "awaiting_patient_consent": "Wartet auf Zustimmung des Patienten"
+      "awaiting_patient_consent": "Wartet auf Zustimmung des Patienten",
+      "paid_referral": "Bezahlte Überweisung (durch ursprüngliche Zahlung gedeckt)",
+      "unpaid_transfer": "Unbezahlte Überweisung (Patient zahlt Ihre Gebühr)",
+      "referral_type": "Überweisungsart",
+      "awaiting_receiver_consent": "Wartet auf Ihre Zustimmung",
+      "awaiting_patient_consent_badge": "Wartet auf Zustimmung des Patienten",
+      "reject": "Ablehnen"
     },
     "facility": {
       "overview_title": "Einrichtungs-Dashboard",
@@ -3996,6 +4002,10 @@
     "consentReject": "Überweisung ablehnen",
     "consentApproved": "Sie haben zugestimmt am",
     "consentRejected": "Sie haben abgelehnt am",
-    "consentError": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    "consentError": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "referralType": "Überweisungsart",
+    "paidReferral": "Bezahlte Überweisung — durch Ihre ursprüngliche Zahlung gedeckt, keine Zusatzkosten",
+    "unpaidTransfer": "Unbezahlte Überweisung — Sie zahlen die Gebühr des neuen Arztes",
+    "awaitingReceiver": "Sie haben zugestimmt. Aktivierung wartet auf Zustimmung des empfangenden Arztes/der Einrichtung."
   }
 }

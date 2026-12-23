@@ -64,8 +64,15 @@ export async function PUT(
       return fail('غير مصرح بتعديل هذه الإحالة', { code: 'FORBIDDEN', status: 403 })
     }
 
-    if (isReceiver && referral.patientConsentStatus !== 'APPROVED') {
-      return fail('الإحالة بانتظار موافقة المريض ولم تُفعَّل بعد', { code: 'FORBIDDEN', status: 403 })
+    if (
+      isReceiver &&
+      (referral.patientConsentStatus !== 'APPROVED' ||
+        referral.receiverConsentStatus !== 'APPROVED')
+    ) {
+      return fail('الإحالة بانتظار موافقة المريض والجهة المُحال إليها ولم تُفعَّل بعد', { code: 'FORBIDDEN', status: 403 })
+    }
+    if (status === 'ACCEPTED') {
+      return fail('تُفعَّل الإحالة بموافقة المريض والجهة المُحال إليها، لا بقبول مباشر', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const nextStatus = status as ReferralStatus

@@ -385,7 +385,13 @@
       "target_doctor": "转至医生",
       "target_facility": "转至医院/实验室",
       "select_facility": "选择机构",
-      "awaiting_patient_consent": "等待患者同意"
+      "awaiting_patient_consent": "等待患者同意",
+      "paid_referral": "付费转诊（包含在原付款中）",
+      "unpaid_transfer": "未付费转诊（患者支付您的费用）",
+      "referral_type": "转诊类型",
+      "awaiting_receiver_consent": "等待您的批准",
+      "awaiting_patient_consent_badge": "等待患者同意",
+      "reject": "拒绝"
     },
     "facility": {
       "overview_title": "机构控制台",
@@ -3996,6 +4002,10 @@
     "consentReject": "拒绝转诊",
     "consentApproved": "您批准于",
     "consentRejected": "您拒绝于",
-    "consentError": "无法保存您的决定，请重试。"
+    "consentError": "无法保存您的决定，请重试。",
+    "referralType": "转诊类型",
+    "paidReferral": "付费转诊 — 已包含在您原付款中，无额外费用",
+    "unpaidTransfer": "未付费转诊 — 您支付新医生的费用",
+    "awaitingReceiver": "您已批准。启用前等待接收医生/机构批准。"
   }
 }

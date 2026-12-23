@@ -385,7 +385,13 @@
       "target_doctor": "Vers un médecin",
       "target_facility": "Vers un hôpital / labo",
       "select_facility": "Choisir un établissement",
-      "awaiting_patient_consent": "En attente de l'accord du patient"
+      "awaiting_patient_consent": "En attente de l'accord du patient",
+      "paid_referral": "Orientation payée (couverte par le paiement initial)",
+      "unpaid_transfer": "Transfert non payé (le patient paie vos honoraires)",
+      "referral_type": "Type d'orientation",
+      "awaiting_receiver_consent": "En attente de votre accord",
+      "awaiting_patient_consent_badge": "En attente de l'accord du patient",
+      "reject": "Refuser"
     },
     "facility": {
       "overview_title": "Tableau de bord de l'établissement",
@@ -3996,6 +4002,10 @@
     "consentReject": "Refuser l'orientation",
     "consentApproved": "Vous avez approuvé le",
     "consentRejected": "Vous avez refusé le",
-    "consentError": "Impossible d'enregistrer votre décision. Veuillez réessayer."
+    "consentError": "Impossible d'enregistrer votre décision. Veuillez réessayer.",
+    "referralType": "Type d'orientation",
+    "paidReferral": "Orientation payée — couverte par votre paiement initial, sans frais supplémentaires",
+    "unpaidTransfer": "Transfert non payé — vous payez les honoraires du nouveau médecin",
+    "awaitingReceiver": "Vous avez approuvé. En attente de l'accord du médecin/établissement recevant avant activation."
   }
 }
