@@ -305,7 +305,8 @@
       "medical_records": "📋 Medical Records",
       "book_new": "+ Book New Appointment",
       "find_doctor": "Find a Doctor",
-      "reviews": "⭐ Reviews"
+      "reviews": "⭐ Reviews",
+      "following": "👥 My doctors & facilities"
     },
     "client": {
       "title": "My Appointments",
@@ -1007,6 +1008,14 @@
       "PAID_AD_REJECTED_REFUND_FAILED": {
         "title": "Rejected ad refund failed",
         "body": "Returning the rejected ad amount failed temporarily and will be retried from the ad review section."
+      },
+      "FOLLOW_PUBLICATION": {
+        "title": "New post from someone you follow",
+        "body": "Someone you follow published a new approved post."
+      },
+      "FOLLOW_AVAILABILITY": {
+        "title": "New appointments from someone you follow",
+        "body": "Someone you follow opened new booking slots."
       }
     },
     "webPush": {
@@ -4057,5 +4066,51 @@
     "copyManual": "Automatic copy failed. Select the link and copy it manually.",
     "share": "Share booking link",
     "shareText": "Book your appointment with me on MRI:"
+  },
+  "follows": {
+    "follow": "Follow",
+    "following": "Following",
+    "unfollow": "Unfollow",
+    "followersCount": "{count} followers",
+    "errorRetry": "Could not complete, try again",
+    "like": "Like",
+    "unlike": "Unlike",
+    "pageTitle": "My doctors & facilities",
+    "pageSubtitle": "Who you follow, their latest posts, and your follow-notification settings in one place.",
+    "tabProfiles": "My doctors & facilities",
+    "tabFeed": "Posts feed",
+    "tabSettings": "Notification settings",
+    "searchPlaceholder": "Search who you follow…",
+    "sortLabel": "Sort",
+    "sortRecent": "Recently followed",
+    "sortName": "Name",
+    "sortRating": "Highest rated",
+    "emptyTitle": "You are not following anyone yet",
+    "emptyBody": "Follow your doctor or facility to get their new posts and appointment openings, and find them here without searching.",
+    "browseDoctors": "Browse doctors",
+    "browseFacilities": "Browse facilities",
+    "noSearchResults": "No matches for your search.",
+    "latestPublication": "Latest post",
+    "bookNow": "Book now",
+    "mute": "Mute notifications",
+    "muted": "Muted",
+    "feedEmptyTitle": "No posts yet",
+    "feedEmptyBody": "When someone you follow publishes a new post, it will appear here, newest first.",
+    "viaFacility": "via {name}",
+    "settingsTitle": "Follow notifications",
+    "settingMutedAll": "Mute all follow notifications",
+    "settingMutedAllDesc": "Stop all notifications from people you follow without unfollowing them.",
+    "settingPublications": "New posts",
+    "settingPublicationsDesc": "Notify me when someone I follow publishes an approved post.",
+    "settingAvailability": "New appointment openings",
+    "settingAvailabilityDesc": "Notify me when someone I follow opens new booking slots, at most once a day per doctor or facility.",
+    "settingsNote": "You can also mute a specific doctor or facility from your list without unfollowing them.",
+    "insightsTitle": "Your followers & post engagement",
+    "insightsPrivacyNote": "Aggregate numbers only; follower names and data are never shown.",
+    "insightsFollowers": "Followers",
+    "insightsNew7Days": "New in last 7 days",
+    "insightsNew30Days": "New in last 30 days",
+    "insightsPublicationLikes": "Post likes",
+    "insightsPublicationViews": "Post views"
   }
 }
