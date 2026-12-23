@@ -21,9 +21,19 @@
   html[dir="rtl"] { font-family: var(--font-cairo), sans-serif; }
   html[dir="ltr"] { font-family: var(--font-inter), sans-serif; }
 
+  html {
+    /* Dark overscroll area instead of a white side strip in Pi Browser. */
+    background-color: var(--color-bg);
+    /* clip (not hidden) prevents horizontal shift without creating a
+       scroll container, so the sticky navbar keeps working. */
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-bg);
     color: #f8fafc;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   ::-webkit-scrollbar        { width: 6px; height: 6px; }
@@ -67,6 +77,20 @@
 
   .mpi-skeleton {
     @apply bg-white/[0.06] animate-pulse rounded-xl;
+  }
+
+  /* Touch webviews (Pi Browser) repaint backdrop-blur on every scroll
+     frame, which ghosts/duplicates card shadows while scrolling. Cards
+     keep their translucent surface; only the blur goes on touch devices. */
+  @media (hover: none) {
+    .mpi-card {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .mpi-card-hover:hover {
+      transform: none;
+      box-shadow: none;
+    }
   }
 
   .mpi-btn-ripple {

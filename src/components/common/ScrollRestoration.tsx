@@ -84,7 +84,7 @@ export default function ScrollRestoration() {
 
     // Last position actually seen while this route was in the address bar.
     let lastY: number | null = null
-    let raf = 0
+    let saveTimer = 0
 
     const record = () => {
       if (!shouldRecordScroll(pathname, window.location.pathname)) return
@@ -94,10 +94,13 @@ export default function ScrollRestoration() {
         return
       }
       lastY = window.scrollY
-      if (raf) cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
+      // Writing sessionStorage on every scroll frame janks the Pi Browser
+      // webview. Persist once scrolling settles; pointerdown/pagehide and
+      // effect cleanup below still capture the exact final spot.
+      if (saveTimer) window.clearTimeout(saveTimer)
+      saveTimer = window.setTimeout(() => {
         if (lastY != null) saveScrollPosition(routeKey, lastY)
-      })
+      }, 150)
     }
 
     const recordNow = () => {
@@ -124,6 +127,10 @@ export default function ScrollRestoration() {
     window.addEventListener('pointerdown', recordNow, { capture: true, passive: true })
     window.addEventListener('pagehide', recordNow)
     window.addEventListener('wheel', stopRestoreOnUserScroll, { passive: true })
+    // touchstart/pointerdown fire before the first scroll movement, so a
+    // restore retry can never fight the user's finger mid-gesture.
+    window.addEventListener('touchstart', stopRestoreOnUserScroll, { passive: true })
+    window.addEventListener('pointerdown', stopRestoreOnUserScroll, { capture: true, passive: true })
     window.addEventListener('touchmove', stopRestoreOnUserScroll, { passive: true })
     window.addEventListener('keydown', stopRestoreOnUserScroll)
 
@@ -132,9 +139,11 @@ export default function ScrollRestoration() {
       window.removeEventListener('pointerdown', recordNow, { capture: true })
       window.removeEventListener('pagehide', recordNow)
       window.removeEventListener('wheel', stopRestoreOnUserScroll)
+      window.removeEventListener('touchstart', stopRestoreOnUserScroll)
+      window.removeEventListener('pointerdown', stopRestoreOnUserScroll, { capture: true })
       window.removeEventListener('touchmove', stopRestoreOnUserScroll)
       window.removeEventListener('keydown', stopRestoreOnUserScroll)
-      if (raf) cancelAnimationFrame(raf)
+      if (saveTimer) window.clearTimeout(saveTimer)
       if (cancelRestore) cancelRestore()
       // Save only what was recorded on this route — window.scrollY here
       // already belongs to the next page.

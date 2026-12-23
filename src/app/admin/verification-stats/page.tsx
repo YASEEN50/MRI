@@ -76,7 +76,7 @@ export default function VerificationStatsPage() {
               <Link
                 key={c.label}
                 href={c.href}
-                className="rounded-2xl p-4 transition-all hover:scale-[1.02]"
+                className="rounded-2xl p-4 transition-colors"
                 style={{ background: `${c.color}12`, border: `1px solid ${c.color}30` }}>
                 <div className="mb-2" style={{ color: c.color }}><DashboardIcon name={c.icon} className="w-6 h-6" /></div>
                 <div className="text-2xl font-bold text-white">{c.value}</div>

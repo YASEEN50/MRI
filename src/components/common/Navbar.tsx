@@ -154,7 +154,7 @@ export default function Navbar(_props: NavbarProps) {
   }
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/85 backdrop-blur-xl border-b border-white/[0.06]">
+    <nav className="sticky top-0 z-50 bg-background/95 border-b border-white/[0.06]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
 

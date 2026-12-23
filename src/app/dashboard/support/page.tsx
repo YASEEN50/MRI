@@ -326,7 +326,7 @@ export default function SupportPage() {
                   <Link
                     key={ticket.id}
                     href={`/dashboard/support/${ticket.id}`}
-                    className="block rounded-2xl p-5 transition-all hover:scale-[1.01] hover:shadow-lg"
+                    className="block rounded-2xl p-5 transition-colors"
                     style={{ background: `${clr}12`, border: `1px solid ${clr}35` }}
                   >
                     <div className="flex items-start justify-between gap-3 mb-3">

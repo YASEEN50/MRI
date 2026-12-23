@@ -62,13 +62,28 @@ export function readScrollPosition(key: string): number | null {
 const RESTORE_DELAYS = [50, 150, 400, 800, 1200]
 
 /**
+ * A restore retry may only move the page while it is still short of the
+ * target (async content has not expanded it yet). Once the target is
+ * reached — or the user has momentum-scrolled past it — re-applying
+ * scrollTo yanks the page back and looks like jumping/ghosting in the
+ * Pi Browser webview.
+ */
+export function shouldApplyRestore(currentY: number, targetY: number): boolean {
+  return currentY < targetY - 2
+}
+
+/**
  * Retry scroll restore while async content expands the page.
  * Returns a cancel function so a user who starts scrolling (or a route
  * change) is never yanked back to the restored position.
  */
 export function restoreScrollPosition(y: number): () => void {
-  const apply = () => window.scrollTo({ top: y, left: 0, behavior: 'instant' as ScrollBehavior })
-  apply()
+  const apply = () => {
+    if (shouldApplyRestore(window.scrollY, y)) {
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' as ScrollBehavior })
+    }
+  }
+  window.scrollTo({ top: y, left: 0, behavior: 'instant' as ScrollBehavior })
   const raf = requestAnimationFrame(apply)
   const timers = RESTORE_DELAYS.map((delay) => window.setTimeout(apply, delay))
   return () => {

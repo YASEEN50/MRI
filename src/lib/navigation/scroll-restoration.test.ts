@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   isBackForwardNavigation,
   scrollStorageKey,
+  shouldApplyRestore,
   shouldRecordScroll,
 } from './scroll-restoration'
 
@@ -31,5 +32,18 @@ describe('isBackForwardNavigation', () => {
     expect(isBackForwardNavigation('navigate')).toBe(false)
     expect(isBackForwardNavigation('reload')).toBe(false)
     expect(isBackForwardNavigation(undefined)).toBe(false)
+  })
+})
+
+describe('shouldApplyRestore', () => {
+  it('retries while async content has not expanded the page to the target', () => {
+    expect(shouldApplyRestore(0, 900)).toBe(true)
+    expect(shouldApplyRestore(400, 900)).toBe(true)
+  })
+
+  it('never yanks back once the target is reached or scrolled past', () => {
+    expect(shouldApplyRestore(900, 900)).toBe(false)
+    expect(shouldApplyRestore(899, 900)).toBe(false)
+    expect(shouldApplyRestore(1400, 900)).toBe(false)
   })
 })

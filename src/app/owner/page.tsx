@@ -346,7 +346,7 @@ export default function OwnerDashboard() {
                 <p className="text-xs text-slate-500">{c.sub}</p>
               </>
             )
-            const cls = `rounded-2xl p-4 border transition-all hover:scale-[1.02] ${c.cardClass} ${c.href ? 'cursor-pointer' : 'cursor-default'}`
+            const cls = `rounded-2xl p-4 border transition-colors ${c.cardClass} ${c.href ? 'cursor-pointer' : 'cursor-default'}`
             return c.href ? (
               <Link key={c.label} href={c.href} className={cls}>
                 {inner}
@@ -441,7 +441,7 @@ export default function OwnerDashboard() {
                 <Link
                   key={a.href}
                   href={a.href}
-                  className="rounded-2xl p-4 flex flex-col gap-3 transition-all hover:scale-[1.03] group mpi-card"
+                  className="rounded-2xl p-4 flex flex-col gap-3 transition-colors group mpi-card"
                 >
                   <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${a.iconClass}`}>
                     <DashboardIcon name={a.icon} className="w-5 h-5" />

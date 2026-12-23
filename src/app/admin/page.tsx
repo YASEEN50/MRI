@@ -331,7 +331,7 @@ export default function AdminDashboard() {
               <Link
                 key={card.key}
                 href={card.link}
-                className={`relative p-5 rounded-2xl border ${card.color} hover:scale-[1.02] transition-all`}
+                className={`relative p-5 rounded-2xl border ${card.color} transition-colors`}
               >
                 {card.urgent && (
                   <span className="absolute top-2.5 end-2.5 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse" />

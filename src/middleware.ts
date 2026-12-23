@@ -4,6 +4,7 @@ import type { NextFetchEvent, NextRequest } from 'next/server'
 import type { JWT } from 'next-auth/jwt'
 import { readMiddlewareAuthToken } from '@/lib/auth/middleware-token'
 import { PI_GUEST_COOKIE } from '@/lib/auth/clear-session-cookies'
+import { isOwnerAllowedDashboardPath } from '@/lib/navigation/owner-dashboard-access'
 
 const PATIENT_CAPABLE_ROLES = new Set(['CLIENT', 'OWNER', 'ADMIN', 'DOCTOR', 'FACILITY'])
 
@@ -20,7 +21,7 @@ const ApprovalStatus = {
 } as const
 
 const ONBOARDING_PATHS = ['/select-role', '/onboarding']
-const PROFILE_EXEMPT_PATHS = ['/select-role', '/onboarding', '/owner', '/admin', '/notifications']
+const PROFILE_EXEMPT_PATHS = ['/select-role', '/onboarding', '/owner', '/admin', '/notifications', '/dashboard/support']
 
 const PI_FRAME_CSP =
   "frame-ancestors 'self' https://minepi.com https://*.minepi.com https://sandbox.minepi.com https://*.pi.network https://pinet.com https://*.pinet.com"
@@ -89,9 +90,9 @@ function authorizeProtectedRoute(req: NextRequest, token: JWT | null): NextRespo
   }
 
   if (pathname.startsWith('/dashboard') && role === Role.OWNER) {
-    const ownerPatientDash =
-      pathname.startsWith('/dashboard/client') || pathname.startsWith('/dashboard/case')
-    if (!pathname.startsWith('/dashboard/admin') && !ownerPatientDash) {
+    // Includes /dashboard/support: the owner is support staff, so the
+    // tickets card must open the list/ticket instead of bouncing to /owner.
+    if (!isOwnerAllowedDashboardPath(pathname)) {
       return NextResponse.redirect(new URL('/owner', req.url))
     }
   }

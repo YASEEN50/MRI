@@ -145,7 +145,7 @@ export default function MobileBottomNav() {
       <div className="h-[calc(4.75rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden />
       <nav
         aria-label={t('ariaLabel')}
-        className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-white/10 bg-background-deep/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]"
+        className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-white/10 bg-background-deep pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-5 items-end h-16 px-1">
           {items.map((item) => {
