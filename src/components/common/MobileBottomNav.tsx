@@ -152,11 +152,17 @@ export default function MobileBottomNav() {
             const active = isMobileNavItemActive(pathname, item.href)
             const label = t(item.labelKey)
             if (item.highlight) {
+              // Instant-consult button: native anchor = full document
+              // load, bypassing the stale client router cache that
+              // rendered a spurious 404 in long-lived Pi Browser
+              // sessions after frequent deployments (2026-12-23).
+              const isInstant = item.key === 'instant' || item.key === 'consult'
+              const Wrapper = isInstant ? 'a' : Link
               return (
-                <Link
+                <Wrapper
                   key={item.key}
                   href={item.href}
-                  prefetch={false}
+                  {...(isInstant ? {} : { prefetch: false })}
                   aria-current={active ? 'page' : undefined}
                   className="flex flex-col items-center justify-end pb-1.5 -mt-5 group"
                 >
@@ -176,7 +182,7 @@ export default function MobileBottomNav() {
                   >
                     {label}
                   </span>
-                </Link>
+                </Wrapper>
               )
             }
             return (

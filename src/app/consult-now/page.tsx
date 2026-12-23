@@ -7,6 +7,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
+import { ClearStaleRecoveryOnMount } from '@/components/common/StaleNavigationRecovery'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import { payForInstantConsult, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
 import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
@@ -274,6 +275,7 @@ export default function ConsultNowPage() {
 
   return (
     <div className="min-h-screen bg-slate-950" dir={dir}>
+      <ClearStaleRecoveryOnMount pathname="/consult-now" />
       <Navbar locale={locale} />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">

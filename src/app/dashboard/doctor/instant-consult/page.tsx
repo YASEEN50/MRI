@@ -8,6 +8,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import DoctorSubpageLayout from '@/components/doctor/DoctorSubpageLayout'
+import { ClearStaleRecoveryOnMount } from '@/components/common/StaleNavigationRecovery'
 import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
 import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
 import { INSTANT_CONSULT_ACCEPT_TIMEOUT_SEC } from '@/lib/instant-consult/constants'
@@ -151,6 +152,7 @@ export default function DoctorInstantConsultPage() {
 
   return (
     <DoctorSubpageLayout title={t('pageTitle')} subtitle={t('pageSubtitle')}>
+      <ClearStaleRecoveryOnMount pathname="/dashboard/doctor/instant-consult" />
       {message && (
         <p className={`mb-4 text-sm ${message.type === 'err' ? 'text-red-400' : 'text-emerald-400'}`}>
           {message.text}
