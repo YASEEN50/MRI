@@ -16,6 +16,9 @@ interface RefundRow {
   toAddress: string | null
   txHash: string | null
   instantConsultId: string | null
+  appointmentId?: string | null
+  purpose?: string | null
+  adId?: string | null
   piUsername: string | null
   createdAt: string
   patientContact?: string
@@ -120,6 +123,10 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
                 </div>
                 <p className="text-emerald-400 font-semibold">{t('amountToWallet', { amount: r.amount.toFixed(4) })}</p>
               </div>
+              <p className="text-amber-300 text-xs mb-2">
+                {r.purpose === 'PAID_AD_REFUND' ? t('purposePaidAd') : r.purpose === 'APPOINTMENT_REFUND' ? t('purposeAppointment') : t('purposeInstant')}
+                {' — '}{t('sendExactInstruction', { amount: r.amount.toFixed(4) })}
+              </p>
               {r.creditRefund > 0 && (
                 <p className="text-slate-400 text-xs mb-2">
                   {t('creditRefundNote', { amount: r.creditRefund.toFixed(4) })}

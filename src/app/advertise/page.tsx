@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import Navbar from '@/components/common/Navbar'
+import MyAdsStatus from '@/components/ads/MyAdsStatus'
 import PiPaymentConsent from '@/components/payments/PiPaymentConsent'
 import AdMediaDisplay from '@/components/ads/AdMediaDisplay'
 import { payForAdvertisement, piPaymentErrorMessage } from '@/lib/pi/pi-payment-client'
@@ -300,6 +301,7 @@ export default function AdvertisePage() {
           <h1 className="text-3xl font-bold text-white mb-2">{t('title')}</h1>
           <p className="text-slate-400 text-sm leading-relaxed">{t('subtitle')}</p>
         </div>
+        <MyAdsStatus />
 
         {/* 1. Placement */}
         <div className="mpi-card p-5 sm:p-6 space-y-3">

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import OwnerSubpageLayout from '@/components/owner/OwnerSubpageLayout'
 import AdMediaDisplay from '@/components/ads/AdMediaDisplay'
@@ -435,6 +436,16 @@ export default function OwnerAdsPage() {
                         ? `⚠️ ${t('refundFailed')}${ad.refundAmount != null ? ` · ${ad.refundAmount} π` : ''}`
                         : t('refundNone')}
                 </p>
+                {ad.refundStatus === 'PENDING' && (
+                  <div className="flex flex-wrap gap-2">
+                    <Link href="/owner/patient-refunds" className="px-4 py-2 rounded-lg text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                      {t('completeRefundBtn')}
+                    </Link>
+                    <button type="button" onClick={() => void reviewAd(ad.id, 'retry_refund')} className="px-4 py-2 rounded-lg text-xs bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                      {t('retryRefundBtn')}
+                    </button>
+                  </div>
+                )}
                 {(ad.refundStatus === 'FAILED' || (ad.refundStatus === 'NONE' && ad.paidAt)) && (
                   <button
                     type="button"

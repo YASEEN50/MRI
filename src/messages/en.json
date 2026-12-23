@@ -32,7 +32,8 @@
     "referrals": "Referrals",
     "availability": "Availability",
     "reviews": "Reviews",
-    "language": "Language"
+    "language": "Language",
+    "bookings": "📅 Bookings"
   },
   "home": {
     "hero_title": "Your Complete Medical Platform",
@@ -2273,8 +2274,17 @@
       "labs": {
         "title": "Partner Labs",
         "desc": "Order local lab tests and receive results directly"
+      },
+      "bookings": {
+        "title": "Bookings",
+        "desc": "Who booked with you: upcoming, past and cancelled"
+      },
+      "support": {
+        "title": "Support & Help",
+        "desc": "Open a support request and follow the reply"
       }
-    }
+    },
+    "bookingsBtn": "Bookings"
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Instant Consultation",
@@ -3145,7 +3155,8 @@
     "retryRefundBtn": "Retry returning the amount",
     "rejectedRefundedMsg": "Ad rejected and its amount returned in full to its owner",
     "rejectedRefundPendingMsg": "Ad rejected and its refund is in transit",
-    "rejectedRefundFailedMsg": "Ad rejected but its refund failed — retry from the rejected ads section"
+    "rejectedRefundFailedMsg": "Ad rejected but its refund failed — retry from the rejected ads section",
+    "completeRefundBtn": "Complete refund"
   },
   "ownerRiskConfig": {
     "backToOwner": "Owner Panel",
@@ -3360,7 +3371,11 @@
     "amountToWallet": "{amount} π → wallet",
     "creditRefundNote": "+ {amount} π automatically added to platform credit",
     "txidPlaceholder": "txid from blockchain",
-    "confirmTransferBtn": "Confirm Transfer"
+    "confirmTransferBtn": "Confirm Transfer",
+    "purposePaidAd": "Rejected paid-ad refund",
+    "purposeAppointment": "Appointment booking refund",
+    "purposeInstant": "Instant consult refund",
+    "sendExactInstruction": "Send exactly {amount} π from the app wallet to the recipient (@username or address below), then enter the txid here — coins have not arrived before that."
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",
@@ -4112,5 +4127,42 @@
     "insightsNew30Days": "New in last 30 days",
     "insightsPublicationLikes": "Post likes",
     "insightsPublicationViews": "Post views"
+  },
+  "doctorBookings": {
+    "title": "Bookings",
+    "subtitle": "Everyone who booked with you in one place",
+    "searchPlaceholder": "Search patient name or booking reason...",
+    "sortSoonest": "Soonest first",
+    "sortLatest": "Latest first",
+    "tabs": {
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "chatBtn": "Chat",
+    "cancelBtn": "Cancel booking",
+    "cancelTitle": "Cancel this booking?",
+    "cancelPaidHint": "This booking is paid: the patient will be refunded in full to their Pi wallet via the pending refunds queue, with no platform fee deducted, and notified.",
+    "cancelReasonPlaceholder": "Cancellation reason (sent to patient)",
+    "cancelConfirm": "Confirm cancellation",
+    "cancelDone": "Booking cancelled and patient refund started",
+    "emptySearch": "No bookings match your search",
+    "patientFallback": "Patient"
+  },
+  "myAds": {
+    "title": "My ads & refund status",
+    "status": {
+      "PENDING_PAYMENT": "Awaiting payment",
+      "PENDING_REVIEW": "Awaiting review",
+      "ACTIVE": "Live",
+      "PAUSED": "Paused",
+      "REJECTED": "Rejected",
+      "EXPIRED": "Expired"
+    },
+    "refundCompleted": "↩️ {amount} π refunded in full to your wallet",
+    "refundPending": "💸 {amount} π refund is being transferred to your wallet — not arrived yet; you will be notified",
+    "refundFailed": "⚠️ Refund temporarily failed and will be retried — contact support if delayed",
+    "refundNone": "No refund for this ad"
   }
 }

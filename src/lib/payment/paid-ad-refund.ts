@@ -153,8 +153,30 @@ export async function retryPaidAdRefund(adId: string): Promise<PaidAdRefundResul
   if (amount <= 0.0001 || !ad.requesterUserId) {
     return { rejected: true, refundStatus: ad.refundStatus, amount: 0, already: true }
   }
-  if (ad.refundStatus === PaidAdRefundStatus.COMPLETED || ad.refundStatus === PaidAdRefundStatus.PENDING) {
+  if (ad.refundStatus === PaidAdRefundStatus.COMPLETED) {
     return { rejected: true, refundStatus: ad.refundStatus, amount, already: true }
+  }
+  if (ad.refundStatus === PaidAdRefundStatus.PENDING) {
+    // A pending refund with a Pi payment id is completable from the
+    // owner refund queue (send from app wallet + txid). A pending claim
+    // without one is stuck (crash before A2U creation): fail the stale
+    // claim row and re-run so the advertiser is not trapped forever.
+    const claimTx = ad.refundTransactionId
+      ? await prisma.transaction.findUnique({ where: { id: ad.refundTransactionId }, select: { id: true, status: true, notes: true } })
+      : null
+    let hasPiPaymentId = false
+    try { hasPiPaymentId = Boolean((JSON.parse(claimTx?.notes ?? '{}') as { piPaymentId?: string }).piPaymentId) } catch {}
+    if (hasPiPaymentId) {
+      return { rejected: true, refundStatus: ad.refundStatus, amount, already: true, walletMode: 'pending' }
+    }
+    if (claimTx && claimTx.status === TransactionStatus.PENDING) {
+      await prisma.transaction.update({ where: { id: claimTx.id }, data: { status: TransactionStatus.FAILED } })
+    }
+    await prisma.paidAdvertisement.update({
+      where: { id: adId },
+      data: { refundStatus: PaidAdRefundStatus.FAILED, refundFailureReason: 'STUCK_CLAIM_NO_PI_PAYMENT' },
+    })
+    return retryPaidAdRefund(adId)
   }
 
   const claimed = await prisma.paidAdvertisement.updateMany({
@@ -314,7 +336,10 @@ async function processClaimedRefund(
             adId: ad.id,
             rejectionReason,
             walletMode: 'pending',
+            walletRefund: amount,
             piPaymentId: payout.piPaymentId,
+            toAddress: payout.toAddress ?? null,
+            piUsername: requester.piUsername,
           }),
         },
       })
@@ -324,6 +349,12 @@ async function processClaimedRefund(
         `تم رفض إعلانك «${ad.title}» — السبب: ${rejectionReason}. مبلغ ${amount.toFixed(4)} π قيد التحويل إلى محفظتك كاملاً دون أي خصم.`,
         'PAID_AD_REJECTED_REFUND_PENDING',
         { adId: ad.id, amount, rejectionReason, walletMode: 'pending' },
+      )
+      await notifyOwners(
+        '💸 إعادة مبلغ إعلان بانتظار تحويلك',
+        `«${ad.title}» — أرسل ${amount.toFixed(4)} π من محفظة التطبيق إلى صاحب الإعلان ثم أدخل txid في قائمة الاستردادات المعلقة لإتمام الإعادة.`,
+        'PAID_AD_REJECTED_REFUND_PENDING',
+        { adId: ad.id, amount, href: '/owner/patient-refunds' },
       )
       return { rejected: true, refundStatus: PaidAdRefundStatus.PENDING, amount, walletMode: 'pending' }
     }

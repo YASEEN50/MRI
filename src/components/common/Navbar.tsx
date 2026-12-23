@@ -61,12 +61,13 @@ function getRoleNavLinks(
     return [
       { href: '/',                                 label: t('nav.home') },
       { href: '/dashboard/doctor',                 label: t('nav.dashboard') },
-      { href: '/dashboard/doctor/schedule',        label: t('nav.schedule') },
+      { href: '/dashboard/doctor/schedule',        label: t('nav.bookings') },
       { href: '/dashboard/doctor/instant-consult', label: t('nav.instant') },
       { href: '/dashboard/doctor/chat',            label: t('nav.chat') },
       { href: '/dashboard/doctor/labs',            label: t('nav.labs') },
       { href: '/dashboard/client/appointments',    label: t('nav.my_care') },
       { href: '/consult-now',                      label: t('nav.instant_consult') },
+      { href: '/dashboard/support',                label: t('nav.support') },
       { href: '/dashboard/doctor/settings',        label: t('nav.settings') },
       { href: '/doctors',                          label: t('nav.doctors') },
     ]

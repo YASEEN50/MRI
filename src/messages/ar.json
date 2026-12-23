@@ -32,7 +32,8 @@
     "referrals": "الإحالات",
     "availability": "أوقات العمل",
     "reviews": "التقييمات",
-    "language": "اللغة"
+    "language": "اللغة",
+    "bookings": "📅 الحجوزات"
   },
   "home": {
     "hero_title": "منصتك الطبية الشاملة",
@@ -2273,8 +2274,17 @@
       "labs": {
         "title": "المختبرات الشريكة",
         "desc": "طلب الفحوصات واستلام النتائج مباشرة"
+      },
+      "bookings": {
+        "title": "الحجوزات",
+        "desc": "من حجزوا عندك: القادمة والسابقة والملغاة"
+      },
+      "support": {
+        "title": "الدعم والمساعدة",
+        "desc": "افتح طلب دعم وتابع رد فريق المنصة"
       }
-    }
+    },
+    "bookingsBtn": "الحجوزات"
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ الاستشارة الفورية",
@@ -3145,7 +3155,8 @@
     "retryRefundBtn": "إعادة محاولة إرجاع المبلغ",
     "rejectedRefundedMsg": "تم رفض الإعلان وأُعيد مبلغه كاملاً لصاحبه",
     "rejectedRefundPendingMsg": "تم رفض الإعلان وإعادة مبلغه قيد التحويل",
-    "rejectedRefundFailedMsg": "تم رفض الإعلان لكن إعادة مبلغه فشلت — أعد المحاولة من قسم الإعلانات المرفوضة"
+    "rejectedRefundFailedMsg": "تم رفض الإعلان لكن إعادة مبلغه فشلت — أعد المحاولة من قسم الإعلانات المرفوضة",
+    "completeRefundBtn": "إتمام إعادة المبلغ"
   },
   "ownerRiskConfig": {
     "backToOwner": "لوحة المالك",
@@ -3360,7 +3371,11 @@
     "amountToWallet": "{amount} π → محفظة",
     "creditRefundNote": "+ {amount} π أُضيفت لرصيد المنصة تلقائياً",
     "txidPlaceholder": "txid من البلوكشين",
-    "confirmTransferBtn": "تأكيد التحويل"
+    "confirmTransferBtn": "تأكيد التحويل",
+    "purposePaidAd": "إعادة مبلغ إعلان مرفوض",
+    "purposeAppointment": "استرداد حجز موعد",
+    "purposeInstant": "استرداد استشارة فورية",
+    "sendExactInstruction": "أرسل {amount} π بالضبط من محفظة التطبيق إلى صاحب المبلغ (@المستخدم أو العنوان أدناه) ثم أدخل txid هنا — قبل ذلك لم تصل العملات."
   },
   "adminFraudEvents": {
     "backToAdmin": "الإدارة",
@@ -4112,5 +4127,42 @@
     "insightsNew30Days": "جدد آخر 30 يوماً",
     "insightsPublicationLikes": "إعجاب المنشورات",
     "insightsPublicationViews": "مشاهدات المنشورات"
+  },
+  "doctorBookings": {
+    "title": "الحجوزات",
+    "subtitle": "كل من حجزوا عندك في مكان واحد",
+    "searchPlaceholder": "ابحث باسم المريض أو سبب الحجز...",
+    "sortSoonest": "الأقرب أولًا",
+    "sortLatest": "الأحدث أولًا",
+    "tabs": {
+      "upcoming": "القادمة",
+      "past": "السابقة",
+      "cancelled": "الملغاة",
+      "all": "الكل"
+    },
+    "chatBtn": "المحادثة",
+    "cancelBtn": "إلغاء الحجز",
+    "cancelTitle": "إلغاء هذا الحجز؟",
+    "cancelPaidHint": "هذا الحجز مدفوع: سيُعاد كامل مبلغ المريض إلى محفظة Pi عبر قائمة الاستردادات المعلقة دون خصم رسوم منصة، وسيصله إشعار.",
+    "cancelReasonPlaceholder": "سبب الإلغاء (يصل للمريض)",
+    "cancelConfirm": "تأكيد الإلغاء",
+    "cancelDone": "أُلغي الحجز وبدأت إعادة المبلغ للمريض",
+    "emptySearch": "لا حجوزات مطابقة لبحثك",
+    "patientFallback": "مريض"
+  },
+  "myAds": {
+    "title": "إعلاناتي وحالة إعادة المبلغ",
+    "status": {
+      "PENDING_PAYMENT": "بانتظار الدفع",
+      "PENDING_REVIEW": "بانتظار المراجعة",
+      "ACTIVE": "منشور",
+      "PAUSED": "موقوف",
+      "REJECTED": "مرفوض",
+      "EXPIRED": "منتهٍ"
+    },
+    "refundCompleted": "↩️ أُعيد مبلغ {amount} π كاملًا إلى محفظتك",
+    "refundPending": "💸 إعادة مبلغ {amount} π قيد التحويل إلى محفظتك — لم تصل بعد، وستصلك إشعار عند وصولها",
+    "refundFailed": "⚠️ تعذّرت إعادة المبلغ مؤقتًا وستُعاد محاولتها — تواصل مع الدعم إن تأخرت",
+    "refundNone": "لا إعادة مبلغ لهذا الإعلان"
   }
 }

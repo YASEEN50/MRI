@@ -30,12 +30,19 @@ export default function DoctorSchedulePage() {
   const tx = useTranslations('doctorScheduleExtra')
   const ts = useTranslations('appointment.surgery')
   const tCase = useTranslations('caseFile')
+  const tb = useTranslations('doctorBookings')
   const { dateLocale } = useAppLocale()
   const { data: session } = useSession()
   const [purposeFilter, setPurposeFilter] = useState<'all' | 'SURGERY'>('all')
-  const { appointments, total, isLoading, confirmAppointment, completeAppointment, refetch } = useAppointments(
-    purposeFilter === 'SURGERY' ? { purpose: 'SURGERY' } : {},
+  const { appointments, total, isLoading, confirmAppointment, completeAppointment, cancelAppointment, refetch } = useAppointments(
+    purposeFilter === 'SURGERY' ? { purpose: 'SURGERY', limit: 100 } : { limit: 100 },
   )
+  const [searchQuery, setSearchQuery] = useState('')
+  const [tabFilter, setTabFilter] = useState<'upcoming' | 'past' | 'cancelled' | 'all'>('upcoming')
+  const [sortOrder, setSortOrder] = useState<'soonest' | 'latest'>('soonest')
+  const [cancelModal, setCancelModal] = useState<{ appointmentId: string; patientLabel?: string; isPaid?: boolean } | null>(null)
+  const [cancelReason, setCancelReason] = useState('')
+  const [cancelBusy, setCancelBusy] = useState(false)
   const [rxModal, setRxModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
   const [rxToast, setRxToast] = useState('')
   const [recordsModal, setRecordsModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
@@ -100,8 +107,19 @@ export default function DoctorSchedulePage() {
     </div>
   )
 
-  const upcoming  = appointments.filter(a => ['PENDING','CONFIRMED'].includes(a.status))
-  const completed = appointments.filter(a => a.status === 'COMPLETED')
+  const searched = appointments.filter(a => {
+    const q = searchQuery.trim().toLowerCase()
+    return !q || (a.clientName ?? '').toLowerCase().includes(q) || (a.reason ?? '').toLowerCase().includes(q)
+  })
+  const sorted = [...searched].sort((a, b) => sortOrder === 'soonest'
+    ? new Date(a.scheduledAt).getTime() - new Date(b.scheduledAt).getTime()
+    : new Date(b.scheduledAt).getTime() - new Date(a.scheduledAt).getTime())
+  const upcoming  = sorted.filter(a => ['PENDING','CONFIRMED'].includes(a.status))
+  const completed = sorted.filter(a => a.status === 'COMPLETED')
+  const cancelled = sorted.filter(a => ['CANCELLED','NO_SHOW'].includes(a.status))
+  const showUpcoming = tabFilter === 'upcoming' || tabFilter === 'all'
+  const showPast = tabFilter === 'past' || tabFilter === 'all'
+  const showCancelled = tabFilter === 'cancelled' || tabFilter === 'all'
   const isReviewPending = verifState === 'ADMIN_REVIEW' || verifState === 'PENDING_HUMAN'
 
   return (
@@ -136,7 +154,8 @@ export default function DoctorSchedulePage() {
         )}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-white">{tdoc('schedule_title')}</h1>
+            <h1 className="text-2xl font-bold text-white">{tb('title')}</h1>
+            <p className="text-slate-400 text-sm mt-1">{tb('subtitle')}</p>
             <p className="text-slate-400 text-sm mt-1">{td('total_appointments', { count: total })}</p>
           </div>
           <div className="flex gap-3 text-sm">
@@ -237,7 +256,25 @@ export default function DoctorSchedulePage() {
           </button>
         </div>
 
-        {upcoming.length > 0 && (
+        <div className="flex flex-col sm:flex-row gap-3 mb-4">
+          <input type="search" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} placeholder={tb('searchPlaceholder')}
+            className="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm" />
+          <select value={sortOrder} onChange={e => setSortOrder(e.target.value as 'soonest' | 'latest')}
+            className="bg-slate-900 border border-white/10 rounded-xl px-3 py-2.5 text-slate-200 text-sm">
+            <option value="soonest">{tb('sortSoonest')}</option>
+            <option value="latest">{tb('sortLatest')}</option>
+          </select>
+        </div>
+        <div className="flex flex-wrap gap-2 mb-6">
+          {(['upcoming','past','cancelled','all'] as const).map(tab => (
+            <button key={tab} type="button" onClick={() => setTabFilter(tab)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-medium border transition-all ${tabFilter === tab ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'}`}>
+              {tb(`tabs.${tab}`)}
+            </button>
+          ))}
+        </div>
+
+        {showUpcoming && upcoming.length > 0 && (
           <div className="mb-8">
             <h2 className="text-lg font-semibold text-white mb-4">{td('upcoming_section')}</h2>
             <div className="space-y-3">
@@ -290,6 +327,13 @@ export default function DoctorSchedulePage() {
                       >
                         {tCase('open')}
                       </Link>
+                      <Link href="/dashboard/doctor/chat" className="px-3 py-1.5 bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 rounded-lg text-xs font-medium transition-all text-center">
+                        {tb('chatBtn')}
+                      </Link>
+                      <button type="button" onClick={() => { setCancelModal({ appointmentId: apt.id, patientLabel: apt.clientName ?? undefined, isPaid: apt.isPaid || apt.isDepositPaid }); setCancelReason('') }}
+                        className="px-3 py-1.5 bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-300 rounded-lg text-xs font-medium transition-all">
+                        {tb('cancelBtn')}
+                      </button>
                       <VideoJoinButton
                         videoJoinPath={apt.videoJoinPath}
                         canJoinVideo={apt.canJoinVideo}
@@ -363,11 +407,11 @@ export default function DoctorSchedulePage() {
           </div>
         )}
 
-        {completed.length > 0 && (
+        {showPast && completed.length > 0 && (
           <div>
             <h2 className="text-lg font-semibold text-white mb-4">{td('recent_completed')}</h2>
             <div className="space-y-2">
-              {completed.slice(0, 10).map(apt => (
+              {completed.map(apt => (
                 <div key={apt.id} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
                   <div>
                     {apt.clientName && <p className="text-slate-300 text-sm">{apt.clientName}</p>}
@@ -430,13 +474,52 @@ export default function DoctorSchedulePage() {
           </div>
         )}
 
-        {appointments.length === 0 && (
+        {showCancelled && cancelled.length > 0 && (
+          <div className="mt-8">
+            <h2 className="text-lg font-semibold text-white mb-4">{tb('tabs.cancelled')}</h2>
+            <div className="space-y-2">
+              {cancelled.map(apt => (
+                <div key={apt.id} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
+                  <div>
+                    <p className="text-slate-300 text-sm">{apt.clientName ?? tb('patientFallback')}</p>
+                    <p className="text-slate-500 text-xs mt-0.5">{new Date(apt.scheduledAt).toLocaleString(dateLocale)} · {t(`appointment.status.${apt.status}` as 'appointment.status.CANCELLED')}</p>
+                    {apt.cancelReason && <p className="text-slate-500 text-xs mt-0.5">{apt.cancelReason}</p>}
+                  </div>
+                  <Link href={`/dashboard/case/${apt.id}`} className="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-lg text-xs font-medium">{tCase('open')}</Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {sorted.length === 0 && (
           <div className="text-center py-20">
             <div className="mb-4 flex justify-center text-slate-400"><DashboardIcon name="calendar" className="w-12 h-12" /></div>
-            <p className="text-slate-400">{t('appointment.no_appointments')}</p>
+            <p className="text-slate-400">{searchQuery ? tb('emptySearch') : t('appointment.no_appointments')}</p>
           </div>
         )}
       </div>
+      {cancelModal && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">
+          <div className="bg-slate-900 border border-white/[0.08] rounded-2xl p-6 w-full max-w-md">
+            <h3 className="text-white font-bold mb-1">{tb('cancelTitle')}</h3>
+            {cancelModal.patientLabel && <p className="text-slate-400 text-sm mb-3">{cancelModal.patientLabel}</p>}
+            {cancelModal.isPaid && <p className="text-amber-300 text-xs mb-3">{tb('cancelPaidHint')}</p>}
+            <textarea value={cancelReason} onChange={e => setCancelReason(e.target.value)} placeholder={tb('cancelReasonPlaceholder')}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm resize-none mb-4" rows={3} />
+            <div className="flex gap-3">
+              <button type="button" disabled={cancelBusy || cancelReason.trim().length < 3}
+                onClick={async () => { setCancelBusy(true); const ok = await cancelAppointment(cancelModal.appointmentId, cancelReason.trim()); setCancelBusy(false); if (ok) { setCancelModal(null); setRxToast(tb('cancelDone')); window.setTimeout(() => setRxToast(''), 5000) } }}
+                className="flex-1 py-3 bg-red-500 hover:bg-red-400 disabled:opacity-50 text-white font-medium rounded-xl text-sm">
+                {tb('cancelConfirm')}
+              </button>
+              <button type="button" onClick={() => setCancelModal(null)} className="flex-1 py-3 bg-white/5 border border-white/10 text-slate-300 rounded-xl text-sm">
+                {t('common.cancel')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {refundModal && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">
           <div className="bg-slate-900 border border-white/[0.08] rounded-2xl p-6 w-full max-w-md">

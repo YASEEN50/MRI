@@ -32,7 +32,8 @@
     "referrals": "转诊",
     "availability": "接诊时间",
     "reviews": "评价",
-    "language": "语言"
+    "language": "语言",
+    "bookings": "📅 预约"
   },
   "home": {
     "hero_title": "您的一站式医疗健康平台",
@@ -2273,8 +2274,17 @@
       "labs": {
         "title": "合作实验室",
         "desc": "开具本地检查并直接接收报告"
+      },
+      "bookings": {
+        "title": "预约",
+        "desc": "谁预约了您：即将到来、过去和已取消"
+      },
+      "support": {
+        "title": "支持与帮助",
+        "desc": "提交支持请求并跟踪回复"
       }
-    }
+    },
+    "bookingsBtn": "预约"
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ 即时问诊",
@@ -3145,7 +3155,8 @@
     "retryRefundBtn": "重试退还金额",
     "rejectedRefundedMsg": "广告已拒绝，金额已全额退还给所有者",
     "rejectedRefundPendingMsg": "广告已拒绝，退款转账中",
-    "rejectedRefundFailedMsg": "广告已拒绝但退款失败 — 请在已拒绝广告区重试"
+    "rejectedRefundFailedMsg": "广告已拒绝但退款失败 — 请在已拒绝广告区重试",
+    "completeRefundBtn": "完成退款"
   },
   "ownerRiskConfig": {
     "backToOwner": "所有者面板",
@@ -3360,7 +3371,11 @@
     "amountToWallet": "{amount} π → 钱包",
     "creditRefundNote": "+ {amount} π 已自动退回平台余额",
     "txidPlaceholder": "区块链 txid",
-    "confirmTransferBtn": "确认转账"
+    "confirmTransferBtn": "确认转账",
+    "purposePaidAd": "被拒付费广告退款",
+    "purposeAppointment": "预约退款",
+    "purposeInstant": "即时咨询退款",
+    "sendExactInstruction": "从应用钱包向收款人准确发送 {amount} π，然后在此输入 txid — 在此之前币未到账。"
   },
   "adminFraudEvents": {
     "backToAdmin": "管理后台",
@@ -4112,5 +4127,42 @@
     "insightsNew30Days": "近 30 天新增",
     "insightsPublicationLikes": "文章点赞",
     "insightsPublicationViews": "文章浏览"
+  },
+  "doctorBookings": {
+    "title": "预约",
+    "subtitle": "所有预约您的人都在一处",
+    "searchPlaceholder": "搜索患者姓名或预约原因...",
+    "sortSoonest": "最近优先",
+    "sortLatest": "最新优先",
+    "tabs": {
+      "upcoming": "即将到来",
+      "past": "过去",
+      "cancelled": "已取消",
+      "all": "全部"
+    },
+    "chatBtn": "聊天",
+    "cancelBtn": "取消预约",
+    "cancelTitle": "取消此预约？",
+    "cancelPaidHint": "此预约已付款：将通过待处理退款队列全额退回患者 Pi 钱包，不扣平台费，并通知患者。",
+    "cancelReasonPlaceholder": "取消原因（发送给患者）",
+    "cancelConfirm": "确认取消",
+    "cancelDone": "预约已取消，退款已开始",
+    "emptySearch": "没有匹配的预约",
+    "patientFallback": "患者"
+  },
+  "myAds": {
+    "title": "我的广告与退款状态",
+    "status": {
+      "PENDING_PAYMENT": "待付款",
+      "PENDING_REVIEW": "待审核",
+      "ACTIVE": "已发布",
+      "PAUSED": "已暂停",
+      "REJECTED": "已拒绝",
+      "EXPIRED": "已过期"
+    },
+    "refundCompleted": "↩️ {amount} π 已全额退回钱包",
+    "refundPending": "💸 {amount} π 退款正在转账 — 尚未到账",
+    "refundFailed": "⚠️ 退款暂时失败，将重试",
+    "refundNone": "无退款"
   }
 }

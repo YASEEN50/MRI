@@ -32,7 +32,8 @@
     "referrals": "Überweisungen",
     "availability": "Verfügbarkeit",
     "reviews": "Bewertungen",
-    "language": "Sprache"
+    "language": "Sprache",
+    "bookings": "📅 Buchungen"
   },
   "home": {
     "hero_title": "Ihre umfassende medizinische Plattform",
@@ -2273,8 +2274,17 @@
       "labs": {
         "title": "Partnerlabore",
         "desc": "Lokale Tests anfordern und Ergebnisse direkt erhalten"
+      },
+      "bookings": {
+        "title": "Buchungen",
+        "desc": "Wer gebucht hat: anstehend, vergangen und storniert"
+      },
+      "support": {
+        "title": "Support & Hilfe",
+        "desc": "Supportanfrage öffnen und Antwort verfolgen"
       }
-    }
+    },
+    "bookingsBtn": "Buchungen"
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Sofortberatung",
@@ -3145,7 +3155,8 @@
     "retryRefundBtn": "Betrag erneut zurückerstatten",
     "rejectedRefundedMsg": "Anzeige abgelehnt und Betrag vollständig an den Eigentümer zurückerstattet",
     "rejectedRefundPendingMsg": "Anzeige abgelehnt und Erstattung unterwegs",
-    "rejectedRefundFailedMsg": "Anzeige abgelehnt, aber Erstattung fehlgeschlagen — erneut im Bereich abgelehnte Anzeigen versuchen"
+    "rejectedRefundFailedMsg": "Anzeige abgelehnt, aber Erstattung fehlgeschlagen — erneut im Bereich abgelehnte Anzeigen versuchen",
+    "completeRefundBtn": "Erstattung abschließen"
   },
   "ownerRiskConfig": {
     "backToOwner": "Eigentümerbereich",
@@ -3360,7 +3371,11 @@
     "amountToWallet": "{amount} π → Wallet",
     "creditRefundNote": "+ {amount} π automatisch dem Plattformguthaben gutgeschrieben",
     "txidPlaceholder": "Blockchain-txid",
-    "confirmTransferBtn": "Überweisung bestätigen"
+    "confirmTransferBtn": "Überweisung bestätigen",
+    "purposePaidAd": "Erstattung abgelehnte Anzeige",
+    "purposeAppointment": "Termin-Erstattung",
+    "purposeInstant": "Sofortberatung-Erstattung",
+    "sendExactInstruction": "Senden Sie genau {amount} π aus der App-Wallet an den Empfänger und geben Sie dann die txid ein — vorher ist nichts angekommen."
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",
@@ -4112,5 +4127,42 @@
     "insightsNew30Days": "Neu (30 Tage)",
     "insightsPublicationLikes": "Beitrag-Likes",
     "insightsPublicationViews": "Beitrag-Aufrufe"
+  },
+  "doctorBookings": {
+    "title": "Buchungen",
+    "subtitle": "Alle, die bei Ihnen gebucht haben",
+    "searchPlaceholder": "Patient oder Grund suchen...",
+    "sortSoonest": "Nächste zuerst",
+    "sortLatest": "Neueste zuerst",
+    "tabs": {
+      "upcoming": "Anstehend",
+      "past": "Vergangen",
+      "cancelled": "Storniert",
+      "all": "Alle"
+    },
+    "chatBtn": "Chat",
+    "cancelBtn": "Buchung stornieren",
+    "cancelTitle": "Diese Buchung stornieren?",
+    "cancelPaidHint": "Bezahlte Buchung: volle Rückerstattung an die Pi-Wallet des Patienten über die Erstattungswarteschlange, ohne Gebühr, mit Benachrichtigung.",
+    "cancelReasonPlaceholder": "Stornierungsgrund (an Patient)",
+    "cancelConfirm": "Stornierung bestätigen",
+    "cancelDone": "Buchung storniert, Rückerstattung gestartet",
+    "emptySearch": "Keine passenden Buchungen",
+    "patientFallback": "Patient"
+  },
+  "myAds": {
+    "title": "Meine Anzeigen & Erstattung",
+    "status": {
+      "PENDING_PAYMENT": "Zahlung ausstehend",
+      "PENDING_REVIEW": "Prüfung ausstehend",
+      "ACTIVE": "Live",
+      "PAUSED": "Pausiert",
+      "REJECTED": "Abgelehnt",
+      "EXPIRED": "Abgelaufen"
+    },
+    "refundCompleted": "↩️ {amount} π vollständig erstattet",
+    "refundPending": "💸 Erstattung von {amount} π wird überwiesen — noch nicht angekommen",
+    "refundFailed": "⚠️ Erstattung vorübergehend fehlgeschlagen, Wiederholung folgt",
+    "refundNone": "Keine Erstattung"
   }
 }

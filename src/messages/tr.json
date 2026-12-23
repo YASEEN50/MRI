@@ -32,7 +32,8 @@
     "referrals": "Sevkler",
     "availability": "Müsaitlik",
     "reviews": "Değerlendirmeler",
-    "language": "Dil"
+    "language": "Dil",
+    "bookings": "📅 Rezervasyonlar"
   },
   "home": {
     "hero_title": "Kapsamlı Sağlık Platformunuz",
@@ -2273,8 +2274,17 @@
       "labs": {
         "title": "Ortak Laboratuvarlar",
         "desc": "Yerel test iste ve sonuçları doğrudan al"
+      },
+      "bookings": {
+        "title": "Rezervasyonlar",
+        "desc": "Kimler rezervasyon yaptı: yaklaşan, geçmiş ve iptal"
+      },
+      "support": {
+        "title": "Destek ve Yardım",
+        "desc": "Destek talebi açın ve yanıtı takip edin"
       }
-    }
+    },
+    "bookingsBtn": "Rezervasyonlar"
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Anında Danışma",
@@ -3145,7 +3155,8 @@
     "retryRefundBtn": "Tutar iadesini yeniden dene",
     "rejectedRefundedMsg": "Reklam reddedildi ve tutarı sahibine tamamen iade edildi",
     "rejectedRefundPendingMsg": "Reklam reddedildi ve iadesi aktarılıyor",
-    "rejectedRefundFailedMsg": "Reklam reddedildi ancak iadesi başarısız oldu — reddedilen reklamlar bölümünden yeniden deneyin"
+    "rejectedRefundFailedMsg": "Reklam reddedildi ancak iadesi başarısız oldu — reddedilen reklamlar bölümünden yeniden deneyin",
+    "completeRefundBtn": "İadeyi tamamla"
   },
   "ownerRiskConfig": {
     "backToOwner": "Sahip Paneli",
@@ -3360,7 +3371,11 @@
     "amountToWallet": "{amount} π → cüzdan",
     "creditRefundNote": "+ {amount} π platform bakiyesine otomatik eklendi",
     "txidPlaceholder": "Blokzincir txid",
-    "confirmTransferBtn": "Transferi Onayla"
+    "confirmTransferBtn": "Transferi Onayla",
+    "purposePaidAd": "Reddedilen ilan iadesi",
+    "purposeAppointment": "Randevu iadesi",
+    "purposeInstant": "Anlık danışma iadesi",
+    "sendExactInstruction": "Uygulama cüzdanından alıcıya tam {amount} π gönderin, sonra txid girin — öncesinde para ulaşmamıştır."
   },
   "adminFraudEvents": {
     "backToAdmin": "Yönetim",
@@ -4112,5 +4127,42 @@
     "insightsNew30Days": "Son 30 günde yeni",
     "insightsPublicationLikes": "Gönderi beğenileri",
     "insightsPublicationViews": "Gönderi görüntülenmeleri"
+  },
+  "doctorBookings": {
+    "title": "Rezervasyonlar",
+    "subtitle": "Sizden rezervasyon yapan herkes",
+    "searchPlaceholder": "Hasta adı veya neden ara...",
+    "sortSoonest": "En yakın önce",
+    "sortLatest": "En yeni önce",
+    "tabs": {
+      "upcoming": "Yaklaşan",
+      "past": "Geçmiş",
+      "cancelled": "İptal",
+      "all": "Tümü"
+    },
+    "chatBtn": "Sohbet",
+    "cancelBtn": "Rezervasyonu iptal et",
+    "cancelTitle": "Bu rezervasyon iptal edilsin mi?",
+    "cancelPaidHint": "Ödenmiş rezervasyon: hastanın Pi cüzdanına iade kuyruğuyla tam iade, ücret kesilmeden, bildirimle.",
+    "cancelReasonPlaceholder": "İptal nedeni (hastaya gider)",
+    "cancelConfirm": "İptali onayla",
+    "cancelDone": "Rezervasyon iptal edildi, iade başladı",
+    "emptySearch": "Eşleşen rezervasyon yok",
+    "patientFallback": "Hasta"
+  },
+  "myAds": {
+    "title": "İlanlarım ve iade durumu",
+    "status": {
+      "PENDING_PAYMENT": "Ödeme bekleniyor",
+      "PENDING_REVIEW": "İnceleme bekleniyor",
+      "ACTIVE": "Yayında",
+      "PAUSED": "Duraklatıldı",
+      "REJECTED": "Reddedildi",
+      "EXPIRED": "Süresi doldu"
+    },
+    "refundCompleted": "↩️ {amount} π tam iade edildi",
+    "refundPending": "💸 {amount} π iadesi aktarılıyor — henüz ulaşmadı",
+    "refundFailed": "⚠️ İade geçici olarak başarısız, tekrar denenecek",
+    "refundNone": "İade yok"
   }
 }

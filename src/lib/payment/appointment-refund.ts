@@ -371,6 +371,18 @@ export async function refundAppointmentPayments(
     })
   })
 
+  if (walletMode === 'pending') {
+    const owners = await prisma.user.findMany({ where: { role: 'OWNER', deletedAt: null }, select: { id: true } }).catch(() => [])
+    await Promise.all(owners.map((o) => prisma.notification.create({
+      data: {
+        userId: o.id,
+        title: '💸 استرداد موعد بانتظار تحويلك',
+        body: `أرسل ${walletRefund.toFixed(4)} π من محفظة التطبيق إلى المريض ثم أدخل txid في قائمة الاستردادات المعلقة لإتمام الإعادة.`,
+        type: 'APPOINTMENT_REFUND_PENDING',
+        data: { appointmentId, amount: walletRefund, href: '/owner/patient-refunds' },
+      },
+    }).catch(() => {})))
+  }
   const body = buildInstantConsultRefundMessage({ creditRefund, walletRefund }, walletMode)
   await prisma.notification.create({
     data: {

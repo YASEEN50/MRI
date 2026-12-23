@@ -6,6 +6,8 @@ import {
   splitInstantConsultRefund,
 } from '@/lib/payment/instant-consult-refund-split'
 import { sendA2UPayout } from '@/lib/pi/a2u-payout'
+import { mapPatientRefundRow } from '@/lib/payment/refund-queue'
+export { mapPatientRefundRow } from '@/lib/payment/refund-queue'
 
 function parseNotes(notes: string | null): Record<string, unknown> {
   try {
@@ -257,7 +259,7 @@ export async function refundInstantConsultPayment(
       userId: request.client.userId,
       title: walletMode === 'pending' ? '💸 استرداد قيد التحويل' : '💰 تم استرداد المبلغ',
       body,
-      type: 'INSTANT_CONSULT_REFUNDED',
+      type: meta.purpose === 'PAID_AD_REFUND' ? 'PAID_AD_REJECTED_REFUNDED' : meta.purpose === 'APPOINTMENT_REFUND' ? 'APPOINTMENT_REFUNDED' : 'INSTANT_CONSULT_REFUNDED',
       data: {
         instantConsultId,
         amount: fee,
@@ -287,32 +289,6 @@ export async function linkInstantConsultTransaction(
   })
 }
 
-export function mapPatientRefundRow(r: {
-  id: string
-  amountTotal: { toString(): string } | number
-  status: TransactionStatus
-  txHash: string | null
-  notes: string | null
-  createdAt: Date
-  user?: { piUsername: string | null; email: string | null }
-}) {
-  const meta = parseNotes(r.notes)
-  return {
-    id: r.id,
-    amount: Number(meta.walletRefund ?? r.amountTotal),
-    creditRefund: Number(meta.creditRefund ?? 0),
-    status: r.status,
-    piPaymentId: (meta.piPaymentId as string | null) ?? null,
-    toAddress: (meta.toAddress as string | null) ?? null,
-    txHash: r.txHash,
-    instantConsultId: (meta.instantConsultId as string | null) ?? null,
-    appointmentId: (meta.appointmentId as string | null) ?? null,
-    piUsername: (meta.piUsername as string | null) ?? r.user?.piUsername ?? null,
-    createdAt: r.createdAt.toISOString(),
-    patientContact: r.user?.piUsername ?? r.user?.email ?? undefined,
-  }
-}
-
 export async function listPendingPatientRefunds() {
   const rows = await prisma.transaction.findMany({
     where: {
@@ -321,6 +297,7 @@ export async function listPendingPatientRefunds() {
       OR: [
         { notes: { contains: 'INSTANT_CONSULT_REFUND' } },
         { notes: { contains: 'APPOINTMENT_REFUND' } },
+        { notes: { contains: 'PAID_AD_REFUND' } },
       ],
     },
     orderBy: { createdAt: 'desc' },
@@ -352,13 +329,21 @@ export async function completePatientRefundByAdmin(
   const done = await completeA2UPayout(piPaymentId, txHash)
   if (!done.ok) return done
 
-  await prisma.transaction.update({
-    where: { id: transactionId },
-    data: {
-      status: TransactionStatus.COMPLETED,
-      txHash: txHash.trim(),
-      notes: txNotes({ ...meta, walletMode: 'completed' }),
-    },
+  await prisma.$transaction(async (db) => {
+    await db.transaction.update({
+      where: { id: transactionId },
+      data: {
+        status: TransactionStatus.COMPLETED,
+        txHash: txHash.trim(),
+        notes: txNotes({ ...meta, walletMode: 'completed', completedAt: new Date().toISOString() }),
+      },
+    })
+    if (meta.purpose === 'PAID_AD_REFUND' && typeof meta.adId === 'string') {
+      await db.paidAdvertisement.updateMany({
+        where: { id: meta.adId, refundStatus: 'PENDING' },
+        data: { refundStatus: 'COMPLETED', refundedAt: new Date(), refundFailureReason: null },
+      })
+    }
   })
 
   if (row.userId) {
@@ -367,10 +352,13 @@ export async function completePatientRefundByAdmin(
         userId: row.userId,
         title: '✅ وصل الاسترداد إلى محفظة Pi',
         body: `تم تحويل ${Number(meta.walletRefund ?? row.amountTotal).toFixed(4)} π إلى محفظتك`,
-        type: 'INSTANT_CONSULT_REFUNDED',
+        type: meta.purpose === 'PAID_AD_REFUND' ? 'PAID_AD_REJECTED_REFUNDED' : meta.purpose === 'APPOINTMENT_REFUND' ? 'APPOINTMENT_REFUNDED' : 'INSTANT_CONSULT_REFUNDED',
         data: {
           transactionId,
           instantConsultId: String(meta.instantConsultId ?? ''),
+          appointmentId: String(meta.appointmentId ?? row.appointmentId ?? ''),
+          adId: String(meta.adId ?? ''),
+          purpose: String(meta.purpose ?? ''),
         },
       },
     })

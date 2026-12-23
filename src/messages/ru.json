@@ -32,7 +32,8 @@
     "referrals": "Направления",
     "availability": "Часы работы",
     "reviews": "Отзывы",
-    "language": "Язык"
+    "language": "Язык",
+    "bookings": "📅 Бронирования"
   },
   "home": {
     "hero_title": "Ваша единая медицинская платформа",
@@ -2273,8 +2274,17 @@
       "labs": {
         "title": "Лаборатории-партнёры",
         "desc": "Назначать анализы и получать результаты напрямую"
+      },
+      "bookings": {
+        "title": "Бронирования",
+        "desc": "Кто записался: предстоящие, прошлые и отменённые"
+      },
+      "support": {
+        "title": "Поддержка и помощь",
+        "desc": "Откройте запрос и следите за ответом"
       }
-    }
+    },
+    "bookingsBtn": "Бронирования"
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Мгновенная консультация",
@@ -3145,7 +3155,8 @@
     "retryRefundBtn": "Повторить возврат суммы",
     "rejectedRefundedMsg": "Объявление отклонено, сумма возвращена владельцу полностью",
     "rejectedRefundPendingMsg": "Объявление отклонено, возврат в пути",
-    "rejectedRefundFailedMsg": "Объявление отклонено, но возврат не удался — повторите в разделе отклонённых объявлений"
+    "rejectedRefundFailedMsg": "Объявление отклонено, но возврат не удался — повторите в разделе отклонённых объявлений",
+    "completeRefundBtn": "Завершить возврат"
   },
   "ownerRiskConfig": {
     "backToOwner": "Панель владельца",
@@ -3360,7 +3371,11 @@
     "amountToWallet": "{amount} π → кошелёк",
     "creditRefundNote": "+ {amount} π автоматически зачислено на баланс платформы",
     "txidPlaceholder": "txid из блокчейна",
-    "confirmTransferBtn": "Подтвердить перевод"
+    "confirmTransferBtn": "Подтвердить перевод",
+    "purposePaidAd": "Возврат за отклонённое объявление",
+    "purposeAppointment": "Возврат за бронирование",
+    "purposeInstant": "Возврат за срочную консультацию",
+    "sendExactInstruction": "Отправьте ровно {amount} π из кошелька приложения получателю, затем введите txid — до этого монеты не поступили."
   },
   "adminFraudEvents": {
     "backToAdmin": "Админ",
@@ -4112,5 +4127,42 @@
     "insightsNew30Days": "Новые за 30 дней",
     "insightsPublicationLikes": "Отметки публикаций",
     "insightsPublicationViews": "Просмотры публикаций"
+  },
+  "doctorBookings": {
+    "title": "Бронирования",
+    "subtitle": "Все, кто записался к вам",
+    "searchPlaceholder": "Поиск пациента или причины...",
+    "sortSoonest": "Сначала ближайшие",
+    "sortLatest": "Сначала новые",
+    "tabs": {
+      "upcoming": "Предстоящие",
+      "past": "Прошлые",
+      "cancelled": "Отменённые",
+      "all": "Все"
+    },
+    "chatBtn": "Чат",
+    "cancelBtn": "Отменить бронирование",
+    "cancelTitle": "Отменить это бронирование?",
+    "cancelPaidHint": "Оплаченное бронирование: полный возврат на Pi-кошелёк пациента через очередь возвратов, без комиссии, с уведомлением.",
+    "cancelReasonPlaceholder": "Причина отмены (пациенту)",
+    "cancelConfirm": "Подтвердить отмену",
+    "cancelDone": "Бронирование отменено, возврат начат",
+    "emptySearch": "Нет совпадений",
+    "patientFallback": "Пациент"
+  },
+  "myAds": {
+    "title": "Мои объявления и возврат",
+    "status": {
+      "PENDING_PAYMENT": "Ожидает оплаты",
+      "PENDING_REVIEW": "Ожидает проверки",
+      "ACTIVE": "Активно",
+      "PAUSED": "Приостановлено",
+      "REJECTED": "Отклонено",
+      "EXPIRED": "Истекло"
+    },
+    "refundCompleted": "↩️ {amount} π возвращено полностью",
+    "refundPending": "💸 Возврат {amount} π переводится — ещё не поступил",
+    "refundFailed": "⚠️ Возврат временно не удался, будет повтор",
+    "refundNone": "Возврата нет"
   }
 }

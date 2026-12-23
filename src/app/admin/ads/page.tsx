@@ -303,6 +303,16 @@ export default function AdminAdsPage() {
                           </button>
                         </>
                       )}
+                      {ad.status === 'REJECTED' && ad.refundStatus === 'PENDING' && (
+                        <>
+                          <Link href="/admin/patient-refunds" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
+                            {t('complete_refund')}
+                          </Link>
+                          <button type="button" disabled={busyId === ad.id} onClick={() => void reviewAd(ad.id, 'retry_refund')} className="px-3.5 py-2 rounded-xl text-xs font-medium bg-amber-500/15 border border-amber-500/30 text-amber-300 disabled:opacity-50">
+                            {t('retry_refund')}
+                          </button>
+                        </>
+                      )}
                       {ad.status === 'REJECTED' && (ad.refundStatus === 'FAILED' || (ad.refundStatus === 'NONE' && ad.paidAt)) && (
                         <button
                           type="button"

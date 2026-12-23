@@ -32,7 +32,8 @@
     "referrals": "Derivaciones",
     "availability": "Disponibilidad",
     "reviews": "Reseñas",
-    "language": "Idioma"
+    "language": "Idioma",
+    "bookings": "📅 Reservas"
   },
   "home": {
     "hero_title": "Tu plataforma médica integral",
@@ -2273,8 +2274,17 @@
       "labs": {
         "title": "Laboratorios asociados",
         "desc": "Solicitar análisis locales y recibir resultados"
+      },
+      "bookings": {
+        "title": "Reservas",
+        "desc": "Quién reservó: próximas, pasadas y canceladas"
+      },
+      "support": {
+        "title": "Soporte y ayuda",
+        "desc": "Abre una solicitud y sigue la respuesta"
       }
-    }
+    },
+    "bookingsBtn": "Reservas"
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Consulta instantánea",
@@ -3145,7 +3155,8 @@
     "retryRefundBtn": "Reintentar la devolución del importe",
     "rejectedRefundedMsg": "Anuncio rechazado e importe devuelto íntegro a su propietario",
     "rejectedRefundPendingMsg": "Anuncio rechazado y reembolso en curso",
-    "rejectedRefundFailedMsg": "Anuncio rechazado pero el reembolso falló — reinténtalo desde la sección de anuncios rechazados"
+    "rejectedRefundFailedMsg": "Anuncio rechazado pero el reembolso falló — reinténtalo desde la sección de anuncios rechazados",
+    "completeRefundBtn": "Completar reembolso"
   },
   "ownerRiskConfig": {
     "backToOwner": "Panel del propietario",
@@ -3360,7 +3371,11 @@
     "amountToWallet": "{amount} π → billetera",
     "creditRefundNote": "+ {amount} π añadidos automáticamente al saldo de la plataforma",
     "txidPlaceholder": "txid de la blockchain",
-    "confirmTransferBtn": "Confirmar transferencia"
+    "confirmTransferBtn": "Confirmar transferencia",
+    "purposePaidAd": "Reembolso de anuncio rechazado",
+    "purposeAppointment": "Reembolso de cita",
+    "purposeInstant": "Reembolso de consulta instantánea",
+    "sendExactInstruction": "Envía exactamente {amount} π desde la cartera de la app al destinatario y luego introduce el txid — antes no ha llegado nada."
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",
@@ -4112,5 +4127,42 @@
     "insightsNew30Days": "Nuevos (30 días)",
     "insightsPublicationLikes": "Me gusta en publicaciones",
     "insightsPublicationViews": "Vistas de publicaciones"
+  },
+  "doctorBookings": {
+    "title": "Reservas",
+    "subtitle": "Todos los que reservaron contigo",
+    "searchPlaceholder": "Buscar paciente o motivo...",
+    "sortSoonest": "Más cercanas primero",
+    "sortLatest": "Más recientes primero",
+    "tabs": {
+      "upcoming": "Próximas",
+      "past": "Pasadas",
+      "cancelled": "Canceladas",
+      "all": "Todas"
+    },
+    "chatBtn": "Chat",
+    "cancelBtn": "Cancelar reserva",
+    "cancelTitle": "¿Cancelar esta reserva?",
+    "cancelPaidHint": "Reserva pagada: reembolso completo a la cartera Pi del paciente mediante la cola de reembolsos, sin comisión, con aviso.",
+    "cancelReasonPlaceholder": "Motivo de cancelación (se envía al paciente)",
+    "cancelConfirm": "Confirmar cancelación",
+    "cancelDone": "Reserva cancelada y reembolso iniciado",
+    "emptySearch": "Sin reservas coincidentes",
+    "patientFallback": "Paciente"
+  },
+  "myAds": {
+    "title": "Mis anuncios y reembolso",
+    "status": {
+      "PENDING_PAYMENT": "Pago pendiente",
+      "PENDING_REVIEW": "Revisión pendiente",
+      "ACTIVE": "Activo",
+      "PAUSED": "Pausado",
+      "REJECTED": "Rechazado",
+      "EXPIRED": "Caducado"
+    },
+    "refundCompleted": "↩️ {amount} π reembolsados por completo",
+    "refundPending": "💸 Reembolso de {amount} π en transferencia — aún no llegó",
+    "refundFailed": "⚠️ Reembolso falló temporalmente y se reintentará",
+    "refundNone": "Sin reembolso"
   }
 }

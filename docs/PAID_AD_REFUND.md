@@ -43,3 +43,17 @@ with the earlier referral migrations (`20261223130000`,
 `20261223140000`, `20261223150000`), because the current Vercel build
 does not run migrations; otherwise ad review queries fail on the
 missing columns.
+
+## Production A2U completion (2026-12-23 fix)
+
+In production, creating an A2U payment does not move coins by itself:
+the owner must send the exact amount from the app wallet to the
+advertiser, then enter the blockchain txid in the pending-refunds
+queue (`/owner/patient-refunds`, also admin) to complete the Pi
+payment. Paid-ad, appointment and instant-consult pending refunds now
+share that queue, owners are notified when a refund enters it, and the
+advertiser sees the pending/completed state under "My ads" on
+`/advertise`. A pending claim without a Pi payment id is retryable
+from ad review instead of being stuck forever. Coins have not arrived
+until the txid completion succeeds; credit fallback is labeled as
+credit, never as wallet arrival.

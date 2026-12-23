@@ -51,7 +51,8 @@ interface HubAppointment {
 }
 
 const HUB_SECTIONS: ReadonlyArray<{ key: string; href: string; icon: DashboardIconName; color: string }> = [
-  { key: 'schedule', href: '/dashboard/doctor/schedule', icon: 'calendar', color: '#10b981' },
+  { key: 'bookings', href: '/dashboard/doctor/schedule', icon: 'calendar', color: '#10b981' },
+  { key: 'support', href: '/dashboard/support', icon: 'message', color: '#38bdf8' },
   { key: 'instantConsult', href: '/dashboard/doctor/instant-consult', icon: 'bolt', color: '#f59e0b' },
   { key: 'chat', href: '/dashboard/doctor/chat', icon: 'message', color: '#38bdf8' },
   { key: 'settings', href: '/dashboard/doctor/settings', icon: 'hospital', color: '#2dd4bf' },
@@ -236,7 +237,7 @@ export default function UnifiedDoctorDashboard() {
               href="/dashboard/doctor/schedule"
               className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-all"
             >
-              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="calendar" className="w-4 h-4" /> {t('scheduleBtn')}</span>
+              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="calendar" className="w-4 h-4" /> {t('bookingsBtn')}</span>
             </Link>
             <Link
               href="/dashboard/doctor/settings"
