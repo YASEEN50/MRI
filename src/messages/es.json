@@ -305,7 +305,8 @@
       "medical_records": "📋 Historial médico",
       "book_new": "+ Nueva cita",
       "find_doctor": "Buscar médico",
-      "reviews": "⭐ Reseñas"
+      "reviews": "⭐ Reseñas",
+      "following": "👥 Mis médicos y centros"
     },
     "client": {
       "title": "Mis citas",
@@ -1007,6 +1008,14 @@
       "PAID_AD_REJECTED_REFUND_FAILED": {
         "title": "Falló el reembolso del anuncio rechazado",
         "body": "La devolución del importe del anuncio rechazado falló temporalmente y se reintentará desde la sección de revisión de anuncios."
+      },
+      "FOLLOW_PUBLICATION": {
+        "title": "Nueva publicación de alguien a quien sigues",
+        "body": "Alguien a quien sigues publicó un artículo aprobado."
+      },
+      "FOLLOW_AVAILABILITY": {
+        "title": "Nuevos horarios de alguien a quien sigues",
+        "body": "Alguien a quien sigues abrió nuevos horarios de reserva."
       }
     },
     "webPush": {
@@ -4057,5 +4066,51 @@
     "copyManual": "La copia automática falló. Selecciona el enlace y cópialo manualmente.",
     "share": "Compartir enlace de reservas",
     "shareText": "Reserva tu cita conmigo en MRI:"
+  },
+  "follows": {
+    "follow": "Seguir",
+    "following": "Siguiendo",
+    "unfollow": "Dejar de seguir",
+    "followersCount": "{count} seguidores",
+    "errorRetry": "No se pudo completar, inténtalo de nuevo",
+    "like": "Me gusta",
+    "unlike": "Quitar me gusta",
+    "pageTitle": "Mis médicos y centros",
+    "pageSubtitle": "A quién sigues, sus últimas publicaciones y tus ajustes de notificaciones en un solo lugar.",
+    "tabProfiles": "Mis médicos y centros",
+    "tabFeed": "Publicaciones",
+    "tabSettings": "Ajustes de notificaciones",
+    "searchPlaceholder": "Busca entre quienes sigues…",
+    "sortLabel": "Ordenar",
+    "sortRecent": "Seguidos recientemente",
+    "sortName": "Nombre",
+    "sortRating": "Mejor valorados",
+    "emptyTitle": "Aún no sigues a nadie",
+    "emptyBody": "Sigue a tu médico o centro para recibir sus publicaciones y nuevos horarios, y encontrarlos aquí sin buscar.",
+    "browseDoctors": "Ver médicos",
+    "browseFacilities": "Ver centros",
+    "noSearchResults": "Sin resultados para tu búsqueda.",
+    "latestPublication": "Última publicación",
+    "bookNow": "Reservar ahora",
+    "mute": "Silenciar notificaciones",
+    "muted": "Silenciado",
+    "feedEmptyTitle": "Aún no hay publicaciones",
+    "feedEmptyBody": "Cuando alguien a quien sigues publique algo nuevo, aparecerá aquí, lo más reciente primero.",
+    "viaFacility": "vía {name}",
+    "settingsTitle": "Notificaciones de seguimiento",
+    "settingMutedAll": "Silenciar todas las notificaciones de seguimiento",
+    "settingMutedAllDesc": "Detener todas las notificaciones de quienes sigues sin dejar de seguirlos.",
+    "settingPublications": "Publicaciones nuevas",
+    "settingPublicationsDesc": "Avísame cuando alguien a quien sigo publique un artículo aprobado.",
+    "settingAvailability": "Nuevos horarios",
+    "settingAvailabilityDesc": "Avísame cuando alguien a quien sigo abra nuevos horarios, como máximo una vez al día por médico o centro.",
+    "settingsNote": "También puedes silenciar un médico o centro concreto desde tu lista sin dejar de seguirlo.",
+    "insightsTitle": "Tus seguidores y la interacción con tus publicaciones",
+    "insightsPrivacyNote": "Solo cifras agregadas; nunca se muestran nombres ni datos de seguidores.",
+    "insightsFollowers": "Seguidores",
+    "insightsNew7Days": "Nuevos (7 días)",
+    "insightsNew30Days": "Nuevos (30 días)",
+    "insightsPublicationLikes": "Me gusta en publicaciones",
+    "insightsPublicationViews": "Vistas de publicaciones"
   }
 }
