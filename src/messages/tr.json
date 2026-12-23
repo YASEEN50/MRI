@@ -3987,6 +3987,7 @@
     "referrals": "Sevkler",
     "noReferrals": "Bu vakaya bağlı sevk yok.",
     "back": "Randevularıma dön",
-    "notFound": "Bu vaka bulunamadı veya erişim yetkiniz yok."
+    "notFound": "Bu vaka bulunamadı veya erişim yetkiniz yok.",
+    "relatedAppointments": "Bu bakım sürecindeki ilişkili randevular"
   }
 }

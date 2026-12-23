@@ -3987,6 +3987,7 @@
     "referrals": "Derivaciones",
     "noReferrals": "No hay derivaciones vinculadas a este caso.",
     "back": "Volver a mis citas",
-    "notFound": "No se encontró este caso o no tienes acceso a él."
+    "notFound": "No se encontró este caso o no tienes acceso a él.",
+    "relatedAppointments": "Citas relacionadas en este proceso"
   }
 }

@@ -48,6 +48,11 @@ export default async function CaseFilePage({
   if (!session?.user?.id) redirect('/login?site=full')
 
   const t = await getTranslations('caseFile')
+  const tStatus = await getTranslations('appointment.status')
+  const tLabStatus = await getTranslations('labOrders.statuses')
+  const tRefStatus = await getTranslations('dashboard.referrals.status')
+  const tTravel = await getTranslations('appointment.surgery.travelStatus')
+  const tRecordType = await getTranslations('dashboard.medical_records.types')
   const locale = await getLocale()
   const dateLocale = getLocaleMeta(locale).dateLocale
   const fmtDate = (d: Date) =>
@@ -87,8 +92,11 @@ export default async function CaseFilePage({
     apt.facility?.userId === session.user.id
   if (!canView) notFound()
 
+  const isPatientViewer = apt.clientId === session.user.id
+  const isDoctorViewer = apt.doctor?.userId === session.user.id
+  const isFacilityViewer = apt.facility?.userId === session.user.id
   const clientProfileId = apt.client.clientProfile?.id
-  const [labOrders, records, referrals] = await Promise.all([
+  const [labOrders, records, referrals, relatedAppointments] = await Promise.all([
     clientProfileId
       ? prisma.labOrder.findMany({
           where: {
@@ -106,7 +114,7 @@ export default async function CaseFilePage({
           },
         })
       : Promise.resolve([]),
-    clientProfileId
+    clientProfileId && (isPatientViewer || isDoctorViewer)
       ? prisma.medicalRecord.findMany({
           where: {
             clientId: clientProfileId,
@@ -115,6 +123,22 @@ export default async function CaseFilePage({
               { appointmentId: apt.id },
               ...(apt.doctorId ? [{ appointmentId: null, doctorId: apt.doctorId }] : []),
             ],
+            // Doctor sees own records plus shared, unexpired ones (existing rule).
+            ...(isDoctorViewer && !isPatientViewer
+              ? {
+                  AND: [
+                    {
+                      OR: [
+                        { doctorId: apt.doctorId },
+                        {
+                          isShared: true,
+                          OR: [{ sharedUntil: null }, { sharedUntil: { gt: new Date() } }],
+                        },
+                      ],
+                    },
+                  ],
+                }
+              : {}),
           },
           orderBy: { createdAt: 'desc' },
           select: {
@@ -127,7 +151,9 @@ export default async function CaseFilePage({
           },
         })
       : Promise.resolve([]),
-    prisma.referral.findMany({
+    isPatientViewer && !isDoctorViewer && !isFacilityViewer && !isOwnerOrAdmin
+      ? Promise.resolve([])
+      : prisma.referral.findMany({
       where: {
         OR: [
           { appointmentId: apt.id },
@@ -141,6 +167,22 @@ export default async function CaseFilePage({
         toDoctor: { select: { firstName: true, lastName: true } },
         toFacility: { select: { name: true } },
       },
+    }),
+    // Same patient with same doctor/facility: consultation -> labs -> surgery
+    // are separate appointments, link their case files instead of splitting.
+    prisma.appointment.findMany({
+      where: {
+        id: { not: apt.id },
+        clientId: apt.clientId,
+        deletedAt: null,
+        OR: [
+          ...(apt.doctorId ? [{ doctorId: apt.doctorId }] : []),
+          ...(apt.facilityId ? [{ facilityId: apt.facilityId }] : []),
+        ],
+      },
+      orderBy: { scheduledAt: 'desc' },
+      take: 10,
+      select: { id: true, scheduledAt: true, status: true, purpose: true, procedureName: true },
     }),
   ])
 
@@ -173,7 +215,7 @@ export default async function CaseFilePage({
           />
           <Row label={t('facility')} value={apt.facility?.name} />
           <Row label={t('date')} value={fmtDate(apt.scheduledAt)} />
-          <Row label={t('status')} value={apt.status} />
+          <Row label={t('status')} value={tStatus(apt.status)} />
           <Row label={t('purpose')} value={apt.purpose} />
           <Row label={t('reason')} value={apt.reason ?? undefined} />
           <Row label={t('doctorNotes')} value={apt.doctorNotes ?? undefined} />
@@ -194,7 +236,7 @@ export default async function CaseFilePage({
                       {order.orderCode}
                     </span>
                     <span className="text-xs px-2.5 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
-                      {order.status}
+                      {tLabStatus(order.status)}
                     </span>
                   </div>
                   <Row label={t('tests')} value={order.tests.join('، ')} />
@@ -236,7 +278,7 @@ export default async function CaseFilePage({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-sm font-medium text-slate-200">{record.title}</span>
                     <span className="text-xs px-2.5 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">
-                      {record.type}
+                      {tRecordType(record.type)}
                     </span>
                   </div>
                   {record.description && (
@@ -273,7 +315,7 @@ export default async function CaseFilePage({
               }
             />
             <Row label={t('facility')} value={apt.hospitalDepartment ?? undefined} />
-            <Row label={t('status')} value={apt.travelStatus} />
+            <Row label={t('status')} value={tTravel(apt.travelStatus)} />
             <Row
               label={t('stayDays')}
               value={apt.estimatedStayDays ? String(apt.estimatedStayDays) : undefined}
@@ -302,7 +344,7 @@ export default async function CaseFilePage({
                         : referral.toFacility?.name ?? '—'}
                     </span>
                     <span className="text-xs px-2.5 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300">
-                      {referral.status}
+                      {tRefStatus(referral.status)}
                     </span>
                   </div>
                   <Row label={t('reason')} value={referral.reason} />
@@ -312,6 +354,26 @@ export default async function CaseFilePage({
             </ul>
           )}
         </Section>
+
+        {relatedAppointments.length > 0 && (
+          <Section title={t('relatedAppointments')}>
+            <ul className="space-y-2">
+              {relatedAppointments.map((rel: any) => (
+                <li key={rel.id}>
+                  <Link
+                    href={`/dashboard/case/${rel.id}`}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-sm hover:border-emerald-500/40 transition-all"
+                  >
+                    <span className="text-slate-200">
+                      {rel.procedureName ?? rel.purpose} · {tStatus(rel.status)}
+                    </span>
+                    <span className="text-xs text-slate-500">{fmtDate(rel.scheduledAt)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
       </div>
     </DashboardShell>
   )

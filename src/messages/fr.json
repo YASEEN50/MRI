@@ -3987,6 +3987,7 @@
     "referrals": "Orientations",
     "noReferrals": "Aucune orientation n'est liée à ce cas.",
     "back": "Retour à mes rendez-vous",
-    "notFound": "Ce cas est introuvable ou vous n'y avez pas accès."
+    "notFound": "Ce cas est introuvable ou vous n'y avez pas accès.",
+    "relatedAppointments": "Rendez-vous liés à ce parcours"
   }
 }

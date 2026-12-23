@@ -3987,6 +3987,7 @@
     "referrals": "转诊",
     "noReferrals": "此病例未关联转诊。",
     "back": "返回我的预约",
-    "notFound": "未找到此病例，或您无权查看。"
+    "notFound": "未找到此病例，或您无权查看。",
+    "relatedAppointments": "此就医过程中的相关预约"
   }
 }

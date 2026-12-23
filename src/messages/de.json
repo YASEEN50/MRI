@@ -3987,6 +3987,7 @@
     "referrals": "Überweisungen",
     "noReferrals": "Keine Überweisungen mit diesem Fall verknüpft.",
     "back": "Zurück zu meinen Terminen",
-    "notFound": "Dieser Fall wurde nicht gefunden oder Sie haben keinen Zugriff."
+    "notFound": "Dieser Fall wurde nicht gefunden oder Sie haben keinen Zugriff.",
+    "relatedAppointments": "Verknüpfte Termine in diesem Behandlungsweg"
   }
 }

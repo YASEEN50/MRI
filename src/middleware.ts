@@ -89,7 +89,8 @@ function authorizeProtectedRoute(req: NextRequest, token: JWT | null): NextRespo
   }
 
   if (pathname.startsWith('/dashboard') && role === Role.OWNER) {
-    const ownerPatientDash = pathname.startsWith('/dashboard/client')
+    const ownerPatientDash =
+      pathname.startsWith('/dashboard/client') || pathname.startsWith('/dashboard/case')
     if (!pathname.startsWith('/dashboard/admin') && !ownerPatientDash) {
       return NextResponse.redirect(new URL('/owner', req.url))
     }

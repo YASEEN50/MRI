@@ -3987,6 +3987,7 @@
     "referrals": "Referrals",
     "noReferrals": "No referrals are linked to this case.",
     "back": "Back to my appointments",
-    "notFound": "This case was not found or you do not have access to it."
+    "notFound": "This case was not found or you do not have access to it.",
+    "relatedAppointments": "Related appointments in this care path"
   }
 }
