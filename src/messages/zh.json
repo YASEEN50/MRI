@@ -305,7 +305,8 @@
       "medical_records": "📋 电子病历",
       "book_new": "+ 新建预约",
       "find_doctor": "查找医生",
-      "reviews": "⭐ 评价"
+      "reviews": "⭐ 评价",
+      "following": "👥 我的医生与机构"
     },
     "client": {
       "title": "我的预约",
@@ -1007,6 +1008,14 @@
       "PAID_AD_REJECTED_REFUND_FAILED": {
         "title": "被拒绝广告的退款失败",
         "body": "退还被拒绝广告金额暂时失败，将从广告审核区重试。"
+      },
+      "FOLLOW_PUBLICATION": {
+        "title": "您关注的人发布了新文章",
+        "body": "您关注的人发布了一篇已审核的新文章。"
+      },
+      "FOLLOW_AVAILABILITY": {
+        "title": "您关注的人开放了新预约",
+        "body": "您关注的人开放了新的预约时段。"
       }
     },
     "webPush": {
@@ -4057,5 +4066,51 @@
     "copyManual": "自动复制失败，请选中链接手动复制。",
     "share": "分享预约链接",
     "shareText": "在 MRI 预约与我的就诊："
+  },
+  "follows": {
+    "follow": "关注",
+    "following": "已关注",
+    "unfollow": "取消关注",
+    "followersCount": "{count} 位关注者",
+    "errorRetry": "操作失败，请重试",
+    "like": "点赞",
+    "unlike": "取消点赞",
+    "pageTitle": "我的医生与机构",
+    "pageSubtitle": "您关注的人、他们的最新文章以及关注通知设置，集中在一处。",
+    "tabProfiles": "我的医生与机构",
+    "tabFeed": "文章动态",
+    "tabSettings": "通知设置",
+    "searchPlaceholder": "搜索您关注的人…",
+    "sortLabel": "排序",
+    "sortRecent": "最近关注",
+    "sortName": "名称",
+    "sortRating": "评分最高",
+    "emptyTitle": "您尚未关注任何人",
+    "emptyBody": "关注您的医生或机构，即可收到他们的新文章和新开放预约，并在此直接找到他们，无需搜索。",
+    "browseDoctors": "浏览医生",
+    "browseFacilities": "浏览机构",
+    "noSearchResults": "没有与搜索匹配的结果。",
+    "latestPublication": "最新文章",
+    "bookNow": "立即预约",
+    "mute": "静音通知",
+    "muted": "已静音",
+    "feedEmptyTitle": "暂无文章",
+    "feedEmptyBody": "当您关注的人发布新文章时，会按最新顺序显示在这里。",
+    "viaFacility": "通过 {name}",
+    "settingsTitle": "关注通知",
+    "settingMutedAll": "静音所有关注通知",
+    "settingMutedAllDesc": "停止接收所有关注对象的通知，但不取消关注。",
+    "settingPublications": "新文章",
+    "settingPublicationsDesc": "当我关注的人发布已审核文章时通知我。",
+    "settingAvailability": "新开放预约",
+    "settingAvailabilityDesc": "当我关注的人开放新的预约时段时通知我，每位医生或机构每天最多一次。",
+    "settingsNote": "您也可以在列表中静音某位医生或机构，而不取消关注。",
+    "insightsTitle": "您的关注者与文章互动",
+    "insightsPrivacyNote": "仅显示汇总数字；绝不显示关注者的姓名或数据。",
+    "insightsFollowers": "关注者",
+    "insightsNew7Days": "近 7 天新增",
+    "insightsNew30Days": "近 30 天新增",
+    "insightsPublicationLikes": "文章点赞",
+    "insightsPublicationViews": "文章浏览"
   }
 }
