@@ -31,7 +31,8 @@
     "labs": "Laboratuvarlar",
     "referrals": "Sevkler",
     "availability": "Müsaitlik",
-    "reviews": "Değerlendirmeler"
+    "reviews": "Değerlendirmeler",
+    "language": "Dil"
   },
   "home": {
     "hero_title": "Kapsamlı Sağlık Platformunuz",
@@ -2045,7 +2046,9 @@
       "doctors": "Doktorlar",
       "paymentSettings": "Ödeme Ayarları",
       "premio": "Premio",
-      "ownerPanel": "Sahip Paneli"
+      "ownerPanel": "Sahip Paneli",
+      "languageTitle": "Uygulama dili",
+      "languageDesc": "Uygulama arayüz dilini seçin. Kaydedilir ve tüm ekranlarda kullanılır."
     },
     "save": {
       "saving": "Kaydediliyor...",

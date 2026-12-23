@@ -31,7 +31,8 @@
     "labs": "Laboratorios",
     "referrals": "Derivaciones",
     "availability": "Disponibilidad",
-    "reviews": "Reseñas"
+    "reviews": "Reseñas",
+    "language": "Idioma"
   },
   "home": {
     "hero_title": "Tu plataforma médica integral",
@@ -2045,7 +2046,9 @@
       "doctors": "Médicos",
       "paymentSettings": "Configuración de pago",
       "premio": "Premio",
-      "ownerPanel": "Panel del propietario"
+      "ownerPanel": "Panel del propietario",
+      "languageTitle": "Idioma de la aplicación",
+      "languageDesc": "Elige el idioma de la interfaz. Se guarda y se usa en todas las pantallas."
     },
     "save": {
       "saving": "Guardando...",

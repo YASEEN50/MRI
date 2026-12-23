@@ -31,7 +31,8 @@
     "labs": "实验室",
     "referrals": "转诊",
     "availability": "接诊时间",
-    "reviews": "评价"
+    "reviews": "评价",
+    "language": "语言"
   },
   "home": {
     "hero_title": "您的一站式医疗健康平台",
@@ -2045,7 +2046,9 @@
       "doctors": "医生",
       "paymentSettings": "支付设置",
       "premio": "Premio",
-      "ownerPanel": "所有者面板"
+      "ownerPanel": "所有者面板",
+      "languageTitle": "应用语言",
+      "languageDesc": "选择应用界面语言。选择会被保存并用于所有页面。"
     },
     "save": {
       "saving": "正在保存...",

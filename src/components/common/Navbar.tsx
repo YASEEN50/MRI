@@ -13,8 +13,7 @@ import PageBackNav from '@/components/common/PageBackNav'
 import { performLogout } from '@/lib/auth-logout'
 import { cn } from '@/lib/cn'
 import { useAppLocale } from '@/hooks/useAppLocale'
-import { useSwitchLocale } from '@/components/i18n/ClientLocaleProvider'
-import { LOCALE_OPTIONS, getLocaleMeta } from '@/i18n/locales'
+import { LanguageDropdown } from '@/components/i18n/LanguageDropdown'
 
 interface NavbarProps {
   locale?: string
@@ -114,7 +113,6 @@ function getRoleNavLinks(
 
 export default function Navbar(_props: NavbarProps) {
   const { locale, isRTL } = useAppLocale()
-  const { changeLocale, switching: switchingLocale } = useSwitchLocale()
   const { data: session, status, update } = useSession()
   const [exitingPreview, setExitingPreview] = useState(false)
   const t = useTranslations()
@@ -122,8 +120,6 @@ export default function Navbar(_props: NavbarProps) {
   const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
   const [userMenuOpen, setUserMenuOpen] = useState(false)
-  const [langMenuOpen, setLangMenuOpen] = useState(false)
-  const activeLocaleMeta = getLocaleMeta(locale)
   const role = session?.user?.role as Role | undefined
   const [loggingOut, setLoggingOut] = useState(false)
   const isLoggedIn = status === 'authenticated' && !!session
@@ -153,12 +149,6 @@ export default function Navbar(_props: NavbarProps) {
     setLoggingOut(true)
     setUserMenuOpen(false)
     void performLogout('/pi.html?logged_out=1').catch(() => setLoggingOut(false))
-  }
-
-  async function handleSelectLocale(code: (typeof LOCALE_OPTIONS)[number]['code']) {
-    setLangMenuOpen(false)
-    setMenuOpen(false)
-    await changeLocale(code)
   }
 
   return (
@@ -210,48 +200,7 @@ export default function Navbar(_props: NavbarProps) {
               </div>
             )}
 
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setLangMenuOpen(v => !v)}
-                disabled={switchingLocale}
-                aria-label="Language"
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-primary/10 border border-white/10 text-xs text-slate-300 hover:text-white transition-all disabled:opacity-50"
-              >
-                <span>{activeLocaleMeta.flag}</span>
-                <span className="hidden sm:inline">{activeLocaleMeta.nativeLabel}</span>
-                <span className="sm:hidden uppercase">{activeLocaleMeta.code}</span>
-                <span className="text-[10px] text-slate-500">▾</span>
-              </button>
-              {langMenuOpen && (
-                <div
-                  className={cn(
-                    'absolute top-full mt-2 w-44 bg-surface-elevated border border-white/10 rounded-xl shadow-2xl overflow-hidden z-50',
-                    isRTL ? 'left-0' : 'right-0',
-                  )}
-                >
-                  {LOCALE_OPTIONS.map(opt => (
-                    <button
-                      key={opt.code}
-                      type="button"
-                      onClick={() => void handleSelectLocale(opt.code)}
-                      className={cn(
-                        'w-full flex items-center justify-between px-3 py-2 text-xs transition-all',
-                        opt.code === locale
-                          ? 'bg-primary/20 text-white font-semibold'
-                          : 'text-slate-300 hover:bg-white/5 hover:text-white',
-                      )}
-                    >
-                      <span className="flex items-center gap-2">
-                        <span>{opt.flag}</span>
-                        <span>{opt.nativeLabel}</span>
-                      </span>
-                      {opt.code === locale && <span className="text-emerald-400">✓</span>}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <LanguageDropdown variant="compact" />
 
             {isLoggedIn ? (
               <div className="relative">

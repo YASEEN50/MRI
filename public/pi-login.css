@@ -671,3 +671,41 @@ body.pi-auth-page,
   font-size: 3rem;
   margin-bottom: 12px;
 }
+
+/* Language dropdown (globe) — replaces the 8 large language buttons */
+.pi-lang-row { display: flex; justify-content: center; margin-bottom: 18px; }
+.pi-lang-row.pi-lang-corner { justify-content: flex-end; margin-bottom: 10px; }
+.pi-lang { position: relative; display: inline-block; }
+.pi-lang-btn {
+  cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+  border-radius: 999px; font-family: inherit; font-weight: 600;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.16); color: #d1fae5;
+  padding: 9px 16px; font-size: 14px; transition: background .15s;
+}
+.pi-lang-corner .pi-lang-btn {
+  padding: 6px 11px; font-size: 12px;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06); color: #e2e8f0;
+}
+.pi-lang-btn:hover { background: rgba(16, 185, 129, 0.28); }
+.pi-lang-globe { font-size: 16px; line-height: 1; }
+.pi-lang-corner .pi-lang-globe { font-size: 14px; }
+.pi-lang-chev { font-size: 10px; opacity: .75; transition: transform .15s; }
+.pi-lang.open .pi-lang-chev { transform: rotate(180deg); }
+.pi-lang-menu {
+  position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 60;
+  min-width: 190px; max-width: 82vw; padding: 6px;
+  border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0f172a; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  display: none;
+}
+.pi-lang.open .pi-lang-menu { display: block; }
+.pi-lang-item {
+  cursor: pointer; width: 100%; display: flex; align-items: center;
+  justify-content: space-between; gap: 10px; text-align: start;
+  border: 0; border-radius: 9px; background: transparent; color: #cbd5e1;
+  font-family: inherit; font-size: 14px; padding: 10px 12px;
+}
+.pi-lang-item:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.pi-lang-item.sel { background: rgba(16, 185, 129, 0.18); color: #a7f3d0; font-weight: 700; }

@@ -31,7 +31,8 @@
     "labs": "Labore",
     "referrals": "Überweisungen",
     "availability": "Verfügbarkeit",
-    "reviews": "Bewertungen"
+    "reviews": "Bewertungen",
+    "language": "Sprache"
   },
   "home": {
     "hero_title": "Ihre umfassende medizinische Plattform",
@@ -2045,7 +2046,9 @@
       "doctors": "Ärzte",
       "paymentSettings": "Zahlungseinstellungen",
       "premio": "Premio",
-      "ownerPanel": "Eigentümerbereich"
+      "ownerPanel": "Eigentümerbereich",
+      "languageTitle": "App-Sprache",
+      "languageDesc": "Wählen Sie die Sprache der App-Oberfläche. Sie wird gespeichert und auf allen Bildschirmen verwendet."
     },
     "save": {
       "saving": "Wird gespeichert...",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MRI — تسجيل الدخول</title>
-<link rel="stylesheet" href="/pi-login.css?v=2">
+<link rel="stylesheet" href="/pi-login.css?v=5">
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script src="/pi-auth.js"></script>
 </head>
@@ -16,7 +16,7 @@
 <div class="pi-auth-glow-orb"></div>
 
 <div class="pi-auth-wrap">
-  <div id="langBar" role="group" aria-label="Language" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:18px"></div>
+  <div id="langBar" class="pi-lang-row"></div>
   <div class="pi-auth-brand">
     <div class="pi-auth-logo" aria-hidden="true">
       <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
@@ -90,6 +90,62 @@
   }
   var activeLoc = findLocale(readSavedLocale())
   var langBar = document.getElementById('langBar')
+  function renderLangBar() {
+    if (!langBar) return
+    langBar.innerHTML = ''
+    var wrap = document.createElement('div')
+    wrap.className = 'pi-lang'
+    var btn = document.createElement('button')
+    btn.type = 'button'
+    btn.className = 'pi-lang-btn'
+    btn.setAttribute('aria-haspopup', 'listbox')
+    btn.setAttribute('aria-expanded', 'false')
+    btn.setAttribute('aria-label', 'Language')
+    btn.innerHTML = '<span class="pi-lang-globe" aria-hidden="true">\u{1F310}</span><span>' +
+      activeLoc.flag + ' ' + activeLoc.label + '</span><span class="pi-lang-chev" aria-hidden="true">\u25BE</span>'
+    var menu = document.createElement('div')
+    menu.className = 'pi-lang-menu'
+    menu.setAttribute('role', 'listbox')
+    menu.setAttribute('aria-label', 'Language')
+    for (var i = 0; i < LOCALES.length; i++) {
+      (function (loc) {
+        var item = document.createElement('button')
+        item.type = 'button'
+        item.className = 'pi-lang-item' + (loc.code === activeLoc.code ? ' sel' : '')
+        item.setAttribute('role', 'option')
+        item.setAttribute('aria-selected', loc.code === activeLoc.code ? 'true' : 'false')
+        item.innerHTML = '<span>' + loc.flag + ' ' + loc.label + '</span>' +
+          (loc.code === activeLoc.code ? '<span aria-hidden="true">\u2713</span>' : '')
+        item.addEventListener('click', function () {
+          wrap.classList.remove('open')
+          btn.setAttribute('aria-expanded', 'false')
+          applyLocale(loc.code, true)
+        })
+        menu.appendChild(item)
+      })(LOCALES[i])
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation()
+      var isOpen = wrap.classList.toggle('open')
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+    })
+    menu.addEventListener('click', function (e) { e.stopPropagation() })
+    if (!window.__piLangDocClose) {
+      window.__piLangDocClose = true
+      document.addEventListener('click', function () {
+        var open = document.querySelectorAll('.pi-lang.open')
+        for (var j = 0; j < open.length; j++) open[j].classList.remove('open')
+      })
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return
+        var open = document.querySelectorAll('.pi-lang.open')
+        for (var j = 0; j < open.length; j++) open[j].classList.remove('open')
+      })
+    }
+    wrap.appendChild(btn)
+    wrap.appendChild(menu)
+    langBar.appendChild(wrap)
+  }
   function applyLocale(code, persist) {
     activeLoc = findLocale(code)
     document.documentElement.lang = activeLoc.code
@@ -109,24 +165,7 @@
     if (rb) { rb.textContent = activeLoc.register; rb.href = '/register?lang=' + activeLoc.code }
     if (ts) ts.textContent = activeLoc.secure
     if (tv) tv.textContent = activeLoc.verified
-    if (langBar) {
-      langBar.innerHTML = ''
-      for (var i = 0; i < LOCALES.length; i++) {
-        (function (loc) {
-          var b = document.createElement('button')
-          b.type = 'button'
-          b.textContent = loc.flag + ' ' + loc.label
-          var isSel = loc.code === activeLoc.code
-          b.setAttribute('aria-pressed', isSel ? 'true' : 'false')
-          b.style.cssText = 'cursor:pointer;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;border:1px solid ' +
-            (isSel ? 'rgba(52,211,153,0.65)' : 'rgba(255,255,255,0.14)') +
-            ';background:' + (isSel ? 'rgba(16,185,129,0.22)' : 'rgba(255,255,255,0.06)') +
-            ';color:' + (isSel ? '#a7f3d0' : '#cbd5e1') + ';transition:all .15s'
-          b.addEventListener('click', function () { applyLocale(loc.code, true) })
-          langBar.appendChild(b)
-        })(LOCALES[i])
-      }
-    }
+    renderLangBar()
     if (persist) persistLocale(activeLoc.code)
   }
   applyLocale(activeLoc.code, false)

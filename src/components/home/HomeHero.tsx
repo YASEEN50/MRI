@@ -3,6 +3,7 @@ import HomeHeroSearch from '@/components/home/HomeHeroSearch'
 import HomeHeroActions from '@/components/home/HomeHeroActions'
 import { Role } from '@prisma/client'
 import HomeIcon, { type HomeIconName } from '@/components/home/HomeIcon'
+import { LanguageDropdown } from '@/components/i18n/LanguageDropdown'
 
 interface HomeHeroProps {
   locale: string
@@ -28,6 +29,10 @@ export default async function HomeHero({ locale, role }: HomeHeroProps) {
         <div className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/25 rounded-full text-accent text-sm mb-5">
           <span className="w-2 h-2 rounded-full bg-accent animate-pulse-soft" />
           {tw('heroBadge')}
+        </div>
+
+        <div className="flex justify-center mb-5">
+          <LanguageDropdown variant="prominent" />
         </div>
 
         <div className="flex items-center justify-center gap-3 mb-3 sm:mb-4">

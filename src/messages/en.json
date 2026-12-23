@@ -31,7 +31,8 @@
     "labs": "Labs",
     "referrals": "Referrals",
     "availability": "Availability",
-    "reviews": "Reviews"
+    "reviews": "Reviews",
+    "language": "Language"
   },
   "home": {
     "hero_title": "Your Complete Medical Platform",
@@ -2045,7 +2046,9 @@
       "doctors": "Doctors",
       "paymentSettings": "Payment Settings",
       "premio": "Premio",
-      "ownerPanel": "Owner Panel"
+      "ownerPanel": "Owner Panel",
+      "languageTitle": "App language",
+      "languageDesc": "Choose the app interface language. It is saved and used on every screen."
     },
     "save": {
       "saving": "Saving...",

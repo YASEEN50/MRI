@@ -31,7 +31,8 @@
     "labs": "المختبرات",
     "referrals": "الإحالات",
     "availability": "أوقات العمل",
-    "reviews": "التقييمات"
+    "reviews": "التقييمات",
+    "language": "اللغة"
   },
   "home": {
     "hero_title": "منصتك الطبية الشاملة",
@@ -2045,7 +2046,9 @@
       "doctors": "الأطباء",
       "paymentSettings": "إعدادات الدفع",
       "premio": "البريميو",
-      "ownerPanel": "لوحة المالك"
+      "ownerPanel": "لوحة المالك",
+      "languageTitle": "لغة التطبيق",
+      "languageDesc": "اختر لغة واجهة التطبيق. تُحفظ وتُستخدم في كل الشاشات."
     },
     "save": {
       "saving": "جاري الحفظ...",
