@@ -57,3 +57,27 @@ advertiser sees the pending/completed state under "My ads" on
 from ad review instead of being stuck forever. Coins have not arrived
 until the txid completion succeeds; credit fallback is labeled as
 credit, never as wallet arrival.
+
+## Automatic refund on rejection (2026-12-23)
+
+Owner rule: refund must be automatic immediately on rejection (and on
+paid appointment cancellation), with no manual owner transfer or txid.
+
+Official Pi A2U flow (pi-apps/pi-nodejs, `pi-backend`): initialize with
+the app API key AND the app wallet private seed, then
+`createPayment -> submitPayment` (signs and submits the blockchain
+transaction) `-> completePayment`. The API key alone can only create a
+pending payment; it cannot move coins.
+
+Implemented: `sendA2UPayout` now submits and completes on-chain
+immediately when `PI_WALLET_PRIVATE_SEED` is configured on the server,
+serialized one-at-a-time (Pi sequence numbers). Pending refunds can be
+auto-completed from the owner queue without a txid. Manual txid entry
+remains only as fallback.
+
+**Required one-time owner step to activate:** in Vercel Production env
+add `PI_WALLET_PRIVATE_SEED` = private seed of the app wallet from Pi
+Developer Portal, then redeploy. Never send the seed in chat. Prefer a
+dedicated app wallet holding only operational refund funds. Until this
+is set, refunds stay pending and the UI/API say automatic refund is not
+activated instead of promising it.

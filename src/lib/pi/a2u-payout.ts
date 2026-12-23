@@ -1,16 +1,81 @@
-import { isPiSandboxMode, isPiPaymentsConfigured } from '@/lib/pi/pi-api-key'
+import PiNetwork from 'pi-backend'
+import {
+  getPiNetworkApiKey,
+  isPiSandboxMode,
+  isPiPaymentsConfigured,
+} from '@/lib/pi/pi-api-key'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
 
 export type A2UPayoutResult =
   | { ok: true; mode: 'completed'; piPaymentId: string; txHash: string; toAddress?: string }
-  | { ok: true; mode: 'pending'; piPaymentId: string; toAddress?: string }
+  | { ok: true; mode: 'pending'; piPaymentId: string; toAddress?: string; message: string }
   | { ok: false; message: string }
 
 function roundPi(n: number): number {
   return Math.round(n * 10000) / 10000
 }
 
-/** Send π from app wallet to a Pi user (A2U). Auto-completes in sandbox/dev simulation. */
+/**
+ * Automatic A2U completion requires the app wallet private seed on the
+ * server (PI_WALLET_PRIVATE_SEED in Vercel Production). The Pi Platform
+ * API key alone can only create the payment; signing and submitting the
+ * blockchain transaction needs the seed (official pi-apps/pi-nodejs flow:
+ * createPayment -> submitPayment -> completePayment).
+ */
+export function getPiWalletPrivateSeed(): string | undefined {
+  return process.env.PI_WALLET_PRIVATE_SEED?.trim() || undefined
+}
+
+export function isAutoA2UConfigured(): boolean {
+  return !!getPiNetworkApiKey() && !!getPiWalletPrivateSeed()
+}
+
+export const AUTO_A2U_NOT_CONFIGURED_MSG =
+  'الإرجاع الآلي غير مفعّل: أضف PI_WALLET_PRIVATE_SEED (سر محفظة التطبيق من Pi Developer Portal) في Vercel Production ثم أعد النشر. حتى ذلك الحين يبقى الإتمام يدويًا من قائمة الاستردادات المعلّقة.'
+
+function getPiClient(): PiNetwork {
+  const apiKey = getPiNetworkApiKey()
+  const seed = getPiWalletPrivateSeed()
+  if (!apiKey) throw new Error('PI_API_KEY missing')
+  if (!seed) throw new Error(AUTO_A2U_NOT_CONFIGURED_MSG)
+  return new PiNetwork(apiKey, seed)
+}
+
+// Pi blockchain sequence numbers allow only one A2U submission at a time
+// per app wallet; serialize submissions in-process.
+let queue: Promise<unknown> = Promise.resolve()
+function serialized<T>(fn: () => Promise<T>): Promise<T> {
+  const run = queue.then(fn, fn)
+  queue = run.catch(() => undefined)
+  return run
+}
+
+/** Submit an already-created A2U payment on-chain and complete it. */
+export async function submitAndCompleteA2U(
+  piPaymentId: string,
+): Promise<{ ok: true; txHash: string } | { ok: false; message: string }> {
+  if (!isAutoA2UConfigured()) return { ok: false, message: AUTO_A2U_NOT_CONFIGURED_MSG }
+  return serialized(async () => {
+    try {
+      const pi = getPiClient()
+      const txHash = await pi.submitPayment(piPaymentId)
+      await pi.completePayment(piPaymentId, txHash)
+      return { ok: true as const, txHash }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'فشل إرسال A2U على الشبكة'
+      console.error('[submitAndCompleteA2U]', piPaymentId, message)
+      return { ok: false as const, message }
+    }
+  })
+}
+
+/**
+ * Send π from app wallet to a Pi user (A2U).
+ * With PI_WALLET_PRIVATE_SEED configured this completes automatically and
+ * immediately (create -> submit on-chain -> complete). Without it, the
+ * payment is created pending and must be completed manually by the owner;
+ * the result says so explicitly instead of promising an automatic refund.
+ */
 export async function sendA2UPayout(input: {
   uid: string
   amount: number
@@ -46,11 +111,32 @@ export async function sendA2UPayout(input: {
       }
     }
 
+    if (isAutoA2UConfigured()) {
+      const submitted = await submitAndCompleteA2U(payment.paymentId)
+      if (submitted.ok) {
+        return {
+          ok: true,
+          mode: 'completed',
+          piPaymentId: payment.paymentId,
+          txHash: submitted.txHash,
+          toAddress: payment.toAddress,
+        }
+      }
+      return {
+        ok: true,
+        mode: 'pending',
+        piPaymentId: payment.paymentId,
+        toAddress: payment.toAddress,
+        message: `تعذر الإتمام الآلي (${submitted.message})؛ سيُعاد تلقائيًا أو يُكمل يدويًا من قائمة الاستردادات المعلّقة.`,
+      }
+    }
+
     return {
       ok: true,
       mode: 'pending',
       piPaymentId: payment.paymentId,
       toAddress: payment.toAddress,
+      message: AUTO_A2U_NOT_CONFIGURED_MSG,
     }
   } catch (err) {
     const message = err instanceof Error ? err.message : 'فشل A2U'
@@ -59,7 +145,7 @@ export async function sendA2UPayout(input: {
   }
 }
 
-/** Complete a pending A2U payout after manual blockchain send (production). */
+/** Complete a pending A2U payout after manual blockchain send (fallback). */
 export async function completeA2UPayout(
   piPaymentId: string,
   txHash: string,

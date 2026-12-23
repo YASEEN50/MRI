@@ -325,16 +325,24 @@ export async function completePatientRefundByAdmin(
   const piPaymentId = meta.piPaymentId as string | undefined
   if (!piPaymentId) return { ok: false, message: 'معرف دفع Pi غير موجود' }
 
-  const { completeA2UPayout } = await import('@/lib/pi/a2u-payout')
-  const done = await completeA2UPayout(piPaymentId, txHash)
-  if (!done.ok) return done
+  const { completeA2UPayout, submitAndCompleteA2U } = await import('@/lib/pi/a2u-payout')
+  // No txHash supplied: try automatic on-chain submission first.
+  let effectiveTxHash = txHash.trim()
+  if (!effectiveTxHash) {
+    const auto = await submitAndCompleteA2U(piPaymentId)
+    if (!auto.ok) return auto
+    effectiveTxHash = auto.txHash
+  } else {
+    const done = await completeA2UPayout(piPaymentId, effectiveTxHash)
+    if (!done.ok) return done
+  }
 
   await prisma.$transaction(async (db) => {
     await db.transaction.update({
       where: { id: transactionId },
       data: {
         status: TransactionStatus.COMPLETED,
-        txHash: txHash.trim(),
+        txHash: effectiveTxHash,
         notes: txNotes({ ...meta, walletMode: 'completed', completedAt: new Date().toISOString() }),
       },
     })

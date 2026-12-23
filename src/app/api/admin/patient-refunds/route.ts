@@ -9,7 +9,7 @@ import {
 
 const CompleteSchema = z.object({
   transactionId: z.string().uuid(),
-  txHash: z.string().min(8).max(128),
+  txHash: z.string().min(8).max(128).optional().default(''),
 })
 
 export async function GET() {
