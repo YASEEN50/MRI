@@ -113,6 +113,15 @@ enum PaidAdStatus {
   REJECTED
 }
 
+// حالة إعادة مبلغ إعلان مرفوض في المراجعة (قرار المالك 2026-12-23:
+// عند رفض الإعلان ترجع الأموال كاملة لصاحبها دون خصم رسوم منصة)
+enum PaidAdRefundStatus {
+  NONE
+  PENDING
+  COMPLETED
+  FAILED
+}
+
 enum AdPlan {
   WEEKLY
   MONTHLY
@@ -827,6 +836,12 @@ model PaidAdvertisement {
   piTxHash        String?
   paidAt          DateTime?
   rejectionReason String?
+  refundStatus    PaidAdRefundStatus @default(NONE)
+  refundAmount    Decimal?        @db.Decimal(10, 4)
+  refundedAt      DateTime?
+  refundTransactionId String?
+  refundFailureReason String?
+  refundAttempts  Int             @default(0)
   reviewedBy      String?
   reviewedAt      DateTime?
   startsAt        DateTime?
@@ -996,6 +1011,12 @@ model WithdrawalRequest {
   txHash          String?
   transactionId   String?          @unique
   rejectionReason String?
+  refundStatus    PaidAdRefundStatus @default(NONE)
+  refundAmount    Decimal?        @db.Decimal(10, 4)
+  refundedAt      DateTime?
+  refundTransactionId String?
+  refundFailureReason String?
+  refundAttempts  Int             @default(0)
   reviewedBy      String?
   reviewedAt      DateTime?
   createdAt       DateTime         @default(now())

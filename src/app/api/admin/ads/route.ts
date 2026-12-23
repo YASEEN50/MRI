@@ -5,10 +5,11 @@ import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permi
 import { prisma } from '@/lib/prisma'
 import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { safeDeleteAdMedia } from '@/lib/ads/ads-server'
+import { rejectPaidAdWithRefund, retryPaidAdRefund } from '@/lib/payment/paid-ad-refund'
 
 const ReviewSchema = z.object({
   id: z.string().uuid(),
-  action: z.enum(['approve', 'reject', 'pause', 'resume', 'delete']),
+  action: z.enum(['approve', 'reject', 'pause', 'resume', 'delete', 'retry_refund']),
   rejectionReason: z.string().min(5).max(500).optional(),
   durationDays: z.number().int().min(1).max(365).optional(),
   pricePi: z.number().min(0).optional(),
@@ -28,6 +29,8 @@ export async function GET() {
       ads.map((ad) => ({
         ...ad,
         pricePi: ad.pricePi != null ? Number(ad.pricePi) : null,
+        refundAmount: ad.refundAmount != null ? Number(ad.refundAmount) : null,
+        refundedAt: ad.refundedAt?.toISOString() ?? null,
         paidAt: ad.paidAt?.toISOString() ?? null,
         startsAt: ad.startsAt?.toISOString() ?? null,
         endsAt: ad.endsAt?.toISOString() ?? null,
@@ -100,16 +103,39 @@ export async function POST(req: NextRequest) {
     }
 
     if (parsed.data.action === 'reject') {
-      const ad = await prisma.paidAdvertisement.update({
-        where: { id: parsed.data.id },
-        data: {
-          status: PaidAdStatus.REJECTED,
-          rejectionReason: parsed.data.rejectionReason,
-          reviewedBy: auth.context.userId,
-          reviewedAt: now,
-        },
+      // Owner decision 2026-12-23: a rejected paid ad refunds its owner
+      // in full automatically, with no platform fee deducted.
+      const result = await rejectPaidAdWithRefund(
+        parsed.data.id,
+        auth.context.userId,
+        parsed.data.rejectionReason as string,
+      )
+      if (!result.rejected) {
+        return fail(result.error ?? 'تعذر رفض الإعلان', { code: 'CONFLICT', status: 409 })
+      }
+      return ok({
+        id: parsed.data.id,
+        status: PaidAdStatus.REJECTED,
+        refundStatus: result.refundStatus,
+        refundAmount: result.amount ?? null,
+        refundWalletMode: result.walletMode ?? null,
+        refundError: result.error ?? null,
       })
-      return ok({ id: ad.id, status: ad.status })
+    }
+
+    if (parsed.data.action === 'retry_refund') {
+      const result = await retryPaidAdRefund(parsed.data.id)
+      if (!result.rejected) {
+        return fail(result.error ?? 'تعذرت إعادة مبلغ الإعلان', { code: 'CONFLICT', status: 409 })
+      }
+      return ok({
+        id: parsed.data.id,
+        status: PaidAdStatus.REJECTED,
+        refundStatus: result.refundStatus,
+        refundAmount: result.amount ?? null,
+        refundWalletMode: result.walletMode ?? null,
+        refundError: result.error ?? null,
+      })
     }
 
     if (parsed.data.action === 'delete') {

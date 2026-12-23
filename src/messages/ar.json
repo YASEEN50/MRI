@@ -995,6 +995,18 @@
       "SURGERY_TRAVEL_UPDATED": {
         "title": "تحديث خطة العملية والسفر",
         "body": "تم تحديث تفاصيل خطة السفر أو متطلبات العملية الجراحية."
+      },
+      "PAID_AD_REJECTED_REFUNDED": {
+        "title": "تم رفض إعلانك وأُعيد مبلغك كاملاً",
+        "body": "تم رفض إعلانك المدفوع في المراجعة وأُعيد مبلغه كاملاً دون أي خصم."
+      },
+      "PAID_AD_REJECTED_REFUND_PENDING": {
+        "title": "تم رفض إعلانك — إعادة المبلغ قيد التحويل",
+        "body": "تم رفض إعلانك المدفوع في المراجعة ومبلغه قيد التحويل إلى محفظتك كاملاً دون أي خصم."
+      },
+      "PAID_AD_REJECTED_REFUND_FAILED": {
+        "title": "فشلت إعادة مبلغ إعلان مرفوض",
+        "body": "تعذّرت إعادة مبلغ الإعلان المرفوض مؤقتاً وستُعاد محاولتها من خانة مراجعة الإعلانات."
       }
     },
     "webPush": {
@@ -1235,7 +1247,15 @@
       "resume": "استئناف",
       "action_resume_done": "✅ تم استئناف عرض الإعلان",
       "impressions_count": "{count} مشاهدة",
-      "clicks_count": "{count} نقرة"
+      "clicks_count": "{count} نقرة",
+      "refund_completed": "أُعيد المبلغ كاملاً لصاحبه",
+      "refund_pending": "إعادة المبلغ قيد التحويل",
+      "refund_failed": "فشلت إعادة المبلغ — يلزم إعادة المحاولة",
+      "refund_none": "لا مبلغ مدفوع لإعادته",
+      "retry_refund": "إعادة محاولة إرجاع المبلغ",
+      "action_reject_refunded_done": "✅ تم رفض الإعلان وأُعيد مبلغه كاملاً لصاحبه",
+      "action_reject_refund_pending_done": "💸 تم رفض الإعلان وإعادة مبلغه قيد التحويل",
+      "action_reject_refund_failed_done": "⚠️ تم رفض الإعلان لكن إعادة مبلغه فشلت — أعد المحاولة"
     },
     "doctors": {
       "back_to_admin": "لوحة الإدارة",
@@ -3106,7 +3126,16 @@
     "boostMultLabel": "مُعامل التعزيز (×)",
     "premiumBoostMultLabel": "مُعامل الظهور الممتاز (×)",
     "rotationSecLabel": "مدة تدوير الشريط (ثانية)",
-    "dailyImpressionsLabel": "متوسط المشاهدات اليومية المرجعي"
+    "dailyImpressionsLabel": "متوسط المشاهدات اليومية المرجعي",
+    "rejectedTitle": "إعلانات مرفوضة ({count})",
+    "refundCompleted": "أُعيد المبلغ كاملاً لصاحبه",
+    "refundPending": "إعادة المبلغ قيد التحويل",
+    "refundFailed": "فشلت إعادة المبلغ — يلزم إعادة المحاولة",
+    "refundNone": "لا مبلغ مدفوع لإعادته",
+    "retryRefundBtn": "إعادة محاولة إرجاع المبلغ",
+    "rejectedRefundedMsg": "تم رفض الإعلان وأُعيد مبلغه كاملاً لصاحبه",
+    "rejectedRefundPendingMsg": "تم رفض الإعلان وإعادة مبلغه قيد التحويل",
+    "rejectedRefundFailedMsg": "تم رفض الإعلان لكن إعادة مبلغه فشلت — أعد المحاولة من قسم الإعلانات المرفوضة"
   },
   "ownerRiskConfig": {
     "backToOwner": "لوحة المالك",

@@ -42,6 +42,9 @@ interface AdRow {
   clickCount: number
   createdAt: string
   rejectionReason?: string | null
+  refundStatus?: string | null
+  refundAmount?: number | null
+  refundFailureReason?: string | null
 }
 
 const STATUS_KEYS = new Set(['PENDING_PAYMENT', 'PENDING_REVIEW', 'ACTIVE', 'PAUSED', 'EXPIRED', 'REJECTED'])
@@ -116,7 +119,7 @@ export default function OwnerAdsPage() {
 
   async function reviewAd(
     id: string,
-    action: 'approve' | 'reject' | 'pause' | 'resume',
+    action: 'approve' | 'reject' | 'pause' | 'resume' | 'retry_refund',
     extra?: { rejectionReason?: string },
   ) {
     // Preserve each ad's actual paid durationDays & pricePi on approval
@@ -132,11 +135,18 @@ export default function OwnerAdsPage() {
     }
     setRejectId(null)
     setRejectReason('')
+    const refundStatus = (data.data as { refundStatus?: string } | undefined)?.refundStatus
     setMsg(
       action === 'approve'
         ? t('approvedMsg')
-        : action === 'reject'
-          ? t('rejectedMsg')
+        : action === 'reject' || action === 'retry_refund'
+          ? refundStatus === 'COMPLETED'
+            ? t('rejectedRefundedMsg')
+            : refundStatus === 'PENDING'
+              ? t('rejectedRefundPendingMsg')
+              : refundStatus === 'FAILED'
+                ? t('rejectedRefundFailedMsg')
+                : t('rejectedMsg')
           : action === 'resume'
             ? t('approvedMsg')
             : t('pausedMsg'),
@@ -147,6 +157,7 @@ export default function OwnerAdsPage() {
   const pending = ads.filter((a) => a.status === 'PENDING_REVIEW' && a.paidAt)
   const unpaid = ads.filter((a) => a.status === 'PENDING_PAYMENT')
   const active = ads.filter((a) => a.status === 'ACTIVE')
+  const rejected = ads.filter((a) => a.status === 'REJECTED')
 
   if (loading) {
     return (
@@ -403,6 +414,41 @@ export default function OwnerAdsPage() {
           </div>
         )}
       </div>
+
+      {rejected.length > 0 && (
+        <div className="mpi-card p-6 mb-6">
+          <h2 className="text-lg font-bold text-white mb-4">
+            {t('rejectedTitle', { count: rejected.length })}
+          </h2>
+          <div className="space-y-4">
+            {rejected.map((ad) => (
+              <div key={ad.id} className="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-2">
+                <p className="text-white font-semibold">{ad.title}</p>
+                <p className="text-slate-400 text-xs">{ad.advertiserName} · {ad.pricePi ?? '—'} π</p>
+                {ad.rejectionReason && <p className="text-red-400 text-xs">{ad.rejectionReason}</p>}
+                <p className={`text-xs ${ad.refundStatus === 'FAILED' ? 'text-red-400' : ad.refundStatus === 'COMPLETED' ? 'text-success' : 'text-amber-300'}`}>
+                  {ad.refundStatus === 'COMPLETED'
+                    ? `↩️ ${t('refundCompleted')}${ad.refundAmount != null ? ` · ${ad.refundAmount} π` : ''}`
+                    : ad.refundStatus === 'PENDING'
+                      ? `💸 ${t('refundPending')}${ad.refundAmount != null ? ` · ${ad.refundAmount} π` : ''}`
+                      : ad.refundStatus === 'FAILED'
+                        ? `⚠️ ${t('refundFailed')}${ad.refundAmount != null ? ` · ${ad.refundAmount} π` : ''}`
+                        : t('refundNone')}
+                </p>
+                {(ad.refundStatus === 'FAILED' || (ad.refundStatus === 'NONE' && ad.paidAt)) && (
+                  <button
+                    type="button"
+                    onClick={() => void reviewAd(ad.id, 'retry_refund')}
+                    className="px-4 py-2 rounded-lg text-xs bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                  >
+                    {t('retryRefundBtn')}
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {unpaid.length > 0 && (
         <div className="mpi-card p-6 mb-6">

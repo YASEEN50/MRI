@@ -995,6 +995,18 @@
       "SURGERY_TRAVEL_UPDATED": {
         "title": "Plan de voyage mis à jour",
         "body": "Les détails du voyage chirurgical ont été mis à jour."
+      },
+      "PAID_AD_REJECTED_REFUNDED": {
+        "title": "Votre annonce a été rejetée et entièrement remboursée",
+        "body": "Votre annonce payée a été rejetée lors de la révision et son montant a été restitué intégralement sans aucune déduction."
+      },
+      "PAID_AD_REJECTED_REFUND_PENDING": {
+        "title": "Votre annonce a été rejetée — remboursement en cours",
+        "body": "Votre annonce payée a été rejetée lors de la révision et son montant est en cours de transfert intégral vers votre portefeuille sans aucune déduction."
+      },
+      "PAID_AD_REJECTED_REFUND_FAILED": {
+        "title": "Échec du remboursement de l’annonce rejetée",
+        "body": "La restitution du montant de l’annonce rejetée a temporairement échoué et sera réessayée depuis la section de révision des annonces."
       }
     },
     "webPush": {
@@ -1235,7 +1247,15 @@
       "resume": "Reprendre",
       "action_resume_done": "✅ Annonce reprise",
       "impressions_count": "{count} vues",
-      "clicks_count": "{count} clics"
+      "clicks_count": "{count} clics",
+      "refund_completed": "Montant restitué intégralement à son propriétaire",
+      "refund_pending": "Remboursement en cours",
+      "refund_failed": "Échec du remboursement — nouvel essai nécessaire",
+      "refund_none": "Aucun montant payé à restituer",
+      "retry_refund": "Réessayer de restituer le montant",
+      "action_reject_refunded_done": "✅ Annonce rejetée et entièrement remboursée à son propriétaire",
+      "action_reject_refund_pending_done": "💸 Annonce rejetée et remboursement en cours",
+      "action_reject_refund_failed_done": "⚠️ Annonce rejetée mais remboursement échoué — réessayez"
     },
     "doctors": {
       "back_to_admin": "Espace Admin",
@@ -3106,7 +3126,16 @@
     "boostMultLabel": "Multiplicateur boost (×)",
     "premiumBoostMultLabel": "Multiplicateur premium (×)",
     "rotationSecLabel": "Rotation du bandeau (sec)",
-    "dailyImpressionsLabel": "Impressions quotidiennes de référence"
+    "dailyImpressionsLabel": "Impressions quotidiennes de référence",
+    "rejectedTitle": "Annonces rejetées ({count})",
+    "refundCompleted": "Montant restitué intégralement à son propriétaire",
+    "refundPending": "Remboursement en cours",
+    "refundFailed": "Échec du remboursement — nouvel essai nécessaire",
+    "refundNone": "Aucun montant payé à restituer",
+    "retryRefundBtn": "Réessayer de restituer le montant",
+    "rejectedRefundedMsg": "Annonce rejetée et montant restitué intégralement à son propriétaire",
+    "rejectedRefundPendingMsg": "Annonce rejetée et remboursement en cours",
+    "rejectedRefundFailedMsg": "Annonce rejetée mais remboursement échoué — réessayez depuis la section des annonces rejetées"
   },
   "ownerRiskConfig": {
     "backToOwner": "Panneau propriétaire",

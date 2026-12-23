@@ -995,6 +995,18 @@
       "SURGERY_TRAVEL_UPDATED": {
         "title": "手术行程已更新",
         "body": "手术或跨境就医行程信息已更新。"
+      },
+      "PAID_AD_REJECTED_REFUNDED": {
+        "title": "您的广告已被拒绝，金额已全额退还",
+        "body": "您的付费广告在审核中被拒绝，金额已全额退还，未扣除任何费用。"
+      },
+      "PAID_AD_REJECTED_REFUND_PENDING": {
+        "title": "您的广告已被拒绝 — 退款转账中",
+        "body": "您的付费广告在审核中被拒绝，金额正全额转入您的钱包，未扣除任何费用。"
+      },
+      "PAID_AD_REJECTED_REFUND_FAILED": {
+        "title": "被拒绝广告的退款失败",
+        "body": "退还被拒绝广告金额暂时失败，将从广告审核区重试。"
       }
     },
     "webPush": {
@@ -1235,7 +1247,15 @@
       "resume": "恢复展示",
       "action_resume_done": "✅ 广告已恢复展示",
       "impressions_count": "{count} 次展示",
-      "clicks_count": "{count} 次点击"
+      "clicks_count": "{count} 次点击",
+      "refund_completed": "金额已全额退还给所有者",
+      "refund_pending": "退款转账中",
+      "refund_failed": "退款失败 — 需要重试",
+      "refund_none": "没有已付金额可退",
+      "retry_refund": "重试退还金额",
+      "action_reject_refunded_done": "✅ 广告已拒绝，金额已全额退还给所有者",
+      "action_reject_refund_pending_done": "💸 广告已拒绝，退款转账中",
+      "action_reject_refund_failed_done": "⚠️ 广告已拒绝但退款失败 — 请重试"
     },
     "doctors": {
       "back_to_admin": "管理中心",
@@ -3106,7 +3126,16 @@
     "boostMultLabel": "增强推广倍率 (×)",
     "premiumBoostMultLabel": "尊享推广倍率 (×)",
     "rotationSecLabel": "顶部横幅轮播间隔（秒）",
-    "dailyImpressionsLabel": "每日基准曝光量"
+    "dailyImpressionsLabel": "每日基准曝光量",
+    "rejectedTitle": "已拒绝的广告 ({count})",
+    "refundCompleted": "金额已全额退还给所有者",
+    "refundPending": "退款转账中",
+    "refundFailed": "退款失败 — 需要重试",
+    "refundNone": "没有已付金额可退",
+    "retryRefundBtn": "重试退还金额",
+    "rejectedRefundedMsg": "广告已拒绝，金额已全额退还给所有者",
+    "rejectedRefundPendingMsg": "广告已拒绝，退款转账中",
+    "rejectedRefundFailedMsg": "广告已拒绝但退款失败 — 请在已拒绝广告区重试"
   },
   "ownerRiskConfig": {
     "backToOwner": "所有者面板",

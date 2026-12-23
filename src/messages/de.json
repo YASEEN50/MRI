@@ -995,6 +995,18 @@
       "SURGERY_TRAVEL_UPDATED": {
         "title": "OP-Reiseplan aktualisiert",
         "body": "Die Details zur OP-Reise wurden aktualisiert."
+      },
+      "PAID_AD_REJECTED_REFUNDED": {
+        "title": "Ihre Anzeige wurde abgelehnt und vollständig erstattet",
+        "body": "Ihre bezahlte Anzeige wurde bei der Prüfung abgelehnt und der Betrag wurde vollständig ohne Abzug zurückerstattet."
+      },
+      "PAID_AD_REJECTED_REFUND_PENDING": {
+        "title": "Ihre Anzeige wurde abgelehnt — Erstattung unterwegs",
+        "body": "Ihre bezahlte Anzeige wurde bei der Prüfung abgelehnt und der Betrag wird vollständig ohne Abzug auf Ihre Wallet überwiesen."
+      },
+      "PAID_AD_REJECTED_REFUND_FAILED": {
+        "title": "Erstattung der abgelehnten Anzeige fehlgeschlagen",
+        "body": "Die Rückerstattung des Betrags der abgelehnten Anzeige ist vorübergehend fehlgeschlagen und wird im Bereich Anzeigenprüfung erneut versucht."
       }
     },
     "webPush": {
@@ -1235,7 +1247,15 @@
       "resume": "Fortsetzen",
       "action_resume_done": "✅ Anzeige fortgesetzt",
       "impressions_count": "{count} Aufrufe",
-      "clicks_count": "{count} Klicks"
+      "clicks_count": "{count} Klicks",
+      "refund_completed": "Betrag vollständig an den Eigentümer zurückerstattet",
+      "refund_pending": "Erstattung unterwegs",
+      "refund_failed": "Erstattung fehlgeschlagen — erneuter Versuch nötig",
+      "refund_none": "Kein bezahlter Betrag zu erstatten",
+      "retry_refund": "Betrag erneut zurückerstatten",
+      "action_reject_refunded_done": "✅ Anzeige abgelehnt und vollständig an den Eigentümer erstattet",
+      "action_reject_refund_pending_done": "💸 Anzeige abgelehnt und Erstattung unterwegs",
+      "action_reject_refund_failed_done": "⚠️ Anzeige abgelehnt, aber Erstattung fehlgeschlagen — erneut versuchen"
     },
     "doctors": {
       "back_to_admin": "Admin-Bereich",
@@ -3106,7 +3126,16 @@
     "boostMultLabel": "Faktor Boost (×)",
     "premiumBoostMultLabel": "Faktor Premium-Boost (×)",
     "rotationSecLabel": "Banner-Rotation (Sek.)",
-    "dailyImpressionsLabel": "Basiswert tägliche Aufrufe"
+    "dailyImpressionsLabel": "Basiswert tägliche Aufrufe",
+    "rejectedTitle": "Abgelehnte Anzeigen ({count})",
+    "refundCompleted": "Betrag vollständig an den Eigentümer zurückerstattet",
+    "refundPending": "Erstattung unterwegs",
+    "refundFailed": "Erstattung fehlgeschlagen — erneuter Versuch nötig",
+    "refundNone": "Kein bezahlter Betrag zu erstatten",
+    "retryRefundBtn": "Betrag erneut zurückerstatten",
+    "rejectedRefundedMsg": "Anzeige abgelehnt und Betrag vollständig an den Eigentümer zurückerstattet",
+    "rejectedRefundPendingMsg": "Anzeige abgelehnt und Erstattung unterwegs",
+    "rejectedRefundFailedMsg": "Anzeige abgelehnt, aber Erstattung fehlgeschlagen — erneut im Bereich abgelehnte Anzeigen versuchen"
   },
   "ownerRiskConfig": {
     "backToOwner": "Eigentümerbereich",

@@ -31,6 +31,9 @@ interface AdRow {
   clickCount: number
   createdAt: string
   rejectionReason?: string | null
+  refundStatus?: string | null
+  refundAmount?: number | null
+  refundFailureReason?: string | null
 }
 
 const STATUS_COLORS: Record<string, string> = {
@@ -90,7 +93,7 @@ export default function AdminAdsPage() {
 
   async function reviewAd(
     id: string,
-    action: 'approve' | 'reject' | 'pause' | 'resume',
+    action: 'approve' | 'reject' | 'pause' | 'resume' | 'retry_refund',
     extra?: { rejectionReason?: string },
   ) {
     setBusyId(id)
@@ -108,11 +111,18 @@ export default function AdminAdsPage() {
       }
       setRejectId(null)
       setRejectReason('')
+      const refundStatus = (json.data as { refundStatus?: string } | undefined)?.refundStatus
       const doneKey =
         action === 'approve'
           ? 'action_approve_done'
-          : action === 'reject'
-            ? 'action_reject_done'
+          : action === 'reject' || action === 'retry_refund'
+            ? refundStatus === 'COMPLETED'
+              ? 'action_reject_refunded_done'
+              : refundStatus === 'PENDING'
+                ? 'action_reject_refund_pending_done'
+                : refundStatus === 'FAILED'
+                  ? 'action_reject_refund_failed_done'
+                  : 'action_reject_done'
             : action === 'resume'
               ? 'action_resume_done'
               : 'action_pause_done'
@@ -259,6 +269,17 @@ export default function AdminAdsPage() {
                       {ad.rejectionReason && (
                         <p className="text-xs text-red-400">{ad.rejectionReason}</p>
                       )}
+                      {ad.status === 'REJECTED' && (
+                        <p className={`text-xs ${ad.refundStatus === 'FAILED' ? 'text-red-400' : ad.refundStatus === 'COMPLETED' ? 'text-emerald-400' : 'text-amber-300'}`}>
+                          {ad.refundStatus === 'COMPLETED'
+                            ? `↩️ ${t('refund_completed')}${ad.refundAmount != null ? ` · ${ad.refundAmount} π` : ''}`
+                            : ad.refundStatus === 'PENDING'
+                              ? `💸 ${t('refund_pending')}${ad.refundAmount != null ? ` · ${ad.refundAmount} π` : ''}`
+                              : ad.refundStatus === 'FAILED'
+                                ? `⚠️ ${t('refund_failed')}${ad.refundAmount != null ? ` · ${ad.refundAmount} π` : ''}`
+                                : t('refund_none')}
+                        </p>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap gap-2 shrink-0">
@@ -281,6 +302,16 @@ export default function AdminAdsPage() {
                             {t('reject')}
                           </button>
                         </>
+                      )}
+                      {ad.status === 'REJECTED' && (ad.refundStatus === 'FAILED' || (ad.refundStatus === 'NONE' && ad.paidAt)) && (
+                        <button
+                          type="button"
+                          disabled={busyId === ad.id}
+                          onClick={() => void reviewAd(ad.id, 'retry_refund')}
+                          className="px-3.5 py-2 rounded-xl text-xs font-medium bg-amber-500/15 border border-amber-500/30 text-amber-300 hover:bg-amber-500/25 disabled:opacity-50"
+                        >
+                          {t('retry_refund')}
+                        </button>
                       )}
                       {ad.status === 'ACTIVE' && (
                         <button

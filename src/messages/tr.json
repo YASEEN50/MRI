@@ -995,6 +995,18 @@
       "SURGERY_TRAVEL_UPDATED": {
         "title": "Seyahat Planı Güncellendi",
         "body": "Ameliyat seyahat bilgileri güncellendi."
+      },
+      "PAID_AD_REJECTED_REFUNDED": {
+        "title": "Reklamınız reddedildi ve tutar tamamen iade edildi",
+        "body": "Ücretli reklamınız incelemede reddedildi ve tutarı hiçbir kesinti olmadan tamamen iade edildi."
+      },
+      "PAID_AD_REJECTED_REFUND_PENDING": {
+        "title": "Reklamınız reddedildi — iade aktarılıyor",
+        "body": "Ücretli reklamınız incelemede reddedildi ve tutarı hiçbir kesinti olmadan tamamen cüzdanınıza aktarılıyor."
+      },
+      "PAID_AD_REJECTED_REFUND_FAILED": {
+        "title": "Reddedilen reklamın iadesi başarısız oldu",
+        "body": "Reddedilen reklam tutarının iadesi geçici olarak başarısız oldu ve reklam inceleme bölümünden yeniden denenecek."
       }
     },
     "webPush": {
@@ -1235,7 +1247,15 @@
       "resume": "Devam ettir",
       "action_resume_done": "✅ Reklam yeniden yayınlandı",
       "impressions_count": "{count} gösterim",
-      "clicks_count": "{count} tıklama"
+      "clicks_count": "{count} tıklama",
+      "refund_completed": "Tutar sahibine tamamen iade edildi",
+      "refund_pending": "İade aktarılıyor",
+      "refund_failed": "İade başarısız — yeniden deneme gerekli",
+      "refund_none": "İade edilecek ödenmiş tutar yok",
+      "retry_refund": "Tutar iadesini yeniden dene",
+      "action_reject_refunded_done": "✅ Reklam reddedildi ve sahibine tamamen iade edildi",
+      "action_reject_refund_pending_done": "💸 Reklam reddedildi ve iadesi aktarılıyor",
+      "action_reject_refund_failed_done": "⚠️ Reklam reddedildi ancak iadesi başarısız oldu — yeniden deneyin"
     },
     "doctors": {
       "back_to_admin": "Yönetim Merkezi",
@@ -3106,7 +3126,16 @@
     "boostMultLabel": "Güçlendirme çarpanı (×)",
     "premiumBoostMultLabel": "Premium çarpanı (×)",
     "rotationSecLabel": "Üst şerit dönüş süresi (sn)",
-    "dailyImpressionsLabel": "Referans günlük gösterim"
+    "dailyImpressionsLabel": "Referans günlük gösterim",
+    "rejectedTitle": "Reddedilen reklamlar ({count})",
+    "refundCompleted": "Tutar sahibine tamamen iade edildi",
+    "refundPending": "İade aktarılıyor",
+    "refundFailed": "İade başarısız — yeniden deneme gerekli",
+    "refundNone": "İade edilecek ödenmiş tutar yok",
+    "retryRefundBtn": "Tutar iadesini yeniden dene",
+    "rejectedRefundedMsg": "Reklam reddedildi ve tutarı sahibine tamamen iade edildi",
+    "rejectedRefundPendingMsg": "Reklam reddedildi ve iadesi aktarılıyor",
+    "rejectedRefundFailedMsg": "Reklam reddedildi ancak iadesi başarısız oldu — reddedilen reklamlar bölümünden yeniden deneyin"
   },
   "ownerRiskConfig": {
     "backToOwner": "Sahip Paneli",

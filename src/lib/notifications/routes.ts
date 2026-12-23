@@ -94,6 +94,12 @@ export function notificationActionPath(
     return role === 'OWNER' ? '/owner/ads' : '/admin/ads'
   }
 
+  if (type === 'PAID_AD_REJECTED_REFUND_FAILED') {
+    if (role === 'OWNER') return '/owner/ads'
+    if (role === 'ADMIN') return '/admin/ads'
+    return '/advertise'
+  }
+
   if (type === 'WITHDRAWAL_REQUESTED') {
     if (role === 'OWNER') return '/owner/withdrawals'
     if (role === 'ADMIN') return '/admin/withdrawals'
@@ -193,8 +199,12 @@ export function notificationActionPath(
     return role === 'DOCTOR' ? '/profile' : doctorReviewPath(d)
   }
 
-  if (type === 'PAID_AD_SUBMITTED') {
-    return '/dashboard/client/appointments'
+  if (
+    type === 'PAID_AD_SUBMITTED' ||
+    type === 'PAID_AD_REJECTED_REFUNDED' ||
+    type === 'PAID_AD_REJECTED_REFUND_PENDING'
+  ) {
+    return '/advertise'
   }
 
   if (type === 'DOCTOR_APPROVED' || type === 'AI_APPROVED' || type === 'VERIFIED') {

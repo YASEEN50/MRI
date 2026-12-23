@@ -1,0 +1,45 @@
+# Paid-ad rejection refund
+
+Owner decision (2026-12-23): "عندما يتم رفض الاعلان ترجع الاموال لصاحبها"
+— when an ad is rejected in review, the money returns to its owner.
+
+## Rule
+
+- Ads are paid before review (`PENDING_PAYMENT` → payment →
+  `PENDING_REVIEW`). Rejecting a paid ad from the review queue
+  (`POST /api/admin/ads`, action `reject`, used by both the owner and
+  admin ad pages) refunds the **full paid amount** to the advertiser
+  automatically. No platform fee is deducted: the refund transaction
+  row carries `platformFee = -amount`, reversing the fee recorded at
+  payment, so the platform earns nothing from a rejected ad. Owner
+  finance ad revenue is net of completed ad refunds.
+- Payout route mirrors appointment refunds: Pi A2U to the
+  advertiser's wallet; if that is unavailable, credit balance (client
+  `piCreditBalance`, or a doctor advertiser's `piBalance`).
+- The advertiser is notified with the rejection reason and the refund
+  outcome (`PAID_AD_REJECTED_REFUNDED` / `..._REFUND_PENDING` /
+  `..._REFUND_FAILED`).
+
+## Idempotency and failure
+
+- `paid_advertisements.refundStatus` (`NONE`/`PENDING`/`COMPLETED`/
+  `FAILED`) is claimed atomically together with the rejection, and an
+  existing `PAID_AD_REFUND` transaction row is checked before paying,
+  so concurrent or repeated rejects never refund twice.
+- If neither wallet nor credit is available, the ad is left
+  `refundStatus = FAILED` with `refundFailureReason`, the advertiser
+  and owners are notified, and the review pages show the failed state
+  with a retry button (`action: 'retry_refund'`). Ads rejected before
+  this rule existed (`REJECTED` + `NONE` + paid) can be refunded the
+  same way.
+- Only review-queue ads can be rejected from review; a published or
+  expired ad cannot be rejected (and refunded) through this path.
+
+## Deployment
+
+Migration `20261223160000_paid_ad_rejection_refund` adds the refund
+columns. It must be applied before/with deploying this code, together
+with the earlier referral migrations (`20261223130000`,
+`20261223140000`, `20261223150000`), because the current Vercel build
+does not run migrations; otherwise ad review queries fail on the
+missing columns.

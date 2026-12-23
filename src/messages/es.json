@@ -995,6 +995,18 @@
       "SURGERY_TRAVEL_UPDATED": {
         "title": "Plan de viaje actualizado",
         "body": "Se actualizaron los detalles del viaje quirúrgico."
+      },
+      "PAID_AD_REJECTED_REFUNDED": {
+        "title": "Tu anuncio fue rechazado y reembolsado por completo",
+        "body": "Tu anuncio pagado fue rechazado en la revisión y su importe se devolvió íntegro sin ninguna deducción."
+      },
+      "PAID_AD_REJECTED_REFUND_PENDING": {
+        "title": "Tu anuncio fue rechazado — reembolso en curso",
+        "body": "Tu anuncio pagado fue rechazado en la revisión y su importe se está transfiriendo íntegro a tu cartera sin ninguna deducción."
+      },
+      "PAID_AD_REJECTED_REFUND_FAILED": {
+        "title": "Falló el reembolso del anuncio rechazado",
+        "body": "La devolución del importe del anuncio rechazado falló temporalmente y se reintentará desde la sección de revisión de anuncios."
       }
     },
     "webPush": {
@@ -1235,7 +1247,15 @@
       "resume": "Reanudar",
       "action_resume_done": "✅ Anuncio reanudado",
       "impressions_count": "{count} vistas",
-      "clicks_count": "{count} clics"
+      "clicks_count": "{count} clics",
+      "refund_completed": "Importe devuelto íntegro a su propietario",
+      "refund_pending": "Reembolso en curso",
+      "refund_failed": "Reembolso fallido — hay que reintentarlo",
+      "refund_none": "Sin importe pagado que devolver",
+      "retry_refund": "Reintentar la devolución del importe",
+      "action_reject_refunded_done": "✅ Anuncio rechazado y reembolsado por completo a su propietario",
+      "action_reject_refund_pending_done": "💸 Anuncio rechazado y reembolso en curso",
+      "action_reject_refund_failed_done": "⚠️ Anuncio rechazado pero el reembolso falló — reinténtalo"
     },
     "doctors": {
       "back_to_admin": "Panel Admin",
@@ -3106,7 +3126,16 @@
     "boostMultLabel": "Multiplicador impulso (×)",
     "premiumBoostMultLabel": "Multiplicador premium (×)",
     "rotationSecLabel": "Rotación del banner (seg)",
-    "dailyImpressionsLabel": "Impresiones diarias de referencia"
+    "dailyImpressionsLabel": "Impresiones diarias de referencia",
+    "rejectedTitle": "Anuncios rechazados ({count})",
+    "refundCompleted": "Importe devuelto íntegro a su propietario",
+    "refundPending": "Reembolso en curso",
+    "refundFailed": "Reembolso fallido — hay que reintentarlo",
+    "refundNone": "Sin importe pagado que devolver",
+    "retryRefundBtn": "Reintentar la devolución del importe",
+    "rejectedRefundedMsg": "Anuncio rechazado e importe devuelto íntegro a su propietario",
+    "rejectedRefundPendingMsg": "Anuncio rechazado y reembolso en curso",
+    "rejectedRefundFailedMsg": "Anuncio rechazado pero el reembolso falló — reinténtalo desde la sección de anuncios rechazados"
   },
   "ownerRiskConfig": {
     "backToOwner": "Panel del propietario",

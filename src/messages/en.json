@@ -995,6 +995,18 @@
       "SURGERY_TRAVEL_UPDATED": {
         "title": "Surgery Travel Plan Updated",
         "body": "Travel details or pre-op requirements for the surgery were updated."
+      },
+      "PAID_AD_REJECTED_REFUNDED": {
+        "title": "Your ad was rejected and fully refunded",
+        "body": "Your paid ad was rejected in review and its amount was returned in full with no deduction."
+      },
+      "PAID_AD_REJECTED_REFUND_PENDING": {
+        "title": "Your ad was rejected — refund in transit",
+        "body": "Your paid ad was rejected in review and its amount is being transferred to your wallet in full with no deduction."
+      },
+      "PAID_AD_REJECTED_REFUND_FAILED": {
+        "title": "Rejected ad refund failed",
+        "body": "Returning the rejected ad amount failed temporarily and will be retried from the ad review section."
       }
     },
     "webPush": {
@@ -1235,7 +1247,15 @@
       "resume": "Resume",
       "action_resume_done": "✅ Ad resumed",
       "impressions_count": "{count} views",
-      "clicks_count": "{count} clicks"
+      "clicks_count": "{count} clicks",
+      "refund_completed": "Amount returned in full to its owner",
+      "refund_pending": "Refund in transit",
+      "refund_failed": "Refund failed — retry needed",
+      "refund_none": "No paid amount to return",
+      "retry_refund": "Retry returning the amount",
+      "action_reject_refunded_done": "✅ Ad rejected and fully refunded to its owner",
+      "action_reject_refund_pending_done": "💸 Ad rejected and its refund is in transit",
+      "action_reject_refund_failed_done": "⚠️ Ad rejected but its refund failed — retry it"
     },
     "doctors": {
       "back_to_admin": "Admin Hub",
@@ -3106,7 +3126,16 @@
     "boostMultLabel": "Boost multiplier (×)",
     "premiumBoostMultLabel": "Premium boost multiplier (×)",
     "rotationSecLabel": "Top banner rotation (sec)",
-    "dailyImpressionsLabel": "Baseline daily impressions"
+    "dailyImpressionsLabel": "Baseline daily impressions",
+    "rejectedTitle": "Rejected ads ({count})",
+    "refundCompleted": "Amount returned in full to its owner",
+    "refundPending": "Refund in transit",
+    "refundFailed": "Refund failed — retry needed",
+    "refundNone": "No paid amount to return",
+    "retryRefundBtn": "Retry returning the amount",
+    "rejectedRefundedMsg": "Ad rejected and its amount returned in full to its owner",
+    "rejectedRefundPendingMsg": "Ad rejected and its refund is in transit",
+    "rejectedRefundFailedMsg": "Ad rejected but its refund failed — retry from the rejected ads section"
   },
   "ownerRiskConfig": {
     "backToOwner": "Owner Panel",

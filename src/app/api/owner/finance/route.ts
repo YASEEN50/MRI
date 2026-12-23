@@ -13,7 +13,7 @@ export async function GET(_req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const [
-      completedTotals, consultRevenue, premioRevenue, adsRevenue, escrowPending,
+      completedTotals, consultRevenue, premioRevenue, adsRevenue, adRefunds, escrowPending,
       doctorPayable, pendingWithdrawals, completedWithdrawals, pendingRefunds,
       activePremios, activeAds, recentTransactions, platformConfig,
     ] = await Promise.all([
@@ -35,6 +35,16 @@ export async function GET(_req: NextRequest) {
       }),
       prisma.transaction.aggregate({
         where: { status: TransactionStatus.COMPLETED, type: TransactionType.PAID_AD },
+        _sum: { amountTotal: true },
+      }),
+      // Rejected ads refund in full (owner decision 2026-12-23), so ad
+      // revenue is net of completed PAID_AD_REFUND rows.
+      prisma.transaction.aggregate({
+        where: {
+          status: TransactionStatus.COMPLETED,
+          type: TransactionType.REFUND,
+          notes: { contains: 'PAID_AD_REFUND' },
+        },
         _sum: { amountTotal: true },
       }),
       prisma.transaction.aggregate({
@@ -75,7 +85,7 @@ export async function GET(_req: NextRequest) {
 
     const consultationsRev = Number(consultRevenue._sum.platformFee ?? 0)
     const premioRev = Number(premioRevenue._sum.amountTotal ?? 0)
-    const adsRev = Number(adsRevenue._sum.amountTotal ?? 0)
+    const adsRev = Number(adsRevenue._sum.amountTotal ?? 0) - Number(adRefunds._sum.amountTotal ?? 0)
     const totalPlatformRevenue = Number(completedTotals._sum.platformFee ?? 0) || (consultationsRev + premioRev + adsRev)
 
     return ok({
