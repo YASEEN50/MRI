@@ -8,6 +8,11 @@ import {
   notifyReferralActivated,
   notifyReferralConsentDecided,
 } from '@/lib/referrals/notifications'
+import {
+  applyReferralConsent,
+  ReferralAlreadyDecidedError,
+  SettlementBalanceError,
+} from '@/lib/referrals/settlement'
 
 const ConsentSchema = z.object({
   decision: z.enum(['APPROVED', 'REJECTED']),
@@ -45,24 +50,20 @@ export async function PUT(
     }
 
     const approved = parsed.data.decision === 'APPROVED'
-    const updated = await prisma.referral.update({
-      where: { id },
-      data: {
-        patientConsentStatus: approved
-          ? ReferralConsentStatus.APPROVED
-          : ReferralConsentStatus.REJECTED,
-        patientConsentAt: new Date(),
-        // Activation only when BOTH patient and receiver approved.
-        ...(approved
-          ? referral.receiverConsentStatus === ReferralConsentStatus.APPROVED
-            ? { status: ReferralStatus.ACCEPTED }
-            : {}
-          : { status: ReferralStatus.CANCELLED }),
-      },
-      select: { id: true, status: true, patientConsentStatus: true, patientConsentAt: true },
-    })
+    let updated
+    try {
+      updated = await applyReferralConsent(id, 'patient', approved)
+    } catch (e) {
+      if (e instanceof SettlementBalanceError) {
+        return fail('رصيد الطبيب المحيل لا يكفي مبلغ التسوية المتفق عليه، لم تُفعَّل الإحالة', { code: 'BAD_REQUEST', status: 400 })
+      }
+      if (e instanceof ReferralAlreadyDecidedError) {
+        return fail('تم تسجيل قرارك على هذه الإحالة مسبقاً', { code: 'BAD_REQUEST', status: 400 })
+      }
+      throw e
+    }
 
-    if (approved && referral.receiverConsentStatus === ReferralConsentStatus.APPROVED) {
+    if (approved && updated.status === ReferralStatus.ACCEPTED) {
       notifyReferralActivated(id).catch(console.error)
     }
     notifyReferralConsentDecided(id, approved).catch(console.error)

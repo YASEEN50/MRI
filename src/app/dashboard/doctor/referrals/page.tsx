@@ -12,6 +12,8 @@ interface ReferralItem {
   receiverConsentStatus?: string
   isPaidReferral?: boolean
   patientFeeAmount?: number | null
+  settlementAmount?: number | null
+  settlementSettledAt?: string | null
   reason: string
   notes?: string
   resultNotes?: string
@@ -57,6 +59,7 @@ export default function DoctorReferralsPage() {
     reason: '',
     notes: '',
     isPaidReferral: false,
+    settlementAmount: '',
   })
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState('')
@@ -140,6 +143,10 @@ export default function DoctorReferralsPage() {
         reason: form.reason,
         notes: form.notes || undefined,
         isPaidReferral: form.isPaidReferral,
+        settlementAmount:
+          form.isPaidReferral && form.targetType === 'DOCTOR' && form.settlementAmount
+            ? Number(form.settlementAmount)
+            : undefined,
       }
       const res = await fetch('/api/referrals', {
         method: 'POST',
@@ -152,7 +159,7 @@ export default function DoctorReferralsPage() {
       } else {
         setMsg(tr('created'))
         setShowForm(false)
-        setForm({ targetType: 'DOCTOR', clientId: '', toDoctorId: '', toFacilityId: '', reason: '', notes: '', isPaidReferral: false })
+        setForm({ targetType: 'DOCTOR', clientId: '', toDoctorId: '', toFacilityId: '', reason: '', notes: '', isPaidReferral: false, settlementAmount: '' })
         void fetchReferrals()
       }
     } catch {
@@ -218,7 +225,9 @@ export default function DoctorReferralsPage() {
                         {tr(`status.${ref.status}` as 'status.PENDING')}
                       </span>
                       <span className="px-2.5 py-1 text-xs font-medium rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-300">
-                        {ref.isPaidReferral ? tr('paid_referral') : `${tr('unpaid_transfer')}${ref.patientFeeAmount ? ` · ${ref.patientFeeAmount} π` : ''}`}
+                        {ref.isPaidReferral
+                          ? `${tr('paid_referral')}${ref.settlementAmount ? ` · ${tr('settlement_agreed', { amount: ref.settlementAmount })}${ref.settlementSettledAt ? ` · ${tr('settlement_settled')}` : ''}` : ''}`
+                          : `${tr('unpaid_transfer')}${ref.patientFeeAmount ? ` · ${ref.patientFeeAmount} π` : ''}`}
                       </span>
                       {isSender && ref.patientConsentStatus === 'PENDING' && (
                         <span className="px-2.5 py-1 text-xs font-medium rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300">
@@ -362,6 +371,22 @@ export default function DoctorReferralsPage() {
                   ))}
                 </div>
               </div>
+              {form.isPaidReferral && form.targetType === 'DOCTOR' && (
+                <div>
+                  <label className="text-slate-300 text-sm mb-2 block">{tr('settlement_amount')} *</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.0001"
+                    inputMode="decimal"
+                    value={form.settlementAmount}
+                    onChange={e => setForm(p => ({ ...p, settlementAmount: e.target.value }))}
+                    placeholder="π"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm"
+                  />
+                  <p className="text-slate-500 text-xs mt-1">{tr('settlement_amount_hint')}</p>
+                </div>
+              )}
               <div>
                 <label className="text-slate-300 text-sm mb-2 block">{tr('reason')} *</label>
                 <textarea
@@ -384,7 +409,7 @@ export default function DoctorReferralsPage() {
             <div className="flex gap-3 mt-6">
               <button
                 onClick={() => void handleCreate()}
-                disabled={saving || !form.clientId || (form.targetType === 'DOCTOR' ? !form.toDoctorId : !form.toFacilityId) || form.reason.length < 5}
+                disabled={saving || !form.clientId || (form.targetType === 'DOCTOR' ? !form.toDoctorId : !form.toFacilityId) || form.reason.length < 5 || (form.isPaidReferral && form.targetType === 'DOCTOR' && !(Number(form.settlementAmount) > 0))}
                 className="flex-1 py-3 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-white font-medium rounded-xl text-sm"
               >
                 {saving ? tr('creating') : tr('submit')}

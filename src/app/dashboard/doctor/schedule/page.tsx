@@ -40,6 +40,35 @@ export default function DoctorSchedulePage() {
   const [rxToast, setRxToast] = useState('')
   const [recordsModal, setRecordsModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
   const [surgeryModal, setSurgeryModal] = useState<{ clientUserId: string; patientLabel?: string; facilityId?: string } | null>(null)
+  const [refundModal, setRefundModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
+  const [refundAmount, setRefundAmount] = useState('')
+  const [refundReason, setRefundReason] = useState('')
+  const [refundBusy, setRefundBusy] = useState(false)
+  const [refundErr, setRefundErr] = useState('')
+
+  async function submitRefund() {
+    if (!refundModal || refundReason.trim().length < 5) return
+    setRefundBusy(true); setRefundErr('')
+    try {
+      const res = await fetch(`/api/appointments/${refundModal.appointmentId}/refund`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: refundAmount ? Number(refundAmount) : undefined,
+          reason: refundReason.trim(),
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || data.success === false) {
+        setRefundErr(data.error?.message ?? data.data?.message ?? 'Error')
+      } else {
+        setRefundModal(null); setRefundAmount(''); setRefundReason('')
+        setRxToast(tx('refundDone'))
+        void refetch()
+        window.setTimeout(() => setRxToast(''), 4000)
+      }
+    } catch { setRefundErr('Error') } finally { setRefundBusy(false) }
+  }
 
   const profileApproved = session?.user?.approvalStatus === 'APPROVED'
   const [verifState, setVerifState] = useState<string | null>(null)
@@ -318,6 +347,12 @@ export default function DoctorSchedulePage() {
                             className="px-3 py-1.5 bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 rounded-lg text-xs font-medium hover:bg-emerald-500/30 transition-all">
                             {td('complete_action')}
                           </button>
+                          {apt.isPaid && (
+                            <button type="button" onClick={() => setRefundModal({ appointmentId: apt.id, patientLabel: apt.clientName ?? undefined })}
+                              className="px-3 py-1.5 bg-amber-500/15 border border-amber-500/30 text-amber-300 rounded-lg text-xs font-medium hover:bg-amber-500/25 transition-all">
+                              {tx('refundBtn')}
+                            </button>
+                          )}
                         </>
                       )}
                     </div>
@@ -381,6 +416,12 @@ export default function DoctorSchedulePage() {
                         {ts('scheduleSurgeryBtn')}
                       </button>
                     )}
+                    {apt.isPaid && (
+                      <button type="button" onClick={() => setRefundModal({ appointmentId: apt.id, patientLabel: apt.clientName ?? undefined })}
+                        className="px-3 py-1.5 bg-amber-500/15 border border-amber-500/30 text-amber-300 rounded-lg text-xs font-medium hover:bg-amber-500/25 transition-all">
+                        {tx('refundBtn')}
+                      </button>
+                    )}
                     <span className="text-xs text-emerald-400 inline-flex items-center gap-1"><DashboardIcon name="check" className="w-3.5 h-3.5" /> {t('appointment.status.COMPLETED')}</span>
                   </div>
                 </div>
@@ -396,6 +437,39 @@ export default function DoctorSchedulePage() {
           </div>
         )}
       </div>
+      {refundModal && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">
+          <div className="bg-slate-900 border border-white/[0.08] rounded-2xl p-6 w-full max-w-md">
+            <h3 className="text-white font-bold mb-1">{tx('refundTitle')}</h3>
+            {refundModal.patientLabel && <p className="text-slate-400 text-sm mb-4">{refundModal.patientLabel}</p>}
+            <div className="space-y-4">
+              <div>
+                <label className="text-slate-300 text-sm mb-2 block">{tx('refundAmount')}</label>
+                <input type="number" min="0" step="0.0001" inputMode="decimal" value={refundAmount}
+                  onChange={e => setRefundAmount(e.target.value)} placeholder="π"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm" />
+              </div>
+              <div>
+                <label className="text-slate-300 text-sm mb-2 block">{tx('refundReason')} *</label>
+                <textarea value={refundReason} onChange={e => setRefundReason(e.target.value)} rows={3}
+                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm resize-none" />
+              </div>
+              <p className="text-slate-500 text-xs">{tx('refundHint')}</p>
+              {refundErr && <p className="text-red-400 text-sm">{refundErr}</p>}
+            </div>
+            <div className="flex gap-3 mt-6">
+              <button onClick={() => void submitRefund()} disabled={refundBusy || refundReason.trim().length < 5}
+                className="flex-1 py-3 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-white font-medium rounded-xl text-sm">
+                {tx('refundSubmit')}
+              </button>
+              <button onClick={() => setRefundModal(null)}
+                className="flex-1 py-3 bg-white/5 border border-white/10 text-slate-300 rounded-xl text-sm">
+                {t('common.cancel')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <PatientRecordsModal
         open={!!recordsModal}
         appointmentId={recordsModal?.appointmentId}

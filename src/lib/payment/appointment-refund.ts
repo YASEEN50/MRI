@@ -13,53 +13,78 @@ function txNotes(payload: Record<string, unknown>) {
   return JSON.stringify(payload)
 }
 
+function round4(n: number): number {
+  return Math.round(n * 10000) / 10000
+}
+
 export type AppointmentRefundResult = {
   refunded: boolean
   amount?: number
   already?: boolean
+  error?: string
   creditRefund?: number
   walletRefund?: number
   walletMode?: 'completed' | 'pending' | 'skipped'
+  /** Platform fee (5%) portion returned with this refund. */
+  platformFeeReturned?: number
+  /** Doctor share (95%) clawed back with this refund. */
+  doctorShareClawedBack?: number
+  /** Paid-referral settlement reversed back to the referring doctor. */
+  settlementReversed?: number
 }
 
-/** Refund Pi paid for an appointment (deposit and/or full fee) back to the patient. */
+export type AppointmentRefundOptions = {
+  /** Partial refund amount in Pi. Defaults to the full remaining paid amount. */
+  amount?: number
+  /** Set when the doctor initiates the refund from their dashboard. */
+  initiatedByDoctorId?: string
+}
+
+/**
+ * Refund Pi paid for an appointment back to the patient, in full or in
+ * part (owner decision 2026-12-23: the doctor may return the amount to
+ * the patient). Extends the original cancellation refund; same payout
+ * route (Pi A2U wallet, falling back to patient credit balance).
+ *
+ * Accounting, proportional to the refunded fraction of what was paid:
+ * - the platform returns its 5% fee share (refund row carries a negative
+ *   platformFee so completed aggregates net correctly),
+ * - the doctor's 95% share is clawed back from piBalance,
+ * - a paid-referral settlement already paid to a receiving doctor is
+ *   reversed proportionally (receiver -> referring doctor, ledger pair),
+ *   and an unsettled agreed amount is reduced proportionally, so no
+ *   settlement is ever paid from money returned to the patient. A full
+ *   refund cancels a still-pending paid referral.
+ * Double refunds are prevented by summing prior REFUND rows under an
+ * appointment row lock before claiming the new refund row.
+ */
 export async function refundAppointmentPayments(
   appointmentId: string,
   reason?: string,
+  options: AppointmentRefundOptions = {},
 ): Promise<AppointmentRefundResult> {
   const appointment = await prisma.appointment.findUnique({
     where: { id: appointmentId },
-    select: {
-      id: true,
-      clientId: true,
-      doctorId: true,
-      isPaid: true,
-      isDepositPaid: true,
-    },
+    select: { id: true, clientId: true, doctorId: true, isPaid: true, isDepositPaid: true },
   })
   if (!appointment) return { refunded: false, already: true }
   if (!appointment.isPaid && !appointment.isDepositPaid) {
     return { refunded: false, already: true }
   }
 
-  const existingRefund = await prisma.transaction.findFirst({
-    where: {
-      appointmentId,
-      type: TransactionType.REFUND,
-      status: { in: [TransactionStatus.COMPLETED, TransactionStatus.PENDING] },
-    },
-  })
-  if (existingRefund) return { refunded: false, already: true }
-
   const paidTxs = await prisma.transaction.findMany({
     where: {
       appointmentId,
       type: { in: [...APPOINTMENT_PAYMENT_TYPES] },
-      status: TransactionStatus.COMPLETED,
+      status: { in: [TransactionStatus.COMPLETED, TransactionStatus.REFUNDED] },
     },
     orderBy: { createdAt: 'asc' },
   })
   if (paidTxs.length === 0) return { refunded: false, already: true }
+
+  const totalPaid = round4(paidTxs.reduce((sum, tx) => sum + Number(tx.amountTotal), 0))
+  const totalPlatformFee = round4(paidTxs.reduce((sum, tx) => sum + Number(tx.platformFee), 0))
+  if (totalPaid <= 0.0001) return { refunded: false, already: true }
 
   const client = await prisma.user.findUnique({
     where: { id: appointment.clientId },
@@ -72,29 +97,102 @@ export async function refundAppointmentPayments(
   })
   if (!client) return { refunded: false, already: true }
 
-  const totalRefund = paidTxs.reduce((sum, tx) => sum + Number(tx.amountTotal), 0)
-  if (totalRefund <= 0.0001) return { refunded: false, already: true }
+  // Claim the refund under the appointment row lock so two concurrent
+  // refunds cannot together exceed what was paid.
+  let claim: { id: string; amount: number; alreadyRefunded: number } | { error: string }
+  try {
+    claim = await prisma.$transaction(async db => {
+      await db.$queryRaw`SELECT id FROM appointments WHERE id = ${appointmentId} FOR UPDATE`
+      const prior = await db.transaction.findMany({
+        where: {
+          appointmentId,
+          type: TransactionType.REFUND,
+          status: { in: [TransactionStatus.COMPLETED, TransactionStatus.PENDING] },
+        },
+        select: { amountTotal: true },
+      })
+      const alreadyRefunded = round4(prior.reduce((s, t) => s + Number(t.amountTotal), 0))
+      const remaining = round4(totalPaid - alreadyRefunded)
+      if (remaining <= 0.0001) return { error: 'تم استرداد مبلغ هذا الموعد كاملاً مسبقاً' }
+      const amount = options.amount === undefined ? remaining : round4(options.amount)
+      if (!Number.isFinite(amount) || amount <= 0) return { error: 'مبلغ الاسترداد يجب أن يكون أكبر من صفر' }
+      if (amount > remaining) {
+        return { error: `مبلغ الاسترداد يتجاوز المتبقي المدفوع (${remaining} π)` }
+      }
+      const row = await db.transaction.create({
+        data: {
+          userId: client.id,
+          doctorId: appointment.doctorId,
+          appointmentId,
+          type: TransactionType.REFUND,
+          status: TransactionStatus.PENDING,
+          amountTotal: amount,
+          platformFee: 0,
+          receiverAmount: 0,
+          notes: txNotes({
+            purpose: 'APPOINTMENT_REFUND',
+            appointmentId,
+            reason: reason ?? null,
+            initiatedByDoctorId: options.initiatedByDoctorId ?? null,
+            originalTransactionIds: paidTxs.map(t => t.id),
+            piUsername: client.piUsername,
+            walletMode: 'processing',
+          }),
+        },
+        select: { id: true },
+      })
+      return { id: row.id, amount, alreadyRefunded }
+    })
+  } catch (err) {
+    console.error('[refundAppointmentPayments claim]', err)
+    return { refunded: false, error: 'تعذر بدء الاسترداد، حاول مجدداً' }
+  }
+  if ('error' in claim) return { refunded: false, already: true, error: claim.error }
 
-  const pendingRefund = await prisma.transaction.create({
-    data: {
-      userId: client.id,
-      doctorId: appointment.doctorId,
-      appointmentId,
-      type: TransactionType.REFUND,
-      status: TransactionStatus.PENDING,
-      amountTotal: totalRefund,
-      platformFee: 0,
-      receiverAmount: 0,
-      notes: txNotes({
-        purpose: 'APPOINTMENT_REFUND',
-        appointmentId,
-        reason: reason ?? null,
-        originalTransactionIds: paidTxs.map(t => t.id),
-        piUsername: client.piUsername,
-        walletMode: 'processing',
-      }),
-    },
-  })
+  const { amount: totalRefund, alreadyRefunded } = claim
+  const fraction = totalRefund / totalPaid
+  const platformFeeReturned = round4(totalPlatformFee * fraction)
+  const doctorShare = round4(totalRefund - platformFeeReturned)
+  const fullyRefunded = round4(alreadyRefunded + totalRefund) >= totalPaid - 0.0001
+
+  // Doctor-initiated refunds must be coverable from the doctor's balance
+  // (plus any settlement reversal coming back), so the platform never
+  // funds a doctor's goodwill refund. Checked before payout; the claim
+  // row is failed if not coverable.
+  if (options.initiatedByDoctorId && appointment.doctorId) {
+    const doctor = await prisma.doctorProfile.findUnique({
+      where: { id: appointment.doctorId },
+      select: { piBalance: true },
+    })
+    const referrals = await prisma.referral.findMany({
+      where: { appointmentId, isPaidReferral: true, toDoctorId: { not: null } },
+      select: { settlementAmount: true, settlementSettledAt: true, settlementReversedAmount: true },
+    })
+    const expectedReversal = referrals.reduce((sum, r) => {
+      if (!r.settlementSettledAt || !r.settlementAmount) return sum
+      const settled = Number(r.settlementAmount)
+      const left = settled - Number(r.settlementReversedAmount)
+      return sum + (fullyRefunded ? left : Math.min(left, round4(settled * fraction)))
+    }, 0)
+    if (Number(doctor?.piBalance ?? 0) + expectedReversal < doctorShare - 0.0001) {
+      await prisma.transaction.update({
+        where: { id: claim.id },
+        data: {
+          status: TransactionStatus.FAILED,
+          notes: txNotes({
+            purpose: 'APPOINTMENT_REFUND',
+            appointmentId,
+            reason: reason ?? null,
+            failed: 'INSUFFICIENT_DOCTOR_BALANCE',
+          }),
+        },
+      })
+      return {
+        refunded: false,
+        error: 'رصيدك الحالي لا يكفي حصة الاسترداد المطلوبة بعد خصم عمولة المنصة العائدة',
+      }
+    }
+  }
 
   let walletRefund = totalRefund
   let creditRefund = 0
@@ -105,23 +203,15 @@ export async function refundAppointmentPayments(
     const payout = await sendA2UPayout({
       uid: client.piUid,
       amount: walletRefund,
-      memo: 'MRI — استرداد موعد ملغى',
+      memo: 'MRI — استرداد موعد',
       metadata: { purpose: 'APPOINTMENT_REFUND', appointmentId },
     })
-
     if (payout.ok && payout.mode === 'completed') {
       walletMode = 'completed'
-      a2uMeta = {
-        piPaymentId: payout.piPaymentId,
-        txHash: payout.txHash,
-        toAddress: payout.toAddress ?? null,
-      }
+      a2uMeta = { piPaymentId: payout.piPaymentId, txHash: payout.txHash, toAddress: payout.toAddress ?? null }
     } else if (payout.ok && payout.mode === 'pending') {
       walletMode = 'pending'
-      a2uMeta = {
-        piPaymentId: payout.piPaymentId,
-        toAddress: payout.toAddress ?? null,
-      }
+      a2uMeta = { piPaymentId: payout.piPaymentId, toAddress: payout.toAddress ?? null }
     } else {
       creditRefund = walletRefund
       walletRefund = 0
@@ -134,27 +224,108 @@ export async function refundAppointmentPayments(
 
   const refundStatus =
     walletMode === 'pending' ? TransactionStatus.PENDING : TransactionStatus.COMPLETED
+  let settlementReversedTotal = 0
 
-  await prisma.$transaction(async (db) => {
-    for (const tx of paidTxs) {
-      const receiver = Number(tx.receiverAmount)
-      if (tx.doctorId && receiver > 0) {
-        const doctor = await db.doctorProfile.findUnique({
-          where: { id: tx.doctorId },
-          select: { piBalance: true },
-        })
-        const clawback = Math.min(receiver, Number(doctor?.piBalance ?? 0))
-        if (clawback > 0) {
-          await db.doctorProfile.update({
-            where: { id: tx.doctorId },
-            data: { piBalance: { decrement: clawback } },
+  await prisma.$transaction(async db => {
+    // Reverse / reduce paid-referral settlements tied to this payment
+    // first, so the referring doctor is made whole before clawback.
+    const referrals = await db.referral.findMany({
+      where: { appointmentId, isPaidReferral: true },
+      select: {
+        id: true,
+        status: true,
+        fromDoctorId: true,
+        toDoctorId: true,
+        settlementAmount: true,
+        settlementSettledAt: true,
+        settlementReversedAmount: true,
+        fromDoctor: { select: { userId: true } },
+      },
+    })
+    for (const ref of referrals) {
+      const settled = ref.settlementAmount ? Number(ref.settlementAmount) : 0
+      if (ref.settlementSettledAt && settled > 0 && ref.toDoctorId) {
+        const left = round4(settled - Number(ref.settlementReversedAmount))
+        const reversal = fullyRefunded ? left : Math.min(left, round4(settled * fraction))
+        if (reversal > 0.0001) {
+          const receiver = await db.doctorProfile.findUnique({
+            where: { id: ref.toDoctorId },
+            select: { piBalance: true },
+          })
+          const actual = Math.min(reversal, Math.max(0, Number(receiver?.piBalance ?? 0)))
+          if (actual > 0.0001) {
+            await db.doctorProfile.update({
+              where: { id: ref.toDoctorId },
+              data: { piBalance: { decrement: actual } },
+            })
+            await db.doctorProfile.update({
+              where: { id: ref.fromDoctorId },
+              data: { piBalance: { increment: actual } },
+            })
+            const notes = (direction: string, counterpartyDoctorId: string) =>
+              JSON.stringify({ referralId: ref.id, direction, counterpartyDoctorId, refundTransactionId: claim.id })
+            await db.transaction.createMany({
+              data: [
+                {
+                  userId: ref.fromDoctor.userId,
+                  doctorId: ref.toDoctorId,
+                  appointmentId,
+                  type: TransactionType.REFERRAL_SETTLEMENT,
+                  status: TransactionStatus.COMPLETED,
+                  amountTotal: 0,
+                  platformFee: 0,
+                  receiverAmount: -actual,
+                  notes: notes('reversal_debit', ref.fromDoctorId),
+                },
+                {
+                  userId: ref.fromDoctor.userId,
+                  doctorId: ref.fromDoctorId,
+                  appointmentId,
+                  type: TransactionType.REFERRAL_SETTLEMENT,
+                  status: TransactionStatus.COMPLETED,
+                  amountTotal: 0,
+                  platformFee: 0,
+                  receiverAmount: actual,
+                  notes: notes('reversal_credit', ref.toDoctorId),
+                },
+              ],
+            })
+            settlementReversedTotal = round4(settlementReversedTotal + actual)
+          }
+          await db.referral.update({
+            where: { id: ref.id },
+            data: { settlementReversedAmount: { increment: reversal } },
           })
         }
+      } else if (!ref.settlementSettledAt && settled > 0) {
+        // Not yet settled: shrink the agreed amount proportionally so it
+        // is never settled from money returned to the patient.
+        const reduced = fullyRefunded ? 0 : Math.max(0, round4(settled - round4(settled * fraction)))
+        await db.referral.update({
+          where: { id: ref.id },
+          data: {
+            settlementAmount: reduced,
+            ...(fullyRefunded && ref.status === 'PENDING' ? { status: 'CANCELLED' as const } : {}),
+          },
+        })
+      } else if (fullyRefunded && ref.status === 'PENDING') {
+        await db.referral.update({ where: { id: ref.id }, data: { status: 'CANCELLED' } })
       }
-      await db.transaction.update({
-        where: { id: tx.id },
-        data: { status: TransactionStatus.REFUNDED },
+    }
+
+    // Claw back the doctor's share of the refunded amount.
+    if (appointment.doctorId && doctorShare > 0.0001) {
+      const doctor = await db.doctorProfile.findUnique({
+        where: { id: appointment.doctorId },
+        select: { piBalance: true },
       })
+      const clawback = Math.min(doctorShare, Math.max(0, Number(doctor?.piBalance ?? 0)))
+      if (clawback > 0.0001) {
+        await db.doctorProfile.update({
+          where: { id: appointment.doctorId },
+          data: { piBalance: { decrement: clawback } },
+        })
+      }
     }
 
     if (creditRefund > 0.0001 && client.clientProfile) {
@@ -164,22 +335,36 @@ export async function refundAppointmentPayments(
       })
     }
 
+    if (fullyRefunded) {
+      await db.appointment.update({
+        where: { id: appointmentId },
+        data: { isPaid: false, isDepositPaid: false },
+      })
+    }
+
     await db.transaction.update({
-      where: { id: pendingRefund.id },
+      where: { id: claim.id },
       data: {
         status: refundStatus,
+        // Negative: the platform returns its fee share of this refund.
+        platformFee: -platformFeeReturned,
         receiverAmount: walletRefund + creditRefund,
         txHash: (a2uMeta.txHash as string | undefined) ?? undefined,
         notes: txNotes({
           purpose: 'APPOINTMENT_REFUND',
           appointmentId,
           reason: reason ?? null,
+          initiatedByDoctorId: options.initiatedByDoctorId ?? null,
+          partial: !fullyRefunded,
+          platformFeeReturned,
+          doctorShareClawedBack: doctorShare,
+          settlementReversed: settlementReversedTotal,
           creditRefund,
           walletRefund,
           walletMode,
           originalTransactionIds: paidTxs.map(t => t.id),
           piUsername: client.piUsername,
-          refundTransactionId: pendingRefund.id,
+          refundTransactionId: claim.id,
           ...a2uMeta,
         }),
       },
@@ -191,9 +376,9 @@ export async function refundAppointmentPayments(
     data: {
       userId: client.id,
       title: walletMode === 'pending' ? '💸 استرداد موعد قيد التحويل' : '💰 استرداد موعد',
-      body: reason ? `${body} — ${reason}` : body,
+      body: reason ? `${body} — السبب: ${reason}` : body,
       type: 'APPOINTMENT_REFUNDED',
-      data: { appointmentId, amount: totalRefund, creditRefund, walletRefund, walletMode },
+      data: { appointmentId, amount: totalRefund, creditRefund, walletRefund, walletMode, reason: reason ?? null },
     },
   }).catch(() => {})
 
@@ -203,5 +388,8 @@ export async function refundAppointmentPayments(
     creditRefund,
     walletRefund,
     walletMode,
+    platformFeeReturned,
+    doctorShareClawedBack: doctorShare,
+    settlementReversed: settlementReversedTotal,
   }
 }

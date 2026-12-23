@@ -9,6 +9,7 @@ import {
   notifyReferralConsentRequested,
   notifyReferralReceiverConsentRequested,
 } from '@/lib/referrals/notifications'
+import { validateSettlementAmount } from '@/lib/referrals/settlement'
 
 const CreateSchema = z
   .object({
@@ -22,6 +23,11 @@ const CreateSchema = z
     // true = paid referral covered by the original payment;
     // false = unpaid transfer, patient pays the receiver fee.
     isPaidReferral: z.boolean().default(false),
+    // Paid referral to a doctor: settlement amount agreed between the
+    // two doctors, proposed by the referring doctor and shown to the
+    // receiver before consent. Settled from the referring doctor's
+    // balance on activation; never an extra patient charge.
+    settlementAmount: z.number().positive().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.targetType === 'DOCTOR' && !data.toDoctorId) {
@@ -129,7 +135,7 @@ export async function POST(req: NextRequest) {
     const parsed = CreateSchema.safeParse(body)
     if (!parsed.success) return fail('بيانات غير صحيحة', { code: 'BAD_REQUEST', status: 400 })
 
-    const { targetType, toDoctorId, toFacilityId, clientId, reason, notes, isPaidReferral } = parsed.data
+    const { targetType, toDoctorId, toFacilityId, clientId, reason, notes, isPaidReferral, settlementAmount } = parsed.data
     let { appointmentId } = parsed.data
 
     const hasClientRelation = await prisma.appointment.findFirst({
@@ -194,6 +200,20 @@ export async function POST(req: NextRequest) {
       if (!isPaidReferral && !patientFeeAmount) {
         return fail('التحويل غير المدفوع يتطلب أن يكون للطبيب الجديد سعر استشارة محدد ليراه المريض قبل الموافقة', { code: 'BAD_REQUEST', status: 400 })
       }
+      if (!isPaidReferral && settlementAmount !== undefined) {
+        return fail('مبلغ التسوية للإحالة المدفوعة فقط', { code: 'BAD_REQUEST', status: 400 })
+      }
+      if (isPaidReferral) {
+        const settlementError = validateSettlementAmount(settlementAmount, coveredFeeAmount)
+        if (settlementError) return fail(settlementError, { code: 'BAD_REQUEST', status: 400 })
+        const sender = await prisma.doctorProfile.findUnique({
+          where: { id: doctor.id },
+          select: { piBalance: true },
+        })
+        if (!sender || Number(sender.piBalance) < (settlementAmount ?? 0)) {
+          return fail('رصيدك الحالي لا يكفي مبلغ التسوية المقترح', { code: 'BAD_REQUEST', status: 400 })
+        }
+      }
 
       const referral = await prisma.referral.create({
         data: {
@@ -207,6 +227,7 @@ export async function POST(req: NextRequest) {
           isPaidReferral,
           coveredFeeAmount,
           patientFeeAmount,
+          settlementAmount: isPaidReferral ? settlementAmount : undefined,
         },
         include: REFERRAL_INCLUDE,
       })
@@ -236,6 +257,10 @@ export async function POST(req: NextRequest) {
     if (duplicate) return fail('توجد إحالة نشطة لهذا المريض مع نفس المنشأة', { code: 'BAD_REQUEST', status: 400 })
     if (!isPaidReferral) {
       return fail('التحويل غير المدفوع متاح إلى طبيب بسعر استشارة محدد فقط، أو اختر إحالة مدفوعة للمنشأة', { code: 'BAD_REQUEST', status: 400 })
+    }
+    if (settlementAmount !== undefined) {
+      // Facilities have no piBalance; settlement is doctor-to-doctor only.
+      return fail('تسوية مبلغ الاتفاق بين طبيبين فقط، لا تنطبق على إحالة منشأة', { code: 'BAD_REQUEST', status: 400 })
     }
 
     const referral = await prisma.referral.create({

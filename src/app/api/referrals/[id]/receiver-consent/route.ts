@@ -5,6 +5,11 @@ import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { notifyReferralActivated } from '@/lib/referrals/notifications'
+import {
+  applyReferralConsent,
+  ReferralAlreadyDecidedError,
+  SettlementBalanceError,
+} from '@/lib/referrals/settlement'
 
 const ConsentSchema = z.object({
   decision: z.enum(['APPROVED', 'REJECTED']),
@@ -63,29 +68,23 @@ export async function PUT(
     }
 
     const approved = parsed.data.decision === 'APPROVED'
-    const updated = await prisma.referral.update({
-      where: { id },
-      data: {
-        receiverConsentStatus: approved
-          ? ReferralConsentStatus.APPROVED
-          : ReferralConsentStatus.REJECTED,
-        receiverConsentAt: new Date(),
-        ...(approved
-          ? referral.patientConsentStatus === ReferralConsentStatus.APPROVED
-            ? { status: ReferralStatus.ACCEPTED }
-            : {}
-          : { status: ReferralStatus.CANCELLED }),
-      },
-      select: {
-        id: true,
-        status: true,
-        patientConsentStatus: true,
-        receiverConsentStatus: true,
-        receiverConsentAt: true,
-      },
-    })
+    let updated
+    try {
+      // Consent, activation and the agreed settlement move together:
+      // if the referring doctor's balance cannot cover the agreed
+      // amount, nothing is recorded and the referral is not activated.
+      updated = await applyReferralConsent(id, 'receiver', approved)
+    } catch (e) {
+      if (e instanceof SettlementBalanceError) {
+        return fail('رصيد الطبيب المحيل لا يكفي مبلغ التسوية المتفق عليه، لم تُفعَّل الإحالة', { code: 'BAD_REQUEST', status: 400 })
+      }
+      if (e instanceof ReferralAlreadyDecidedError) {
+        return fail('تم تسجيل قرارك على هذه الإحالة مسبقاً', { code: 'BAD_REQUEST', status: 400 })
+      }
+      throw e
+    }
 
-    if (approved && referral.patientConsentStatus === ReferralConsentStatus.APPROVED) {
+    if (approved && updated.status === ReferralStatus.ACCEPTED) {
       notifyReferralActivated(id).catch(console.error)
     }
 

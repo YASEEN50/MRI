@@ -391,7 +391,11 @@
       "referral_type": "转诊类型",
       "awaiting_receiver_consent": "等待您的批准",
       "awaiting_patient_consent_badge": "等待患者同意",
-      "reject": "拒绝"
+      "reject": "拒绝",
+      "settlement_amount": "给新医生的结算金额 (π)",
+      "settlement_amount_hint": "按你们的约定：新医生在同意前会看到该金额，转诊在他和患者同意后激活时从您的余额中结算。患者无需额外付款。",
+      "settlement_agreed": "约定结算 {amount} π",
+      "settlement_settled": "已结算"
     },
     "facility": {
       "overview_title": "机构控制台",
@@ -2281,7 +2285,14 @@
     "editRxBtn": "💊 编辑处方 / 报告",
     "issueRxBtn": "💊 开具报告 / 处方",
     "rxSavedToast": "✅ 报告与处方已保存并通知患者",
-    "withdrawEarnings": "💸 提现收益"
+    "withdrawEarnings": "💸 提现收益",
+    "refundBtn": "退款给患者",
+    "refundTitle": "向患者退款",
+    "refundAmount": "金额 (π) — 留空则全额退还剩余款项",
+    "refundReason": "原因（患者可见）",
+    "refundSubmit": "执行退款",
+    "refundDone": "已退款给患者",
+    "refundHint": "平台费按比例退回后，您的份额将从余额中扣除，患者会收到附原因的通知。"
   },
   "medicalModals": {
     "records": {

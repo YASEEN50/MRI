@@ -159,7 +159,9 @@ export async function notifyReferralReceiverConsentRequested(referralId: string)
   if (!ref || !recipientUserId) return
   const fromName = `د. ${ref.fromDoctor.firstName} ${ref.fromDoctor.lastName}`
   const terms = ref.isPaidReferral
-    ? 'إحالة مدفوعة ضمن ما دفعه المريض أصلاً، دون مبلغ إضافي منه.'
+    ? ref.settlementAmount
+      ? `إحالة مدفوعة ضمن ما دفعه المريض أصلاً، دون مبلغ إضافي منه. مبلغ التسوية المقترح لك باتفاقكما: ${Number(ref.settlementAmount)} π يُسوّى من رصيد الطبيب المحيل عند تفعيل الإحالة بعد موافقتك وموافقة المريض. قبولك يعني الموافقة على هذا المبلغ.`
+      : 'إحالة مدفوعة ضمن ما دفعه المريض أصلاً، دون مبلغ إضافي منه.'
     : `تحويل غير مدفوع: يدفع المريض رسومك (${ref.patientFeeAmount ?? '—'} π) بنفسه بعد موافقته على السعر.`
   await createNotification(
     recipientUserId,

@@ -7,6 +7,7 @@ const TYPE_LABELS: Record<string, string> = {
   FINAL_PAYMENT: 'دفعة نهائية',
   INSTANT_CONSULT: 'استشارة فورية',
   REFERRAL_REWARD: 'مكافأة إحالة',
+  REFERRAL_SETTLEMENT: 'تسوية إحالة مدفوعة',
   DOCTOR_WITHDRAWAL: 'سحب مستحقات',
   REFUND: 'استرداد',
 }

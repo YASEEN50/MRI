@@ -167,6 +167,7 @@ enum TransactionType {
   FINAL_PAYMENT     // دفعة نهائية
   REFUND            // استرداد
   REFERRAL_REWARD   // مكافأة إحالة طبيب
+  REFERRAL_SETTLEMENT // تسوية إحالة مدفوعة بين طبيبين باتفاقهما
   PAID_AD           // إعلان مدفوع
   DOCTOR_WITHDRAWAL // سحب مستحقات طبيب
 }
@@ -1387,6 +1388,17 @@ model Referral {
   patientFeeAmount     Decimal? @db.Decimal(10, 4)
   receiverConsentStatus ReferralConsentStatus @default(PENDING)
   receiverConsentAt    DateTime?
+  // Paid referral settlement (owner decision 2026-12-23): amount agreed
+  // between the two doctors, proposed by the referring doctor at creation
+  // and seen by the receiver before consent. On activation it moves from
+  // the referring doctor's piBalance to the receiver's, once only
+  // (settlementSettledAt is the idempotency guard). No platform percentage
+  // and no extra patient charge.
+  settlementAmount     Decimal? @db.Decimal(10, 4)
+  settlementSettledAt  DateTime?
+  // Portion of a settled amount reversed back when the patient is
+  // refunded (proportional to the refund), so it is never reversed twice.
+  settlementReversedAmount Decimal @default(0) @db.Decimal(10, 4)
   resultNotes      String?
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt

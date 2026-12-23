@@ -391,7 +391,11 @@
       "referral_type": "Überweisungsart",
       "awaiting_receiver_consent": "Wartet auf Ihre Zustimmung",
       "awaiting_patient_consent_badge": "Wartet auf Zustimmung des Patienten",
-      "reject": "Ablehnen"
+      "reject": "Ablehnen",
+      "settlement_amount": "Abrechnungsbetrag für den neuen Arzt (π)",
+      "settlement_amount_hint": "Nach Ihrer Vereinbarung: Der neue Arzt sieht ihn vor seiner Zustimmung, und er wird bei Aktivierung nach seiner und der Zustimmung des Patienten von Ihrem Guthaben abgerechnet. Der Patient zahlt nichts extra.",
+      "settlement_agreed": "Vereinbarte Abrechnung {amount} π",
+      "settlement_settled": "Abgerechnet"
     },
     "facility": {
       "overview_title": "Einrichtungs-Dashboard",
@@ -2281,7 +2285,14 @@
     "editRxBtn": "💊 Rezept / Bericht bearbeiten",
     "issueRxBtn": "💊 Bericht / Rezept erstellen",
     "rxSavedToast": "✅ Bericht & Rezept gespeichert, Patient benachrichtigt",
-    "withdrawEarnings": "💸 Einnahmen auszahlen"
+    "withdrawEarnings": "💸 Einnahmen auszahlen",
+    "refundBtn": "Patienten erstatten",
+    "refundTitle": "Betrag an Patienten erstatten",
+    "refundAmount": "Betrag (π) — leer für volle Erstattung des Rests",
+    "refundReason": "Grund (für den Patienten sichtbar)",
+    "refundSubmit": "Erstattung ausführen",
+    "refundDone": "Betrag an Patienten erstattet",
+    "refundHint": "Ihr Anteil wird von Ihrem Guthaben abgezogen, nachdem die Plattformgebühr anteilig zurückgegeben wurde, und der Patient wird mit dem Grund benachrichtigt."
   },
   "medicalModals": {
     "records": {

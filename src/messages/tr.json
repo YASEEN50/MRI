@@ -391,7 +391,11 @@
       "referral_type": "Sevk türü",
       "awaiting_receiver_consent": "Onayınız bekleniyor",
       "awaiting_patient_consent_badge": "Hasta onayı bekleniyor",
-      "reject": "Reddet"
+      "reject": "Reddet",
+      "settlement_amount": "Yeni doktor için uzlaşma tutarı (π)",
+      "settlement_amount_hint": "Anlaşmanıza göre: yeni doktor onaylamadan önce tutarı görür ve sevk, onun ve hastanın onayından sonra etkinleştiğinde bakiyenizden ödenir. Hasta ekstra bir şey ödemez.",
+      "settlement_agreed": "Anlaşılan uzlaşma {amount} π",
+      "settlement_settled": "Ödendi"
     },
     "facility": {
       "overview_title": "Kurum Kontrol Paneli",
@@ -2281,7 +2285,14 @@
     "editRxBtn": "💊 Reçeteyi / Raporu Düzenle",
     "issueRxBtn": "💊 Rapor / Reçete Yaz",
     "rxSavedToast": "✅ Rapor ve reçete kaydedildi, hasta bilgilendirildi",
-    "withdrawEarnings": "💸 Kazancı Çek"
+    "withdrawEarnings": "💸 Kazancı Çek",
+    "refundBtn": "Hastaya iade et",
+    "refundTitle": "Hastaya tutarı iade et",
+    "refundAmount": "Tutar (π) — kalanın tamamı için boş bırakın",
+    "refundReason": "Neden (hasta görür)",
+    "refundSubmit": "İadeyi gerçekleştir",
+    "refundDone": "Tutar hastaya iade edildi",
+    "refundHint": "Payınız, platform ücreti orantılı iade edildikten sonra bakiyenizden düşülür ve hastaya nedeniyle bildirim gider."
   },
   "medicalModals": {
     "records": {

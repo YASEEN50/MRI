@@ -38,6 +38,8 @@ export async function serializeReferral(ref: NonNullable<ReferralWithRelations>)
     isPaidReferral: ref.isPaidReferral,
     coveredFeeAmount: ref.coveredFeeAmount ? Number(ref.coveredFeeAmount) : null,
     patientFeeAmount: ref.patientFeeAmount ? Number(ref.patientFeeAmount) : null,
+    settlementAmount: ref.settlementAmount ? Number(ref.settlementAmount) : null,
+    settlementSettledAt: ref.settlementSettledAt,
     receiverConsentStatus: ref.receiverConsentStatus,
     receiverConsentAt: ref.receiverConsentAt,
     reason: ref.reason,

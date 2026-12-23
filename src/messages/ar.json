@@ -391,7 +391,11 @@
       "referral_type": "نوع الإحالة",
       "awaiting_receiver_consent": "بانتظار موافقتك",
       "awaiting_patient_consent_badge": "بانتظار موافقة المريض",
-      "reject": "رفض"
+      "reject": "رفض",
+      "settlement_amount": "مبلغ التسوية للطبيب الجديد (π)",
+      "settlement_amount_hint": "باتفاقكما: يراه الطبيب الجديد قبل موافقته، ويُسوّى من رصيدك عند تفعيل الإحالة بعد موافقته وموافقة المريض. لا يدفع المريض شيئاً إضافياً.",
+      "settlement_agreed": "تسوية متفق عليها {amount} π",
+      "settlement_settled": "سُوّيت"
     },
     "facility": {
       "overview_title": "لوحة تحكم المنشأة",
@@ -2281,7 +2285,14 @@
     "editRxBtn": "💊 تعديل الوصفة / التقرير",
     "issueRxBtn": "💊 إصدار تقرير / وصفة",
     "rxSavedToast": "✅ تم حفظ التقرير والوصفة وإرسال إشعار للمريض",
-    "withdrawEarnings": "💸 سحب المستحقات"
+    "withdrawEarnings": "💸 سحب المستحقات",
+    "refundBtn": "إعادة المبلغ للمريض",
+    "refundTitle": "إعادة مبلغ للمريض",
+    "refundAmount": "المبلغ (π) — اتركه فارغاً للاسترداد الكامل للمتبقي",
+    "refundReason": "السبب (يراه المريض)",
+    "refundSubmit": "تنفيذ الاسترداد",
+    "refundDone": "تمت إعادة المبلغ للمريض",
+    "refundHint": "يُخصم من رصيدك حصتك بعد عودة عمولة المنصة تناسبياً، ويصل المريض إشعار بالسبب."
   },
   "medicalModals": {
     "records": {

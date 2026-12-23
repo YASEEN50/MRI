@@ -391,7 +391,11 @@
       "referral_type": "Tipo de derivación",
       "awaiting_receiver_consent": "Esperando su aprobación",
       "awaiting_patient_consent_badge": "Esperando el consentimiento del paciente",
-      "reject": "Rechazar"
+      "reject": "Rechazar",
+      "settlement_amount": "Importe de liquidación para el nuevo médico (π)",
+      "settlement_amount_hint": "Según su acuerdo: el nuevo médico lo ve antes de consentir y se liquida desde su saldo al activarse la derivación tras su consentimiento y el del paciente. El paciente no paga nada extra.",
+      "settlement_agreed": "Liquidación acordada {amount} π",
+      "settlement_settled": "Liquidada"
     },
     "facility": {
       "overview_title": "Panel del centro",
@@ -2281,7 +2285,14 @@
     "editRxBtn": "💊 Editar receta / informe",
     "issueRxBtn": "💊 Emitir informe / receta",
     "rxSavedToast": "✅ Informe y receta guardados, paciente notificado",
-    "withdrawEarnings": "💸 Retirar ingresos"
+    "withdrawEarnings": "💸 Retirar ingresos",
+    "refundBtn": "Reembolsar al paciente",
+    "refundTitle": "Reembolsar al paciente",
+    "refundAmount": "Importe (π) — vacío para reembolso total del resto",
+    "refundReason": "Motivo (lo ve el paciente)",
+    "refundSubmit": "Procesar reembolso",
+    "refundDone": "Importe reembolsado al paciente",
+    "refundHint": "Su parte se descuenta de su saldo tras devolver proporcionalmente la comisión de la plataforma, y el paciente recibe aviso con el motivo."
   },
   "medicalModals": {
     "records": {

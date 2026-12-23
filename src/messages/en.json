@@ -391,7 +391,11 @@
       "referral_type": "Referral type",
       "awaiting_receiver_consent": "Awaiting your approval",
       "awaiting_patient_consent_badge": "Awaiting patient consent",
-      "reject": "Reject"
+      "reject": "Reject",
+      "settlement_amount": "Settlement amount for the new doctor (π)",
+      "settlement_amount_hint": "By your agreement: the new doctor sees it before consenting, and it is settled from your balance when the referral activates after their and the patient consent. The patient pays nothing extra.",
+      "settlement_agreed": "Agreed settlement {amount} π",
+      "settlement_settled": "Settled"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -2281,7 +2285,14 @@
     "editRxBtn": "💊 Edit Rx / Report",
     "issueRxBtn": "💊 Issue Report / Rx",
     "rxSavedToast": "✅ Report and prescription saved and patient notified",
-    "withdrawEarnings": "💸 Withdraw Earnings"
+    "withdrawEarnings": "💸 Withdraw Earnings",
+    "refundBtn": "Refund patient",
+    "refundTitle": "Refund the patient",
+    "refundAmount": "Amount (π) — leave empty for a full refund of the remainder",
+    "refundReason": "Reason (the patient sees it)",
+    "refundSubmit": "Process refund",
+    "refundDone": "Amount refunded to the patient",
+    "refundHint": "Your share is deducted from your balance after the platform fee is returned proportionally, and the patient is notified with the reason."
   },
   "medicalModals": {
     "records": {

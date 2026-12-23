@@ -391,7 +391,11 @@
       "referral_type": "Type d'orientation",
       "awaiting_receiver_consent": "En attente de votre accord",
       "awaiting_patient_consent_badge": "En attente de l'accord du patient",
-      "reject": "Refuser"
+      "reject": "Refuser",
+      "settlement_amount": "Montant du règlement pour le nouveau médecin (π)",
+      "settlement_amount_hint": "Selon votre accord : le nouveau médecin le voit avant de consentir, et il est réglé depuis votre solde à l’activation après son consentement et celui du patient. Le patient ne paie rien de plus.",
+      "settlement_agreed": "Règlement convenu {amount} π",
+      "settlement_settled": "Réglé"
     },
     "facility": {
       "overview_title": "Tableau de bord de l'établissement",
@@ -2281,7 +2285,14 @@
     "editRxBtn": "💊 Modifier ordonnance / rapport",
     "issueRxBtn": "💊 Émettre rapport / ordonnance",
     "rxSavedToast": "✅ Rapport et ordonnance enregistrés, patient notifié",
-    "withdrawEarnings": "💸 Retirer les gains"
+    "withdrawEarnings": "💸 Retirer les gains",
+    "refundBtn": "Rembourser le patient",
+    "refundTitle": "Rembourser le patient",
+    "refundAmount": "Montant (π) — vide pour un remboursement total du reste",
+    "refundReason": "Raison (visible par le patient)",
+    "refundSubmit": "Effectuer le remboursement",
+    "refundDone": "Montant remboursé au patient",
+    "refundHint": "Votre part est déduite de votre solde après retour proportionnel des frais de plateforme, et le patient est informé avec la raison."
   },
   "medicalModals": {
     "records": {
