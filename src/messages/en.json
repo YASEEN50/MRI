@@ -384,7 +384,8 @@
       },
       "target_doctor": "To Doctor",
       "target_facility": "To Hospital / Lab",
-      "select_facility": "Select Hospital or Lab"
+      "select_facility": "Select Hospital or Lab",
+      "awaiting_patient_consent": "Awaiting patient consent"
     },
     "facility": {
       "overview_title": "Facility Dashboard",
@@ -3988,6 +3989,13 @@
     "noReferrals": "No referrals are linked to this case.",
     "back": "Back to my appointments",
     "notFound": "This case was not found or you do not have access to it.",
-    "relatedAppointments": "Related appointments in this care path"
+    "relatedAppointments": "Related appointments in this care path",
+    "specialization": "Specialty",
+    "consentPending": "Your doctor proposes this referral. It will not be activated until you approve it.",
+    "consentApprove": "Approve referral",
+    "consentReject": "Reject referral",
+    "consentApproved": "You approved on",
+    "consentRejected": "You rejected on",
+    "consentError": "Could not save your decision. Please try again."
   }
 }

@@ -384,7 +384,8 @@
       },
       "target_doctor": "转至医生",
       "target_facility": "转至医院/实验室",
-      "select_facility": "选择机构"
+      "select_facility": "选择机构",
+      "awaiting_patient_consent": "等待患者同意"
     },
     "facility": {
       "overview_title": "机构控制台",
@@ -3988,6 +3989,13 @@
     "noReferrals": "此病例未关联转诊。",
     "back": "返回我的预约",
     "notFound": "未找到此病例，或您无权查看。",
-    "relatedAppointments": "此就医过程中的相关预约"
+    "relatedAppointments": "此就医过程中的相关预约",
+    "specialization": "专科",
+    "consentPending": "您的医生建议此次转诊。未经您批准，不会启用。",
+    "consentApprove": "批准转诊",
+    "consentReject": "拒绝转诊",
+    "consentApproved": "您批准于",
+    "consentRejected": "您拒绝于",
+    "consentError": "无法保存您的决定，请重试。"
   }
 }

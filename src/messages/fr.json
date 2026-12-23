@@ -384,7 +384,8 @@
       },
       "target_doctor": "Vers un médecin",
       "target_facility": "Vers un hôpital / labo",
-      "select_facility": "Choisir un établissement"
+      "select_facility": "Choisir un établissement",
+      "awaiting_patient_consent": "En attente de l'accord du patient"
     },
     "facility": {
       "overview_title": "Tableau de bord de l'établissement",
@@ -3988,6 +3989,13 @@
     "noReferrals": "Aucune orientation n'est liée à ce cas.",
     "back": "Retour à mes rendez-vous",
     "notFound": "Ce cas est introuvable ou vous n'y avez pas accès.",
-    "relatedAppointments": "Rendez-vous liés à ce parcours"
+    "relatedAppointments": "Rendez-vous liés à ce parcours",
+    "specialization": "Spécialité",
+    "consentPending": "Votre médecin propose cette orientation. Elle ne sera activée qu'après votre accord.",
+    "consentApprove": "Approuver l'orientation",
+    "consentReject": "Refuser l'orientation",
+    "consentApproved": "Vous avez approuvé le",
+    "consentRejected": "Vous avez refusé le",
+    "consentError": "Impossible d'enregistrer votre décision. Veuillez réessayer."
   }
 }

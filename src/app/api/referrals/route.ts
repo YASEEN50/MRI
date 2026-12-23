@@ -5,7 +5,7 @@ import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
 import { serializeReferrals } from '@/lib/referrals/serialize'
-import { notifyReferralCreated } from '@/lib/referrals/notifications'
+import { notifyReferralConsentRequested } from '@/lib/referrals/notifications'
 
 const CreateSchema = z
   .object({
@@ -59,6 +59,7 @@ export async function GET(req: NextRequest) {
       const referrals = await prisma.referral.findMany({
         where: {
           toFacilityId: facility.id,
+          patientConsentStatus: 'APPROVED',
           ...(validStatus ? { status: validStatus } : {}),
         },
         orderBy: { createdAt: 'desc' },
@@ -74,8 +75,15 @@ export async function GET(req: NextRequest) {
     const direction = req.nextUrl.searchParams.get('direction') ?? 'all'
     const where: Prisma.ReferralWhereInput = {}
     if (direction === 'sent') where.fromDoctorId = doctor.id
-    else if (direction === 'received') where.toDoctorId = doctor.id
-    else where.OR = [{ fromDoctorId: doctor.id }, { toDoctorId: doctor.id }]
+    else if (direction === 'received') {
+      where.toDoctorId = doctor.id
+      where.patientConsentStatus = 'APPROVED'
+    } else {
+      where.OR = [
+        { fromDoctorId: doctor.id },
+        { toDoctorId: doctor.id, patientConsentStatus: 'APPROVED' },
+      ]
+    }
     if (validStatus) where.status = validStatus
 
     const referrals = await prisma.referral.findMany({
@@ -155,7 +163,7 @@ export async function POST(req: NextRequest) {
         include: REFERRAL_INCLUDE,
       })
 
-      notifyReferralCreated(referral.id).catch(console.error)
+      notifyReferralConsentRequested(referral.id).catch(console.error)
       const [serialized] = await serializeReferrals([referral])
       return created(serialized)
     }
@@ -191,7 +199,7 @@ export async function POST(req: NextRequest) {
       include: REFERRAL_INCLUDE,
     })
 
-    notifyReferralCreated(referral.id).catch(console.error)
+    notifyReferralConsentRequested(referral.id).catch(console.error)
     const [serialized] = await serializeReferrals([referral])
     return created(serialized)
   } catch (err) {

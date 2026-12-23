@@ -384,7 +384,8 @@
       },
       "target_doctor": "An Arzt",
       "target_facility": "An Krankenhaus / Labor",
-      "select_facility": "Einrichtung wählen"
+      "select_facility": "Einrichtung wählen",
+      "awaiting_patient_consent": "Wartet auf Zustimmung des Patienten"
     },
     "facility": {
       "overview_title": "Einrichtungs-Dashboard",
@@ -3988,6 +3989,13 @@
     "noReferrals": "Keine Überweisungen mit diesem Fall verknüpft.",
     "back": "Zurück zu meinen Terminen",
     "notFound": "Dieser Fall wurde nicht gefunden oder Sie haben keinen Zugriff.",
-    "relatedAppointments": "Verknüpfte Termine in diesem Behandlungsweg"
+    "relatedAppointments": "Verknüpfte Termine in diesem Behandlungsweg",
+    "specialization": "Fachgebiet",
+    "consentPending": "Ihr Arzt schlägt diese Überweisung vor. Sie wird erst nach Ihrer Zustimmung aktiviert.",
+    "consentApprove": "Überweisung zustimmen",
+    "consentReject": "Überweisung ablehnen",
+    "consentApproved": "Sie haben zugestimmt am",
+    "consentRejected": "Sie haben abgelehnt am",
+    "consentError": "Ihre Entscheidung konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
   }
 }

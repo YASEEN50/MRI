@@ -8,6 +8,7 @@ interface ReferralItem {
   id: string
   targetType?: 'DOCTOR' | 'FACILITY'
   status: string
+  patientConsentStatus?: string
   reason: string
   notes?: string
   resultNotes?: string
@@ -200,6 +201,11 @@ export default function DoctorReferralsPage() {
                       <span className={`px-2.5 py-1 text-xs font-medium rounded-full border ${STATUS_COLORS[ref.status] ?? ''}`}>
                         {tr(`status.${ref.status}` as 'status.PENDING')}
                       </span>
+                      {isSender && ref.patientConsentStatus === 'PENDING' && (
+                        <span className="px-2.5 py-1 text-xs font-medium rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300">
+                          {tr('awaiting_patient_consent')}
+                        </span>
+                      )}
                       <span className="text-xs text-slate-500">
                         {new Date(ref.createdAt).toLocaleDateString()}
                       </span>

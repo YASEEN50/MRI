@@ -33,6 +33,8 @@ export async function serializeReferral(ref: NonNullable<ReferralWithRelations>)
     id: ref.id,
     targetType: (ref.targetType ?? (ref.toFacilityId ? ReferralTargetType.FACILITY : ReferralTargetType.DOCTOR)) as ReferralTargetType,
     status: ref.status,
+    patientConsentStatus: ref.patientConsentStatus,
+    patientConsentAt: ref.patientConsentAt,
     reason: ref.reason,
     notes: ref.notes,
     resultNotes: ref.resultNotes,

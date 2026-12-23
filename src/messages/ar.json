@@ -384,7 +384,8 @@
       },
       "target_doctor": "إلى طبيب",
       "target_facility": "إلى مستشفى / مختبر",
-      "select_facility": "اختر المستشفى أو المختبر"
+      "select_facility": "اختر المستشفى أو المختبر",
+      "awaiting_patient_consent": "بانتظار موافقة المريض"
     },
     "facility": {
       "overview_title": "لوحة تحكم المنشأة",
@@ -3988,6 +3989,13 @@
     "noReferrals": "لا توجد إحالات مرتبطة بهذه الحالة.",
     "back": "عودة إلى مواعيدي",
     "notFound": "لم يتم العثور على هذه الحالة أو لا تملك صلاحية عرضها.",
-    "relatedAppointments": "مواعيد مرتبطة بنفس المسار"
+    "relatedAppointments": "مواعيد مرتبطة بنفس المسار",
+    "specialization": "التخصص",
+    "consentPending": "يقترح طبيبك هذه الإحالة، ولن تُفعَّل إلا بعد موافقتك.",
+    "consentApprove": "الموافقة على الإحالة",
+    "consentReject": "رفض الإحالة",
+    "consentApproved": "وافقت بتاريخ",
+    "consentRejected": "رفضت بتاريخ",
+    "consentError": "تعذّر حفظ قرارك، حاول مرة أخرى."
   }
 }

@@ -104,4 +104,45 @@ export async function notifyReferralCancelled(referralId: string, cancelledByUse
   )
 }
 
+
+export async function notifyReferralConsentRequested(referralId: string) {
+  const ref = await prisma.referral.findUnique({
+    where: { id: referralId },
+    include: {
+      fromDoctor: { select: { firstName: true, lastName: true } },
+      toDoctor: { select: { firstName: true, lastName: true } },
+      toFacility: { select: { name: true } },
+    },
+  })
+  if (!ref) return
+  const fromName = `د. ${ref.fromDoctor.firstName} ${ref.fromDoctor.lastName}`
+  const toName = ref.toDoctor
+    ? `د. ${ref.toDoctor.firstName} ${ref.toDoctor.lastName}`
+    : (ref.toFacility?.name ?? 'المنشأة الطبية')
+  await createNotification(
+    ref.clientId,
+    '📋 طلب موافقة على إحالة',
+    `${fromName} يقترح إحالتك إلى ${toName}. راجع ملف حالتك للموافقة أو الرفض قبل تفعيل الإحالة.`,
+    'REFERRAL_CONSENT_REQUESTED',
+    { referralId },
+  )
+}
+
+export async function notifyReferralConsentDecided(referralId: string, approved: boolean) {
+  const ref = await prisma.referral.findUnique({
+    where: { id: referralId },
+    include: { fromDoctor: { select: { userId: true } } },
+  })
+  if (!ref?.fromDoctor?.userId) return
+  await createNotification(
+    ref.fromDoctor.userId,
+    approved ? '✅ وافق المريض على الإحالة' : '❌ رفض المريض الإحالة',
+    approved
+      ? 'وافق المريض على الإحالة، وتم تفعيلها وإبلاغ الجهة المُحال إليها.'
+      : 'رفض المريض الإحالة، وتم إلغاؤها.',
+    approved ? 'REFERRAL_CONSENT_APPROVED' : 'REFERRAL_CONSENT_REJECTED',
+    { referralId },
+  )
+}
+
 export { REFERRAL_REWARD_PI }

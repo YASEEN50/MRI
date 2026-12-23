@@ -384,7 +384,8 @@
       },
       "target_doctor": "Doktora",
       "target_facility": "Hastane / Laboratuvara",
-      "select_facility": "Tesis seçin"
+      "select_facility": "Tesis seçin",
+      "awaiting_patient_consent": "Hasta onayı bekleniyor"
     },
     "facility": {
       "overview_title": "Kurum Kontrol Paneli",
@@ -3988,6 +3989,13 @@
     "noReferrals": "Bu vakaya bağlı sevk yok.",
     "back": "Randevularıma dön",
     "notFound": "Bu vaka bulunamadı veya erişim yetkiniz yok.",
-    "relatedAppointments": "Bu bakım sürecindeki ilişkili randevular"
+    "relatedAppointments": "Bu bakım sürecindeki ilişkili randevular",
+    "specialization": "Uzmanlık",
+    "consentPending": "Doktorunuz bu sevk öneriyor. Siz onaylamadan etkinleştirilmeyecek.",
+    "consentApprove": "Sevki onayla",
+    "consentReject": "Sevki reddet",
+    "consentApproved": "Onayladığınız tarih",
+    "consentRejected": "Reddettiğiniz tarih",
+    "consentError": "Kararınız kaydedilemedi. Lütfen tekrar deneyin."
   }
 }

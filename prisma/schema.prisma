@@ -1355,6 +1355,14 @@ enum ReferralTargetType {
   FACILITY
 }
 
+// Patient consent gate: a referral is neither shown as active to the
+// patient nor actionable by the receiver until the patient approves it.
+enum ReferralConsentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 model Referral {
   id               String             @id @default(uuid())
   fromDoctorId     String
@@ -1366,6 +1374,8 @@ model Referral {
   reason           String
   notes            String?
   status           ReferralStatus     @default(PENDING)
+  patientConsentStatus ReferralConsentStatus @default(PENDING)
+  patientConsentAt     DateTime?
   resultNotes      String?
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @updatedAt

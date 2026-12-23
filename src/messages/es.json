@@ -384,7 +384,8 @@
       },
       "target_doctor": "A médico",
       "target_facility": "A hospital / laboratorio",
-      "select_facility": "Seleccionar centro"
+      "select_facility": "Seleccionar centro",
+      "awaiting_patient_consent": "Esperando el consentimiento del paciente"
     },
     "facility": {
       "overview_title": "Panel del centro",
@@ -3988,6 +3989,13 @@
     "noReferrals": "No hay derivaciones vinculadas a este caso.",
     "back": "Volver a mis citas",
     "notFound": "No se encontró este caso o no tienes acceso a él.",
-    "relatedAppointments": "Citas relacionadas en este proceso"
+    "relatedAppointments": "Citas relacionadas en este proceso",
+    "specialization": "Especialidad",
+    "consentPending": "Su médico propone esta derivación. No se activará hasta que usted la apruebe.",
+    "consentApprove": "Aprobar derivación",
+    "consentReject": "Rechazar derivación",
+    "consentApproved": "Usted aprobó el",
+    "consentRejected": "Usted rechazó el",
+    "consentError": "No se pudo guardar su decisión. Inténtelo de nuevo."
   }
 }

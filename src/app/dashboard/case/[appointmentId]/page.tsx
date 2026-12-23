@@ -10,6 +10,7 @@ import { authOptions } from '@/lib/auth'
 import { prisma } from '@/lib/prisma'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { getLocaleMeta } from '@/i18n/locales'
+import ReferralConsentActions from '@/components/referrals/ReferralConsentActions'
 
 export const dynamic = 'force-dynamic'
 
@@ -151,9 +152,9 @@ export default async function CaseFilePage({
           },
         })
       : Promise.resolve([]),
-    isPatientViewer && !isDoctorViewer && !isFacilityViewer && !isOwnerOrAdmin
-      ? Promise.resolve([])
-      : prisma.referral.findMany({
+    // Patient sees a consent request / summary only (no internal notes are
+    // selected at all); activation waits for their explicit approval.
+    prisma.referral.findMany({
       where: {
         OR: [
           { appointmentId: apt.id },
@@ -163,8 +164,14 @@ export default async function CaseFilePage({
         ],
       },
       orderBy: { createdAt: 'desc' },
-      include: {
-        toDoctor: { select: { firstName: true, lastName: true } },
+      select: {
+        id: true,
+        reason: true,
+        status: true,
+        patientConsentStatus: true,
+        patientConsentAt: true,
+        createdAt: true,
+        toDoctor: { select: { firstName: true, lastName: true, specialization: true } },
         toFacility: { select: { name: true } },
       },
     }),
@@ -347,8 +354,35 @@ export default async function CaseFilePage({
                       {tRefStatus(referral.status)}
                     </span>
                   </div>
+                  <Row
+                    label={t('specialization')}
+                    value={referral.toDoctor?.specialization ?? undefined}
+                  />
                   <Row label={t('reason')} value={referral.reason} />
                   <Row label={t('date')} value={fmtDate(referral.createdAt)} />
+                  {isPatientViewer && referral.patientConsentStatus === 'PENDING' && (
+                    <ReferralConsentActions referralId={referral.id} />
+                  )}
+                  {isPatientViewer && referral.patientConsentStatus === 'APPROVED' && (
+                    <Row
+                      label={t('consentApproved')}
+                      value={
+                        referral.patientConsentAt
+                          ? fmtDate(new Date(referral.patientConsentAt))
+                          : undefined
+                      }
+                    />
+                  )}
+                  {isPatientViewer && referral.patientConsentStatus === 'REJECTED' && (
+                    <Row
+                      label={t('consentRejected')}
+                      value={
+                        referral.patientConsentAt
+                          ? fmtDate(new Date(referral.patientConsentAt))
+                          : undefined
+                      }
+                    />
+                  )}
                 </li>
               ))}
             </ul>
