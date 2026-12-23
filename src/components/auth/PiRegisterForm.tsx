@@ -45,7 +45,7 @@ export default function PiRegisterForm() {
       hint={t('registerHint')}
       error={error}
       footer={
-        <AuthFooterLink href="/login">
+        <AuthFooterLink href="/login?site=full">
           {t('hasAccount')} <strong style={{ color: 'var(--pi-accent)' }}>{t('signInWithPi')}</strong>
         </AuthFooterLink>
       }

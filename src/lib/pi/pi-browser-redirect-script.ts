@@ -7,6 +7,7 @@ export const PI_BROWSER_REDIRECT_SCRIPT = `
       return;
     }
     var path = location.pathname;
+    if (new URLSearchParams(location.search).get('site') === 'full') return;
     var entryPaths = ['/login', '/register'];
     if (entryPaths.indexOf(path) === -1) return;
 

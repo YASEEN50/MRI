@@ -27,7 +27,7 @@ export default function LoginPage() {
       cardTitle={t('loginCardTitle')}
       hint={t('loginHint')}
       footer={
-        <AuthFooterLink href="/register">
+        <AuthFooterLink href="/register?site=full">
           {t('noAccount')} <strong style={{ color: 'var(--pi-accent)' }}>{t('createAccountPi')}</strong>
         </AuthFooterLink>
       }
