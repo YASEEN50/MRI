@@ -305,7 +305,8 @@
       "medical_records": "📋 سجلي الطبي",
       "book_new": "+ حجز موعد جديد",
       "find_doctor": "ابحث عن طبيب",
-      "reviews": "⭐ التقييمات"
+      "reviews": "⭐ التقييمات",
+      "following": "👥 أطبائي ومنشآتي"
     },
     "client": {
       "title": "مواعيدي",
@@ -1007,6 +1008,14 @@
       "PAID_AD_REJECTED_REFUND_FAILED": {
         "title": "فشلت إعادة مبلغ إعلان مرفوض",
         "body": "تعذّرت إعادة مبلغ الإعلان المرفوض مؤقتاً وستُعاد محاولتها من خانة مراجعة الإعلانات."
+      },
+      "FOLLOW_PUBLICATION": {
+        "title": "منشور جديد ممن تتابعه",
+        "body": "نشر من تتابعه منشوراً جديداً معتمداً."
+      },
+      "FOLLOW_AVAILABILITY": {
+        "title": "مواعيد جديدة ممن تتابعه",
+        "body": "فتح من تتابعه مواعيد حجز جديدة."
       }
     },
     "webPush": {
@@ -4057,5 +4066,51 @@
     "copyManual": "تعذّر النسخ التلقائي، حدّد الرابط وانسخه يدويًا.",
     "share": "مشاركة رابط الحجز",
     "shareText": "احجز موعدك معي عبر منصّة MRI:"
+  },
+  "follows": {
+    "follow": "متابعة",
+    "following": "تتابع",
+    "unfollow": "إلغاء المتابعة",
+    "followersCount": "{count} متابع",
+    "errorRetry": "تعذر التنفيذ، حاول مجدداً",
+    "like": "إعجاب",
+    "unlike": "إلغاء الإعجاب",
+    "pageTitle": "أطبائي ومنشآتي",
+    "pageSubtitle": "من تتابعهم، وآخر منشوراتهم، وإعدادات إشعارات المتابعة في مكان واحد.",
+    "tabProfiles": "أطبائي ومنشآتي",
+    "tabFeed": "خلاصة المنشورات",
+    "tabSettings": "إعدادات الإشعارات",
+    "searchPlaceholder": "ابحث في من تتابعهم…",
+    "sortLabel": "الترتيب",
+    "sortRecent": "الأحدث متابعة",
+    "sortName": "الاسم",
+    "sortRating": "الأعلى تقييماً",
+    "emptyTitle": "لا تتابع أحداً بعد",
+    "emptyBody": "تابع طبيبك أو منشأتك ليصلك جديد منشوراتهم ومواعيدهم، وتجدهم هنا دائماً دون بحث.",
+    "browseDoctors": "تصفح الأطباء",
+    "browseFacilities": "تصفح المنشآت",
+    "noSearchResults": "لا نتائج مطابقة لبحثك.",
+    "latestPublication": "آخر منشور",
+    "bookNow": "احجز الآن",
+    "mute": "كتم الإشعارات",
+    "muted": "مكتوم",
+    "feedEmptyTitle": "لا منشورات بعد",
+    "feedEmptyBody": "عندما ينشر من تتابعهم منشوراً جديداً سيظهر هنا مرتباً بالأحدث.",
+    "viaFacility": "عبر {name}",
+    "settingsTitle": "إشعارات المتابعة",
+    "settingMutedAll": "كتم كل إشعارات المتابعة",
+    "settingMutedAllDesc": "إيقاف كل إشعارات من تتابعهم دون إلغاء المتابعة.",
+    "settingPublications": "منشورات جديدة",
+    "settingPublicationsDesc": "إشعار عند نشر من تتابعهم منشوراً معتمداً.",
+    "settingAvailability": "مواعيد جديدة",
+    "settingAvailabilityDesc": "إشعار عند فتح من تتابعهم مواعيد حجز جديدة، مرة واحدة يومياً كحد أقصى لكل طبيب أو منشأة.",
+    "settingsNote": "يمكنك أيضاً كتم طبيب أو منشأة بعينها من قائمة «أطبائي ومنشآتي» دون إلغاء متابعتها.",
+    "insightsTitle": "متابعوك وتفاعل منشوراتك",
+    "insightsPrivacyNote": "أرقام مجمعة فقط؛ لا تظهر أسماء المتابعين أو بياناتهم.",
+    "insightsFollowers": "المتابعون",
+    "insightsNew7Days": "جدد آخر 7 أيام",
+    "insightsNew30Days": "جدد آخر 30 يوماً",
+    "insightsPublicationLikes": "إعجاب المنشورات",
+    "insightsPublicationViews": "مشاهدات المنشورات"
   }
 }
