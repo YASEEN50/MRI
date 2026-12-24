@@ -92,7 +92,7 @@ export default async function HomePage() {
   ]
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col mpi-patient-light">
       <Navbar locale={locale} />
       {topBannerAds.length > 0 && (
         <TopAdBanner

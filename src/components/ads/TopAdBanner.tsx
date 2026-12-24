@@ -104,7 +104,7 @@ export default function TopAdBanner({ ads, rotationSec = 7 }: TopAdBannerProps) 
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
-        className={`relative w-full bg-gradient-to-r ${theme.bar} border-b ${theme.border} shadow-md animate-fade-in`}
+        className={`mpi-keep-dark relative w-full bg-gradient-to-r ${theme.bar} border-b ${theme.border} shadow-md animate-fade-in`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3">
           {currentAd.imageUrl && (

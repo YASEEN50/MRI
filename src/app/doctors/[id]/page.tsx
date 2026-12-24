@@ -86,7 +86,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
     | 'PAY_ON_SERVICE'
 
   return (
-    <div className="min-h-screen bg-background flex flex-col" dir={dir}>
+    <div className="min-h-screen bg-background flex flex-col mpi-patient-light" dir={dir}>
       <Navbar locale={locale} />
 
       {/* Hero Banner */}

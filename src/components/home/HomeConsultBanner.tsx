@@ -13,7 +13,7 @@ export default async function HomeConsultBanner({ role }: HomeConsultBannerProps
   const t = await getTranslations('home')
 
   return (
-    <div className="mpi-hero-panel relative overflow-hidden p-6 sm:p-9">
+    <div className="mpi-hero-panel mpi-consult-panel relative overflow-hidden p-6 sm:p-9">
       <div className="absolute top-0 end-0 w-40 h-40 bg-accent/10 rounded-full blur-3xl pointer-events-none" />
       <div className="relative flex flex-col sm:flex-row sm:items-center gap-6">
         <div className="flex-1 text-center sm:text-start">
