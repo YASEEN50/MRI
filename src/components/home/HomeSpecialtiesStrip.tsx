@@ -33,14 +33,14 @@ export default async function HomeSpecialtiesStrip() {
         </span>
         {t('specialties_title')}
       </h2>
-      <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory -mx-1 px-1 [scrollbar-width:thin]">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3">
         {specializations.map(item => (
           <Link
             key={item.name}
             href={`/doctors?specialization=${encodeURIComponent(item.name)}`}
-            className="snap-start shrink-0 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-gradient-to-br from-primary/10 to-white/[0.03] border border-white/[0.08] hover:border-primary/30 hover:bg-primary/10 transition-all duration-300 active:scale-[0.98] min-w-[140px]"
+            className="flex items-center gap-3 px-4 py-4 rounded-[1.5rem] bg-gradient-to-br from-medical/15 to-white/[0.03] border border-medical/25 hover:border-medical/50 transition-all duration-300 active:scale-[0.98]"
           >
-            <span className="w-9 h-9 rounded-xl bg-primary/15 border border-primary/20 flex items-center justify-center text-accent shrink-0">
+            <span className="w-11 h-11 rounded-2xl bg-medical/20 border border-medical/35 flex items-center justify-center text-medical-light shrink-0">
               <HomeIcon name={specialtyIcon(item.name)} className="w-4 h-4" />
             </span>
             <div className="min-w-0 text-start">

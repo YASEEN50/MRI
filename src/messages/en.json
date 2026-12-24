@@ -76,7 +76,11 @@
     "jump_doctors": "Doctors",
     "jump_facilities": "Facilities",
     "jump_specialties": "Specialties",
-    "jump_publications": "Articles"
+    "jump_publications": "Articles",
+    "on_duty_now": "On duty now",
+    "verified_facility": "Verified facility",
+    "verified_doctor": "Verified credentials",
+    "consultation_from": "Consultation"
   },
   "doctors": {
     "title": "Doctors",
@@ -2137,7 +2141,12 @@
       "empty": "No reviews yet",
       "previous": "Previous",
       "next": "Next"
-    }
+    },
+    "trustTitle": "Trust & verification",
+    "trustCredentials": "Doctor credentials reviewed and verified before listing",
+    "trustLicense": "Practice licence registered on the platform",
+    "trustFileConsent": "Your unified medical file is viewed only with your consent",
+    "bookWithPi": "Book with Pi"
   },
   "facilityDetail": {
     "verifiedBadge": "Verified ✓",
@@ -2167,7 +2176,14 @@
       "EVENING": "Evening",
       "NIGHT": "Night",
       "FULL_DAY": "24 hours"
-    }
+    },
+    "trustTitle": "Trust & verification",
+    "trustLicense": "Facility licence registered and reviewed before approval",
+    "trustPremises": "Physical premises and address declared before any travel",
+    "trustStaff": "Facility doctors’ credentials reviewed before listing",
+    "trustPiPrices": "Pay with Pi inside Pi Browser, no surprises",
+    "bookWithPi": "Book with Pi",
+    "statsDepartments": "Departments"
   },
   "publicationsPage": {
     "title": "Medical Publications",

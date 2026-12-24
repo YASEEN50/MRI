@@ -41,6 +41,7 @@ export default async function HomeFeaturedFacilities() {
               averageRating={Number(f.averageRating)}
               totalReviews={f.totalReviews}
               logoUrl={f.logoUrl ?? undefined}
+              country={f.country}
             />
           ))}
         </HomeScrollRow>

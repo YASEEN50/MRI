@@ -76,7 +76,11 @@
     "jump_doctors": "Médicos",
     "jump_facilities": "Centros",
     "jump_specialties": "Especialidades",
-    "jump_publications": "Artículos"
+    "jump_publications": "Artículos",
+    "on_duty_now": "De guardia ahora",
+    "verified_facility": "Centro verificado",
+    "verified_doctor": "Credenciales verificadas",
+    "consultation_from": "Consulta"
   },
   "doctors": {
     "title": "Médicos",
@@ -2137,7 +2141,12 @@
       "empty": "Aún no hay reseñas",
       "previous": "Anterior",
       "next": "Siguiente"
-    }
+    },
+    "trustTitle": "Confianza y verificación",
+    "trustCredentials": "Credenciales del médico revisadas y verificadas antes de publicarse",
+    "trustLicense": "Licencia profesional registrada en la plataforma",
+    "trustFileConsent": "Tu historial médico unificado solo se ve con tu consentimiento",
+    "bookWithPi": "Reservar con Pi"
   },
   "facilityDetail": {
     "verifiedBadge": "Verificado ✓",
@@ -2167,7 +2176,14 @@
       "EVENING": "Tarde",
       "NIGHT": "Noche",
       "FULL_DAY": "24 horas"
-    }
+    },
+    "trustTitle": "Confianza y verificación",
+    "trustLicense": "Licencia del centro registrada y revisada antes de la aprobación",
+    "trustPremises": "Sede física y dirección declaradas antes de viajar",
+    "trustStaff": "Credenciales de los médicos revisadas antes de publicarse",
+    "trustPiPrices": "Pago con Pi en Pi Browser, sin sorpresas",
+    "bookWithPi": "Reservar con Pi",
+    "statsDepartments": "Departamentos"
   },
   "publicationsPage": {
     "title": "Publicaciones médicas",

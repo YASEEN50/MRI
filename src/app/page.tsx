@@ -103,6 +103,12 @@ export default async function HomePage() {
       <HomeHero locale={locale} role={role} />
 
       <HomeReveal>
+        <HomeSection className="pt-5 pb-2 sm:pt-8">
+          <HomeConsultBanner role={role} />
+        </HomeSection>
+      </HomeReveal>
+
+      <HomeReveal>
         <HomeSection bordered className="py-6 sm:py-8">
           <HomeServicesStrip role={role} />
         </HomeSection>
@@ -153,12 +159,6 @@ export default async function HomePage() {
               </div>
             )}
           </div>
-        </HomeSection>
-      </HomeReveal>
-
-      <HomeReveal>
-        <HomeSection bordered className="py-6 sm:py-8">
-          <HomeConsultBanner role={role} />
         </HomeSection>
       </HomeReveal>
 

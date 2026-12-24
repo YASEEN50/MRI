@@ -25,8 +25,9 @@ export default async function HomeHero({ locale, role }: HomeHeroProps) {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[360px] bg-primary/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 end-0 w-[320px] h-[240px] bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-8 sm:pt-14 sm:pb-14 text-center animate-fade-in">
-        <div className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-medical/10 border border-medical/30 rounded-full text-medical-light text-sm mb-5">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-6 sm:pt-10 sm:pb-10 text-center animate-fade-in">
+        <div className="mpi-hero-panel px-4 py-7 sm:px-10 sm:py-10">
+        <div className="inline-flex items-center gap-2 px-4 py-2 bg-medical/15 border border-medical/40 rounded-full text-medical-light text-sm font-bold mb-5">
           <span className="w-2 h-2 rounded-full bg-medical animate-pulse-soft" />
           {tw('heroBadge')}
         </div>
@@ -45,7 +46,7 @@ export default async function HomeHero({ locale, role }: HomeHeroProps) {
                 d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
           </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight tracking-tight">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight">
             {t('hero_title')}
           </h1>
         </div>
@@ -54,11 +55,11 @@ export default async function HomeHero({ locale, role }: HomeHeroProps) {
           {t('hero_subtitle')}
         </p>
 
-        <div className="hidden sm:flex flex-wrap items-center justify-center gap-2 mb-6">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap items-stretch justify-center mb-6 max-w-2xl mx-auto">
           {TRUST_CHIPS.map(chip => (
             <span
               key={chip.key}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] border border-white/[0.08] text-slate-300"
+              className="inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 px-2 sm:px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-medical/10 border border-medical/30 text-medical-mint"
             >
               <HomeIcon name={chip.icon} className="w-3.5 h-3.5 text-accent" />
               {t(`trust_${chip.key}` as 'home.trust_verified')}
@@ -71,6 +72,7 @@ export default async function HomeHero({ locale, role }: HomeHeroProps) {
         </div>
 
         <HomeHeroActions locale={locale} role={role} isLoggedIn />
+        </div>
       </div>
     </section>
   )

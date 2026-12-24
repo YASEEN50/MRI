@@ -76,7 +76,11 @@
     "jump_doctors": "医生",
     "jump_facilities": "机构",
     "jump_specialties": "专科",
-    "jump_publications": "文章"
+    "jump_publications": "文章",
+    "on_duty_now": "正在值班",
+    "verified_facility": "已认证机构",
+    "verified_doctor": "资质已认证",
+    "consultation_from": "咨询"
   },
   "doctors": {
     "title": "医生列表",
@@ -2137,7 +2141,12 @@
       "empty": "暂无评价",
       "previous": "上一页",
       "next": "下一页"
-    }
+    },
+    "trustTitle": "信任与认证",
+    "trustCredentials": "医生资质在上架前已审核认证",
+    "trustLicense": "执业执照已在平台登记",
+    "trustFileConsent": "您的统一医疗档案仅在您同意后查看",
+    "bookWithPi": "用 Pi 预约"
   },
   "facilityDetail": {
     "verifiedBadge": "已认证 ✓",
@@ -2167,7 +2176,14 @@
       "EVENING": "晚班",
       "NIGHT": "夜班",
       "FULL_DAY": "24 小时"
-    }
+    },
+    "trustTitle": "信任与认证",
+    "trustLicense": "机构执照在批准前已登记审核",
+    "trustPremises": "出行前已公布实体场所和地址",
+    "trustStaff": "机构医生资质在上架前已审核",
+    "trustPiPrices": "在 Pi Browser 内用 Pi 支付，无隐藏费用",
+    "bookWithPi": "用 Pi 预约",
+    "statsDepartments": "科室"
   },
   "publicationsPage": {
     "title": "医学文献",

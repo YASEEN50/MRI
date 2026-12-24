@@ -109,15 +109,11 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
   }))
 
   return (
-    <div className="min-h-screen" style={{background:'#080c14'}} dir={meta.dir}>
+    <div className="min-h-screen bg-background" dir={meta.dir}>
       <Navbar locale={locale} />
 
       {/* Hero */}
-      <div className="relative overflow-hidden"
-        style={{background:`linear-gradient(135deg, ${typeInfo.color}18 0%, #0a1f24 50%, #050d13 100%)`}}>
-        <div className="absolute inset-0 opacity-20"
-          style={{backgroundImage:`radial-gradient(circle at 30% 50%, ${typeInfo.color}25 0%, transparent 60%)`}}>
-        </div>
+      <div className="relative overflow-hidden mpi-hero-glow border-b border-medical/25">
 
         {facility.coverUrl && (
           <div className="absolute inset-0 opacity-10">
@@ -125,35 +121,31 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
           </div>
         )}
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 relative">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 relative"><div className="mpi-hero-panel p-5 sm:p-8">
           <div className="flex flex-col sm:flex-row items-start gap-6">
             <div className="relative flex-shrink-0">
-              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden flex items-center justify-center"
-                style={{background:`${typeInfo.color}20`,border:`2px solid ${typeInfo.color}40`}}>
+              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[2rem] overflow-hidden flex items-center justify-center bg-gradient-to-br from-medical/35 to-pi/20 border-2 border-medical/50 shadow-glow">
                 {facility.logoUrl
                   ? <Image src={facility.logoUrl} alt={facility.name} width={144} height={144} unoptimized className="w-full h-full object-cover" />
                   : <span className="text-5xl">{typeInfo.icon}</span>
                 }
               </div>
-              <div className="absolute -bottom-2 -start-2 w-8 h-8 rounded-full flex items-center justify-center text-sm"
-                style={{background:`${typeInfo.color}dd`,border:'2px solid #050d13'}}>
+              <div className="absolute -bottom-2 -start-2 w-8 h-8 rounded-full flex items-center justify-center text-sm bg-medical border-2 border-background text-white font-extrabold">
                 ✓
               </div>
             </div>
 
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="text-xs px-3 py-1 rounded-full font-medium"
-                  style={{background:`${typeInfo.color}20`,color:typeInfo.color,border:`1px solid ${typeInfo.color}35`}}>
+                <span className="mpi-trust-badge">
                   {typeInfo.icon} {tFac(`types.${facility.type}` as 'types.CLINIC')}
                 </span>
-                <span className="text-xs px-2.5 py-1 rounded-full"
-                  style={{background:'rgba(16,185,129,0.15)',color:'#34d399',border:'1px solid rgba(16,185,129,0.3)'}}>
+                <span className="mpi-trust-badge">✓
                   {t('verifiedBadge')}
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-bold text-white mb-2">{facility.name}</h1>
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-2">{facility.name}</h1>
 
               <div className="flex flex-wrap items-center gap-4 mb-3">
                 <div className="flex items-center gap-1.5">
@@ -169,6 +161,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                 <span className="text-slate-400 text-sm">📍 {facility.city}</span>
               </div>
 
+              <p className="text-medical-mint text-sm font-bold mb-3">📍 {[facility.address, facility.city, facility.country].filter(Boolean).join(listSep)}</p>
               <div className="mb-4">
                 <FollowButton
                   targetType="FACILITY"
@@ -205,6 +198,15 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
               </div>
             </div>
           </div>
+
+          <div className="mpi-stat-strip mt-6">
+            <div><p className="mpi-stat-value">{rating.toFixed(1)} ★</p><p className="mpi-stat-label">{t('statsReviews')} ({facility.totalReviews})</p></div>
+            <div><p className="mpi-stat-value">{facility.doctors.length}</p><p className="mpi-stat-label">{t('statsDoctors')}</p></div>
+            <div><p className="mpi-stat-value">{departments.length}</p><p className="mpi-stat-label">{t('statsDepartments')}</p></div>
+          </div>
+
+          <a href="#facility-booking" className="mpi-pi-btn w-full mt-4 py-4 text-base sm:hidden">{t('bookWithPi')}</a>
+        </div>
         </div>
       </div>
 
@@ -214,10 +216,20 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
           {/* Main Column */}
           <div className="lg:col-span-2 space-y-5">
 
+            <div className="rounded-[1.75rem] p-6 mpi-card">
+              <h2 className="mpi-section-title mb-4">🛡️ {t('trustTitle')}</h2>
+              <div className="space-y-2.5">
+                <div className="mpi-check-row"><span className="mpi-check-icon">✓</span><span>{t('trustLicense')} · {facility.licenseNumber}</span></div>
+                <div className="mpi-check-row"><span className="mpi-check-icon">✓</span><span>{t('trustPremises')}</span></div>
+                <div className="mpi-check-row"><span className="mpi-check-icon">✓</span><span>{t('trustStaff')}</span></div>
+                <div className="mpi-check-row"><span className="mpi-check-icon">✓</span><span>{t('trustPiPrices')}</span></div>
+              </div>
+            </div>
+
             {facility.description && (
-              <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
-                <h2 className="text-white font-bold mb-3 flex items-center gap-2">
-                  <span className="w-1 h-5 rounded-full inline-block" style={{background:typeInfo.color}}></span>
+              <div className="rounded-[1.75rem] p-6 mpi-card">
+                <h2 className="mpi-section-title mb-3">
+                  <span className="w-1.5 h-6 rounded-full inline-block bg-medical"></span>
                   {t('aboutTitle')}
                 </h2>
                 <p className="text-slate-300 leading-relaxed text-sm">{facility.description}</p>
@@ -225,8 +237,8 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
             )}
 
             {facility.availability.length > 0 && (
-              <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
-                <h2 className="text-white font-bold mb-4 flex items-center gap-2">
+              <div className="rounded-[1.75rem] p-6 mpi-card">
+                <h2 className="mpi-section-title mb-4">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:'#0e7c86'}}></span>
                   {t('workingHoursTitle')}
                 </h2>
@@ -243,8 +255,8 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
             )}
 
             {(onCallNow.length > 0 || departments.length > 0) && (
-              <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
-                <h2 className="text-white font-bold mb-4 flex items-center gap-2">
+              <div className="rounded-[1.75rem] p-6 mpi-card">
+                <h2 className="mpi-section-title mb-4">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:'#f43f5e'}}></span>
                   {t('departmentsOnCallTitle')}
                 </h2>
@@ -294,8 +306,8 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
             )}
 
             {facility.doctors.length > 0 && (
-              <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
-                <h2 className="text-white font-bold mb-4 flex items-center gap-2">
+              <div className="rounded-[1.75rem] p-6 mpi-card">
+                <h2 className="mpi-section-title mb-4">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:'#10b981'}}></span>
                   {t('medicalStaffTitle', { count: facility.doctors.length })}
                 </h2>
@@ -330,8 +342,8 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
             )}
 
             {facility.reviews.length > 0 && (
-              <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
-                <h2 className="text-white font-bold mb-5 flex items-center gap-2">
+              <div className="rounded-[1.75rem] p-6 mpi-card">
+                <h2 className="mpi-section-title mb-5">
                   <span className="w-1 h-5 rounded-full inline-block" style={{background:'#f59e0b'}}></span>
                   {t('patientReviewsTitle')}
                 </h2>
@@ -363,8 +375,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   {facility.reviews.map((r: any) => (
                     <div key={r.id} className="pb-4 border-b last:border-0" style={{borderColor:'rgba(255,255,255,0.06)'}}>
                       <div className="flex items-start gap-3">
-                        <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
-                          style={{background:`${typeInfo.color}20`,color:typeInfo.color}}>
+                        <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 bg-medical/15 text-medical-light">
                           {r.client.clientProfile?.firstName?.[0] ?? t('patientInitial')}
                         </div>
                         <div className="flex-1">
@@ -394,9 +405,8 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
           {/* Sidebar */}
           <div className="lg:col-span-1 space-y-4">
 
-            <div className="rounded-2xl overflow-hidden"
-              style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.08)'}}>
-              <div className="p-5 border-b" style={{borderColor:'rgba(255,255,255,0.07)',background:`${typeInfo.color}10`}}>
+            <div id="facility-booking" className="rounded-[1.75rem] overflow-hidden mpi-card scroll-mt-24">
+              <div className="p-5 border-b border-pi/30 bg-gradient-to-br from-pi/25 to-medical/10">
                 <h3 className="text-white font-bold text-lg">{t('bookAppointmentTitle')}</h3>
                 <p className="text-slate-400 text-sm mt-0.5">{facility.name}</p>
               </div>
@@ -405,7 +415,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
               </div>
             </div>
 
-            <div className="rounded-2xl p-5" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
+            <div className="rounded-[1.75rem] p-5 mpi-card">
               <h3 className="text-white font-semibold mb-3 text-sm">{t('facilityInfoTitle')}</h3>
               <div className="space-y-3">
                 <div className="flex items-start gap-2.5">
@@ -442,7 +452,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
               </div>
             </div>
 
-            <div className="rounded-2xl p-5" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
+            <div className="rounded-[1.75rem] p-5 mpi-card">
               <h3 className="text-white font-semibold mb-3 text-sm">{t('statsTitle')}</h3>
               <div className="grid grid-cols-2 gap-3">
                 {[

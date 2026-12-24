@@ -37,6 +37,8 @@ export default async function HomeFeaturedDoctors() {
               totalReviews={d.totalReviews}
               premioTier={d.premioTier}
               avatarUrl={d.avatarUrl ?? undefined}
+              consultationFee={d.consultationFee ? Number(d.consultationFee) : null}
+              onDutyNow={Boolean(d.acceptsInstantConsult && d.isOnlineForInstant)}
             />
           ))}
         </HomeScrollRow>

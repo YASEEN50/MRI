@@ -76,7 +76,11 @@
     "jump_doctors": "الأطباء",
     "jump_facilities": "المنشآت",
     "jump_specialties": "التخصصات",
-    "jump_publications": "المقالات"
+    "jump_publications": "المقالات",
+    "on_duty_now": "مناوب الآن",
+    "verified_facility": "مؤسسة موثقة",
+    "verified_doctor": "شهادات موثقة",
+    "consultation_from": "الاستشارة"
   },
   "doctors": {
     "title": "الأطباء",
@@ -2137,7 +2141,12 @@
       "empty": "لا توجد تقييمات بعد",
       "previous": "السابق",
       "next": "التالي"
-    }
+    },
+    "trustTitle": "الثقة والتوثيق",
+    "trustCredentials": "شهادات الطبيب مراجعة وموثقة قبل ظهوره في المنصة",
+    "trustLicense": "ترخيص مزاولة مسجل في المنصة",
+    "trustFileConsent": "ملفك الطبي الموحد لا يطّلع عليه الطبيب إلا بموافقتك",
+    "bookWithPi": "احجز بـ Pi"
   },
   "facilityDetail": {
     "verifiedBadge": "معتمدة ✓",
@@ -2167,7 +2176,14 @@
       "EVENING": "مسائي",
       "NIGHT": "ليلي",
       "FULL_DAY": "24 ساعة"
-    }
+    },
+    "trustTitle": "الثقة والتوثيق",
+    "trustLicense": "ترخيص المنشأة مسجل ومراجَع قبل الاعتماد",
+    "trustPremises": "مقر فعلي وعنوان معلن قبل أي سفر",
+    "trustStaff": "شهادات أطباء المنشأة مراجعة قبل ظهورهم",
+    "trustPiPrices": "الدفع بـ Pi داخل Pi Browser دون مفاجآت",
+    "bookWithPi": "احجز بـ Pi",
+    "statsDepartments": "الأقسام"
   },
   "publicationsPage": {
     "title": "المنشورات الطبية",

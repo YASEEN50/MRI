@@ -76,7 +76,11 @@
     "jump_doctors": "Врачи",
     "jump_facilities": "Клиники",
     "jump_specialties": "Специальности",
-    "jump_publications": "Статьи"
+    "jump_publications": "Статьи",
+    "on_duty_now": "Сейчас на дежурстве",
+    "verified_facility": "Проверенное учреждение",
+    "verified_doctor": "Проверенные документы",
+    "consultation_from": "Консультация"
   },
   "doctors": {
     "title": "Врачи",
@@ -2137,7 +2141,12 @@
       "empty": "Отзывов пока нет",
       "previous": "Назад",
       "next": "Далее"
-    }
+    },
+    "trustTitle": "Доверие и проверка",
+    "trustCredentials": "Документы врача проверены перед публикацией",
+    "trustLicense": "Лицензия зарегистрирована на платформе",
+    "trustFileConsent": "Ваша единая медкарта доступна только с вашего согласия",
+    "bookWithPi": "Забронировать за Pi"
   },
   "facilityDetail": {
     "verifiedBadge": "Проверено ✓",
@@ -2167,7 +2176,14 @@
       "EVENING": "Вечерняя",
       "NIGHT": "Ночная",
       "FULL_DAY": "24 часа"
-    }
+    },
+    "trustTitle": "Доверие и проверка",
+    "trustLicense": "Лицензия учреждения зарегистрирована и проверена до одобрения",
+    "trustPremises": "Физическое помещение и адрес указаны до поездки",
+    "trustStaff": "Документы врачей учреждения проверены перед публикацией",
+    "trustPiPrices": "Оплата Pi в Pi Browser, без сюрпризов",
+    "bookWithPi": "Забронировать за Pi",
+    "statsDepartments": "Отделения"
   },
   "publicationsPage": {
     "title": "Медицинские публикации",

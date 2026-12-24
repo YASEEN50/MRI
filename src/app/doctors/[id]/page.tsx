@@ -33,6 +33,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
   const { code: locale, dir, dateLocale } = getLocaleMeta(rawLocale)
   const t = await getTranslations('doctorDetail')
   const tDays = await getTranslations('dashboard.days')
+  const tHome = await getTranslations('home')
   const arrow = dir === 'rtl' ? '←' : '→'
   const listSep = locale === 'ar' ? '، ' : ', '
 
@@ -89,11 +90,11 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
       <Navbar locale={locale} />
 
       {/* Hero Banner */}
-      <div className="relative overflow-hidden mpi-hero-glow border-b border-white/5">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 relative animate-fade-in">
+      <div className="relative overflow-hidden mpi-hero-glow border-b border-medical/25">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 relative animate-fade-in"><div className="mpi-hero-panel p-5 sm:p-8">
           <div className="flex flex-col sm:flex-row items-start gap-6">
             <div className="relative flex-shrink-0">
-              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl overflow-hidden flex items-center justify-center text-4xl font-bold bg-gradient-to-br from-primary/25 to-accent/15 border-2 border-primary/30">
+              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[2rem] overflow-hidden flex items-center justify-center text-4xl font-bold bg-gradient-to-br from-medical/35 to-pi/20 border-2 border-medical/50 shadow-glow">
                 {doctor.avatarUrl
                   ? <Image src={doctor.avatarUrl} alt={doctor.firstName} width={144} height={144} unoptimized className="w-full h-full object-cover" />
                   : <span className="text-accent">{initials}</span>
@@ -106,7 +107,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
 
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="text-xs px-2.5 py-1 rounded-full font-medium bg-success/15 text-success border border-success/30">
+                <span className="mpi-trust-badge">
                   {t('verifiedBadge')}
                 </span>
                 <PremioBadge tier={premioTier} size="md" />
@@ -117,10 +118,13 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1">
+              <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-1">
                 {t('doctorPrefix')} {doctor.firstName} {doctor.lastName}
               </h1>
-              <p className="text-lg mb-0.5 text-accent">{doctor.specialization}</p>
+              <p className="text-lg mb-2 text-medical-light font-bold">{doctor.specialization}</p>
+              {doctor.acceptsInstantConsult && doctor.isOnlineForInstant && (
+                <span className="mpi-trust-badge mb-3"><span className="w-2 h-2 rounded-full bg-medical animate-pulse-soft" />{tHome('on_duty_now')}</span>
+              )}
               {doctor.subSpecialization && (
                 <p className="text-slate-400 text-sm mb-3">{doctor.subSpecialization}</p>
               )}
@@ -176,6 +180,17 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
               </div>
             )}
           </div>
+
+          <div className="mpi-stat-strip mt-6">
+            <div><p className="mpi-stat-value">{rating.toFixed(1)} ★</p><p className="mpi-stat-label">{t('statsReviews')} ({doctor.totalReviews})</p></div>
+            <div><p className="mpi-stat-value">+{doctor.yearsOfExperience}</p><p className="mpi-stat-label">{t('statsExperience')}</p></div>
+            <div><p className="mpi-stat-value">{doctor.totalAppointments}</p><p className="mpi-stat-label">{t('statsAppointments')}</p></div>
+          </div>
+
+          <a href="#booking" className="mpi-pi-btn w-full mt-4 py-4 text-base sm:hidden">
+            {t('bookWithPi')}{fee ? ` · ${fee} π` : ''}
+          </a>
+        </div>
         </div>
       </div>
 
@@ -185,9 +200,18 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
           {/* Main Column */}
           <div className="lg:col-span-2 space-y-5">
 
+            <div className="rounded-[1.75rem] p-6 mpi-card">
+              <h2 className="mpi-section-title mb-4">🛡️ {t('trustTitle')}</h2>
+              <div className="space-y-2.5">
+                <div className="mpi-check-row"><span className="mpi-check-icon">✓</span><span>{t('trustCredentials')}</span></div>
+                <div className="mpi-check-row"><span className="mpi-check-icon">✓</span><span>{t('trustLicense')} · {doctor.licenseNumber}</span></div>
+                <div className="mpi-check-row"><span className="mpi-check-icon">✓</span><span>{t('trustFileConsent')}</span></div>
+              </div>
+            </div>
+
             {doctor.bio && (
               <div className="rounded-2xl p-6 mpi-card">
-                <h2 className="text-white font-bold mb-3 flex items-center gap-2">
+                <h2 className="mpi-section-title mb-3">
                   <span className="w-1 h-5 rounded-full inline-block bg-accent"></span>
                   {t('aboutTitle')}
                 </h2>
@@ -197,7 +221,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
 
             {doctor.availability.length > 0 && (
               <div className="rounded-2xl p-6 mpi-card">
-                <h2 className="text-white font-bold mb-4 flex items-center gap-2">
+                <h2 className="mpi-section-title mb-4">
                   <span className="w-1 h-5 rounded-full inline-block bg-primary"></span>
                   {t('workingHoursTitle')}
                 </h2>
@@ -215,7 +239,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
 
             {doctor.credentials.length > 0 && (
               <div className="rounded-2xl p-6 mpi-card">
-                <h2 className="text-white font-bold mb-4 flex items-center gap-2">
+                <h2 className="mpi-section-title mb-4">
                   <span className="w-1 h-5 rounded-full inline-block bg-warning"></span>
                   {t('credentialsTitle')}
                 </h2>
@@ -247,7 +271,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
             {doctor.publications.length > 0 && (
               <div className="rounded-2xl p-6 mpi-card">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-white font-bold flex items-center gap-2">
+                  <h2 className="mpi-section-title">
                     <span className="w-1 h-5 rounded-full inline-block bg-secondary"></span>
                     {t('publicationsTitle')}
                   </h2>
@@ -275,7 +299,7 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
             {(doctor.reviews.length > 0 || doctor.totalReviews > 0) && (
               <div className="rounded-2xl p-6 mpi-card">
                 <div className="flex items-center justify-between mb-5">
-                  <h2 className="text-white font-bold flex items-center gap-2">
+                  <h2 className="mpi-section-title">
                     <span className="w-1 h-5 rounded-full inline-block bg-warning"></span>
                     {t('patientReviewsTitle')}
                   </h2>
@@ -343,11 +367,11 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
           <div className="lg:col-span-1 space-y-4">
 
             <div id="booking" className="rounded-2xl overflow-hidden scroll-mt-24 mpi-card">
-              <div className="p-5 border-b border-white/5 bg-primary/10">
+              <div className="p-5 border-b border-pi/30 bg-gradient-to-br from-pi/25 to-medical/10">
                 <h3 className="text-white font-bold text-lg mb-1">{t('bookAppointmentTitle')}</h3>
                 {fee && (
                   <div className="flex items-baseline gap-1">
-                    <span className="text-2xl font-bold text-accent">{fee}</span>
+                    <span className="text-3xl font-extrabold text-pi-light">{fee}</span>
                     <span className="text-slate-400 text-sm">π</span>
                   </div>
                 )}

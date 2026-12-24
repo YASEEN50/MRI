@@ -44,17 +44,17 @@ export default async function HomeServicesStrip({ role }: HomeServicesStripProps
         </span>
         {t('services_title')}
       </h2>
-      <div className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory -mx-1 px-1 [scrollbar-width:thin]">
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
         {services.map(service => (
           <Link
             key={service.key}
             href={service.href}
-            className="snap-start shrink-0 flex flex-col items-center gap-2 min-w-[92px] min-h-[72px] px-4 py-3.5 rounded-2xl bg-white/[0.04] border border-white/[0.08] hover:border-primary/30 hover:bg-primary/10 transition-all duration-300 mpi-btn-ripple"
+            className="flex flex-col items-center justify-center gap-2.5 min-h-[104px] px-2 py-4 rounded-[1.5rem] bg-gradient-to-b from-medical/15 to-white/[0.03] border border-medical/25 hover:border-medical/50 transition-all duration-300 mpi-btn-ripple"
           >
-            <span className="w-10 h-10 rounded-xl bg-primary/15 border border-primary/20 flex items-center justify-center text-accent">
+            <span className="w-12 h-12 rounded-2xl bg-medical/20 border border-medical/35 flex items-center justify-center text-medical-light">
               <HomeIcon name={service.icon} className="w-5 h-5" />
             </span>
-            <span className="text-xs font-medium text-slate-300 text-center leading-tight whitespace-nowrap">
+            <span className="text-xs sm:text-sm font-bold text-white text-center leading-tight">
               {service.label}
             </span>
           </Link>

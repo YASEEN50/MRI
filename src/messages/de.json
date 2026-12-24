@@ -76,7 +76,11 @@
     "jump_doctors": "Ärzte",
     "jump_facilities": "Einrichtungen",
     "jump_specialties": "Fachgebiete",
-    "jump_publications": "Artikel"
+    "jump_publications": "Artikel",
+    "on_duty_now": "Jetzt im Dienst",
+    "verified_facility": "Verifizierte Einrichtung",
+    "verified_doctor": "Verifizierte Qualifikationen",
+    "consultation_from": "Beratung"
   },
   "doctors": {
     "title": "Ärzte",
@@ -2137,7 +2141,12 @@
       "empty": "Noch keine Bewertungen",
       "previous": "Zurück",
       "next": "Weiter"
-    }
+    },
+    "trustTitle": "Vertrauen & Verifizierung",
+    "trustCredentials": "Qualifikationen des Arztes vor der Listung geprüft und verifiziert",
+    "trustLicense": "Berufslizenz auf der Plattform registriert",
+    "trustFileConsent": "Ihre einheitliche Krankenakte wird nur mit Ihrer Zustimmung eingesehen",
+    "bookWithPi": "Mit Pi buchen"
   },
   "facilityDetail": {
     "verifiedBadge": "Verifiziert ✓",
@@ -2167,7 +2176,14 @@
       "EVENING": "Spätschicht",
       "NIGHT": "Nachtschicht",
       "FULL_DAY": "24 Stunden"
-    }
+    },
+    "trustTitle": "Vertrauen & Verifizierung",
+    "trustLicense": "Einrichtungslizenz vor Genehmigung registriert und geprüft",
+    "trustPremises": "Physische Räumlichkeiten und Adresse vor jeder Reise angegeben",
+    "trustStaff": "Qualifikationen der Ärzte vor der Listung geprüft",
+    "trustPiPrices": "Zahlung mit Pi im Pi Browser, keine Überraschungen",
+    "bookWithPi": "Mit Pi buchen",
+    "statsDepartments": "Abteilungen"
   },
   "publicationsPage": {
     "title": "Medizinische Publikationen",

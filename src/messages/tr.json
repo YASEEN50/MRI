@@ -76,7 +76,11 @@
     "jump_doctors": "Doktorlar",
     "jump_facilities": "Kurumlar",
     "jump_specialties": "Uzmanlıklar",
-    "jump_publications": "Makaleler"
+    "jump_publications": "Makaleler",
+    "on_duty_now": "Şu an nöbetçi",
+    "verified_facility": "Doğrulanmış kurum",
+    "verified_doctor": "Doğrulanmış belgeler",
+    "consultation_from": "Danışmanlık"
   },
   "doctors": {
     "title": "Doktorlar",
@@ -2137,7 +2141,12 @@
       "empty": "Henüz değerlendirme yok",
       "previous": "Önceki",
       "next": "Sonraki"
-    }
+    },
+    "trustTitle": "Güven ve doğrulama",
+    "trustCredentials": "Doktor belgeleri listelenmeden önce incelendi ve doğrulandı",
+    "trustLicense": "Çalışma ruhsatı platformda kayıtlı",
+    "trustFileConsent": "Birleşik tıbbi dosyanız yalnızca onayınızla görüntülenir",
+    "bookWithPi": "Pi ile randevu al"
   },
   "facilityDetail": {
     "verifiedBadge": "Doğrulandı ✓",
@@ -2167,7 +2176,14 @@
       "EVENING": "Akşam",
       "NIGHT": "Gece",
       "FULL_DAY": "24 saat"
-    }
+    },
+    "trustTitle": "Güven ve doğrulama",
+    "trustLicense": "Kurum ruhsatı onaydan önce kayıtlı ve incelendi",
+    "trustPremises": "Seyahatten önce fiziksel tesis ve adres beyan edilir",
+    "trustStaff": "Kurum doktorlarının belgeleri listelenmeden önce incelendi",
+    "trustPiPrices": "Pi Browser içinde Pi ile ödeme, sürpriz yok",
+    "bookWithPi": "Pi ile randevu al",
+    "statsDepartments": "Bölümler"
   },
   "publicationsPage": {
     "title": "Tıbbi Yayınlar",

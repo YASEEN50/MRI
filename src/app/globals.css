@@ -70,7 +70,37 @@
   }
 
   .mpi-card {
-    @apply bg-surface-card border border-medical/10 rounded-2xl backdrop-blur-sm;
+    @apply border border-medical/20 rounded-[1.75rem] backdrop-blur-sm shadow-card;
+    background: linear-gradient(160deg, rgba(29,158,117,0.10), rgba(255,255,255,0.03) 45%, rgba(109,63,163,0.06));
+  }
+
+  /* Design 1: medical-green trust language, Pi purple only for money. */
+  .mpi-trust-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-medical/15 text-medical-light border border-medical/40;
+  }
+  .mpi-pi-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-pi/20 text-pi-light border border-pi/40;
+  }
+  .mpi-pi-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-pi to-pi-deep hover:from-pi-light hover:to-pi text-white font-bold shadow-lg shadow-pi/30 border border-pi-light/30 transition-all active:scale-[0.98];
+  }
+  .mpi-stat-strip {
+    @apply grid grid-cols-3 gap-2 sm:gap-3 p-3 sm:p-4 rounded-[1.5rem] bg-background-deep/70 border border-medical/25 text-center;
+  }
+  .mpi-stat-value { @apply text-xl sm:text-2xl font-extrabold text-white tabular-nums; }
+  .mpi-stat-label { @apply text-[11px] sm:text-xs text-slate-400 mt-0.5; }
+  .mpi-check-row {
+    @apply flex items-start gap-3 p-3.5 rounded-2xl bg-medical/10 border border-medical/25 text-sm text-slate-200;
+  }
+  .mpi-check-icon {
+    @apply w-6 h-6 rounded-full bg-medical text-white flex items-center justify-center text-xs font-extrabold shrink-0;
+  }
+  .mpi-hero-panel {
+    @apply relative overflow-hidden rounded-[2rem] border border-medical/30 shadow-glow;
+    background: linear-gradient(150deg, rgba(11,110,110,0.38), rgba(7,59,76,0.55) 55%, rgba(109,63,163,0.22));
+  }
+  .mpi-section-title {
+    @apply text-white font-extrabold text-lg sm:text-xl flex items-center gap-2.5;
   }
 
   .mpi-card-hover {

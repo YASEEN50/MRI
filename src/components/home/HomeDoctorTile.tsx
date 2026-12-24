@@ -16,6 +16,8 @@ interface HomeDoctorTileProps {
   totalReviews: number
   avatarUrl?: string
   premioTier?: PremioTier | null
+  consultationFee?: number | null
+  onDutyNow?: boolean
 }
 
 export default function HomeDoctorTile({
@@ -27,11 +29,13 @@ export default function HomeDoctorTile({
   totalReviews,
   avatarUrl,
   premioTier,
+  consultationFee,
+  onDutyNow,
 }: HomeDoctorTileProps) {
   const t = useTranslations()
 
   return (
-    <article className="mpi-card-hover p-4 flex flex-col h-full snap-start shrink-0 w-[min(100%,272px)] lg:w-auto">
+    <article className="mpi-card-hover p-5 flex flex-col h-full snap-start shrink-0 w-[min(100%,300px)] lg:w-auto">
       <Link href={`/doctors/${id}`} className="flex items-center gap-3 mb-3 group/profile">
         <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-primary/25 to-accent/15 border border-primary/25 flex items-center justify-center shrink-0 overflow-hidden">
           {avatarUrl ? (
@@ -64,12 +68,22 @@ export default function HomeDoctorTile({
         </div>
       </Link>
 
+      <div className="flex flex-wrap items-center gap-2 mb-3">
+        <span className="mpi-trust-badge">✓ {t('home.verified_doctor')}</span>
+        {onDutyNow && (
+          <span className="mpi-trust-badge"><span className="w-2 h-2 rounded-full bg-medical animate-pulse-soft" />{t('home.on_duty_now')}</span>
+        )}
+      </div>
+
       <div className="flex items-center gap-2 text-xs mb-4">
         <span className="text-warning font-semibold inline-flex items-center gap-1">
           <HomeIcon name="star" className="w-3.5 h-3.5" filled />
           {averageRating.toFixed(1)}
         </span>
         <span className="text-slate-500">({totalReviews} {t('doctors.reviews')})</span>
+        {consultationFee != null && (
+          <span className="mpi-pi-badge ms-auto">{t('home.consultation_from')} {consultationFee} π</span>
+        )}
       </div>
 
       <div className="flex gap-2 mt-auto">
@@ -81,7 +95,7 @@ export default function HomeDoctorTile({
         </Link>
         <Link
           href={`/doctors/${id}?book=true`}
-          className="flex-1 text-center py-2.5 min-h-[44px] flex items-center justify-center text-xs bg-primary hover:bg-primary-400 text-white rounded-xl transition-all font-semibold mpi-btn-ripple"
+          className="mpi-pi-btn flex-1 text-center py-3 min-h-[48px] text-sm"
         >
           {t('doctors.book_appointment')}
         </Link>
