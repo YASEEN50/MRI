@@ -7,16 +7,16 @@
     --font-cairo: 'Cairo', sans-serif;
     --font-inter: 'Inter', sans-serif;
 
-    --color-primary: #0E7C86;
-    --color-secondary: #073B4C;
-    --color-accent: #2FBF9B;
-    --color-medical: #1D9E75;
-    --color-pi: #6D3FA3;
+    --color-primary: #0A66C2;
+    --color-secondary: #1A365D;
+    --color-accent: #00D4FF;
+    --color-medical: #0A66C2;
+    --color-pi: #0A66C2;
     --color-success: #22C55E;
     --color-warning: #F59E0B;
     --color-danger: #EF4444;
-    --color-bg: #08141C;
-    --color-surface: #101E28;
+    --color-bg: #0A0F1E;
+    --color-surface: #111827;
     --color-border: rgba(255, 255, 255, 0.08);
   }
 
@@ -40,8 +40,8 @@
 
   ::-webkit-scrollbar        { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track  { background: transparent; }
-  ::-webkit-scrollbar-thumb  { background: rgba(14, 124, 134, 0.30); border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(47, 191, 155, 0.40); }
+  ::-webkit-scrollbar-thumb  { background: rgba(10, 102, 194, 0.25); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0, 212, 255, 0.35); }
 
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
@@ -55,14 +55,14 @@
 @layer components {
   .mpi-grid-bg {
     background-image:
-      linear-gradient(rgba(14, 124, 134, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(14, 124, 134, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(10, 102, 194, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 102, 194, 0.04) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
   .mpi-hero-glow {
-    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(11, 110, 110, 0.26), transparent),
-                radial-gradient(ellipse 50% 40% at 80% 20%, rgba(109, 63, 163, 0.10), transparent);
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(10, 102, 194, 0.22), transparent),
+                radial-gradient(ellipse 50% 40% at 80% 20%, rgba(0, 212, 255, 0.08), transparent);
   }
 
   .mpi-gradient-text {
@@ -71,10 +71,10 @@
 
   .mpi-card {
     @apply border border-medical/20 rounded-[1.75rem] backdrop-blur-sm shadow-card;
-    background: linear-gradient(160deg, rgba(29,158,117,0.10), rgba(255,255,255,0.03) 45%, rgba(109,63,163,0.06));
+    background: linear-gradient(160deg, rgba(10,102,194,0.10), rgba(255,255,255,0.03) 45%, rgba(0,212,255,0.05));
   }
 
-  /* Design 1: medical-green trust language, Pi purple only for money. */
+  /* Trust badges and booking buttons in the old unified palette. */
   .mpi-trust-badge {
     @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-medical/15 text-medical-light border border-medical/40;
   }
@@ -97,7 +97,7 @@
   }
   .mpi-hero-panel {
     @apply relative overflow-hidden rounded-[2rem] border border-medical/30 shadow-glow;
-    background: linear-gradient(150deg, rgba(11,110,110,0.38), rgba(7,59,76,0.55) 55%, rgba(109,63,163,0.22));
+    background: linear-gradient(150deg, rgba(10,102,194,0.30), rgba(26,54,93,0.55) 55%, rgba(0,212,255,0.10));
   }
   .mpi-section-title {
     @apply text-white font-extrabold text-lg sm:text-xl flex items-center gap-2.5;
@@ -161,241 +161,3 @@
     display: none !important;
   }
 }
-
-/* ============================================================
-   Patient light theme (phase 1: home, doctor, facility, booking)
-   Scoped by .mpi-patient-light on those page roots only; dashboards,
-   owner and admin keep the dark identity. Unlayered on purpose so it
-   wins over Tailwind's utilities layer inside the scope. No glows,
-   no triple gradients, no backdrop-blur, no hover scale: Pi Browser
-   scroll stability. Deep teal = trust, solid Pi purple = money only.
-   Background is a soft sage grey-green (#E8EFE9), not strong white:
-   user feedback 2026-12-24 that the white hurt his eyes. Cards sit
-   one step lighter (#F3F7F2); no pure-white surfaces in scope.
-   ============================================================ */
-.mpi-patient-light {
-  background-color: #E8EFE9;
-  color: #143A36;
-  color-scheme: light;
-}
-body:has(.mpi-patient-light) {
-  background-color: #E8EFE9;
-}
-
-/* Surfaces */
-.mpi-patient-light.bg-background,
-.mpi-patient-light .bg-background { background-color: #E8EFE9; }
-.mpi-patient-light .bg-background\/95 { background-color: rgba(243, 247, 242, 0.97); }
-.mpi-patient-light .bg-background\/70 { background-color: rgba(232, 239, 233, 0.94); }
-.mpi-patient-light .bg-background-deep\/60 { background-color: #DFE9E0; }
-.mpi-patient-light .bg-surface,
-.mpi-patient-light .bg-surface\/80,
-.mpi-patient-light .bg-surface-elevated,
-.mpi-patient-light .bg-surface-elevated\/80,
-.mpi-patient-light .bg-surface-card { background-color: #F3F7F2; }
-.mpi-patient-light .bg-white\/5,
-.mpi-patient-light .bg-white\/\[0\.02\],
-.mpi-patient-light .bg-white\/\[0\.03\],
-.mpi-patient-light .bg-white\/\[0\.04\],
-.mpi-patient-light .bg-white\/\[0\.06\] { background-color: #E1EBE2; }
-.mpi-patient-light .bg-white\/10 { background-color: #DCE8DD; }
-.mpi-patient-light .hover\:bg-white\/5:hover,
-.mpi-patient-light .hover\:bg-white\/\[0\.04\]:hover,
-.mpi-patient-light .hover\:bg-white\/\[0\.06\]:hover { background-color: #DDE8DE; }
-.mpi-patient-light .hover\:bg-white\/10:hover,
-.mpi-patient-light .hover\:bg-white\/\[0\.08\]:hover,
-.mpi-patient-light .hover\:bg-white\/\[0\.12\]:hover { background-color: #D2E2D5; }
-.mpi-patient-light .bg-slate-900,
-.mpi-patient-light .bg-slate-950\/60 { background-color: #F3F7F2; }
-.mpi-patient-light .bg-\[\#0f172a\] { background-color: #F3F7F2; }
-.mpi-patient-light .shadow-2xl { box-shadow: 0 16px 40px rgba(7, 59, 76, 0.14); }
-.mpi-patient-light .shadow-glow,
-.mpi-patient-light .shadow-glow-primary,
-.mpi-patient-light .group-hover\:shadow-glow { box-shadow: none; }
-
-/* Borders */
-.mpi-patient-light .border-white\/5,
-.mpi-patient-light .border-white\/10,
-.mpi-patient-light .border-white\/15,
-.mpi-patient-light .border-white\/20,
-.mpi-patient-light .border-white\/\[0\.04\],
-.mpi-patient-light .border-white\/\[0\.06\],
-.mpi-patient-light .border-white\/\[0\.08\],
-.mpi-patient-light .border-t-white\/5,
-.mpi-patient-light .border-background { border-color: #C4D5C8; }
-.mpi-patient-light .hover\:border-white\/20:hover { border-color: #A9C4B2; }
-
-/* Text */
-.mpi-patient-light .text-white { color: #10312E; }
-.mpi-patient-light .text-white\/75 { color: #4A6862; }
-.mpi-patient-light .hover\:text-white:hover { color: #0B4F4A; }
-.mpi-patient-light .text-slate-200,
-.mpi-patient-light .text-slate-300 { color: #33524E; }
-.mpi-patient-light .text-slate-400 { color: #4A6862; }
-.mpi-patient-light .text-slate-500 { color: #4E6E67; }
-.mpi-patient-light .text-slate-600 { color: #52756C; }
-.mpi-patient-light .text-slate-700 { color: #C9DAD6; }
-.mpi-patient-light .group-hover\:text-slate-400 { color: #4A6862; }
-.mpi-patient-light .text-accent,
-.mpi-patient-light .text-primary-400 { color: #0B6E6E; }
-.mpi-patient-light .hover\:text-accent:hover,
-.mpi-patient-light .group-hover\:text-accent,
-.mpi-patient-light .group-hover\/profile\:text-accent { color: #0A5A5A; }
-.mpi-patient-light .text-medical-light { color: #0A7A5C; }
-.mpi-patient-light .text-medical-mint { color: #075E4B; }
-.mpi-patient-light .text-pi-light { color: #5B21B6; }
-.mpi-patient-light .text-emerald-100,
-.mpi-patient-light .text-emerald-300,
-.mpi-patient-light .text-emerald-400,
-.mpi-patient-light .group-hover\:text-emerald-400 { color: #047857; }
-.mpi-patient-light .text-amber-300,
-.mpi-patient-light .group-hover\:text-amber-300 { color: #92400E; }
-.mpi-patient-light .text-purple-200,
-.mpi-patient-light .text-purple-300\/90,
-.mpi-patient-light .text-violet-300 { color: #5B21B6; }
-.mpi-patient-light .text-rose-200,
-.mpi-patient-light .text-rose-300,
-.mpi-patient-light .text-rose-400 { color: #9F1239; }
-.mpi-patient-light .text-sky-400\/80 { color: #0369A1; }
-.mpi-patient-light .text-red-400 { color: #B91C1C; }
-.mpi-patient-light .text-warning { color: #B45309; }
-.mpi-patient-light .text-success { color: #15803D; }
-.mpi-patient-light .text-secondary-300 { color: #0B6E6E; }
-.mpi-patient-light .hover\:text-secondary-200:hover { color: #0A5A5A; }
-
-/* Colored controls keep white text */
-.mpi-patient-light .bg-primary.text-white,
-.mpi-patient-light .bg-medical.text-white,
-.mpi-patient-light .bg-gradient-to-br.from-primary .text-white,
-.mpi-patient-light .bg-gradient-to-r.from-primary.text-white,
-.mpi-patient-light .bg-gradient-to-r.from-pi.text-white,
-.mpi-patient-light .mpi-pi-btn,
-.mpi-patient-light .mpi-check-icon { color: #FFFFFF; }
-
-/* Design-system pieces, light */
-.mpi-patient-light .mpi-hero-glow,
-.mpi-patient-light .mpi-grid-bg { background-image: none; }
-.mpi-patient-light .blur-3xl { display: none; }
-.mpi-patient-light .mpi-card {
-  background: #F3F7F2;
-  border-color: #C4D5C8;
-  box-shadow: 0 2px 12px rgba(7, 59, 76, 0.06);
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-.mpi-patient-light .mpi-card-hover:hover {
-  transform: none;
-  border-color: #A9C4B2;
-  box-shadow: 0 4px 16px rgba(7, 59, 76, 0.08);
-}
-.mpi-patient-light .mpi-hero-panel {
-  background: #F3F7F2;
-  border-color: #C4D5C8;
-  box-shadow: 0 2px 12px rgba(7, 59, 76, 0.06);
-}
-.mpi-patient-light .mpi-trust-badge {
-  background-color: #DDEEDF;
-  color: #075E4B;
-  border-color: #AFD3BC;
-}
-.mpi-patient-light .mpi-pi-badge {
-  background-color: #E9E1F5;
-  color: #5B21B6;
-  border-color: #D9C8F2;
-}
-.mpi-patient-light .mpi-pi-btn {
-  background-color: #5B21B6;
-  background-image: none;
-  border-color: transparent;
-  box-shadow: none;
-}
-.mpi-patient-light .mpi-pi-btn:hover { background-color: #4C1D95; }
-.mpi-patient-light .mpi-stat-strip {
-  background-color: #E1EBE2;
-  border-color: #C4D5C8;
-}
-.mpi-patient-light .mpi-stat-value { color: #0B4F4A; }
-.mpi-patient-light .mpi-stat-label { color: #4A6862; }
-.mpi-patient-light .mpi-check-row {
-  background-color: #E4F0E4;
-  border-color: #B7D8BE;
-  color: #143A36;
-}
-.mpi-patient-light .mpi-section-title { color: #10312E; }
-.mpi-patient-light .mpi-skeleton { background-color: #D5E3D8; }
-
-/* Instant-consult panel: solid deep teal, like the approved model */
-.mpi-patient-light .mpi-consult-panel {
-  background: #0B6E6E;
-  border-color: #0B6E6E;
-}
-.mpi-patient-light .mpi-consult-panel .text-white { color: #FFFFFF; }
-.mpi-patient-light .mpi-consult-panel .text-slate-400 { color: #D7ECE8; }
-.mpi-patient-light .mpi-consult-panel .mpi-trust-badge {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.35);
-}
-.mpi-patient-light .mpi-consult-panel .bg-white\/5 {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.35);
-  color: #FFFFFF;
-}
-.mpi-patient-light .mpi-consult-panel .hover\:bg-white\/10:hover {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-/* Gradients in scope become solid calm surfaces (paid ads keep theirs) */
-.mpi-patient-light .bg-gradient-to-br.from-primary\/30,
-.mpi-patient-light .bg-gradient-to-br.from-primary\/25,
-.mpi-patient-light .bg-gradient-to-br.from-primary\/20,
-.mpi-patient-light .bg-gradient-to-br.from-medical\/35,
-.mpi-patient-light .bg-gradient-to-b.from-medical\/15,
-.mpi-patient-light .bg-gradient-to-br.from-medical\/15,
-.mpi-patient-light .bg-gradient-to-br.from-primary\/10,
-.mpi-patient-light .bg-gradient-to-br.from-primary\/5 {
-  background-image: none;
-  background-color: #DDE8DE;
-}
-.mpi-patient-light .bg-gradient-to-br.from-primary.to-accent {
-  background-image: none;
-  background-color: #0E7C86;
-}
-.mpi-patient-light .bg-gradient-to-r.from-primary.to-primary-600 {
-  background-image: none;
-  background-color: #0B6E6E;
-}
-.mpi-patient-light .bg-gradient-to-r.from-pi.to-pi-deep {
-  background-image: none;
-  background-color: #5B21B6;
-}
-.mpi-patient-light .bg-gradient-to-r.from-pi.to-pi-deep:hover { background-color: #4C1D95; }
-
-/* Booking form fields */
-.mpi-patient-light input,
-.mpi-patient-light select,
-.mpi-patient-light textarea {
-  color-scheme: light;
-}
-.mpi-patient-light input:not([type='checkbox']):not([type='radio']),
-.mpi-patient-light select,
-.mpi-patient-light textarea {
-  background-color: #F6F9F5;
-  border-color: #BFD2C4;
-  color: #143A36;
-}
-.mpi-patient-light input::placeholder,
-.mpi-patient-light textarea::placeholder { color: #5F7D78; }
-.mpi-patient-light .placeholder-slate-500::placeholder { color: #5F7D78; }
-.mpi-patient-light select option { background-color: #F6F9F5; color: #143A36; }
-
-/* Paid ads keep their own dark themed identity inside the light page */
-.mpi-patient-light .mpi-keep-dark .text-white { color: #FFFFFF; }
-.mpi-patient-light .mpi-keep-dark .text-white\/75 { color: rgba(255, 255, 255, 0.75); }
-.mpi-patient-light .mpi-keep-dark .text-slate-300 { color: #CBD5E1; }
-.mpi-patient-light .mpi-keep-dark .text-amber-300 { color: #FCD34D; }
-.mpi-patient-light .mpi-keep-dark .bg-surface-elevated { background-color: #16262F; }
-.mpi-patient-light .mpi-keep-dark .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1); }
-.mpi-patient-light .bg-red-500.text-white { color: #FFFFFF; }
-.mpi-patient-light .bg-black\/10 { background-color: #E1EBE2; }
-.mpi-patient-light .hover\:-translate-y-0\.5:hover { transform: none; }

@@ -47,7 +47,7 @@ export default function ExploreFeedAdBanner({ ads }: { ads: TopAdBannerItem[] })
 
   return (
     <div
-      className={`mpi-keep-dark relative mpi-card overflow-hidden border ${theme.cardBorder} bg-gradient-to-br ${theme.bar} p-0 mb-6 animate-fade-in`}
+      className={`relative mpi-card overflow-hidden border ${theme.cardBorder} bg-gradient-to-br ${theme.bar} p-0 mb-6 animate-fade-in`}
     >
       <AdImpressionTracker adId={ad.id} />
       <button

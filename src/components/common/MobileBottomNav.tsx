@@ -97,23 +97,12 @@ export default function MobileBottomNav() {
 
   const items = buildMobileNavItems(session?.user?.role)
   const activeKey = activeMobileNavKey(pathname, items)
-  // Patient light phase 1: home + doctor/facility pages are light,
-  // dashboards stay dark, so the bar follows the page it sits on.
-  const isPatientLight =
-    pathname === '/' ||
-    pathname.startsWith('/doctors/') ||
-    pathname.startsWith('/facilities/')
-
   return (
     <>
       <div className="h-[calc(4.75rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden />
       <nav
         aria-label={t('ariaLabel')}
-        className={`fixed bottom-0 inset-x-0 z-40 md:hidden border-t pb-[env(safe-area-inset-bottom)] ${
-          isPatientLight
-            ? 'border-[#C4D5C8] bg-[#F3F7F2]'
-            : 'border-white/10 bg-background-deep'
-        }`}
+        className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-white/10 bg-background-deep pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-4 h-16 px-1">
           {items.map((item) => {
@@ -133,19 +122,13 @@ export default function MobileBottomNav() {
                 aria-current={active ? 'page' : undefined}
                 className={`relative flex flex-col items-center justify-center h-full gap-1 transition-colors ${
                   active
-                    ? isPatientLight
-                      ? 'text-[#0B6E6E]'
-                      : 'text-accent'
-                    : isPatientLight
-                      ? 'text-[#4E6E67] hover:text-[#0B4F4A]'
-                      : 'text-slate-400 hover:text-slate-200'
+                    ? 'text-accent'
+                    : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 {active && (
                   <span
-                    className={`absolute top-0 w-8 h-0.5 rounded-full ${
-                      isPatientLight ? 'bg-[#0B6E6E]' : 'bg-accent'
-                    }`}
+                    className="absolute top-0 w-8 h-0.5 rounded-full bg-accent"
                     aria-hidden
                   />
                 )}

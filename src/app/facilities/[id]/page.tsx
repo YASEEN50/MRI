@@ -109,7 +109,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
   }))
 
   return (
-    <div className="min-h-screen bg-background mpi-patient-light" dir={meta.dir}>
+    <div className="min-h-screen bg-background" dir={meta.dir}>
       <Navbar locale={locale} />
 
       {/* Hero */}
@@ -177,21 +177,21 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                 {facility.phone && (
                   <a href={`tel:${facility.phone}`}
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-all"
-                    style={{background:'#E1EBE2',color:'#33524E',border:'1px solid #C4D5C8'}}>
+                    style={{background:'rgba(255,255,255,0.04)',color:'#CBD5E1',border:'1px solid rgba(255,255,255,0.08)'}}>
                     📞 <span dir="ltr">{facility.phone}</span>
                   </a>
                 )}
                 {facility.email && (
                   <a href={`mailto:${facility.email}`}
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-all"
-                    style={{background:'#E1EBE2',color:'#33524E',border:'1px solid #C4D5C8'}}>
+                    style={{background:'rgba(255,255,255,0.04)',color:'#CBD5E1',border:'1px solid rgba(255,255,255,0.08)'}}>
                     ✉️ <span dir="ltr">{facility.email}</span>
                   </a>
                 )}
                 {facility.website && (
                   <a href={facility.website} target="_blank" rel="noreferrer"
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-all"
-                    style={{background:'#E1EBE2',color:'#33524E',border:'1px solid #C4D5C8'}}>
+                    style={{background:'rgba(255,255,255,0.04)',color:'#CBD5E1',border:'1px solid rgba(255,255,255,0.08)'}}>
                     🌐 {t('website')}
                   </a>
                 )}
@@ -239,7 +239,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
             {facility.availability.length > 0 && (
               <div className="rounded-[1.75rem] p-6 mpi-card">
                 <h2 className="mpi-section-title mb-4">
-                  <span className="w-1 h-5 rounded-full inline-block" style={{background:'#0e7c86'}}></span>
+                  <span className="w-1 h-5 rounded-full inline-block" style={{background:'#0A66C2'}}></span>
                   {t('workingHoursTitle')}
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -247,7 +247,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                     <div key={a.id} className="rounded-xl p-3 text-center"
                       style={{background:'rgba(59,130,246,0.08)',border:'1px solid rgba(59,130,246,0.15)'}}>
                       <p className="text-white text-sm font-medium mb-1">{tDays(a.dayOfWeek)}</p>
-                      <p className="text-xs" style={{color:'#0A7A5C'}} dir="ltr">{a.startTime} - {a.endTime}</p>
+                      <p className="text-xs" style={{color:'#00D4FF'}} dir="ltr">{a.startTime} - {a.endTime}</p>
                     </div>
                   ))}
                 </div>
@@ -294,7 +294,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {departments.map((d) => (
                       <div key={d.id} className="rounded-xl p-3 text-center"
-                        style={{background:'#E1EBE2',border:'1px solid #C4D5C8'}}>
+                        style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)'}}>
                         <span className="text-xl">{d.icon ?? '🏥'}</span>
                         <p className="text-white text-sm font-medium mt-1">{d.name}</p>
                         {d.floor && <p className="text-slate-500 text-xs">{t('floorLabel', { floor: d.floor })}</p>}
@@ -308,16 +308,16 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
             {facility.doctors.length > 0 && (
               <div className="rounded-[1.75rem] p-6 mpi-card">
                 <h2 className="mpi-section-title mb-4">
-                  <span className="w-1 h-5 rounded-full inline-block" style={{background:'#10b981'}}></span>
+                  <span className="w-1 h-5 rounded-full inline-block" style={{background:'#0A66C2'}}></span>
                   {t('medicalStaffTitle', { count: facility.doctors.length })}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {facility.doctors.map((df: any) => (
                     <Link key={df.doctorId} href={`/doctors/${df.doctor.id}`}
                       className="flex items-center gap-3 p-4 rounded-xl transition-all hover:bg-white/5 group"
-                      style={{background:'#E1EBE2',border:'1px solid #C4D5C8'}}>
+                      style={{background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)'}}>
                       <div className="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center font-bold flex-shrink-0"
-                        style={{background:'rgba(16,185,129,0.15)',color:'#047857'}}>
+                        style={{background:'rgba(10,102,194,0.15)',color:'#3B82F6'}}>
                         {df.doctor.avatarUrl
                           ? <Image src={df.doctor.avatarUrl} alt="" width={48} height={48} unoptimized className="w-full h-full object-cover" />
                           : df.doctor.firstName[0]
@@ -373,7 +373,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
 
                 <div className="space-y-4">
                   {facility.reviews.map((r: any) => (
-                    <div key={r.id} className="pb-4 border-b last:border-0" style={{borderColor:'#C4D5C8'}}>
+                    <div key={r.id} className="pb-4 border-b last:border-0" style={{borderColor:'rgba(255,255,255,0.08)'}}>
                       <div className="flex items-start gap-3">
                         <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 bg-medical/15 text-medical-light">
                           {r.client.clientProfile?.firstName?.[0] ?? t('patientInitial')}
@@ -426,21 +426,21 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">📞</span>
                     <a href={`tel:${facility.phone}`} className="text-sm hover:text-white transition-colors"
-                      style={{color:'#0A7A5C'}} dir="ltr">{facility.phone}</a>
+                      style={{color:'#00D4FF'}} dir="ltr">{facility.phone}</a>
                   </div>
                 )}
                 {facility.email && (
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">✉️</span>
                     <a href={`mailto:${facility.email}`} className="text-sm hover:text-white transition-colors"
-                      style={{color:'#0A7A5C'}} dir="ltr">{facility.email}</a>
+                      style={{color:'#00D4FF'}} dir="ltr">{facility.email}</a>
                   </div>
                 )}
                 {facility.website && (
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">🌐</span>
                     <a href={facility.website} target="_blank" rel="noreferrer"
-                      className="text-sm hover:text-white transition-colors" style={{color:'#0A7A5C'}} dir="ltr">
+                      className="text-sm hover:text-white transition-colors" style={{color:'#00D4FF'}} dir="ltr">
                       {facility.website.replace(/^https?:\/\//, '')}
                     </a>
                   </div>
@@ -460,7 +460,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   { label: t('statsReviews'),  value: facility.totalReviews,     icon: '⭐' },
                 ].map((s: any) => (
                   <div key={s.label} className="rounded-xl p-3 text-center"
-                    style={{background:'#E1EBE2'}}>
+                    style={{background:'rgba(255,255,255,0.04)'}}>
                     <span className="text-xl block mb-1">{s.icon}</span>
                     <p className="text-white font-bold text-lg">{s.value}</p>
                     <p className="text-slate-500 text-xs">{s.label}</p>
