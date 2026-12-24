@@ -156,9 +156,6 @@ const ROLE_DEFAULT_PAGES = new Set(Object.values(DASHBOARD_ROLE_DEFAULT))
 export function collapseBackHref(current: string, candidate: string, role?: string): string {
   if (!candidate || candidate === current) return '/'
 
-  // /dashboard/doctor is a real hub page (recent appointments), not a redirect.
-  if (candidate === '/dashboard/doctor') return candidate
-
   if (candidate === '/dashboard' || DASHBOARD_ROLE_HUB.test(candidate)) {
     const roleKey = candidate.split('/')[2]
     const defaultPage = roleKey ? DASHBOARD_ROLE_DEFAULT[roleKey] : undefined
@@ -217,6 +214,9 @@ export function resolveBackHref(
     if (pattern.test(pathname)) {
       const href =
         typeof target === 'function' ? target(pathname, role, options) : target
+      // Prescription return targets are exact (incl. the doctor hub and the
+      // anchored schedule query); collapsing them would lose the origin.
+      if (pathname.startsWith('/dashboard/doctor/prescription/')) return href
       return collapseBackHref(pathname, href, role)
     }
   }
