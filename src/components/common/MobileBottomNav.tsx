@@ -111,7 +111,7 @@ export default function MobileBottomNav() {
         aria-label={t('ariaLabel')}
         className={`fixed bottom-0 inset-x-0 z-40 md:hidden border-t pb-[env(safe-area-inset-bottom)] ${
           isPatientLight
-            ? 'border-[#DCEBE7] bg-white'
+            ? 'border-[#C4D5C8] bg-[#F3F7F2]'
             : 'border-white/10 bg-background-deep'
         }`}
       >
@@ -137,7 +137,7 @@ export default function MobileBottomNav() {
                       ? 'text-[#0B6E6E]'
                       : 'text-accent'
                     : isPatientLight
-                      ? 'text-[#5F7D78] hover:text-[#0B4F4A]'
+                      ? 'text-[#4E6E67] hover:text-[#0B4F4A]'
                       : 'text-slate-400 hover:text-slate-200'
                 }`}
               >

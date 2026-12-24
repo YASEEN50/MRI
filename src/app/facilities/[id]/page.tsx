@@ -177,21 +177,21 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                 {facility.phone && (
                   <a href={`tel:${facility.phone}`}
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-all"
-                    style={{background:'#EFF6F4',color:'#33524E',border:'1px solid #DCEBE7'}}>
+                    style={{background:'#E1EBE2',color:'#33524E',border:'1px solid #C4D5C8'}}>
                     📞 <span dir="ltr">{facility.phone}</span>
                   </a>
                 )}
                 {facility.email && (
                   <a href={`mailto:${facility.email}`}
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-all"
-                    style={{background:'#EFF6F4',color:'#33524E',border:'1px solid #DCEBE7'}}>
+                    style={{background:'#E1EBE2',color:'#33524E',border:'1px solid #C4D5C8'}}>
                     ✉️ <span dir="ltr">{facility.email}</span>
                   </a>
                 )}
                 {facility.website && (
                   <a href={facility.website} target="_blank" rel="noreferrer"
                     className="flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-lg transition-all"
-                    style={{background:'#EFF6F4',color:'#33524E',border:'1px solid #DCEBE7'}}>
+                    style={{background:'#E1EBE2',color:'#33524E',border:'1px solid #C4D5C8'}}>
                     🌐 {t('website')}
                   </a>
                 )}
@@ -294,7 +294,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {departments.map((d) => (
                       <div key={d.id} className="rounded-xl p-3 text-center"
-                        style={{background:'#F3F8F7',border:'1px solid #DCEBE7'}}>
+                        style={{background:'#E1EBE2',border:'1px solid #C4D5C8'}}>
                         <span className="text-xl">{d.icon ?? '🏥'}</span>
                         <p className="text-white text-sm font-medium mt-1">{d.name}</p>
                         {d.floor && <p className="text-slate-500 text-xs">{t('floorLabel', { floor: d.floor })}</p>}
@@ -315,7 +315,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   {facility.doctors.map((df: any) => (
                     <Link key={df.doctorId} href={`/doctors/${df.doctor.id}`}
                       className="flex items-center gap-3 p-4 rounded-xl transition-all hover:bg-white/5 group"
-                      style={{background:'#F3F8F7',border:'1px solid #DCEBE7'}}>
+                      style={{background:'#E1EBE2',border:'1px solid #C4D5C8'}}>
                       <div className="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center font-bold flex-shrink-0"
                         style={{background:'rgba(16,185,129,0.15)',color:'#047857'}}>
                         {df.doctor.avatarUrl
@@ -373,7 +373,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
 
                 <div className="space-y-4">
                   {facility.reviews.map((r: any) => (
-                    <div key={r.id} className="pb-4 border-b last:border-0" style={{borderColor:'#DCEBE7'}}>
+                    <div key={r.id} className="pb-4 border-b last:border-0" style={{borderColor:'#C4D5C8'}}>
                       <div className="flex items-start gap-3">
                         <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 bg-medical/15 text-medical-light">
                           {r.client.clientProfile?.firstName?.[0] ?? t('patientInitial')}
@@ -460,7 +460,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   { label: t('statsReviews'),  value: facility.totalReviews,     icon: '⭐' },
                 ].map((s: any) => (
                   <div key={s.label} className="rounded-xl p-3 text-center"
-                    style={{background:'#F3F8F7'}}>
+                    style={{background:'#E1EBE2'}}>
                     <span className="text-xl block mb-1">{s.icon}</span>
                     <p className="text-white font-bold text-lg">{s.value}</p>
                     <p className="text-slate-500 text-xs">{s.label}</p>
