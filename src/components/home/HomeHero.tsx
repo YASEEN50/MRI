@@ -26,8 +26,8 @@ export default async function HomeHero({ locale, role }: HomeHeroProps) {
       <div className="absolute bottom-0 end-0 w-[320px] h-[240px] bg-accent/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-8 sm:pt-14 sm:pb-14 text-center animate-fade-in">
-        <div className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/25 rounded-full text-accent text-sm mb-5">
-          <span className="w-2 h-2 rounded-full bg-accent animate-pulse-soft" />
+        <div className="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-medical/10 border border-medical/30 rounded-full text-medical-light text-sm mb-5">
+          <span className="w-2 h-2 rounded-full bg-medical animate-pulse-soft" />
           {tw('heroBadge')}
         </div>
 

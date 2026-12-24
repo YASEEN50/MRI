@@ -7,14 +7,16 @@
     --font-cairo: 'Cairo', sans-serif;
     --font-inter: 'Inter', sans-serif;
 
-    --color-primary: #0A66C2;
-    --color-secondary: #1A365D;
-    --color-accent: #00D4FF;
+    --color-primary: #0E7C86;
+    --color-secondary: #073B4C;
+    --color-accent: #2FBF9B;
+    --color-medical: #1D9E75;
+    --color-pi: #6D3FA3;
     --color-success: #22C55E;
     --color-warning: #F59E0B;
     --color-danger: #EF4444;
-    --color-bg: #0A0F1E;
-    --color-surface: #111827;
+    --color-bg: #08141C;
+    --color-surface: #101E28;
     --color-border: rgba(255, 255, 255, 0.08);
   }
 
@@ -38,8 +40,8 @@
 
   ::-webkit-scrollbar        { width: 6px; height: 6px; }
   ::-webkit-scrollbar-track  { background: transparent; }
-  ::-webkit-scrollbar-thumb  { background: rgba(10, 102, 194, 0.25); border-radius: 3px; }
-  ::-webkit-scrollbar-thumb:hover { background: rgba(0, 212, 255, 0.35); }
+  ::-webkit-scrollbar-thumb  { background: rgba(14, 124, 134, 0.30); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(47, 191, 155, 0.40); }
 
   input:-webkit-autofill,
   input:-webkit-autofill:hover,
@@ -53,14 +55,14 @@
 @layer components {
   .mpi-grid-bg {
     background-image:
-      linear-gradient(rgba(10, 102, 194, 0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(10, 102, 194, 0.04) 1px, transparent 1px);
+      linear-gradient(rgba(14, 124, 134, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14, 124, 134, 0.05) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
   .mpi-hero-glow {
-    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(10, 102, 194, 0.22), transparent),
-                radial-gradient(ellipse 50% 40% at 80% 20%, rgba(0, 212, 255, 0.08), transparent);
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(11, 110, 110, 0.26), transparent),
+                radial-gradient(ellipse 50% 40% at 80% 20%, rgba(109, 63, 163, 0.10), transparent);
   }
 
   .mpi-gradient-text {
@@ -68,7 +70,7 @@
   }
 
   .mpi-card {
-    @apply bg-surface-card border border-white/[0.08] rounded-2xl backdrop-blur-sm;
+    @apply bg-surface-card border border-medical/10 rounded-2xl backdrop-blur-sm;
   }
 
   .mpi-card-hover {

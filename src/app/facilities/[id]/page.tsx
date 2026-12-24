@@ -114,7 +114,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
 
       {/* Hero */}
       <div className="relative overflow-hidden"
-        style={{background:`linear-gradient(135deg, ${typeInfo.color}18 0%, #0a1220 50%, #080c14 100%)`}}>
+        style={{background:`linear-gradient(135deg, ${typeInfo.color}18 0%, #0a1f24 50%, #050d13 100%)`}}>
         <div className="absolute inset-0 opacity-20"
           style={{backgroundImage:`radial-gradient(circle at 30% 50%, ${typeInfo.color}25 0%, transparent 60%)`}}>
         </div>
@@ -136,7 +136,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                 }
               </div>
               <div className="absolute -bottom-2 -start-2 w-8 h-8 rounded-full flex items-center justify-center text-sm"
-                style={{background:`${typeInfo.color}dd`,border:'2px solid #080c14'}}>
+                style={{background:`${typeInfo.color}dd`,border:'2px solid #050d13'}}>
                 ✓
               </div>
             </div>
@@ -227,7 +227,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
             {facility.availability.length > 0 && (
               <div className="rounded-2xl p-6" style={{background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)'}}>
                 <h2 className="text-white font-bold mb-4 flex items-center gap-2">
-                  <span className="w-1 h-5 rounded-full inline-block" style={{background:'#3b82f6'}}></span>
+                  <span className="w-1 h-5 rounded-full inline-block" style={{background:'#0e7c86'}}></span>
                   {t('workingHoursTitle')}
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -235,7 +235,7 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                     <div key={a.id} className="rounded-xl p-3 text-center"
                       style={{background:'rgba(59,130,246,0.08)',border:'1px solid rgba(59,130,246,0.15)'}}>
                       <p className="text-white text-sm font-medium mb-1">{tDays(a.dayOfWeek)}</p>
-                      <p className="text-xs" style={{color:'#60a5fa'}} dir="ltr">{a.startTime} - {a.endTime}</p>
+                      <p className="text-xs" style={{color:'#34c79a'}} dir="ltr">{a.startTime} - {a.endTime}</p>
                     </div>
                   ))}
                 </div>
@@ -416,21 +416,21 @@ export default async function FacilityPage({ params }: { params: Promise<{ id: s
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">📞</span>
                     <a href={`tel:${facility.phone}`} className="text-sm hover:text-white transition-colors"
-                      style={{color:'#60a5fa'}} dir="ltr">{facility.phone}</a>
+                      style={{color:'#34c79a'}} dir="ltr">{facility.phone}</a>
                   </div>
                 )}
                 {facility.email && (
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">✉️</span>
                     <a href={`mailto:${facility.email}`} className="text-sm hover:text-white transition-colors"
-                      style={{color:'#60a5fa'}} dir="ltr">{facility.email}</a>
+                      style={{color:'#34c79a'}} dir="ltr">{facility.email}</a>
                   </div>
                 )}
                 {facility.website && (
                   <div className="flex items-center gap-2.5">
                     <span className="text-base">🌐</span>
                     <a href={facility.website} target="_blank" rel="noreferrer"
-                      className="text-sm hover:text-white transition-colors" style={{color:'#60a5fa'}} dir="ltr">
+                      className="text-sm hover:text-white transition-colors" style={{color:'#34c79a'}} dir="ltr">
                       {facility.website.replace(/^https?:\/\//, '')}
                     </a>
                   </div>

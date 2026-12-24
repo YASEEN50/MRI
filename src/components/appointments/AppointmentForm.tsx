@@ -550,7 +550,7 @@ export default function AppointmentForm({
           !selectedSlot ||
           (requiresUpfrontPayment && !paymentConsent)
         }
-        className="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-all"
+        className="w-full bg-gradient-to-r from-pi to-pi-deep hover:from-pi-light hover:to-pi disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl transition-all"
       >
         {submitLabel}
       </button>

@@ -169,9 +169,9 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
 
             {/* Fee Badge */}
             {fee && (
-              <div className="flex-shrink-0 text-center px-6 py-4 rounded-2xl hidden sm:block bg-primary/10 border border-primary/25">
+              <div className="flex-shrink-0 text-center px-6 py-4 rounded-2xl hidden sm:block bg-pi/15 border border-pi/35">
                 <p className="text-slate-400 text-xs mb-1">{t('consultationFee')}</p>
-                <p className="text-3xl font-bold text-accent">{fee}</p>
+                <p className="text-3xl font-bold text-pi-light">{fee}</p>
                 <p className="text-slate-400 text-xs mt-1">π Pi</p>
               </div>
             )}
