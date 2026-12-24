@@ -28,6 +28,7 @@ export default function OwnerFinancePage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const tx = useTranslations('ownerFinance')
+  const to = useTranslations('owner')
   const { dateLocale } = useAppLocale()
   const [summary, setSummary] = useState<FinanceSummary | null>(null)
   const [transactions, setTransactions] = useState<FinanceTx[]>([])
@@ -61,6 +62,37 @@ export default function OwnerFinancePage() {
         <div className="flex justify-center py-20"><div className="animate-spin w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full" /></div>
       ) : (
         <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <Link href="/owner/withdrawals" className="rounded-2xl p-5 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/15 transition-all">
+              <p className="text-white font-semibold text-sm">{to('qa_withdrawals')}</p>
+              <p className="text-2xl font-bold text-emerald-300 mt-1" dir="ltr">{summary.pendingWithdrawalsCount} · {summary.pendingWithdrawalsPi.toFixed(4)} π</p>
+              <p className="text-xs text-slate-400 mt-1">{to('qa_withdrawals_desc')} · {to('stat_pending')}</p>
+            </Link>
+            <Link href="/owner/patient-refunds" className="rounded-2xl p-5 bg-sky-500/10 border border-sky-500/30 hover:bg-sky-500/15 transition-all">
+              <p className="text-white font-semibold text-sm">{to('qa_refunds')}</p>
+              <p className="text-2xl font-bold text-sky-300 mt-1" dir="ltr">{summary.pendingRefundsCount} · {summary.pendingRefundsPi.toFixed(4)} π</p>
+              <p className="text-xs text-slate-400 mt-1">{to('qa_refunds_desc')} · {to('stat_pending')}</p>
+            </Link>
+            <Link href="/owner/ads" className="rounded-2xl p-5 mpi-card hover:border-amber-500/30 transition-all">
+              <p className="text-white font-semibold text-sm">{to('qa_ads')}</p>
+              <p className="text-2xl font-bold text-amber-300 mt-1" dir="ltr">{summary.activeAds} · {summary.adsRevenue.toFixed(4)} π</p>
+              <p className="text-xs text-slate-400 mt-1">{to('qa_ads_desc')}</p>
+            </Link>
+            <Link href="/owner/premio-settings" className="rounded-2xl p-5 mpi-card hover:border-purple-500/30 transition-all">
+              <p className="text-white font-semibold text-sm">{to('qa_premio')}</p>
+              <p className="text-2xl font-bold text-purple-300 mt-1" dir="ltr">{summary.activePremios} · {summary.premioRevenue.toFixed(4)} π</p>
+              <p className="text-xs text-slate-400 mt-1">{to('qa_premio_desc')}</p>
+            </Link>
+            <Link href="/owner/give-premio" className="rounded-2xl p-5 mpi-card hover:border-teal-500/30 transition-all">
+              <p className="text-white font-semibold text-sm">{to('qa_give_premio')}</p>
+              <p className="text-xs text-slate-400 mt-2">{to('qa_give_premio_desc')}</p>
+            </Link>
+            <Link href="/owner/settings" className="rounded-2xl p-5 mpi-card hover:border-violet-500/30 transition-all">
+              <p className="text-white font-semibold text-sm">{tx('settingsLink')}</p>
+              <p className="text-xs text-slate-400 mt-2">{tx('currentFee', { rate: (summary.platformFeeRate * 100).toFixed(1) })}</p>
+            </Link>
+          </div>
+
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="rounded-2xl p-5 bg-emerald-500/10 border border-emerald-500/25">
               <p className="text-xs text-emerald-300 mb-1">{tx('netRevenue')}</p>
@@ -88,12 +120,6 @@ export default function OwnerFinancePage() {
             <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">{tx('consultationsCommission')}</p><p className="text-xl font-bold text-teal-300 mt-1" dir="ltr">{summary.consultationsRevenue.toFixed(4)} π</p></div>
             <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">{tx('premioSubscriptions', { count: summary.activePremios })}</p><p className="text-xl font-bold text-violet-300 mt-1" dir="ltr">{summary.premioRevenue.toFixed(4)} π</p></div>
             <div className="rounded-2xl p-5 mpi-card"><p className="text-slate-400 text-xs">{tx('paidAds', { count: summary.activeAds })}</p><p className="text-xl font-bold text-amber-300 mt-1" dir="ltr">{summary.adsRevenue.toFixed(4)} π</p></div>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <Link href="/owner/withdrawals" className="px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm hover:bg-emerald-500/25 transition-all">{tx('withdrawalsLink', { count: summary.pendingWithdrawalsCount })}</Link>
-            <Link href="/owner/patient-refunds" className="px-4 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300 text-sm hover:bg-sky-500/25 transition-all">{tx('refundsLink', { count: summary.pendingRefundsCount })}</Link>
-            <Link href="/owner/settings" className="px-4 py-2.5 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-300 text-sm hover:bg-purple-500/25 transition-all">{tx('settingsLink')}</Link>
           </div>
 
           <div className="rounded-2xl p-5 mpi-card">

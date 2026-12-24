@@ -84,14 +84,14 @@ export default function FacilityOverviewPage() {
 
   const statCards = stats
     ? [
-        { label: tf('stat_doctors'), value: stats.totalDoctors, icon: 'doctor' as DashboardIconName, color: 'text-blue-400' },
-        { label: tf('stat_departments'), value: stats.departmentsCount, icon: 'building' as DashboardIconName, color: 'text-indigo-400' },
-        { label: tf('stat_on_call_now'), value: stats.activeShiftsNow, icon: 'stethoscope' as DashboardIconName, color: 'text-rose-400' },
-        { label: tf('stat_total_appointments'), value: stats.totalAppointments, icon: 'calendar' as DashboardIconName, color: 'text-emerald-400' },
-        { label: tf('stat_pending'), value: stats.pendingAppointments, icon: 'clock' as DashboardIconName, color: 'text-amber-400' },
-        { label: tf('stat_completed'), value: stats.completedAppointments, icon: 'check' as DashboardIconName, color: 'text-teal-400' },
-        { label: tf('stat_rating'), value: `${stats.averageRating.toFixed(1)} (${stats.totalReviews})`, icon: 'star' as DashboardIconName, color: 'text-yellow-400' },
-      ]
+    { label: tf('stat_pending'), value: stats.pendingAppointments, icon: 'clock' as DashboardIconName, color: 'text-amber-400' },
+    { label: tf('stat_on_call_now'), value: stats.activeShiftsNow, icon: 'stethoscope' as DashboardIconName, color: 'text-rose-400' },
+    { label: tf('stat_total_appointments'), value: stats.totalAppointments, icon: 'calendar' as DashboardIconName, color: 'text-emerald-400' },
+    { label: tf('stat_completed'), value: stats.completedAppointments, icon: 'check' as DashboardIconName, color: 'text-teal-400' },
+    { label: tf('stat_doctors'), value: stats.totalDoctors, icon: 'doctor' as DashboardIconName, color: 'text-blue-400' },
+    { label: tf('stat_departments'), value: stats.departmentsCount, icon: 'building' as DashboardIconName, color: 'text-indigo-400' },
+    { label: tf('stat_rating'), value: `${stats.averageRating.toFixed(1)} (${stats.totalReviews})`, icon: 'star' as DashboardIconName, color: 'text-yellow-400' },
+  ]
     : []
 
   return (
@@ -171,31 +171,17 @@ export default function FacilityOverviewPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
-                href="/dashboard/facility/availability"
+                href="/dashboard/facility/appointments"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
               >
-                <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <DashboardIcon name="clock" className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <DashboardIcon name="clipboard" className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-white font-medium">{tf('availability_title')}</p>
-                  <p className="text-slate-400 text-sm">{tf('availability_subtitle')}</p>
+                  <p className="text-white font-medium">{tf('appointments_title')}</p>
+                  <p className="text-slate-400 text-sm">{ta('appointments_desc')}</p>
                 </div>
               </Link>
-
-              <Link
-                href="/dashboard/facility/departments"
-                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <DashboardIcon name="building" className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-white font-medium">{tf('departments_title')}</p>
-                  <p className="text-slate-400 text-sm">{tf('departments_subtitle')}</p>
-                </div>
-              </Link>
-
               <Link
                 href="/dashboard/facility/on-call"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
@@ -208,20 +194,6 @@ export default function FacilityOverviewPage() {
                   <p className="text-slate-400 text-sm">{tf('on_call_subtitle')}</p>
                 </div>
               </Link>
-
-              <Link
-                href="/dashboard/facility/department-doctors"
-                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <DashboardIcon name="doctor" className="w-6 h-6" />
-                </div>
-                <div>
-                  <p className="text-white font-medium">{tf('dept_doctors_title')}</p>
-                  <p className="text-slate-400 text-sm">{tf('dept_doctors_subtitle')}</p>
-                </div>
-              </Link>
-
               <Link
                 href="/dashboard/facility/doctors"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
@@ -234,20 +206,42 @@ export default function FacilityOverviewPage() {
                   <p className="text-slate-400 text-sm">{ta('manage_doctors_desc')}</p>
                 </div>
               </Link>
-
               <Link
-                href="/dashboard/facility/appointments"
+                href="/dashboard/facility/department-doctors"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
               >
-                <div className="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <DashboardIcon name="clipboard" className="w-6 h-6" />
+                <div className="w-12 h-12 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <DashboardIcon name="doctor" className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-white font-medium">{tf('appointments_title')}</p>
-                  <p className="text-slate-400 text-sm">{ta('appointments_desc')}</p>
+                  <p className="text-white font-medium">{tf('dept_doctors_title')}</p>
+                  <p className="text-slate-400 text-sm">{tf('dept_doctors_subtitle')}</p>
                 </div>
               </Link>
-
+              <Link
+                href="/dashboard/facility/departments"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <DashboardIcon name="building" className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-white font-medium">{tf('departments_title')}</p>
+                  <p className="text-slate-400 text-sm">{tf('departments_subtitle')}</p>
+                </div>
+              </Link>
+              <Link
+                href="/dashboard/facility/availability"
+                className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
+              >
+                <div className="w-12 h-12 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <DashboardIcon name="clock" className="w-6 h-6" />
+                </div>
+                <div>
+                  <p className="text-white font-medium">{tf('availability_title')}</p>
+                  <p className="text-slate-400 text-sm">{tf('availability_subtitle')}</p>
+                </div>
+              </Link>
               <Link
                 href="/dashboard/facility/labs"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
@@ -260,7 +254,6 @@ export default function FacilityOverviewPage() {
                   <p className="text-slate-400 text-sm">{tf('labs_subtitle')}</p>
                 </div>
               </Link>
-
               <Link
                 href="/dashboard/facility/referrals"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
@@ -273,7 +266,6 @@ export default function FacilityOverviewPage() {
                   <p className="text-slate-400 text-sm">{tf('referrals_subtitle')}</p>
                 </div>
               </Link>
-
               <Link
                 href="/dashboard/facility/reviews"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"
@@ -286,7 +278,6 @@ export default function FacilityOverviewPage() {
                   <p className="text-slate-400 text-sm">{tf('reviews_subtitle')}</p>
                 </div>
               </Link>
-
               <Link
                 href="/dashboard/facility/settings"
                 className="bg-white/[0.03] border border-white/[0.08] hover:border-white/20 rounded-2xl p-5 flex items-center gap-4 transition-all group"

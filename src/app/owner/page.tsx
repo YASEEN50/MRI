@@ -175,15 +175,6 @@ export default function OwnerDashboard() {
 
   const statCards: OwnerStatCard[] = [
     {
-      label: to('stat_users'),
-      value: stats?.totalUsers ?? 0,
-      icon: 'users',
-      accentClass: 'text-indigo-400',
-      cardClass: 'bg-indigo-500/10 border-indigo-500/25',
-      sub: `${(stats?.totalClients ?? 0).toLocaleString('en-US')} ${to('stat_patients')}`,
-      href: '/owner/users',
-    },
-    {
       label: to('stat_doctors'),
       value: stats?.totalDoctors ?? 0,
       icon: 'doctor',
@@ -211,6 +202,15 @@ export default function OwnerDashboard() {
       href: null,
     },
     {
+      label: to('stat_users'),
+      value: stats?.totalUsers ?? 0,
+      icon: 'users',
+      accentClass: 'text-indigo-400',
+      cardClass: 'bg-indigo-500/10 border-indigo-500/25',
+      sub: `${(stats?.totalClients ?? 0).toLocaleString('en-US')} ${to('stat_patients')}`,
+      href: '/owner/users',
+    },
+    {
       label: to('stat_completed'),
       value: stats?.completedAppointments ?? 0,
       icon: 'check',
@@ -231,22 +231,17 @@ export default function OwnerDashboard() {
   ]
 
   const quickActions: OwnerQuickAction[] = [
-    { href: '/owner/finance', icon: 'banknote', label: to('qa_finance'), desc: to('qa_finance_desc'), iconClass: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' },
-    { href: '/owner/audit-logs', icon: 'scroll', label: to('qa_audit'), desc: to('qa_audit_desc'), iconClass: 'text-indigo-300 bg-indigo-500/15 border-indigo-500/30' },
-    { href: '/owner/settings', icon: 'settings', label: to('qa_settings'), desc: to('qa_settings_desc'), iconClass: 'text-violet-300 bg-violet-500/15 border-violet-500/30' },
+    { href: '/admin/verification-v2', icon: 'lock', label: to('qa_verify'), desc: `${pendingTotal} ${to('stat_pending')}`, iconClass: 'text-red-300 bg-red-500/15 border-red-500/30' },
+    { href: '/dashboard/support', icon: 'ticket', label: to('qa_support'), desc: openTickets > 0 ? `${openTickets} ${to('stat_pending')}` : to('qa_support_desc'), iconClass: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30' },
+    { href: '/owner/moderation', icon: 'search', label: to('qa_moderation'), desc: pendingReports > 0 ? `${pendingReports} ${to('stat_pending')}` : to('qa_moderation_desc'), iconClass: 'text-rose-400 bg-rose-500/15 border-rose-500/30' },
+    { href: '/admin/publications', icon: 'file', label: to('qa_publications'), desc: pendingPublications > 0 ? `${pendingPublications} ${to('stat_pending')}` : to('qa_publications_desc'), iconClass: 'text-orange-300 bg-orange-500/15 border-orange-500/30' },
+    { href: '/owner/finance', icon: 'banknote', label: to('qa_finance'), desc: finance && (finance.pendingWithdrawalsCount + finance.pendingRefundsCount) > 0 ? `${finance.pendingWithdrawalsCount + finance.pendingRefundsCount} ${to('stat_pending')}` : to('qa_finance_desc'), iconClass: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' },
     { href: '/owner/users', icon: 'users', label: to('qa_users'), desc: `${(stats?.totalUsers ?? 0).toLocaleString('en-US')} · ${(stats?.totalClients ?? 0).toLocaleString('en-US')} ${to('stat_patients')}`, iconClass: 'text-indigo-400 bg-indigo-500/15 border-indigo-500/30' },
     { href: '/owner/assign-admin', icon: 'shield', label: to('qa_admins'), desc: to('qa_admins_desc'), iconClass: 'text-blue-300 bg-blue-500/15 border-blue-500/30' },
     { href: '/owner/account-actions', icon: 'scale', label: to('qa_accounts'), desc: to('qa_accounts_desc'), iconClass: 'text-red-400 bg-red-500/15 border-red-500/30' },
-    { href: '/owner/withdrawals', icon: 'banknote', label: to('qa_withdrawals'), desc: finance?.pendingWithdrawalsCount ? `${finance.pendingWithdrawalsCount} ${to('stat_pending')}` : to('qa_withdrawals_desc'), iconClass: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30' },
-    { href: '/owner/patient-refunds', icon: 'undo', label: to('qa_refunds'), desc: finance?.pendingRefundsCount ? `${finance.pendingRefundsCount} ${to('stat_pending')}` : to('qa_refunds_desc'), iconClass: 'text-sky-300 bg-sky-500/15 border-sky-500/30' },
-    { href: '/owner/moderation', icon: 'search', label: to('qa_moderation'), desc: pendingReports > 0 ? `${pendingReports} ${to('stat_pending')}` : to('qa_moderation_desc'), iconClass: 'text-rose-400 bg-rose-500/15 border-rose-500/30' },
-    { href: '/owner/ads', icon: 'megaphone', label: to('qa_ads'), desc: pendingAds > 0 ? `${pendingAds} ${to('stat_pending')}` : to('qa_ads_desc'), iconClass: 'text-amber-300 bg-amber-500/15 border-amber-500/30' },
-    { href: '/owner/premio-settings', icon: 'gem', label: to('qa_premio'), desc: to('qa_premio_desc'), iconClass: 'text-purple-300 bg-purple-500/15 border-purple-500/30' },
-    { href: '/owner/give-premio', icon: 'gift', label: to('qa_give_premio'), desc: to('qa_give_premio_desc'), iconClass: 'text-teal-300 bg-teal-500/15 border-teal-500/30' },
     { href: '/owner/risk-config', icon: 'bolt', label: to('qa_risk'), desc: to('qa_risk_desc'), iconClass: 'text-amber-400 bg-amber-500/15 border-amber-500/30' },
-    { href: '/admin/verification-v2', icon: 'lock', label: to('qa_verify'), desc: `${pendingTotal} ${to('stat_pending')}`, iconClass: 'text-red-300 bg-red-500/15 border-red-500/30' },
-    { href: '/admin/publications', icon: 'file', label: to('qa_publications'), desc: pendingPublications > 0 ? `${pendingPublications} ${to('stat_pending')}` : to('qa_publications_desc'), iconClass: 'text-orange-300 bg-orange-500/15 border-orange-500/30' },
-    { href: '/dashboard/support', icon: 'ticket', label: to('qa_support'), desc: openTickets > 0 ? `${openTickets} ${to('stat_pending')}` : to('qa_support_desc'), iconClass: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30' },
+    { href: '/owner/audit-logs', icon: 'scroll', label: to('qa_audit'), desc: to('qa_audit_desc'), iconClass: 'text-indigo-300 bg-indigo-500/15 border-indigo-500/30' },
+    { href: '/owner/settings', icon: 'settings', label: to('qa_settings'), desc: to('qa_settings_desc'), iconClass: 'text-violet-300 bg-violet-500/15 border-violet-500/30' },
     { href: '/dashboard/client/appointments', icon: 'stethoscope', label: to('qa_my_care'), desc: to('qa_my_care_desc'), iconClass: 'text-teal-400 bg-teal-500/15 border-teal-500/30' },
   ]
 
@@ -256,7 +251,6 @@ export default function OwnerDashboard() {
     { href: '/admin/fraud-events', icon: 'alert', label: to('fraud_events'), badge: 0 },
     { href: '/admin/intelligence', icon: 'radar', label: to('fraud_intelligence'), badge: 0 },
     { href: '/admin', icon: 'shield', label: to('admin_hub'), badge: 0 },
-    { href: '/owner/finance', icon: 'banknote', label: to('qa_finance'), badge: 0 },
     { href: '/owner/audit-logs', icon: 'scroll', label: to('qa_audit'), badge: 0 },
     { href: '/owner/settings', icon: 'settings', label: to('qa_settings'), badge: 0 },
   ]
@@ -332,6 +326,53 @@ export default function OwnerDashboard() {
           </div>
         )}
 
+        {reviewTotal > 0 && (
+          <div className="rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3 bg-warning/10 border border-warning/20">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0">
+                <DashboardIcon name="alert" className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-amber-300 font-medium text-sm">{to('pending_alert', { count: reviewTotal })}</p>
+                <p className="text-amber-400/70 text-xs">
+                  {pendingDoctors} {to('stat_doctors')} · {pendingFacilities} {to('stat_facilities')}
+                  {pendingPublications > 0 ? ` · ${pendingPublications} ${to('qa_publications')}` : ''}
+                  {pendingAds > 0 ? ` · ${pendingAds} ${to('qa_ads')}` : ''}
+                  {pendingReports > 0 ? ` · ${pendingReports} ${to('qa_moderation')}` : ''}
+                  {openTickets > 0 ? ` · ${openTickets} ${to('qa_support')}` : ''}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {pendingPublications > 0 && (
+                <Link href="/admin/publications" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                  {to('qa_publications')}
+                </Link>
+              )}
+              {pendingAds > 0 && (
+                <Link href="/owner/ads" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-500/30">
+                  {to('qa_ads')}
+                </Link>
+              )}
+              {pendingReports > 0 && (
+                <Link href="/owner/moderation" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-rose-500/20 text-rose-200 border border-rose-500/30">
+                  {to('qa_moderation')}
+                </Link>
+              )}
+              {openTickets > 0 && (
+                <Link href="/dashboard/support" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-cyan-500/20 text-cyan-200 border border-cyan-500/30">
+                  {to('qa_support')}
+                </Link>
+              )}
+              {pendingTotal > 0 && (
+                <Link href="/dashboard/admin/pending" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-warning/25 text-warning border border-warning/30">
+                  {to('pending_requests_btn')}
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
           {statCards.map((c) => {
             const inner = (
@@ -382,53 +423,6 @@ export default function OwnerDashboard() {
             </div>
           ))}
         </div>
-
-        {reviewTotal > 0 && (
-          <div className="rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3 bg-warning/10 border border-warning/20">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center shrink-0">
-                <DashboardIcon name="alert" className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-amber-300 font-medium text-sm">{to('pending_alert', { count: reviewTotal })}</p>
-                <p className="text-amber-400/70 text-xs">
-                  {pendingDoctors} {to('stat_doctors')} · {pendingFacilities} {to('stat_facilities')}
-                  {pendingPublications > 0 ? ` · ${pendingPublications} ${to('qa_publications')}` : ''}
-                  {pendingAds > 0 ? ` · ${pendingAds} ${to('qa_ads')}` : ''}
-                  {pendingReports > 0 ? ` · ${pendingReports} ${to('qa_moderation')}` : ''}
-                  {openTickets > 0 ? ` · ${openTickets} ${to('qa_support')}` : ''}
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {pendingPublications > 0 && (
-                <Link href="/admin/publications" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-orange-500/20 text-orange-300 border border-orange-500/30">
-                  {to('qa_publications')}
-                </Link>
-              )}
-              {pendingAds > 0 && (
-                <Link href="/owner/ads" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-500/30">
-                  {to('qa_ads')}
-                </Link>
-              )}
-              {pendingReports > 0 && (
-                <Link href="/owner/moderation" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-rose-500/20 text-rose-200 border border-rose-500/30">
-                  {to('qa_moderation')}
-                </Link>
-              )}
-              {openTickets > 0 && (
-                <Link href="/dashboard/support" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-cyan-500/20 text-cyan-200 border border-cyan-500/30">
-                  {to('qa_support')}
-                </Link>
-              )}
-              {pendingTotal > 0 && (
-                <Link href="/dashboard/admin/pending" className="px-3.5 py-2 rounded-xl text-xs font-medium bg-warning/25 text-warning border border-warning/30">
-                  {to('pending_requests_btn')}
-                </Link>
-              )}
-            </div>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
