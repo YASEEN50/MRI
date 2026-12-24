@@ -6,7 +6,7 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { isRtlLocale } from '@/i18n/locales'
 import { buildNavigationTrail } from '@/lib/navigation/breadcrumbs'
-import { markScrollRestoreOnNextNav } from '@/lib/navigation/scroll-restoration'
+import { navigateBack } from '@/lib/navigation/nav-history'
 
 interface PageBackNavProps {
   locale: string
@@ -28,11 +28,13 @@ export default function PageBackNav({ locale }: PageBackNavProps) {
 
   const { backHref, backLabel, crumbs } = trail
 
+  const currentRoute = `${pathname}${searchParams.toString() ? `?${searchParams.toString()}` : ''}`
+
   function handleBack() {
-    // Use semantic parent — not browser history (Pi login page often sits in history).
-    const [path, query = ''] = backHref.split('?')
-    markScrollRestoreOnNextNav(path, query)
-    router.push(backHref)
+    // Semantic parent, but without a history loop: real router.back() when
+    // the previous in-app page is that parent, replace() otherwise (push
+    // made browser/Pi back bounce forward into this detail page again).
+    navigateBack(router, backHref, currentRoute)
   }
 
   return (
@@ -59,9 +61,9 @@ export default function PageBackNav({ locale }: PageBackNavProps) {
                 {crumb.href && !isLast ? (
                   <Link
                     href={crumb.href}
-                    onClick={() => {
-                      const [path, query = ''] = crumb.href!.split('?')
-                      markScrollRestoreOnNextNav(path, query)
+                    onClick={(e) => {
+                      e.preventDefault()
+                      navigateBack(router, crumb.href!, currentRoute)
                     }}
                     className="text-slate-400 hover:text-accent transition-colors truncate max-w-[9rem] sm:max-w-none"
                   >

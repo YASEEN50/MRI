@@ -81,6 +81,19 @@ const SEGMENT_LABELS: Record<string, { ar: string; en: string }> = {
   support: { ar: 'الدعم', en: 'Support' },
   notifications: { ar: 'الإشعارات', en: 'Notifications' },
   unauthorized: { ar: 'غير مصرح', en: 'Unauthorized' },
+  case: { ar: 'مسار الحالة الموحّد', en: 'Unified case path' },
+  following: { ar: 'أطبائي ومنشآتي', en: 'Following' },
+  labs: { ar: 'المختبرات الشريكة', en: 'Partner labs' },
+  transactions: { ar: 'المعاملات', en: 'Transactions' },
+  'suspicious-documents': { ar: 'مستندات مشبوهة', en: 'Suspicious documents' },
+  'verification-stats': { ar: 'إحصائيات التحقق', en: 'Verification stats' },
+  admins: { ar: 'المشرفون', en: 'Admins' },
+  'forgot-password': { ar: 'نسيت كلمة المرور', en: 'Forgot password' },
+  'reset-password': { ar: 'إعادة تعيين كلمة المرور', en: 'Reset password' },
+  'verify-email': { ar: 'تأكيد البريد', en: 'Verify email' },
+  'select-role': { ar: 'اختر نوع الحساب', en: 'Select role' },
+  login: { ar: 'تسجيل الدخول', en: 'Login' },
+  register: { ar: 'إنشاء حساب', en: 'Register' },
 }
 
 function isDynamicSegment(segment: string): boolean {
@@ -195,6 +208,17 @@ export function resolveBackHref(
       /^\/dashboard\/doctor\/prescription\/([^/]+)$/,
       (p, _r, opts) => prescriptionReturnHref(p.split('/')[4], opts?.from),
     ],
+    [
+      /^\/dashboard\/case\/([^/]+)$/,
+      (p, r) => {
+        const id = p.split('/')[3]
+        if (r === Role.DOCTOR) return `/dashboard/doctor/schedule?appointmentId=${id}`
+        if (r === Role.FACILITY) return '/dashboard/facility/appointments'
+        if (r === Role.OWNER) return '/owner'
+        if (r === Role.ADMIN) return '/admin'
+        return '/dashboard/client/appointments'
+      },
+    ],
     [/^\/onboarding\/(client|doctor|facility)$/, '/select-role'],
     [/^\/doctor\/(pending|verify)$/, '/'],
     [/^\/facility\/(pending|verify)$/, '/'],
@@ -206,8 +230,8 @@ export function resolveBackHref(
     [/^\/facilities\/[^/]+$/, '/facilities'],
     [/^\/doctors\/[^/]+$/, '/doctors'],
     [/^\/publications\/[^/]+$/, '/publications'],
-    [/^\/appointments\/([^/]+)\/(video|rating)$/, (p) => `/appointments/${p.split('/')[2]}`],
-    [/^\/appointments\/[^/]+$/, '/appointments'],
+    [/^\/appointments\/[^/]+\/(video|rating)$/, '/appointments'],
+    [/^\/consult-now\/[^/]+\/rating$/, '/consult-now'],
   ]
 
   for (const [pattern, target] of rules) {
@@ -258,12 +282,16 @@ export function buildNavigationTrail(
   const crumbs: NavCrumb[] = []
   let path = ''
 
+  // Intermediate paths with no index page: linking them lands on 404.
+  const NON_INDEX_PATHS = new Set(['/dashboard/case', '/dashboard/doctor/prescription'])
+
   for (let i = 0; i < segments.length; i++) {
     path += `/${segments[i]}`
     const isLast = i === segments.length - 1
+    const linkable = !isLast && !isDynamicSegment(segments[i]) && !NON_INDEX_PATHS.has(path)
     crumbs.push({
       label: segmentLabel(segments[i], locale),
-      href: isLast ? undefined : normalizeNavHref(path, role),
+      href: linkable ? normalizeNavHref(path, role) : undefined,
     })
   }
 

@@ -1,5 +1,6 @@
 'use client'
-import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+import { navigateBack } from '@/lib/navigation/nav-history'
 import { useTranslations } from 'next-intl'
 import Navbar from '@/components/common/Navbar'
 import { useAppLocale } from '@/hooks/useAppLocale'
@@ -23,6 +24,8 @@ export default function OwnerSubpageLayout({
   title, subtitle, children, maxWidth = '2xl', backHref = '/owner', backLabel,
 }: OwnerSubpageLayoutProps) {
   const { locale, dir } = useAppLocale()
+  const router = useRouter()
+  const pathname = usePathname()
   const tw = useTranslations('widgetsExtra')
   const backArrow = dir === 'rtl' ? '→' : '←'
   const resolvedBack = backLabel ?? `${backArrow} ${tw('ownerPanelBack')}`
@@ -31,9 +34,13 @@ export default function OwnerSubpageLayout({
       <Navbar locale={locale} />
       <div className={`${WIDTH[maxWidth]} mx-auto px-4 sm:px-6 py-8`}>
         <div className="mb-3">
-          <Link href={backHref} className="text-slate-400 hover:text-white text-xs sm:text-sm transition-colors inline-flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => navigateBack(router, backHref, pathname)}
+            className="text-slate-400 hover:text-white text-xs sm:text-sm transition-colors inline-flex items-center gap-1"
+          >
             {resolvedBack}
-          </Link>
+          </button>
         </div>
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-white">{title}</h1>

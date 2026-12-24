@@ -12,6 +12,7 @@ import {
   shouldRecordScroll,
   SCROLL_RESTORE_WINDOW_MS,
 } from '@/lib/navigation/scroll-restoration'
+import { recordNavRoute } from '@/lib/navigation/nav-history'
 
 /**
  * Saves scroll position per route and restores it on back navigation
@@ -58,6 +59,8 @@ export default function ScrollRestoration() {
       ? (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)
           ?.type
       : undefined
+
+    recordNavRoute(`${pathname}${search ? `?${search}` : ''}`, popStateRef.current)
 
     const wantsRestore =
       popStateRef.current ||
@@ -149,7 +152,7 @@ export default function ScrollRestoration() {
       // already belongs to the next page.
       if (lastY != null) saveScrollPosition(routeKey, lastY)
     }
-  }, [pathname, routeKey])
+  }, [pathname, routeKey, search])
 
   return null
 }

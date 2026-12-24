@@ -3,12 +3,13 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useAppLocale } from '@/hooks/useAppLocale'
-import { markScrollRestoreOnNextNav } from '@/lib/navigation/scroll-restoration'
+import { navigateBack } from '@/lib/navigation/nav-history'
 
 const BACK_TARGETS: Record<string, string> = {
   '/register': '/login',
   '/forgot-password': '/login',
   '/reset-password': '/login',
+  '/verify-email': '/login',
 }
 
 export default function AuthPageBackNav() {
@@ -20,8 +21,7 @@ export default function AuthPageBackNav() {
   if (!backHref) return null
 
   function handleBack() {
-    markScrollRestoreOnNextNav(backHref, '')
-    router.push(backHref)
+    navigateBack(router, backHref, pathname)
   }
 
   return (

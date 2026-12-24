@@ -57,3 +57,27 @@ describe('resolveBackHref', () => {
     expect(trail?.crumbs.at(-1)?.label).toBe('الإشعارات')
   })
 })
+
+describe('detail-page back targets never land on a non-existent route', () => {
+  it('case file returns by role, never to /dashboard/case (no page)', () => {
+    expect(resolveBackHref('/dashboard/case/apt-1', 'CLIENT')).toBe('/dashboard/client/appointments')
+    expect(resolveBackHref('/dashboard/case/apt-1', 'DOCTOR')).toBe('/dashboard/doctor/schedule?appointmentId=apt-1')
+    expect(resolveBackHref('/dashboard/case/apt-1', 'FACILITY')).toBe('/dashboard/facility/appointments')
+    expect(resolveBackHref('/dashboard/case/apt-1', 'OWNER')).toBe('/owner')
+    expect(resolveBackHref('/dashboard/case/apt-1', 'ADMIN')).toBe('/admin')
+  })
+
+  it('video/rating return to real lists, not the missing [id] parent', () => {
+    expect(resolveBackHref('/appointments/apt-1/video', 'CLIENT')).toBe('/appointments')
+    expect(resolveBackHref('/appointments/apt-1/rating', 'CLIENT')).toBe('/appointments')
+    expect(resolveBackHref('/consult-now/apt-1/rating', 'CLIENT')).toBe('/consult-now')
+  })
+
+  it('breadcrumb crumbs never link dynamic or non-index intermediates', () => {
+    const trail = buildNavigationTrail('/dashboard/case/apt-1', 'ar', 'CLIENT')
+    expect(trail?.crumbs.every((c) => c.href !== '/dashboard/case')).toBe(true)
+    const rx = buildNavigationTrail('/dashboard/doctor/prescription/apt-1', 'ar', 'DOCTOR', { from: 'case' })
+    expect(rx?.crumbs.every((c) => c.href !== '/dashboard/doctor/prescription')).toBe(true)
+    expect(rx?.backHref).toBe('/dashboard/case/apt-1')
+  })
+})
