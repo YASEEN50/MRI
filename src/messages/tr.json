@@ -3967,7 +3967,9 @@
     "ownerPanel": "Sahip",
     "users": "Üyeler",
     "finance": "Finans",
-    "notifications": "Bildirim"
+    "notifications": "Bildirim",
+    "medicalFile": "Dosyam",
+    "account": "Hesabım"
   },
   "labOrders": {
     "doctorTitle": "Laboratuvar İstekleri ve Partnerler",

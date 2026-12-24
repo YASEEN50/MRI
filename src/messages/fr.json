@@ -3967,7 +3967,9 @@
     "ownerPanel": "Proprio",
     "users": "Membres",
     "finance": "Finances",
-    "notifications": "Alertes"
+    "notifications": "Alertes",
+    "medicalFile": "Dossier",
+    "account": "Compte"
   },
   "labOrders": {
     "doctorTitle": "Analyses & laboratoires partenaires",

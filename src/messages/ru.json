@@ -3967,7 +3967,9 @@
     "ownerPanel": "Владелец",
     "users": "Люди",
     "finance": "Финансы",
-    "notifications": "Сигналы"
+    "notifications": "Сигналы",
+    "medicalFile": "Медкарта",
+    "account": "Профиль"
   },
   "labOrders": {
     "doctorTitle": "Анализы и лаборатории-партнёры",

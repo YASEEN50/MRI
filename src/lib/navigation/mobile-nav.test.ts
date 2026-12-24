@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  activeMobileNavKey,
   buildMobileNavItems,
   isMobileNavItemActive,
   shouldHideMobileBottomNav,
@@ -19,16 +20,30 @@ describe('navigation/mobile-nav', () => {
     expect(shouldHideMobileBottomNav('/notifications')).toBe(false)
   })
 
-  it('builds 5 role-specific items including a highlighted center action and notifications', () => {
+  it('builds the approved 4-item bar per role, ending in account', () => {
     for (const role of ['CLIENT', 'DOCTOR', 'FACILITY', 'ADMIN', 'OWNER']) {
       const items = buildMobileNavItems(role)
-      expect(items).toHaveLength(5)
-      expect(items[2]?.highlight).toBe(true)
-      expect(items[4]?.href).toBe('/notifications')
+      expect(items).toHaveLength(4)
+      expect(items[0]?.href).toBe('/')
+      expect(items[3]?.href).toBe('/profile')
+      expect(items.some((i) => i.href === '/notifications')).toBe(false)
     }
-    expect(buildMobileNavItems('CLIENT')[2]?.href).toBe('/consult-now')
+    expect(buildMobileNavItems('CLIENT').map((i) => i.href)).toEqual([
+      '/',
+      '/dashboard/client/appointments',
+      '/dashboard/client/medical-records',
+      '/profile',
+    ])
     expect(buildMobileNavItems('DOCTOR')[2]?.href).toBe('/dashboard/doctor/instant-consult')
-    expect(buildMobileNavItems('OWNER')[2]?.href).toBe('/owner')
+    expect(buildMobileNavItems('OWNER')[1]?.href).toBe('/owner')
+  })
+
+  it('highlights only the longest matching href', () => {
+    const owner = buildMobileNavItems('OWNER')
+    expect(activeMobileNavKey('/owner/finance', owner)).toBe('finance')
+    expect(activeMobileNavKey('/owner', owner)).toBe('owner')
+    expect(activeMobileNavKey('/', owner)).toBe('home')
+    expect(activeMobileNavKey('/doctors', owner)).toBeNull()
   })
 
   it('matches active routes cleanly with segment boundaries', () => {

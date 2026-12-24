@@ -3967,7 +3967,9 @@
     "ownerPanel": "Dueño",
     "users": "Usuarios",
     "finance": "Finanzas",
-    "notifications": "Alertas"
+    "notifications": "Alertas",
+    "medicalFile": "Historial",
+    "account": "Cuenta"
   },
   "labOrders": {
     "doctorTitle": "Análisis y laboratorios asociados",

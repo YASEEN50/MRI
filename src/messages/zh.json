@@ -3967,7 +3967,9 @@
     "ownerPanel": "拥有者",
     "users": "成员",
     "finance": "财务",
-    "notifications": "通知"
+    "notifications": "通知",
+    "medicalFile": "病历",
+    "account": "账户"
   },
   "labOrders": {
     "doctorTitle": "检验单与合作实验室",
