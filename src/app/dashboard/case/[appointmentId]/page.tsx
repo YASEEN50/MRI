@@ -11,19 +11,28 @@ import { prisma } from '@/lib/prisma'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { getLocaleMeta } from '@/i18n/locales'
 import ReferralConsentActions from '@/components/referrals/ReferralConsentActions'
+import {
+  canManagePrescription,
+  prescriptionHref,
+} from '@/lib/navigation/prescription-paths'
 
 export const dynamic = 'force-dynamic'
 
 function Section({
   title,
+  action,
   children,
 }: {
   title: string
+  action?: React.ReactNode
   children: React.ReactNode
 }) {
   return (
     <section className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5">
-      <h2 className="text-base font-semibold text-white mb-3">{title}</h2>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 className="text-base font-semibold text-white">{title}</h2>
+        {action}
+      </div>
       {children}
     </section>
   )
@@ -54,6 +63,7 @@ export default async function CaseFilePage({
   const tRefStatus = await getTranslations('dashboard.referrals.status')
   const tTravel = await getTranslations('appointment.surgery.travelStatus')
   const tRecordType = await getTranslations('dashboard.medical_records.types')
+  const tRx = await getTranslations('doctorScheduleExtra')
   const locale = await getLocale()
   const dateLocale = getLocaleMeta(locale).dateLocale
   const fmtDate = (d: Date) =>
@@ -276,7 +286,19 @@ export default async function CaseFilePage({
           )}
         </Section>
 
-        <Section title={t('prescriptions')}>
+        <Section
+          title={t('prescriptions')}
+          action={
+            isDoctorViewer && canManagePrescription(apt.status) ? (
+              <Link
+                href={prescriptionHref(apt.id, 'case')}
+                className="px-3 py-1.5 bg-purple-500/20 hover:bg-purple-500/30 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium transition-all"
+              >
+                {records.some((r: any) => r.type === 'PRESCRIPTION' || r.type === 'DIAGNOSIS') ? tRx('editRxBtn') : tRx('issueRxBtn')}
+              </Link>
+            ) : undefined
+          }
+        >
           {records.length === 0 ? (
             <p className="text-sm text-slate-500">{t('noRecords')}</p>
           ) : (

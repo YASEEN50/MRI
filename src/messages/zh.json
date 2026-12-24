@@ -2348,7 +2348,10 @@
     "refundReason": "原因（患者可见）",
     "refundSubmit": "执行退款",
     "refundDone": "已退款给患者",
-    "refundHint": "平台费按比例退回后，您的份额将从余额中扣除，患者会收到附原因的通知。"
+    "refundHint": "平台费按比例退回后，您的份额将从余额中扣除，患者会收到附原因的通知。",
+    "rxPageBack": "↩ 返回",
+    "rxPageBackSchedule": "预约",
+    "rxPageOpenCase": "📁 病例档案"
   },
   "medicalModals": {
     "records": {

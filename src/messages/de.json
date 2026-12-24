@@ -2348,7 +2348,10 @@
     "refundReason": "Grund (für den Patienten sichtbar)",
     "refundSubmit": "Erstattung ausführen",
     "refundDone": "Betrag an Patienten erstattet",
-    "refundHint": "Ihr Anteil wird von Ihrem Guthaben abgezogen, nachdem die Plattformgebühr anteilig zurückgegeben wurde, und der Patient wird mit dem Grund benachrichtigt."
+    "refundHint": "Ihr Anteil wird von Ihrem Guthaben abgezogen, nachdem die Plattformgebühr anteilig zurückgegeben wurde, und der Patient wird mit dem Grund benachrichtigt.",
+    "rxPageBack": "↩ Zurück",
+    "rxPageBackSchedule": "Buchungen",
+    "rxPageOpenCase": "📁 Fallakte"
   },
   "medicalModals": {
     "records": {

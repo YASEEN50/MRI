@@ -2348,7 +2348,10 @@
     "refundReason": "Raison (visible par le patient)",
     "refundSubmit": "Effectuer le remboursement",
     "refundDone": "Montant remboursé au patient",
-    "refundHint": "Votre part est déduite de votre solde après retour proportionnel des frais de plateforme, et le patient est informé avec la raison."
+    "refundHint": "Votre part est déduite de votre solde après retour proportionnel des frais de plateforme, et le patient est informé avec la raison.",
+    "rxPageBack": "↩ Retour",
+    "rxPageBackSchedule": "Réservations",
+    "rxPageOpenCase": "📁 Dossier du cas"
   },
   "medicalModals": {
     "records": {

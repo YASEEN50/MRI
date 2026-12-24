@@ -1,5 +1,6 @@
 import { Role } from '@prisma/client'
 import { getChatPath } from '@/lib/chat/paths'
+import { prescriptionReturnHref } from '@/lib/navigation/prescription-paths'
 
 export interface NavCrumb {
   label: string
@@ -35,6 +36,7 @@ const SEGMENT_LABELS: Record<string, { ar: string; en: string }> = {
   client: { ar: 'العميل', en: 'Client' },
   facility: { ar: 'المنشأة', en: 'Facility' },
   schedule: { ar: 'الجدول', en: 'Schedule' },
+  prescription: { ar: 'إدارة الوصفة', en: 'Manage prescription' },
   chat: { ar: 'المحادثات', en: 'Chat' },
   settings: { ar: 'الإعدادات', en: 'Settings' },
   analytics: { ar: 'التحليلات', en: 'Analytics' },
@@ -139,6 +141,8 @@ export function getDashboardLabel(locale: string, role?: string): string {
 
 export interface NavOptions {
   roomId?: string | null
+  /** Allow-listed origin enum for the prescription route (?from=). */
+  from?: string | null
 }
 
 type BackRuleTarget =
@@ -151,6 +155,9 @@ const ROLE_DEFAULT_PAGES = new Set(Object.values(DASHBOARD_ROLE_DEFAULT))
 /** Resolve a safe back target — avoids dashboard redirect loops for every role. */
 export function collapseBackHref(current: string, candidate: string, role?: string): string {
   if (!candidate || candidate === current) return '/'
+
+  // /dashboard/doctor is a real hub page (recent appointments), not a redirect.
+  if (candidate === '/dashboard/doctor') return candidate
 
   if (candidate === '/dashboard' || DASHBOARD_ROLE_HUB.test(candidate)) {
     const roleKey = candidate.split('/')[2]
@@ -187,6 +194,10 @@ export function resolveBackHref(
     [/^\/dashboard\/support$/, '/'],
     [/^\/dashboard\/client\/chat$/, '/dashboard/client/appointments'],
     [/^\/dashboard\/doctor\/chat$/, '/dashboard/doctor/schedule'],
+    [
+      /^\/dashboard\/doctor\/prescription\/([^/]+)$/,
+      (p, _r, opts) => prescriptionReturnHref(p.split('/')[4], opts?.from),
+    ],
     [/^\/onboarding\/(client|doctor|facility)$/, '/select-role'],
     [/^\/doctor\/(pending|verify)$/, '/'],
     [/^\/facility\/(pending|verify)$/, '/'],

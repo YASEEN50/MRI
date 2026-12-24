@@ -13,6 +13,8 @@ interface Props {
   appointmentId?: string
   instantConsultId?: string
   chatRoomId?: string
+  /** 'page' renders the same form inline on its stable route instead of an overlay. */
+  variant?: 'modal' | 'page'
 }
 
 const EMPTY_MED = (): PrescriptionMedication => ({
@@ -31,8 +33,11 @@ export default function PrescriptionReportModal({
   appointmentId,
   instantConsultId,
   chatRoomId,
+  variant = 'modal',
 }: Props) {
+  const isPage = variant === 'page'
   const t = useTranslations('medicalModals.rxForm')
+  const tx = useTranslations('doctorScheduleExtra')
   const { dir } = useAppLocale()
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -42,10 +47,12 @@ export default function PrescriptionReportModal({
   const [report, setReport] = useState('')
   const [followUpNote, setFollowUpNote] = useState('')
   const [medications, setMedications] = useState<PrescriptionMedication[]>([EMPTY_MED()])
+  const [saved, setSaved] = useState(false)
 
   useEffect(() => {
     if (!open) return
     setError('')
+    setSaved(false)
     setExistingRxNumber(null)
     setDiagnosis('')
     setReport('')
@@ -144,7 +151,14 @@ export default function PrescriptionReportModal({
         return
       }
       onSaved?.(data.data.id)
-      onClose()
+      if (isPage) {
+        // Stay on the stable prescription route so it can be reopened/edited;
+        // the page's back button returns to the exact origin.
+        setSaved(true)
+        setExistingRxNumber(data.data.rxNumber ?? existingRxNumber)
+      } else {
+        onClose()
+      }
     } catch {
       setError(t('connectionError'))
     } finally {
@@ -153,10 +167,20 @@ export default function PrescriptionReportModal({
   }
 
   return (
-    <div className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div
+      className={
+        isPage
+          ? 'w-full'
+          : 'fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4'
+      }
+    >
       <div
         dir={dir}
-        className="bg-slate-900 border border-white/10 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl"
+        className={
+          isPage
+            ? 'bg-slate-900 border border-white/10 rounded-2xl w-full shadow-2xl'
+            : 'bg-slate-900 border border-white/10 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl'
+        }
       >
         <div className="sticky top-0 z-10 bg-slate-900/95 backdrop-blur border-b border-white/10 px-5 py-4 flex items-center justify-between gap-3">
           <div>
@@ -171,10 +195,10 @@ export default function PrescriptionReportModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-white px-2 py-1 text-lg"
+            className={isPage ? 'text-slate-300 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm' : 'text-slate-400 hover:text-white px-2 py-1 text-lg'}
             aria-label={t('closeAria')}
           >
-            ✕
+            {isPage ? tx('rxPageBack') : '✕'}
           </button>
         </div>
 
@@ -184,6 +208,11 @@ export default function PrescriptionReportModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="p-5 space-y-5">
+            {saved && (
+              <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-sm">
+                {tx('rxSavedToast')}
+              </div>
+            )}
             {error && (
               <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
                 {error}
@@ -329,7 +358,7 @@ export default function PrescriptionReportModal({
                 onClick={onClose}
                 className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-sm"
               >
-                {t('cancelBtn')}
+                {isPage ? tx('rxPageBack') : t('cancelBtn')}
               </button>
             </div>
           </form>

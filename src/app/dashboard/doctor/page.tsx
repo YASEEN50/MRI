@@ -12,6 +12,11 @@ import { useAppLocale } from '@/hooks/useAppLocale'
 import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 import CopyPublicLink from '@/components/profile/CopyPublicLink'
 import FollowerInsights from '@/components/follows/FollowerInsights'
+import {
+  canManagePrescription,
+  prescriptionHref,
+  scheduleAppointmentHref,
+} from '@/lib/navigation/prescription-paths'
 
 interface HubAnalytics {
   overview?: {
@@ -306,7 +311,11 @@ export default function UnifiedDoctorDashboard() {
                       </Link>
                     )}
                     <Link
-                      href="/dashboard/doctor/schedule"
+                      href={
+                        canManagePrescription(a.status)
+                          ? prescriptionHref(a.id, 'dashboard')
+                          : scheduleAppointmentHref(a.id)
+                      }
                       className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium"
                     >
                       {t('manageOrRx')}

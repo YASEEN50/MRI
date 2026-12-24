@@ -2348,7 +2348,10 @@
     "refundReason": "Neden (hasta görür)",
     "refundSubmit": "İadeyi gerçekleştir",
     "refundDone": "Tutar hastaya iade edildi",
-    "refundHint": "Payınız, platform ücreti orantılı iade edildikten sonra bakiyenizden düşülür ve hastaya nedeniyle bildirim gider."
+    "refundHint": "Payınız, platform ücreti orantılı iade edildikten sonra bakiyenizden düşülür ve hastaya nedeniyle bildirim gider.",
+    "rxPageBack": "↩ Geri",
+    "rxPageBackSchedule": "Rezervasyonlar",
+    "rxPageOpenCase": "📁 Vaka dosyası"
   },
   "medicalModals": {
     "records": {

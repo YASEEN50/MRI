@@ -4,16 +4,16 @@ import { useTranslations } from 'next-intl'
 import { useAppointments } from '@/hooks/useAppointments'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import VideoJoinButton from '@/components/appointments/VideoJoinButton'
-import PrescriptionReportModal from '@/components/doctor/PrescriptionReportModal'
 import PatientRecordsModal from '@/components/doctor/PatientRecordsModal'
 import SurgeryTravelPanel, { AppointmentPurposeBadge } from '@/components/appointments/SurgeryTravelPanel'
 import ScheduleSurgeryModal from '@/components/appointments/ScheduleSurgeryModal'
 import { CrossBorderTimeHint } from '@/components/appointments/CrossBorderTimeHint'
 import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSession } from 'next-auth/react'
 import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
+import { prescriptionHref } from '@/lib/navigation/prescription-paths'
 
 const STATUS_COLORS: Record<string, string> = {
   PENDING:   'bg-amber-500/10 text-amber-400 border-amber-500/20',
@@ -43,7 +43,8 @@ export default function DoctorSchedulePage() {
   const [cancelModal, setCancelModal] = useState<{ appointmentId: string; patientLabel?: string; isPaid?: boolean } | null>(null)
   const [cancelReason, setCancelReason] = useState('')
   const [cancelBusy, setCancelBusy] = useState(false)
-  const [rxModal, setRxModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
+  const [focusedAppointmentId, setFocusedAppointmentId] = useState<string | null>(null)
+  const focusedScrolledRef = useRef(false)
   const [rxToast, setRxToast] = useState('')
   const [recordsModal, setRecordsModal] = useState<{ appointmentId: string; patientLabel?: string } | null>(null)
   const [surgeryModal, setSurgeryModal] = useState<{ clientUserId: string; patientLabel?: string; facilityId?: string } | null>(null)
@@ -100,6 +101,24 @@ export default function DoctorSchedulePage() {
       })
       .catch(() => {})
   }, [])
+
+  // Deep link from dashboard/case/prescription back button:
+  // /dashboard/doctor/schedule?appointmentId=<id> lands on that exact booking.
+  useEffect(() => {
+    const targetId = new URLSearchParams(window.location.search).get('appointmentId')
+    if (!targetId) return
+    setFocusedAppointmentId(targetId)
+    setTabFilter('all')
+  }, [])
+
+  useEffect(() => {
+    if (!focusedAppointmentId || isLoading || focusedScrolledRef.current) return
+    const el = document.getElementById(`appointment-${focusedAppointmentId}`)
+    if (el) {
+      focusedScrolledRef.current = true
+      el.scrollIntoView({ block: 'center' })
+    }
+  }, [focusedAppointmentId, isLoading, appointments.length])
 
   if (isLoading) return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center">
@@ -279,7 +298,7 @@ export default function DoctorSchedulePage() {
             <h2 className="text-lg font-semibold text-white mb-4">{td('upcoming_section')}</h2>
             <div className="space-y-3">
               {upcoming.map(apt => (
-                <div key={apt.id} className="bg-white/[0.03] border border-white/[0.08] rounded-2xl p-5">
+                <div key={apt.id} id={`appointment-${apt.id}`} className={`scroll-mt-24 bg-white/[0.03] border rounded-2xl p-5 ${focusedAppointmentId === apt.id ? 'border-emerald-400/60 ring-1 ring-emerald-400/40' : 'border-white/[0.08]'}`}>
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
@@ -359,18 +378,12 @@ export default function DoctorSchedulePage() {
                           >
                             {tx('patientRecordsBtn')}
                           </button>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setRxModal({
-                                appointmentId: apt.id,
-                                patientLabel: apt.clientName ?? undefined,
-                              })
-                            }
-                            className="px-3 py-1.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium hover:bg-purple-500/30 transition-all"
-                          >
-                            {apt.medicalRecordId ? tx('editRxBtn') : tx('issueRxBtn')}
-                          </button>
+                          <Link
+                      href={prescriptionHref(apt.id, 'schedule')}
+                      className="px-3 py-1.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium hover:bg-purple-500/30 transition-all text-center"
+                    >
+                      {apt.medicalRecordId ? tx('editRxBtn') : tx('issueRxBtn')}
+                    </Link>
                           {apt.clientId && apt.purpose !== 'SURGERY' && (
                             <button
                               type="button"
@@ -412,7 +425,7 @@ export default function DoctorSchedulePage() {
             <h2 className="text-lg font-semibold text-white mb-4">{td('recent_completed')}</h2>
             <div className="space-y-2">
               {completed.map(apt => (
-                <div key={apt.id} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
+                <div key={apt.id} id={`appointment-${apt.id}`} className={`scroll-mt-24 bg-white/[0.02] border rounded-xl p-4 flex flex-wrap justify-between items-center gap-3 ${focusedAppointmentId === apt.id ? 'border-emerald-400/60 ring-1 ring-emerald-400/40' : 'border-white/5'}`}>
                   <div>
                     {apt.clientName && <p className="text-slate-300 text-sm">{apt.clientName}</p>}
                     <p className="text-slate-500 text-xs mt-0.5">
@@ -432,18 +445,12 @@ export default function DoctorSchedulePage() {
                     >
                       {tx('patientRecordsBtn')}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setRxModal({
-                          appointmentId: apt.id,
-                          patientLabel: apt.clientName ?? undefined,
-                        })
-                      }
-                      className="px-3 py-1.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium hover:bg-purple-500/30 transition-all"
+                    <Link
+                      href={prescriptionHref(apt.id, 'schedule')}
+                      className="px-3 py-1.5 bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-lg text-xs font-medium hover:bg-purple-500/30 transition-all text-center"
                     >
                       {apt.medicalRecordId ? tx('editRxBtn') : tx('issueRxBtn')}
-                    </button>
+                    </Link>
                     {apt.clientId && apt.purpose !== 'SURGERY' && (
                       <button
                         type="button"
@@ -479,7 +486,7 @@ export default function DoctorSchedulePage() {
             <h2 className="text-lg font-semibold text-white mb-4">{tb('tabs.cancelled')}</h2>
             <div className="space-y-2">
               {cancelled.map(apt => (
-                <div key={apt.id} className="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
+                <div key={apt.id} id={`appointment-${apt.id}`} className={`scroll-mt-24 bg-white/[0.02] border rounded-xl p-4 flex flex-wrap justify-between items-center gap-3 ${focusedAppointmentId === apt.id ? 'border-emerald-400/60 ring-1 ring-emerald-400/40' : 'border-white/5'}`}>
                   <div>
                     <p className="text-slate-300 text-sm">{apt.clientName ?? tb('patientFallback')}</p>
                     <p className="text-slate-500 text-xs mt-0.5">{new Date(apt.scheduledAt).toLocaleString(dateLocale)} · {t(`appointment.status.${apt.status}` as 'appointment.status.CANCELLED')}</p>
@@ -573,17 +580,6 @@ export default function DoctorSchedulePage() {
           }}
         />
       )}
-      <PrescriptionReportModal
-        open={!!rxModal}
-        appointmentId={rxModal?.appointmentId}
-        patientLabel={rxModal?.patientLabel}
-        onClose={() => setRxModal(null)}
-        onSaved={() => {
-          setRxToast(tx('rxSavedToast'))
-          void refetch()
-          window.setTimeout(() => setRxToast(''), 4000)
-        }}
-      />
     </DashboardShell>
   )
 }

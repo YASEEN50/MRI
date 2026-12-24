@@ -2348,7 +2348,10 @@
     "refundReason": "Motivo (lo ve el paciente)",
     "refundSubmit": "Procesar reembolso",
     "refundDone": "Importe reembolsado al paciente",
-    "refundHint": "Su parte se descuenta de su saldo tras devolver proporcionalmente la comisión de la plataforma, y el paciente recibe aviso con el motivo."
+    "refundHint": "Su parte se descuenta de su saldo tras devolver proporcionalmente la comisión de la plataforma, y el paciente recibe aviso con el motivo.",
+    "rxPageBack": "↩ Volver",
+    "rxPageBackSchedule": "Reservas",
+    "rxPageOpenCase": "📁 Expediente del caso"
   },
   "medicalModals": {
     "records": {

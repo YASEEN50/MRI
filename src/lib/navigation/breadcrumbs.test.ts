@@ -34,6 +34,18 @@ describe('resolveBackHref', () => {
     expect(resolveBackHref('/select-role')).toBeNull()
   })
 
+  it('returns from a prescription to its exact origin', () => {
+    expect(
+      resolveBackHref('/dashboard/doctor/prescription/apt-1', 'DOCTOR', { from: 'case' }),
+    ).toBe('/dashboard/case/apt-1')
+    expect(
+      resolveBackHref('/dashboard/doctor/prescription/apt-1', 'DOCTOR', { from: 'dashboard' }),
+    ).toBe('/dashboard/doctor')
+    expect(resolveBackHref('/dashboard/doctor/prescription/apt-1', 'DOCTOR')).toBe(
+      '/dashboard/doctor/schedule?appointmentId=apt-1',
+    )
+  })
+
   it('supports support tickets for all roles', () => {
     expect(resolveBackHref('/dashboard/support', 'DOCTOR')).toBe('/')
     expect(resolveBackHref('/dashboard/support/ticket-id', 'CLIENT')).toBe('/dashboard/support')

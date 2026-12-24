@@ -21,6 +21,7 @@ export default function PageBackNav({ locale }: PageBackNavProps) {
   const backArrow = isRtlLocale(locale) ? '→' : '←'
   const trail = buildNavigationTrail(pathname, locale, session?.user?.role, {
     roomId: searchParams.get('room'),
+    from: searchParams.get('from'),
   })
 
   if (!trail?.backHref) return null

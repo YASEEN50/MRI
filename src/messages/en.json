@@ -2348,7 +2348,10 @@
     "refundReason": "Reason (the patient sees it)",
     "refundSubmit": "Process refund",
     "refundDone": "Amount refunded to the patient",
-    "refundHint": "Your share is deducted from your balance after the platform fee is returned proportionally, and the patient is notified with the reason."
+    "refundHint": "Your share is deducted from your balance after the platform fee is returned proportionally, and the patient is notified with the reason.",
+    "rxPageBack": "↩ Back",
+    "rxPageBackSchedule": "Bookings",
+    "rxPageOpenCase": "📁 Case file"
   },
   "medicalModals": {
     "records": {
