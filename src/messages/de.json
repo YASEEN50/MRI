@@ -159,6 +159,7 @@
       "consentRequired": "Bitte stimmen Sie den Pi-Zahlungsbedingungen zu",
       "genericError": "Ein Fehler ist aufgetreten",
       "bookingError": "Fehler bei der Buchung",
+      "slotTaken": "Diese Zeit wurde gerade von jemand anderem gebucht, und es wurde nichts abgebucht. Bitte wählen Sie eine andere Zeit.",
       "connectionError": "Verbindungsfehler aufgetreten",
       "paymentCreatedRedirect": "{error} — Termin wurde erstellt. Sie können die Zahlung auf Ihrer Terminseite abschließen.",
       "bookedAndPaid": "Erfolgreich gebucht und bezahlt!",

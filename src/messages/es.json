@@ -159,6 +159,7 @@
       "consentRequired": "Por favor, acepta los términos de pago con Pi",
       "genericError": "Ocurrió un error",
       "bookingError": "Ocurrió un error al reservar",
+      "slotTaken": "Este horario acaba de ser reservado por otra persona y no se te ha cobrado nada. Elige otro horario.",
       "connectionError": "Ocurrió un error de conexión",
       "paymentCreatedRedirect": "{error} — Cita creada. Puedes completar el pago desde tu página de citas.",
       "bookedAndPaid": "¡Reserva y pago realizados con éxito!",

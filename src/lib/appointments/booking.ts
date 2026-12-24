@@ -1,6 +1,13 @@
 import { Prisma, AppointmentStatus } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import {
+  BookingSlotError,
+  SLOT_TAKEN_CODE,
+  SlotTakenError,
+  bookingLockKeys,
+  withBookingRetry,
+} from '@/lib/appointments/booking-rules'
+import {
   type AvailabilityWindow,
   type BookableSlot,
   generateSlotsForWindow,
@@ -30,12 +37,22 @@ export async function hasAppointmentConflict(params: {
   if (!doctorId && !facilityId) return false
 
   const db = tx ?? prisma
+  // Scope: the doctor's own appointments; plus facility-only appointments
+  // when a facility is involved (a surgery with doctor+facility must not
+  // collide with a facility-only booking, and vice versa). Other doctors'
+  // appointments at the same facility do not block this doctor.
+  const scope =
+    doctorId && facilityId
+      ? { OR: [{ doctorId }, { facilityId, doctorId: null }] }
+      : doctorId
+        ? { doctorId }
+        : { facilityId }
   const candidates = await db.appointment.findMany({
     where: {
       deletedAt: null,
       status: { not: AppointmentStatus.CANCELLED },
       ...(excludeId ? { id: { not: excludeId } } : {}),
-      ...(doctorId ? { doctorId } : { facilityId }),
+      ...scope,
     },
     select: { scheduledAt: true, duration: true },
   })
@@ -125,7 +142,7 @@ async function assertBookableSlotInTx(
     doctorId?: string
     facilityId?: string
   },
-): Promise<{ ok: true } | { ok: false; message: string }> {
+): Promise<{ ok: true } | { ok: false; message: string; code?: string }> {
   const { scheduledAt, duration, doctorId, facilityId } = params
 
   if (scheduledAt <= new Date()) {
@@ -155,7 +172,11 @@ async function assertBookableSlotInTx(
   }
 
   if (await hasAppointmentConflict({ doctorId, facilityId, scheduledAt, duration, tx })) {
-    return { ok: false, message: 'هذا الوقت محجوز بالفعل، يرجى اختيار وقت آخر' }
+    return {
+      ok: false,
+      message: 'هذا الوقت محجوز بالفعل، يرجى اختيار وقت آخر',
+      code: SLOT_TAKEN_CODE,
+    }
   }
 
   return { ok: true }
@@ -166,8 +187,28 @@ export async function assertBookableSlot(params: {
   duration: number
   doctorId?: string
   facilityId?: string
-}): Promise<{ ok: true } | { ok: false; message: string }> {
+}): Promise<{ ok: true } | { ok: false; message: string; code?: string }> {
   return assertBookableSlotInTx(prisma, params)
+}
+
+/**
+ * Serialize bookings per provider with a transaction-scoped advisory lock.
+ * The first racer proceeds; the second waits for commit, then its conflict
+ * check reads committed data (ReadCommitted) and rejects with SLOT_TAKEN.
+ * 64-bit md5-derived key avoids 32-bit hashtext collisions between doctors.
+ */
+async function lockBookingProviders(
+  tx: TxClient,
+  params: { doctorId?: string | null; facilityId?: string | null },
+): Promise<void> {
+  for (const key of bookingLockKeys(params)) {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(('x' || substr(md5(${key}), 1, 16))::bit(64)::bigint)`
+  }
+}
+
+function throwSlotCheckFailure(slotCheck: { message: string; code?: string }): never {
+  if (slotCheck.code === SLOT_TAKEN_CODE) throw new SlotTakenError(slotCheck.message)
+  throw new BookingSlotError(slotCheck.message)
 }
 
 export async function createBookedAppointment(
@@ -179,13 +220,43 @@ export async function createBookedAppointment(
     facilityId?: string
   },
 ) {
-  return prisma.$transaction(async tx => {
-    const slotCheck = await assertBookableSlotInTx(tx, slotParams)
-    if (!slotCheck.ok) {
-      throw new Error(slotCheck.message)
-    }
-    return tx.appointment.create({ data })
-  }, {
-    isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
-  })
+  return withBookingRetry(() =>
+    prisma.$transaction(
+      async tx => {
+        await lockBookingProviders(tx, slotParams)
+        const slotCheck = await assertBookableSlotInTx(tx, slotParams)
+        if (!slotCheck.ok) throwSlotCheckFailure(slotCheck)
+        return tx.appointment.create({ data })
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted },
+    ),
+  )
+}
+
+/**
+ * Guarded create without the availability-window check, for doctor/facility
+ * scheduled surgery: same advisory lock + in-transaction conflict re-check,
+ * so a surgery can never race a patient booking into the same slot.
+ */
+export async function createAppointmentWithConflictGuard(
+  data: Prisma.AppointmentUncheckedCreateInput,
+  slotParams: {
+    scheduledAt: Date
+    duration: number
+    doctorId?: string
+    facilityId?: string
+  },
+  conflictMessage = 'يوجد تعارض في الجدول الزمني لهذا الوقت، يرجى اختيار موعد آخر',
+) {
+  return withBookingRetry(() =>
+    prisma.$transaction(
+      async tx => {
+        await lockBookingProviders(tx, slotParams)
+        const conflict = await hasAppointmentConflict({ ...slotParams, tx })
+        if (conflict) throw new SlotTakenError(conflictMessage)
+        return tx.appointment.create({ data })
+      },
+      { isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted },
+    ),
+  )
 }

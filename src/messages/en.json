@@ -159,6 +159,7 @@
       "consentRequired": "Please accept the Pi payment terms",
       "genericError": "An error occurred",
       "bookingError": "An error occurred while booking",
+      "slotTaken": "This time was just booked by someone else, and you were not charged. Please choose another time.",
       "connectionError": "A connection error occurred",
       "paymentCreatedRedirect": "{error} — Appointment created. You can complete payment from your appointments page.",
       "bookedAndPaid": "Booked and paid successfully!",

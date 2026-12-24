@@ -11,6 +11,7 @@ import { createRemindersForAppointment } from '@/lib/cron/reminders.service'
 import { doctorHasActivePremioByProfileId } from '@/lib/premio/active-premio'
 import { appointmentVideoFields } from '@/lib/appointments/online-video'
 import { assertBookableSlot, createBookedAppointment } from '@/lib/appointments/booking'
+import { BookingSlotError, SLOT_TAKEN_CODE } from '@/lib/appointments/booking-rules'
 import { parsePagination } from '@/lib/api-pagination'
 import { notifyAppointmentBooked } from '@/lib/appointments/notifications'
 import { isOnlineBookingEnabled } from '@/lib/appointments/online-video'
@@ -293,7 +294,12 @@ export async function POST(req: NextRequest) {
       doctorId,
       facilityId,
     })
-    if (!slotCheck.ok) return fail(slotCheck.message, { code: 'BAD_REQUEST', status: 400 })
+    if (!slotCheck.ok) {
+      return fail(slotCheck.message, {
+        code: slotCheck.code ?? 'BAD_REQUEST',
+        status: slotCheck.code === SLOT_TAKEN_CODE ? 409 : 400,
+      })
+    }
 
     let appointment
     try {
@@ -327,8 +333,14 @@ export async function POST(req: NextRequest) {
         },
       )
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'فشل حجز الموعد'
-      return fail(message, { code: 'BAD_REQUEST', status: 400 })
+      if (err instanceof BookingSlotError) {
+        return fail(err.message, {
+          code: err.code,
+          status: err.code === SLOT_TAKEN_CODE ? 409 : 400,
+        })
+      }
+      console.error('[POST /api/appointments] booking failed', err)
+      return fail('فشل حجز الموعد، يرجى المحاولة مرة أخرى', { code: 'BAD_REQUEST', status: 400 })
     }
 
     createRemindersForAppointment(appointment.id).catch(console.error)

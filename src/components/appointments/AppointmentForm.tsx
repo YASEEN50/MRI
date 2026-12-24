@@ -201,13 +201,20 @@ export default function AppointmentForm({
 
       const data = await res.json()
 
-      if (data.success === false || data.data?.error) {
-        setError(data.error?.message ?? data.data?.message ?? tf('genericError'))
-        return
-      }
-
-      if (!res.ok) {
-        setError(data.error?.message ?? tf('bookingError'))
+      if (data.success === false || data.data?.error || !res.ok) {
+        if (data.error?.code === 'SLOT_TAKEN') {
+          // Someone else won this slot; no payment was attempted. Refresh
+          // the available times so the patient can pick another one.
+          setError(tf('slotTaken'))
+          setSelectedSlot(null)
+          if (date) void fetchSlots(date)
+          return
+        }
+        setError(
+          data.error?.message ??
+            data.data?.message ??
+            (res.ok ? tf('genericError') : tf('bookingError')),
+        )
         return
       }
 

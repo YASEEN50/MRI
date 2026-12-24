@@ -159,6 +159,7 @@
       "consentRequired": "Lütfen Pi ödeme koşullarını kabul edin",
       "genericError": "Bir hata oluştu",
       "bookingError": "Randevu alınırken bir hata oluştu",
+      "slotTaken": "Bu saat az önce başka biri tarafından rezerve edildi ve sizden ücret alınmadı. Lütfen başka bir saat seçin.",
       "connectionError": "Bağlantı hatası oluştu",
       "paymentCreatedRedirect": "{error} — Randevu oluşturuldu. Ödemeyi randevularım sayfasından tamamlayabilirsiniz.",
       "bookedAndPaid": "Randevu ve ödeme başarılı!",

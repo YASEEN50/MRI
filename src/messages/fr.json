@@ -159,6 +159,7 @@
       "consentRequired": "Veuillez accepter les conditions de paiement Pi",
       "genericError": "Une erreur est survenue",
       "bookingError": "Une erreur est survenue lors de la réservation",
+      "slotTaken": "Cet horaire vient d'être réservé par quelqu'un d'autre, et rien ne vous a été facturé. Veuillez choisir un autre horaire.",
       "connectionError": "Une erreur de connexion est survenue",
       "paymentCreatedRedirect": "{error} — Rendez-vous créé. Vous pouvez finaliser le paiement depuis la page de vos rendez-vous.",
       "bookedAndPaid": "Réservation et paiement réussis !",

@@ -159,6 +159,7 @@
       "consentRequired": "يرجى الموافقة على شروط الدفع عبر Pi",
       "genericError": "حدث خطأ",
       "bookingError": "حدث خطأ في الحجز",
+      "slotTaken": "هذا الوقت حُجز للتو من شخص آخر، ولم يُخصم منك شيء. اختر وقتًا آخر.",
       "connectionError": "حدث خطأ في الاتصال",
       "paymentCreatedRedirect": "{error} — تم إنشاء الموعد. يمكنك إتمام الدفع من صفحة مواعيدك.",
       "bookedAndPaid": "تم الحجز والدفع بنجاح!",

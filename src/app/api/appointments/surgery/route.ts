@@ -20,7 +20,8 @@ import {
 } from '@/lib/api-response'
 import { getClientProfileId } from '@/lib/client/patient-access'
 import { assertDoctorPatientRelationship } from '@/lib/medical-records/access'
-import { hasAppointmentConflict } from '@/lib/appointments/booking'
+import { createAppointmentWithConflictGuard } from '@/lib/appointments/booking'
+import { SLOT_TAKEN_CODE, isSlotTakenError } from '@/lib/appointments/booking-rules'
 import { cleanOptionalText } from '@/lib/appointments/surgery'
 import { createRemindersForAppointment } from '@/lib/cron/reminders.service'
 import { dispatchWebPushForMany } from '@/lib/notifications/web-push'
@@ -165,22 +166,16 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const conflict = await hasAppointmentConflict({
-      doctorId: resolvedDoctorId ?? undefined,
-      facilityId: !resolvedDoctorId ? (resolvedFacilityId ?? undefined) : undefined,
-      scheduledAt: scheduledDate,
-      duration: input.duration,
-    })
-    if (conflict) {
-      return badRequest('يوجد تعارض في الجدول الزمني لهذا الوقت، يرجى اختيار موعد آخر')
-    }
-
     const initialTravelStatus = input.clearedToTravel
       ? TravelReadinessStatus.READY_TO_TRAVEL
       : TravelReadinessStatus.PENDING_PREP
 
-    const appointment = await prisma.appointment.create({
-      data: {
+    // Atomic: advisory lock + conflict re-check + create in one transaction,
+    // so a surgery cannot race a patient booking into the same slot.
+    let appointment
+    try {
+      appointment = await createAppointmentWithConflictGuard(
+        {
         clientId: input.clientUserId,
         doctorId: resolvedDoctorId,
         facilityId: resolvedFacilityId,
@@ -198,18 +193,25 @@ export async function POST(req: NextRequest) {
         estimatedStayDays: input.estimatedStayDays ?? null,
         surgeryCountry: resolvedCountry,
         surgeryCity: resolvedCity,
-        travelStatus: initialTravelStatus,
-        travelConfirmedAt: input.clearedToTravel ? new Date() : null,
-      },
-      select: {
-        id: true,
-        status: true,
-        purpose: true,
-        travelStatus: true,
-        procedureName: true,
-        scheduledAt: true,
-      },
-    })
+          travelStatus: initialTravelStatus,
+          travelConfirmedAt: input.clearedToTravel ? new Date() : null,
+        },
+        {
+          doctorId: resolvedDoctorId ?? undefined,
+          facilityId: resolvedFacilityId ?? undefined,
+          scheduledAt: scheduledDate,
+          duration: input.duration,
+        },
+      )
+    } catch (err) {
+      if (isSlotTakenError(err)) {
+        return fail('يوجد تعارض في الجدول الزمني لهذا الوقت، يرجى اختيار موعد آخر', {
+          code: SLOT_TAKEN_CODE,
+          status: 409,
+        })
+      }
+      throw err
+    }
 
     createRemindersForAppointment(appointment.id).catch(console.error)
 

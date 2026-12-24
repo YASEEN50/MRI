@@ -159,6 +159,7 @@
       "consentRequired": "请同意 Pi 支付条款",
       "genericError": "发生错误",
       "bookingError": "预约时发生错误",
+      "slotTaken": "该时间刚刚被其他人预订，您未被扣款。请选择其他时间。",
       "connectionError": "连接出错",
       "paymentCreatedRedirect": "{error} — 预约已创建，您可以在“我的预约”页面完成支付。",
       "bookedAndPaid": "预约并支付成功！",
