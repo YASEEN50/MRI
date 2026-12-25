@@ -62,27 +62,34 @@ export default function WithdrawalsPanel({ backHref = '/owner' }: { backHref?: s
   async function act(id: string, action: 'start' | 'complete' | 'reject', extra?: { txHash?: string; rejectionReason?: string }) {
     setBusy(id)
     setMsg('')
-    const res = await fetch('/api/admin/withdrawals', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id, action, ...extra }),
-    })
-    const data = await res.json()
-    if (!data.success || data.data?.error) {
-      setMsg(`❌ ${data.error?.message ?? data.data?.message ?? t('failedFallback')}`)
-    } else if (action === 'start') {
-      setMsg(
-        t('startMsg', {
-          paymentId: data.data.piPaymentId ?? '—',
-          addressPart: data.data.toAddress ? ` → ${data.data.toAddress}` : '',
-        }),
-      )
-    } else {
-      setMsg(t('doneMsg'))
-      setRejectId(null)
+    try {
+      const res = await fetch('/api/admin/withdrawals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, action, ...extra }),
+      })
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.success || data?.data?.error) {
+        setMsg(`❌ ${data?.error?.message ?? data?.data?.message ?? t('failedFallback')}`)
+        return
+      }
+      if (action === 'start') {
+        setMsg(
+          t('startMsg', {
+            paymentId: data.data.piPaymentId ?? '—',
+            addressPart: data.data.toAddress ? ` → ${data.data.toAddress}` : '',
+          }),
+        )
+      } else {
+        setMsg(t('doneMsg'))
+        setRejectId(null)
+      }
+      await load()
+    } catch {
+      setMsg(`❌ ${t('failedFallback')}`)
+    } finally {
+      setBusy(null)
     }
-    await load()
-    setBusy(null)
   }
 
   if (loading) {

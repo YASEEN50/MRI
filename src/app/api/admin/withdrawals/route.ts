@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     const auth = await requireAdminPermission(ADMIN_PERMISSION_KEYS.canManageWithdrawals)
     if (!auth.success) return fromAppError(auth.error)
 
-    const body = await req.json()
+    const body = await req.json().catch(() => null)
     const parsed = ReviewSchema.safeParse(body)
     if (!parsed.success) return fromZodError(parsed.error)
 
@@ -62,6 +62,6 @@ export async function POST(req: NextRequest) {
     })
   } catch (err) {
     console.error('[POST /api/admin/withdrawals]', err)
-    return serverError()
+    return serverError(undefined, err)
   }
 }

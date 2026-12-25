@@ -6,6 +6,86 @@ import {
 import { prisma } from '@/lib/prisma'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
 import { getPlatformConfig } from '@/lib/payment/platform-config'
+import {
+  isCancelledPaymentError,
+  isTooManyCancelledPayments,
+  parseOngoingPaymentId,
+  translateA2UError,
+} from '@/lib/pi/a2u-errors'
+import { PI_PAYMENTS_NOT_CONFIGURED_MSG } from '@/lib/pi/pi-api-key'
+
+/** Format raw Pi / A2U errors into explicit, safe Arabic messages for admin withdrawal actions. */
+export function formatWithdrawalPiError(raw: string, stage: 'start' | 'complete'): string {
+  const msg = raw.trim()
+  if (!msg) {
+    return stage === 'start'
+      ? 'تعذر إنشاء دفعة A2U عبر Pi Network — بقي الطلب قيد الانتظار.'
+      : 'تعذر إتمام دفعة Pi — بقي الطلب قيد المعالجة.'
+  }
+
+  if (msg.includes('PI_API_KEY') || msg.includes(PI_PAYMENTS_NOT_CONFIGURED_MSG)) {
+    return PI_PAYMENTS_NOT_CONFIGURED_MSG
+  }
+
+  const ongoingId = parseOngoingPaymentId(msg)
+  if (ongoingId) {
+    return `لدى هذا الحساب دفعة A2U جارية غير مكتملة عند Pi (${ongoingId}). لا تسمح Pi بإنشاء دفعة ثانية لنفس المستخدم قبل إتمام أو إلغاء الدفعة الجارية (مثل استرداد معلّق على نفس الحساب).${stage === 'start' ? ' بقي طلب السحب قيد الانتظار ولم يتحرك مبلغ.' : ''}`
+  }
+
+  if (isTooManyCancelledPayments(msg)) {
+    return 'رفضت Pi إنشاء دفعة A2U جديدة مؤقتًا بسبب كثرة الدفعات الملغية في التطبيق (too_many_cancelled_payments). بقي طلب السحب قيد الانتظار ولم يتحرك مبلغ.'
+  }
+
+  if (isCancelledPaymentError(msg)) {
+    return 'هذه الدفعة ملغاة عند Pi (cancelled_payment) ولا يمكن إكمالها. لا ترسل مبلغًا يدويًا لهذه الدفعة.'
+  }
+
+  if (msg.includes('missing_scope') && msg.includes('wallet_address')) {
+    return 'المستلم لم يفوّض عنوان محفظته (wallet_address) بعد. يجب أن يسجل الدخول عبر Pi Browser ويوافق على تفويض المحفظة، وبقي طلب السحب كما هو.'
+  }
+
+  if (/same wallet|own wallet|to yourself|from_address.*to_address/i.test(msg)) {
+    return 'لا يمكن تحويل Pi من محفظة التطبيق إلى نفس المحفظة نفسها. استخدم حساب/محفظة مستلم مختلفة عن محفظة التطبيق.'
+  }
+
+  if (/insufficient.*(balance|funds)|underfunded/i.test(msg)) {
+    return 'رصيد محفظة التطبيق غير كافٍ لإتمام هذا السحب على Pi Network.'
+  }
+
+  const jsonStart = msg.indexOf('{')
+  if (jsonStart >= 0) {
+    try {
+      const parsed = JSON.parse(msg.slice(jsonStart)) as Record<string, unknown>
+      const code = typeof parsed.error === 'string' ? parsed.error.trim() : ''
+      const detail =
+        typeof parsed.error_message === 'string'
+          ? parsed.error_message.trim()
+          : typeof parsed.message === 'string'
+            ? parsed.message.trim()
+            : ''
+      if (code) {
+        const suffix = detail && detail !== code ? ` — ${detail.slice(0, 140)}` : ''
+        return `رفضت Pi عملية السحب (${code}${suffix}). بقي الطلب كما هو ولم يتحرك مبلغ.`
+      }
+    } catch {
+      // fall through to generic translation
+    }
+  }
+
+  const translated = translateA2UError(msg)
+  if (translated !== msg) {
+    return translated.replaceAll('استرداد', 'سحب').replaceAll('الاسترداد', 'السحب')
+  }
+
+  const statusMatch = msg.match(/Pi (?:A2U create|complete) failed:\s*(\d{3})/)
+  if (statusMatch) {
+    return `فشلت استجابة Pi Network (HTTP ${statusMatch[1]}) وبقي طلب السحب كما هو ولم يتحرك مبلغ. راجع سجلات الخادم للتفاصيل.`
+  }
+
+  return stage === 'start'
+    ? 'تعذر إنشاء دفعة A2U عبر Pi Network وبقي طلب السحب قيد الانتظار.'
+    : 'تعذر إتمام دفعة Pi وبقي طلب السحب قيد المعالجة.'
+}
 
 export const MIN_DOCTOR_WITHDRAWAL_PI = 1
 
@@ -268,7 +348,9 @@ export async function processWithdrawalByAdmin(
           where: { id: withdrawalId },
           data: { status: WithdrawalStatus.PENDING },
         }).catch(() => {})
-        throw err
+        const raw = err instanceof Error ? err.message : String(err)
+        console.error('[processWithdrawalByAdmin:start]', raw)
+        return { ok: false, message: formatWithdrawalPiError(raw, 'start') }
       }
     }
 
@@ -310,7 +392,9 @@ export async function processWithdrawalByAdmin(
       where: { id: withdrawalId },
       data: { status: WithdrawalStatus.PROCESSING, txHash: null },
     }).catch(() => {})
-    throw err
+    const raw = err instanceof Error ? err.message : String(err)
+    console.error('[processWithdrawalByAdmin:complete]', raw)
+    return { ok: false, message: formatWithdrawalPiError(raw, 'complete') }
   }
 
   if (wr.transactionId) {
