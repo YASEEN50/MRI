@@ -49,6 +49,46 @@ export function parseOngoingPaymentId(message: string): string | null {
   return match?.[1] ?? null
 }
 
+export type A2URecreateContext = {
+  uid?: string | null
+  amount?: number | string | null
+}
+
+export type A2URecreateFields =
+  | { ok: true; uid: string; amount: number }
+  | { ok: false; missing: 'uid' | 'amount' }
+
+/**
+ * Fields needed to recreate a cancelled unsubmitted A2U payment.
+ * Pi's payment DTO carries the recipient id as user._uid (Platform API)
+ * or top-level user_uid (SDK callback), never user.uid alone — reading
+ * only user.uid made every recreation fail as "missing data" while the
+ * amount was present. The refund row's own piUid/amount (context) win
+ * over the DTO so recreation does not depend on DTO shape alone.
+ */
+export function parseA2URecreateFields(
+  dto: unknown,
+  context?: A2URecreateContext,
+): A2URecreateFields {
+  const payment = asRecord(dto)
+  const user = asRecord(payment?.user)
+  const uid =
+    asNonEmptyString(context?.uid) ??
+    asNonEmptyString(user?._uid) ??
+    asNonEmptyString(payment?.user_uid) ??
+    asNonEmptyString(user?.uid)
+  if (!uid) return { ok: false, missing: 'uid' }
+  const rawAmount = context?.amount ?? payment?.amount
+  const amount =
+    typeof rawAmount === 'number'
+      ? rawAmount
+      : typeof rawAmount === 'string'
+        ? Number(rawAmount)
+        : NaN
+  if (!Number.isFinite(amount) || amount <= 0) return { ok: false, missing: 'amount' }
+  return { ok: true, uid, amount }
+}
+
 /** txid from pi-backend's already-submitted payment error. */
 export function extractLinkedTxid(message: string): string | null {
   if (!message.includes('already has a linked txid')) return null

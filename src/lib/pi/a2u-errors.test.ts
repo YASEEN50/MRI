@@ -4,6 +4,7 @@ import {
   A2U_SEED_FORMAT_MSG,
   A2U_SEED_MISMATCH_MSG,
   extractLinkedTxid,
+  parseA2URecreateFields,
   parseOngoingPaymentId,
   translateA2UError,
 } from './a2u-errors'
@@ -33,6 +34,56 @@ describe('extractLinkedTxid', () => {
     })
     expect(extractLinkedTxid(message)).toBe('tx-abc')
     expect(extractLinkedTxid('unrelated')).toBeNull()
+  })
+})
+
+describe('parseA2URecreateFields', () => {
+  it('reads Pi Platform API user._uid (the field that was missing)', () => {
+    expect(
+      parseA2URecreateFields({ amount: 10, user: { _uid: 'pi-user-1' } }),
+    ).toEqual({ ok: true, uid: 'pi-user-1', amount: 10 })
+  })
+
+  it('reads top-level user_uid and user.uid fallbacks, string amount', () => {
+    expect(parseA2URecreateFields({ amount: '10.0000', user_uid: 'pi-user-2' })).toEqual({
+      ok: true,
+      uid: 'pi-user-2',
+      amount: 10,
+    })
+    expect(parseA2URecreateFields({ amount: 5, user: { uid: 'pi-user-3' } })).toEqual({
+      ok: true,
+      uid: 'pi-user-3',
+      amount: 5,
+    })
+  })
+
+  it('prefers refund-row context over DTO shape', () => {
+    expect(
+      parseA2URecreateFields(
+        { amount: 10, user: { _uid: 'dto-user' } },
+        { uid: 'row-user', amount: 10 },
+      ),
+    ).toEqual({ ok: true, uid: 'row-user', amount: 10 })
+    expect(parseA2URecreateFields(null, { uid: 'row-user', amount: '10' })).toEqual({
+      ok: true,
+      uid: 'row-user',
+      amount: 10,
+    })
+  })
+
+  it('names the exact missing field', () => {
+    expect(parseA2URecreateFields({ amount: 10, user: {} })).toEqual({
+      ok: false,
+      missing: 'uid',
+    })
+    expect(parseA2URecreateFields({ user: { _uid: 'pi-user-1' } })).toEqual({
+      ok: false,
+      missing: 'amount',
+    })
+    expect(parseA2URecreateFields({ amount: 0, user: { _uid: 'pi-user-1' } })).toEqual({
+      ok: false,
+      missing: 'amount',
+    })
   })
 })
 

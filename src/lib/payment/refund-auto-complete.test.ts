@@ -10,12 +10,15 @@ describe('pending refunds auto-complete without owner txid', () => {
     const escrow = read('src/lib/payment/instant-consult-escrow.ts')
     const claimAt = escrow.indexOf("walletMode: 'processing'")
     const recreateAt = escrow.indexOf('if (!piPaymentId) {', claimAt)
-    const autoSubmitAt = escrow.indexOf('submitAndCompleteA2U(piPaymentId)')
+    const autoSubmitAt = escrow.indexOf('submitAndCompleteA2U(piPaymentId, {')
     expect(claimAt).toBeGreaterThan(-1)
     expect(recreateAt).toBeGreaterThan(claimAt)
     expect(autoSubmitAt).toBeGreaterThan(claimAt)
     expect(escrow).toContain('notes: row.notes')
     expect(escrow).toContain("if (claimed.count === 0)")
+    // Recreation context comes from the row, not Pi DTO field names.
+    expect(escrow).toContain('uid: row.user?.piUid')
+    expect(escrow).toContain('supersededPiPaymentId: piPaymentId')
   })
 
   it('persists explicit failure reason and stays pending on auto failure', () => {

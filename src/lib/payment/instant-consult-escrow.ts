@@ -388,9 +388,21 @@ export async function completePatientRefundByAdmin(
     // Automatic completion: sign + submit + complete with the app-wallet
     // seed, no owner txid. Missing seed or insufficient wallet balance
     // surfaces here as an explicit persisted reason, row stays pending.
-    const auto = await submitAndCompleteA2U(piPaymentId)
+    const auto = await submitAndCompleteA2U(piPaymentId, {
+      // The row itself knows the recipient and amount; recreation after
+      // cancelling an unsubmitted previous-wallet payment must not depend
+      // on Pi's DTO field names (user._uid, not user.uid).
+      recreate: {
+        uid: row.user?.piUid,
+        amount: Number(meta.walletRefund ?? row.amountTotal),
+      },
+    })
     if (!auto.ok) return failPending(auto.message)
     effectiveTxHash = auto.txHash
+    if (auto.piPaymentId && auto.piPaymentId !== piPaymentId) {
+      meta = { ...meta, piPaymentId: auto.piPaymentId, supersededPiPaymentId: piPaymentId }
+      piPaymentId = auto.piPaymentId
+    }
   } else {
     const done = await completeA2UPayout(piPaymentId, effectiveTxHash)
     if (!done.ok) return failPending(done.message)

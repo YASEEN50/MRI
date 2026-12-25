@@ -7,8 +7,10 @@ import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service
 import { isValidPiWalletSeed, resolveA2UCompletionMode } from '@/lib/pi/a2u-mode'
 import {
   extractLinkedTxid,
+  parseA2URecreateFields,
   parseOngoingPaymentId,
   translateA2UError,
+  type A2URecreateContext,
 } from '@/lib/pi/a2u-errors'
 import { deriveAppWalletAddress } from '@/lib/pi/app-wallet-address'
 
@@ -60,7 +62,8 @@ function serialized<T>(fn: () => Promise<T>): Promise<T> {
 
 type PiPaymentDto = {
   identifier?: string
-  amount?: number
+  amount?: number | string
+  user_uid?: string
   memo?: string
   metadata?: Record<string, unknown> | null
   from_address?: string
@@ -72,7 +75,7 @@ type PiPaymentDto = {
     cancelled?: boolean
     user_cancelled?: boolean
   }
-  user?: { uid?: string }
+  user?: { uid?: string; _uid?: string }
 }
 
 type PiClientWithPaymentOps = {
@@ -123,8 +126,11 @@ function isCancelledUnsubmitted(dto: PiPaymentDto | null): boolean {
 /** Submit an already-created A2U payment on-chain and complete it. */
 export async function submitAndCompleteA2U(
   piPaymentId: string,
-  options?: { recreateIfCancelledMismatch?: boolean },
-): Promise<{ ok: true; txHash: string } | { ok: false; message: string }> {
+  options?: { recreateIfCancelledMismatch?: boolean; recreate?: A2URecreateContext },
+): Promise<
+  | { ok: true; txHash: string; piPaymentId?: string }
+  | { ok: false; message: string }
+> {
   if (!isAutoA2UConfigured()) return { ok: false, message: AUTO_A2U_NOT_CONFIGURED_MSG }
 
   // Wallet-alignment repair, checked against Pi's own record immediately
@@ -154,18 +160,19 @@ export async function submitAndCompleteA2U(
           'أُلغي دفع A2U الجاري غير المرسل لأنه أُنشئ من محفظة تطبيق سابقة لا تطابق بذرتها الموضوعة؛ لم يتحرك مبلغ، وسيُعاد إنشاء الاسترداد من المحفظة المتصلة الحالية عند معالجة صفه.',
       }
     }
-    const uid = dto?.user?.uid
-    const amount = typeof dto?.amount === 'number' ? dto.amount : NaN
-    if (!uid || !Number.isFinite(amount) || amount <= 0) {
+    const fields = parseA2URecreateFields(dto, options?.recreate)
+    if (!fields.ok) {
       return {
         ok: false,
         message:
-          'أُلغي دفع A2U غير المرسل من محفظة سابقة، لكن بيانات إعادة إنشائه ناقصة؛ بقي الاسترداد معلّقًا ظاهرًا ولم يتحرك مبلغ.',
+          fields.missing === 'uid'
+            ? 'أُلغي دفع A2U غير المرسل من محفظة سابقة، لكن معرّف Pi للمستلم (uid) ناقص في سجل الدفع وصف الاسترداد؛ بقي الاسترداد معلّقًا ظاهرًا ولم يتحرك مبلغ.'
+            : 'أُلغي دفع A2U غير المرسل من محفظة سابقة، لكن مبلغ إعادة الإنشاء (amount) ناقص أو غير صالح في سجل الدفع وصف الاسترداد؛ بقي الاسترداد معلّقًا ظاهرًا ولم يتحرك مبلغ.',
       }
     }
     const recreated = await sendA2UPayout({
-      uid,
-      amount,
+      uid: fields.uid,
+      amount: fields.amount,
       memo: dto?.memo || 'MRI — استرداد',
       metadata: {
         ...(dto?.metadata ?? {}),
@@ -173,7 +180,7 @@ export async function submitAndCompleteA2U(
       },
     })
     if (recreated.ok && recreated.mode === 'completed') {
-      return { ok: true, txHash: recreated.txHash }
+      return { ok: true, txHash: recreated.txHash, piPaymentId: recreated.piPaymentId }
     }
     return {
       ok: false,
