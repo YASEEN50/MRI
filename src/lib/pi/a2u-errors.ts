@@ -30,7 +30,7 @@ export function isTooManyCancelledPayments(message: string): boolean {
 export function cancelledPaymentsCooldownMinutes(attempt: number): number {
   const steps = [60, 360, 1440]
   const index = Math.min(Math.max(Math.floor(attempt) - 1, 0), steps.length - 1)
-  return steps[index]
+  return steps[index] ?? 1440
 }
 
 export function nextCancelledPaymentsRetryAt(now: Date, attempt: number): Date {
