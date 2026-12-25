@@ -75,14 +75,14 @@ type PiPaymentDto = {
   user?: { uid?: string }
 }
 
-type PiClientWithPaymentOps = PiNetwork & {
+type PiClientWithPaymentOps = {
   getPayment: (paymentId: string) => Promise<PiPaymentDto>
   cancelPayment: (paymentId: string) => Promise<PiPaymentDto>
 }
 
 async function fetchPayment(piPaymentId: string): Promise<PiPaymentDto | null> {
   try {
-    const pi = getPiClient() as PiClientWithPaymentOps
+    const pi = getPiClient() as unknown as PiClientWithPaymentOps
     return await pi.getPayment(piPaymentId)
   } catch {
     return null
@@ -140,7 +140,7 @@ export async function submitAndCompleteA2U(
   if (isUnsubmittedFromOtherWallet(dto) || isCancelledUnsubmitted(dto)) {
     if (dto && !isCancelledUnsubmitted(dto)) {
       try {
-        const pi = getPiClient() as PiClientWithPaymentOps
+        const pi = getPiClient() as unknown as PiClientWithPaymentOps
         await pi.cancelPayment(piPaymentId)
       } catch (err) {
         const raw = err instanceof Error ? err.message : 'فشل إلغاء دفع A2U غير المرسل'
