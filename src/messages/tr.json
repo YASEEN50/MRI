@@ -3414,7 +3414,8 @@
     "autoDoneMsg": "✅ {count} iade otomatik tamamlandı",
     "autoNotConfiguredMsg": "⚠️ Otomatik iadeler aktif değil: testnet uygulama cüzdanı sırrı PI_WALLET_PRIVATE_SEED değerini Vercel Production ortamına ekleyip yeniden dağıtın, sonra bu sayfayı açın.",
     "manualFallbackLabel": "Yalnızca otomatik başarısız olursa manuel yedek:",
-    "failureReasonLabel": "Son hata nedeni"
+    "failureReasonLabel": "Son hata nedeni",
+    "cooldownBtn": "⏳ {time} (Riyad) saatine kadar ertelendi"
   },
   "adminFraudEvents": {
     "backToAdmin": "Yönetim",

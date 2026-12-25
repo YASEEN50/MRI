@@ -3414,7 +3414,8 @@
     "autoDoneMsg": "✅ Автоматически завершено возвратов: {count}",
     "autoNotConfiguredMsg": "⚠️ Автоматические возвраты не активны: добавьте секрет тестового кошелька приложения PI_WALLET_PRIVATE_SEED в Vercel Production, передеплойте и откройте эту страницу.",
     "manualFallbackLabel": "Ручной запасной вариант, только если автоматика не сработала:",
-    "failureReasonLabel": "Причина последней ошибки"
+    "failureReasonLabel": "Причина последней ошибки",
+    "cooldownBtn": "⏳ Пауза до {time} (Эр-Рияд)"
   },
   "adminFraudEvents": {
     "backToAdmin": "Админ",

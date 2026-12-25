@@ -3414,7 +3414,8 @@
     "autoDoneMsg": "✅ {count} refund(s) auto-completed and coins reached the wallets",
     "autoNotConfiguredMsg": "⚠️ Automatic refunds are not active yet: add the testnet app-wallet secret PI_WALLET_PRIVATE_SEED in Vercel Production and redeploy, then open this page and pending refunds complete automatically with no txid.",
     "manualFallbackLabel": "Manual fallback only if automatic completion fails:",
-    "failureReasonLabel": "Last failure reason"
+    "failureReasonLabel": "Last failure reason",
+    "cooldownBtn": "⏳ Paused until {time} (Riyadh)"
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",

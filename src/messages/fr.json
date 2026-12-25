@@ -3414,7 +3414,8 @@
     "autoDoneMsg": "✅ {count} remboursement(s) finalisé(s) automatiquement",
     "autoNotConfiguredMsg": "⚠️ Remboursements automatiques non actifs : ajoutez le secret du portefeuille testnet PI_WALLET_PRIVATE_SEED dans Vercel Production et redéployez, puis ouvrez cette page.",
     "manualFallbackLabel": "Secours manuel uniquement si l’automatique échoue :",
-    "failureReasonLabel": "Dernier échec"
+    "failureReasonLabel": "Dernier échec",
+    "cooldownBtn": "⏳ En pause jusqu’à {time} (Riyad)"
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",

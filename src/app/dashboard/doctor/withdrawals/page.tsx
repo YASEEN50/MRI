@@ -63,20 +63,25 @@ export default function DoctorWithdrawalsPage() {
     }
     setSubmitting(true)
     setMessage(null)
-    const res = await fetch('/api/doctor/withdrawals', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ amount: value }),
-    })
-    const data = await res.json()
-    if (!data.success || data.data?.error) {
-      setMessage({ type: 'err', text: data.error?.message ?? data.data?.message ?? t('requestFailed') })
-    } else {
-      setMessage({ type: 'ok', text: data.data.message ?? t('requestSent') })
-      setAmount('')
-      await load()
+    try {
+      const res = await fetch('/api/doctor/withdrawals', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: value }),
+      })
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.success || data?.data?.error) {
+        setMessage({ type: 'err', text: data?.error?.message ?? data?.data?.message ?? t('requestFailed') })
+      } else {
+        setMessage({ type: 'ok', text: data.data.message ?? t('requestSent') })
+        setAmount('')
+        await load()
+      }
+    } catch {
+      setMessage({ type: 'err', text: t('requestFailed') })
+    } finally {
+      setSubmitting(false)
     }
-    setSubmitting(false)
   }
 
   const statusLabel = (s: string) =>

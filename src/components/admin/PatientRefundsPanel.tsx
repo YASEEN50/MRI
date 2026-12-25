@@ -21,6 +21,7 @@ interface RefundRow {
   adId?: string | null
   walletMode?: string | null
   failureReason?: string | null
+  nextRetryAt?: string | null
   piUsername: string | null
   createdAt: string
   patientContact?: string
@@ -69,6 +70,10 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
   useEffect(() => {
     if (!autoConfigured || rows.length === 0 || autoAttemptedRef.current) return
     autoAttemptedRef.current = true
+    const hasEligibleRow = rows.some(
+      (r) => !r.nextRetryAt || new Date(r.nextRetryAt).getTime() <= Date.now(),
+    )
+    if (!hasEligibleRow) return
     void (async () => {
       setMsg(t('autoCompletingMsg'))
       const res = await fetch('/api/admin/patient-refunds', {
@@ -87,7 +92,7 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
       }
       await load()
     })()
-  }, [autoConfigured, rows.length, load, t])
+  }, [autoConfigured, rows, load, t])
 
   async function autoComplete(transactionId: string) {
     setBusy(transactionId)
@@ -166,7 +171,12 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
         <p className="text-slate-500 text-center py-12">{t('empty')}</p>
       ) : (
         <div className="space-y-4">
-          {rows.map((r) => (
+          {rows.map((r) => {
+            const retryDate = r.nextRetryAt ? new Date(r.nextRetryAt) : null
+            const inCooldown = Boolean(
+              retryDate && Number.isFinite(retryDate.getTime()) && retryDate.getTime() > Date.now(),
+            )
+            return (
             <div key={r.id} className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
               <div className="flex flex-wrap justify-between gap-2 mb-2">
                 <div>
@@ -197,13 +207,23 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
                   {t('failureReasonLabel')}: {r.failureReason}
                 </p>
               )}
-              <div className="flex flex-wrap gap-2 mt-3">
+              <div className="flex flex-wrap items-center gap-2 mt-3">
                 <button
                   onClick={() => autoComplete(r.id)}
-                  disabled={busy === r.id}
-                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-medium disabled:opacity-50"
+                  disabled={busy === r.id || inCooldown}
+                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {busy === r.id ? '...' : t('autoCompleteBtn')}
+                  {busy === r.id
+                    ? '...'
+                    : inCooldown && retryDate
+                      ? t('cooldownBtn', {
+                          time: new Intl.DateTimeFormat(dateLocale, {
+                            timeZone: 'Asia/Riyadh',
+                            dateStyle: 'short',
+                            timeStyle: 'short',
+                          }).format(retryDate),
+                        })
+                      : t('autoCompleteBtn')}
                 </button>
               </div>
               <p className="text-slate-500 text-xs mt-4 mb-2">{t('manualFallbackLabel')}</p>
@@ -224,7 +244,7 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
                 </button>
               </div>
             </div>
-          ))}
+          )})}
         </div>
       )}
     </OwnerSubpageLayout>

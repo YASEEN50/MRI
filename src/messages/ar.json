@@ -3414,7 +3414,8 @@
     "autoDoneMsg": "✅ اكتمل {count} استرداد آليًا ووصلت العملات للمحافظ",
     "autoNotConfiguredMsg": "⚠️ الإرجاع الآلي غير مفعّل بعد: أضف سر محفظة تطبيق التست نت PI_WALLET_PRIVATE_SEED في Vercel Production وأعد النشر، ثم افتح هذه الصفحة فيكتمل المعلّق آليًا دون txid.",
     "manualFallbackLabel": "إتمام يدوي احتياطي فقط عند تعذر الآلي:",
-    "failureReasonLabel": "سبب آخر فشل"
+    "failureReasonLabel": "سبب آخر فشل",
+    "cooldownBtn": "⏳ مؤجّل حتى {time} (الرياض)"
   },
   "adminFraudEvents": {
     "backToAdmin": "الإدارة",

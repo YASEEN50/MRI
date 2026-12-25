@@ -3414,7 +3414,8 @@
     "autoDoneMsg": "✅ 已自动完成 {count} 笔退款",
     "autoNotConfiguredMsg": "⚠️ 自动退款尚未启用：在 Vercel Production 添加测试网应用钱包密钥 PI_WALLET_PRIVATE_SEED 并重新部署，然后打开此页即可自动完成待处理退款，无需 txid。",
     "manualFallbackLabel": "仅当自动完成失败时才手动处理：",
-    "failureReasonLabel": "上次失败原因"
+    "failureReasonLabel": "上次失败原因",
+    "cooldownBtn": "⏳ 暂停至 {time}（利雅得）"
   },
   "adminFraudEvents": {
     "backToAdmin": "管理后台",

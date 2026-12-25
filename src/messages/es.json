@@ -3414,7 +3414,8 @@
     "autoDoneMsg": "✅ {count} reembolso(s) completado(s) automáticamente",
     "autoNotConfiguredMsg": "⚠️ Reembolsos automáticos no activos: añade el secreto de la billetera testnet PI_WALLET_PRIVATE_SEED en Vercel Production y vuelve a desplegar, luego abre esta página.",
     "manualFallbackLabel": "Respaldo manual solo si falla lo automático:",
-    "failureReasonLabel": "Último fallo"
+    "failureReasonLabel": "Último fallo",
+    "cooldownBtn": "⏳ En pausa hasta {time} (Riad)"
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",

@@ -3414,7 +3414,8 @@
     "autoDoneMsg": "✅ {count} Rückerstattung(en) automatisch abgeschlossen",
     "autoNotConfiguredMsg": "⚠️ Automatische Rückerstattungen nicht aktiv: Testnet-App-Wallet-Secret PI_WALLET_PRIVATE_SEED in Vercel Production hinzufügen, neu deployen, dann diese Seite öffnen.",
     "manualFallbackLabel": "Manueller Fallback nur bei Fehlschlag der Automatik:",
-    "failureReasonLabel": "Letzter Fehler"
+    "failureReasonLabel": "Letzter Fehler",
+    "cooldownBtn": "⏳ Pausiert bis {time} (Riad)"
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",
