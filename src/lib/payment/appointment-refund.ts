@@ -2,6 +2,9 @@ import { TransactionStatus, TransactionType } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { sendA2UPayout } from '@/lib/pi/a2u-payout'
 import { buildInstantConsultRefundMessage } from '@/lib/payment/instant-consult-refund-split'
+import { ensureClientProfile } from '@/lib/client/patient-access'
+import { classifyAppointmentRefund, type AppointmentRefundMode } from '@/lib/payment/appointment-refund-mode'
+export type { AppointmentRefundMode } from '@/lib/payment/appointment-refund-mode'
 
 const APPOINTMENT_PAYMENT_TYPES = [
   TransactionType.APPOINTMENT_FEE,
@@ -25,6 +28,7 @@ export type AppointmentRefundResult = {
   creditRefund?: number
   walletRefund?: number
   walletMode?: 'completed' | 'pending' | 'skipped'
+  mode?: AppointmentRefundMode
   /** Platform fee (5%) portion returned with this refund. */
   platformFeeReturned?: number
   /** Doctor share (95%) clawed back with this refund. */
@@ -67,9 +71,9 @@ export async function refundAppointmentPayments(
     where: { id: appointmentId },
     select: { id: true, clientId: true, doctorId: true, isPaid: true, isDepositPaid: true },
   })
-  if (!appointment) return { refunded: false, already: true }
+  if (!appointment) return { refunded: false, already: true, mode: 'no_payment' }
   if (!appointment.isPaid && !appointment.isDepositPaid) {
-    return { refunded: false, already: true }
+    return { refunded: false, already: true, mode: 'no_payment' }
   }
 
   const paidTxs = await prisma.transaction.findMany({
@@ -80,11 +84,20 @@ export async function refundAppointmentPayments(
     },
     orderBy: { createdAt: 'asc' },
   })
-  if (paidTxs.length === 0) return { refunded: false, already: true }
+  if (paidTxs.length === 0) {
+    // Owner preview payment marks isPaid without any financial
+    // Transaction (no coins moved). Clear the flags and say so
+    // explicitly instead of silently pretending a refund happened.
+    await prisma.appointment.update({
+      where: { id: appointmentId },
+      data: { isPaid: false, isDepositPaid: false, depositAmount: null },
+    }).catch(() => {})
+    return { refunded: false, already: true, amount: 0, mode: 'preview_no_transaction' }
+  }
 
   const totalPaid = round4(paidTxs.reduce((sum, tx) => sum + Number(tx.amountTotal), 0))
   const totalPlatformFee = round4(paidTxs.reduce((sum, tx) => sum + Number(tx.platformFee), 0))
-  if (totalPaid <= 0.0001) return { refunded: false, already: true }
+  if (totalPaid <= 0.0001) return { refunded: false, already: true, mode: 'no_payment' }
 
   const client = await prisma.user.findUnique({
     where: { id: appointment.clientId },
@@ -95,7 +108,7 @@ export async function refundAppointmentPayments(
       clientProfile: { select: { id: true } },
     },
   })
-  if (!client) return { refunded: false, already: true }
+  if (!client) return { refunded: false, already: true, mode: 'failed', error: 'حساب المريض غير موجود' }
 
   // Claim the refund under the appointment row lock so two concurrent
   // refunds cannot together exceed what was paid.
@@ -145,9 +158,9 @@ export async function refundAppointmentPayments(
     })
   } catch (err) {
     console.error('[refundAppointmentPayments claim]', err)
-    return { refunded: false, error: 'تعذر بدء الاسترداد، حاول مجدداً' }
+    return { refunded: false, mode: 'failed', error: 'تعذر بدء الاسترداد، حاول مجدداً' }
   }
-  if ('error' in claim) return { refunded: false, already: true, error: claim.error }
+  if ('error' in claim) return { refunded: false, already: true, mode: 'already_refunded', error: claim.error }
 
   const { amount: totalRefund, alreadyRefunded } = claim
   const fraction = totalRefund / totalPaid
@@ -220,6 +233,14 @@ export async function refundAppointmentPayments(
   } else if (walletRefund > 0.0001) {
     creditRefund = walletRefund
     walletRefund = 0
+  }
+
+  // Credit fallback must land somewhere real: an owner-preview or
+  // doctor/facility patient may have no ClientProfile yet. Create the
+  // minimal profile first so money never vanishes while marked COMPLETED.
+  let creditProfileId = client.clientProfile?.id ?? null
+  if (creditRefund > 0.0001 && !creditProfileId) {
+    creditProfileId = (await ensureClientProfile(client.id)).id
   }
 
   const refundStatus =
@@ -328,9 +349,9 @@ export async function refundAppointmentPayments(
       }
     }
 
-    if (creditRefund > 0.0001 && client.clientProfile) {
+    if (creditRefund > 0.0001 && creditProfileId) {
       await db.clientProfile.update({
-        where: { id: client.clientProfile.id },
+        where: { id: creditProfileId },
         data: { piCreditBalance: { increment: creditRefund } },
       })
     }
@@ -400,6 +421,7 @@ export async function refundAppointmentPayments(
     creditRefund,
     walletRefund,
     walletMode,
+    mode: classifyAppointmentRefund({ walletMode, creditRefund, walletRefund }),
     platformFeeReturned,
     doctorShareClawedBack: doctorShare,
     settlementReversed: settlementReversedTotal,

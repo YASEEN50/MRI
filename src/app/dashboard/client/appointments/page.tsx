@@ -30,6 +30,7 @@ export default function ClientAppointmentsPage() {
   const tn = useTranslations('dashboard.nav')
   const tx = useTranslations('dashboardExtra')
   const ts = useTranslations('appointment.surgery')
+  const trf = useTranslations('appointmentRefund')
   const { data: session, update } = useSession()
   const router = useRouter()
   const { dateLocale } = useAppLocale()
@@ -53,7 +54,7 @@ export default function ClientAppointmentsPage() {
       setExitingPreview(false)
     }
   }
-  const { appointments, total, isLoading, cancelAppointment, refetch } = useAppointments({
+  const { appointments, total, isLoading, cancelAppointment, refetch, lastRefund } = useAppointments({
     as: 'patient',
     ...(purposeFilter === 'SURGERY' ? { purpose: 'SURGERY' } : {}),
   })
@@ -75,6 +76,11 @@ export default function ClientAppointmentsPage() {
   return (
     <DashboardShell>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+        {lastRefund?.mode && (
+          <div className="mb-6 rounded-2xl p-4 bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
+            {trf(lastRefund.mode as 'wallet_completed'|'wallet_pending'|'internal_credit'|'preview_no_transaction'|'already_refunded'|'no_payment'|'failed', { amount: lastRefund.amount ?? 0 })}
+          </div>
+        )}
         {isOwnerPreview && (
           <div className="mb-6 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-purple-500/15 via-sky-500/10 to-emerald-500/10 border border-purple-400/30">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">

@@ -4186,5 +4186,14 @@
     "refundPending": "💸 Erstattung von {amount} π wird überwiesen — noch nicht angekommen",
     "refundFailed": "⚠️ Erstattung vorübergehend fehlgeschlagen, Wiederholung folgt",
     "refundNone": "Keine Erstattung"
+  },
+  "appointmentRefund": {
+    "wallet_completed": "✅ {amount} π an die Pi-Wallet zurückgegeben",
+    "wallet_pending": "💸 Rückerstattung von {amount} π wartet auf Abschluss durch den Eigentümer — Coins sind noch nicht angekommen",
+    "internal_credit": "↩️ {amount} π auf Ihr internes Guthaben zurückgegeben, nicht an die Pi-Wallet",
+    "preview_no_transaction": "ℹ️ Vorschau-Demozahlung ohne Coins — nichts zu erstatten",
+    "already_refunded": "ℹ️ Dieser Termin wurde bereits erstattet",
+    "no_payment": "ℹ️ Kein bezahlter Betrag für diesen Termin",
+    "failed": "⚠️ Rückerstattung fehlgeschlagen — Support kontaktieren"
   }
 }

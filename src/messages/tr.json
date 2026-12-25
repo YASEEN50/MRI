@@ -4186,5 +4186,14 @@
     "refundPending": "💸 {amount} π iadesi aktarılıyor — henüz ulaşmadı",
     "refundFailed": "⚠️ İade geçici olarak başarısız, tekrar denenecek",
     "refundNone": "İade yok"
+  },
+  "appointmentRefund": {
+    "wallet_completed": "✅ {amount} π Pi cüzdanına iade edildi",
+    "wallet_pending": "💸 {amount} π iadesi sahibin tamamlamasını bekliyor — coinler henüz cüzdana ulaşmadı",
+    "internal_credit": "↩️ {amount} π uygulama içi bakiyenize iade edildi, Pi cüzdanına değil",
+    "preview_no_transaction": "ℹ️ Coinsiz önizleme demo ödemesi — iade edilecek bir şey yok",
+    "already_refunded": "ℹ️ Bu randevu zaten iade edildi",
+    "no_payment": "ℹ️ Bu randevu için ödenen tutar yok",
+    "failed": "⚠️ İade başarısız — destekle iletişime geçin"
   }
 }

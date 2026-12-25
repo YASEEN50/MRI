@@ -109,11 +109,15 @@ export async function PUT(
       return fail('تم تحديث حالة الموعد مسبقاً، يرجى تحديث الصفحة', { code: 'BAD_REQUEST', status: 400 })
     }
 
+    let refund: Awaited<ReturnType<typeof refundAppointmentPayments>> | null = null
     if (status === AppointmentStatus.CANCELLED) {
       cancelRemindersForAppointment(id).catch(console.error)
       notifyAppointmentCancelled(id).catch(console.error)
       if (appointment.isPaid || appointment.isDepositPaid) {
-        await refundAppointmentPayments(id, cancelReason ?? 'إلغاء الموعد')
+        // Never swallow the refund outcome: wallet completed, wallet
+        // pending in the owner queue, internal credit, preview with no
+        // coins, or failure must be visible to the caller.
+        refund = await refundAppointmentPayments(id, cancelReason ?? 'إلغاء الموعد')
       }
     }
 
@@ -125,7 +129,7 @@ export async function PUT(
       notifyReviewRequested(id).catch(console.error)
     }
 
-    return ok({ id, status })
+    return ok({ id, status, refund })
   } catch (err) {
     console.error('[PUT /api/appointments/[id]/status]', err)
     return serverError()

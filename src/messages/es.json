@@ -4186,5 +4186,14 @@
     "refundPending": "💸 Reembolso de {amount} π en transferencia — aún no llegó",
     "refundFailed": "⚠️ Reembolso falló temporalmente y se reintentará",
     "refundNone": "Sin reembolso"
+  },
+  "appointmentRefund": {
+    "wallet_completed": "✅ {amount} π devueltos a la billetera Pi",
+    "wallet_pending": "💸 Reembolso de {amount} π pendiente de completar por el propietario — las monedas aún no llegaron",
+    "internal_credit": "↩️ {amount} π devueltos a tu saldo interno, no a la billetera Pi",
+    "preview_no_transaction": "ℹ️ Pago de demostración sin monedas — nada que reembolsar",
+    "already_refunded": "ℹ️ Esta cita ya fue reembolsada",
+    "no_payment": "ℹ️ Sin importe pagado para esta cita",
+    "failed": "⚠️ Reembolso fallido — contacta con soporte"
   }
 }

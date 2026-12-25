@@ -4186,5 +4186,14 @@
     "refundPending": "💸 {amount} π 退款正在转账 — 尚未到账",
     "refundFailed": "⚠️ 退款暂时失败，将重试",
     "refundNone": "无退款"
+  },
+  "appointmentRefund": {
+    "wallet_completed": "✅ {amount} π 已退回 Pi 钱包",
+    "wallet_pending": "💸 {amount} π 退款等待所有者在退款队列中完成——币尚未到达钱包",
+    "internal_credit": "↩️ {amount} π 已退回应用内余额，而非 Pi 钱包",
+    "preview_no_transaction": "ℹ️ 无币的预览演示付款——无可退款",
+    "already_refunded": "ℹ️ 此预约已退款",
+    "no_payment": "ℹ️ 此预约无已付金额",
+    "failed": "⚠️ 退款失败——请联系支持"
   }
 }

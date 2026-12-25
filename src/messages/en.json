@@ -4186,5 +4186,14 @@
     "refundPending": "💸 {amount} π refund is being transferred to your wallet — not arrived yet; you will be notified",
     "refundFailed": "⚠️ Refund temporarily failed and will be retried — contact support if delayed",
     "refundNone": "No refund for this ad"
+  },
+  "appointmentRefund": {
+    "wallet_completed": "✅ {amount} π returned to the Pi wallet",
+    "wallet_pending": "💸 {amount} π refund is pending owner completion in the refund queue — coins have not reached the wallet yet",
+    "internal_credit": "↩️ {amount} π returned to your in-app balance, not the Pi wallet",
+    "preview_no_transaction": "ℹ️ Preview demo payment with no coins — nothing to refund; payment flags cleared",
+    "already_refunded": "ℹ️ This appointment was already refunded",
+    "no_payment": "ℹ️ No paid amount for this appointment",
+    "failed": "⚠️ Refund failed — contact support"
   }
 }

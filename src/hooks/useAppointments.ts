@@ -60,6 +60,7 @@ export function useAppointments(options: {
   const [total,        setTotal]        = useState(0)
   const [isLoading,    setIsLoading]    = useState(true)
   const [error,        setError]        = useState<string | null>(null)
+  const [lastRefund,   setLastRefund]   = useState<{ mode?: string; amount?: number } | null>(null)
 
   const fetchAppointments = useCallback(async () => {
     setIsLoading(true)
@@ -98,13 +99,17 @@ export function useAppointments(options: {
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ status, ...meta }),
       })
-      if (res.ok) { fetchAppointments(); return true }
+      const data = await res.json().catch(() => null)
+      if (res.ok) {
+        if (data?.data?.refund) setLastRefund(data.data.refund)
+        fetchAppointments(); return true
+      }
       return false
     } catch { return false }
   }, [fetchAppointments])
 
   return {
-    appointments, total, isLoading, error,
+    appointments, total, isLoading, error, lastRefund,
     refetch:             fetchAppointments,
     cancelAppointment:   (id: string, reason: string) => updateStatus(id, 'CANCELLED', { cancelReason: reason }),
     confirmAppointment:  (id: string) => updateStatus(id, 'CONFIRMED'),

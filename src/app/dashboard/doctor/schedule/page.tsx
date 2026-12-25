@@ -31,10 +31,11 @@ export default function DoctorSchedulePage() {
   const ts = useTranslations('appointment.surgery')
   const tCase = useTranslations('caseFile')
   const tb = useTranslations('doctorBookings')
+  const trf = useTranslations('appointmentRefund')
   const { dateLocale } = useAppLocale()
   const { data: session } = useSession()
   const [purposeFilter, setPurposeFilter] = useState<'all' | 'SURGERY'>('all')
-  const { appointments, total, isLoading, confirmAppointment, completeAppointment, cancelAppointment, refetch } = useAppointments(
+  const { appointments, total, isLoading, confirmAppointment, completeAppointment, cancelAppointment, refetch, lastRefund } = useAppointments(
     purposeFilter === 'SURGERY' ? { purpose: 'SURGERY', limit: 100 } : { limit: 100 },
   )
   const [searchQuery, setSearchQuery] = useState('')
@@ -53,6 +54,14 @@ export default function DoctorSchedulePage() {
   const [refundReason, setRefundReason] = useState('')
   const [refundBusy, setRefundBusy] = useState(false)
   const [refundErr, setRefundErr] = useState('')
+  useEffect(() => {
+    if (!lastRefund?.mode) return
+    const key = lastRefund.mode as 'wallet_completed'|'wallet_pending'|'internal_credit'|'preview_no_transaction'|'already_refunded'|'no_payment'|'failed'
+    setRxToast(trf(key, { amount: lastRefund.amount ?? 0 }))
+    const timer = window.setTimeout(() => setRxToast(''), 8000)
+    return () => window.clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastRefund])
 
   async function submitRefund() {
     if (!refundModal || refundReason.trim().length < 5) return

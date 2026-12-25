@@ -4186,5 +4186,14 @@
     "refundPending": "💸 Remboursement de {amount} π en cours — pas encore arrivé",
     "refundFailed": "⚠️ Remboursement temporairement échoué, nouvel essai prévu",
     "refundNone": "Aucun remboursement"
+  },
+  "appointmentRefund": {
+    "wallet_completed": "✅ {amount} π retournés au portefeuille Pi",
+    "wallet_pending": "💸 Remboursement de {amount} π en attente de finalisation par le propriétaire — les pièces ne sont pas encore arrivées",
+    "internal_credit": "↩️ {amount} π retournés à votre solde interne, pas au portefeuille Pi",
+    "preview_no_transaction": "ℹ️ Paiement de démonstration sans pièces — rien à rembourser",
+    "already_refunded": "ℹ️ Ce rendez-vous a déjà été remboursé",
+    "no_payment": "ℹ️ Aucun montant payé pour ce rendez-vous",
+    "failed": "⚠️ Échec du remboursement — contactez le support"
   }
 }
