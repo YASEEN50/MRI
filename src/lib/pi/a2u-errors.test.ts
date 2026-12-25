@@ -3,9 +3,14 @@ import {
   A2U_ONGOING_MSG,
   A2U_SEED_FORMAT_MSG,
   A2U_SEED_MISMATCH_MSG,
+  A2U_TOO_MANY_CANCELLED_MSG,
+  cancelledPaymentsCooldownMinutes,
   extractLinkedTxid,
+  isTooManyCancelledPayments,
+  nextCancelledPaymentsRetryAt,
   parseA2URecreateFields,
   parseOngoingPaymentId,
+  tooManyCancelledMessage,
   translateA2UError,
 } from './a2u-errors'
 
@@ -105,5 +110,31 @@ describe('translateA2UError', () => {
 
   it('passes unknown errors through unchanged', () => {
     expect(translateA2UError('horizon timeout')).toBe('horizon timeout')
+  })
+
+  it('names the cancelled-payments limit without inventing a Pi duration', () => {
+    const raw =
+      'Pi A2U create failed: 400 {"error":"too_many_cancelled_payments","error_message":"Your app has too many cancelled payments."}'
+    expect(isTooManyCancelledPayments(raw)).toBe(true)
+    expect(translateA2UError(raw)).toBe(A2U_TOO_MANY_CANCELLED_MSG)
+    expect(A2U_TOO_MANY_CANCELLED_MSG).toContain('لا تعلن وثائق Pi الرسمية مدة')
+    expect(A2U_TOO_MANY_CANCELLED_MSG).toContain('لم يُلغَ دفع جديد')
+  })
+})
+
+describe('cancelled-payments cooldown', () => {
+  it('escalates our own safe retry interval and caps it', () => {
+    expect(cancelledPaymentsCooldownMinutes(1)).toBe(60)
+    expect(cancelledPaymentsCooldownMinutes(2)).toBe(360)
+    expect(cancelledPaymentsCooldownMinutes(3)).toBe(1440)
+    expect(cancelledPaymentsCooldownMinutes(9)).toBe(1440)
+  })
+
+  it('schedules the next attempt and states it in Riyadh time', () => {
+    const now = new Date('2026-12-25T13:26:00.000Z')
+    const next = nextCancelledPaymentsRetryAt(now, 1)
+    expect(next.toISOString()).toBe('2026-12-25T14:26:00.000Z')
+    expect(tooManyCancelledMessage(next)).toContain('بتوقيت الرياض')
+    expect(tooManyCancelledMessage(next)).toContain('عند فتح صفحة الاستردادات')
   })
 })

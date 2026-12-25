@@ -6,6 +6,12 @@ import {
   splitInstantConsultRefund,
 } from '@/lib/payment/instant-consult-refund-split'
 import { sendA2UPayout } from '@/lib/pi/a2u-payout'
+import {
+  formatRetryAtRiyadh,
+  isTooManyCancelledPayments,
+  nextCancelledPaymentsRetryAt,
+  tooManyCancelledMessage,
+} from '@/lib/pi/a2u-errors'
 import { mapPatientRefundRow } from '@/lib/payment/refund-queue'
 export { mapPatientRefundRow } from '@/lib/payment/refund-queue'
 
@@ -322,6 +328,45 @@ export async function completePatientRefundByAdmin(
   let meta = parseNotes(row.notes)
   let piPaymentId = meta.piPaymentId as string | undefined
 
+  // Pi's too_many_cancelled_payments limit has no published duration.
+  // Automatic attempts stop until the persisted nextRetryAt; opening the
+  // refunds page after that time is the scheduled safe retry. A manual
+  // txid completion creates and cancels nothing, so it bypasses this.
+  if (!txHash.trim()) {
+    const storedRetryAt =
+      typeof meta.nextRetryAt === 'string' ? new Date(meta.nextRetryAt) : null
+    const previousFailure =
+      typeof meta.failureReason === 'string' ? meta.failureReason : ''
+    if (!storedRetryAt && isTooManyCancelledPayments(previousFailure)) {
+      // Rows blocked before this cooldown existed: schedule from the
+      // failure's own update time instead of probing Pi once more.
+      const attempt = Number(meta.cancelledPaymentsAttempt ?? 0) + 1
+      const nextRetryAt = nextCancelledPaymentsRetryAt(row.updatedAt, attempt)
+      if (nextRetryAt.getTime() > Date.now()) {
+        const message = tooManyCancelledMessage(nextRetryAt)
+        await prisma.transaction.updateMany({
+          where: { id: transactionId, status: TransactionStatus.PENDING, notes: row.notes },
+          data: {
+            notes: txNotes({
+              ...meta,
+              walletMode: 'pending',
+              failureReason: message,
+              retryable: true,
+              cancelledPaymentsAttempt: attempt,
+              nextRetryAt: nextRetryAt.toISOString(),
+            }),
+          },
+        })
+        return { ok: false, message }
+      }
+    } else if (storedRetryAt && storedRetryAt.getTime() > Date.now()) {
+      return {
+        ok: false,
+        message: `إعادة المحاولة موقوفة مؤقتًا بسبب حد الدفعات الملغية عند Pi؛ المحاولة الآلية التالية بعد ${formatRetryAtRiyadh(storedRetryAt)} بتوقيت الرياض عند فتح صفحة الاستردادات. لم يُنشأ أو يُلغَ دفع جديد ولم يتحرك مبلغ.`,
+      }
+    }
+  }
+
   // Atomic claim for BOTH paths (existing piPaymentId auto-submit and
   // recreate-and-send): exact-notes updateMany means a double click, a
   // second tab, or auto-on-open racing the button can only win once, so
@@ -334,14 +379,32 @@ export async function completePatientRefundByAdmin(
   if (claimed.count === 0) return { ok: false, message: 'الاسترداد قيد المعالجة الآن، حدّث القائمة' }
 
   const failPending = async (message: string, extra?: Record<string, unknown>) => {
+    let failureReason = message
+    let cooldown: Record<string, unknown> = {}
+    if (isTooManyCancelledPayments(message)) {
+      const attempt = Number(meta.cancelledPaymentsAttempt ?? 0) + 1
+      const nextRetryAt = nextCancelledPaymentsRetryAt(new Date(), attempt)
+      failureReason = tooManyCancelledMessage(nextRetryAt)
+      cooldown = {
+        cancelledPaymentsAttempt: attempt,
+        nextRetryAt: nextRetryAt.toISOString(),
+      }
+    }
     await prisma.transaction.update({
       where: { id: transactionId },
       data: {
         status: TransactionStatus.PENDING,
-        notes: txNotes({ ...meta, ...extra, walletMode: 'pending', failureReason: message, retryable: true }),
+        notes: txNotes({
+          ...meta,
+          ...extra,
+          ...cooldown,
+          walletMode: 'pending',
+          failureReason,
+          retryable: true,
+        }),
       },
     })
-    return { ok: false as const, message }
+    return { ok: false as const, message: failureReason }
   }
 
   if (!piPaymentId) {

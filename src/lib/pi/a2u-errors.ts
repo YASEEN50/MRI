@@ -14,6 +14,41 @@ export const A2U_SEED_FORMAT_MSG =
 export const A2U_ONGOING_MSG =
   'يوجد دفع A2U جارٍ من التطبيق يجب إكماله أولًا قبل إنشاء دفع جديد؛ لم يُنشأ دفع ثانٍ ولم يتحرك مبلغ إضافي. أكمل الاسترداد الأقدم المعلّق أولًا ثم أعد المحاولة.'
 
+export const A2U_TOO_MANY_CANCELLED_MSG =
+  'رفضت Pi إنشاء دفع A2U جديد لأن التطبيق لديه دفعات ملغية كثيرة (too_many_cancelled_payments). لم يُلغَ دفع جديد ولم يتحرك مبلغ، وبقي الاسترداد معلّقًا ظاهرًا. لا تعلن وثائق Pi الرسمية مدة لرفع هذا القيد، لذلك أوقفنا إعادة المحاولة المتكررة وجدولنا محاولة آمنة لاحقة.'
+
+/** Pi blocks new A2U creation after too many cancelled payments. */
+export function isTooManyCancelledPayments(message: string): boolean {
+  return message.includes('too_many_cancelled_payments')
+}
+
+/**
+ * Escalating cooldown before the next creation attempt. Pi publishes no
+ * duration for this limit, so these are our own safe retry intervals —
+ * never presented as Pi's unblock time.
+ */
+export function cancelledPaymentsCooldownMinutes(attempt: number): number {
+  const steps = [60, 360, 1440]
+  const index = Math.min(Math.max(Math.floor(attempt) - 1, 0), steps.length - 1)
+  return steps[index]
+}
+
+export function nextCancelledPaymentsRetryAt(now: Date, attempt: number): Date {
+  return new Date(now.getTime() + cancelledPaymentsCooldownMinutes(attempt) * 60_000)
+}
+
+export function formatRetryAtRiyadh(date: Date): string {
+  return new Intl.DateTimeFormat('ar-SA', {
+    timeZone: 'Asia/Riyadh',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(date)
+}
+
+export function tooManyCancelledMessage(nextRetryAt: Date): string {
+  return `${A2U_TOO_MANY_CANCELLED_MSG} المحاولة الآلية التالية بعد ${formatRetryAtRiyadh(nextRetryAt)} بتوقيت الرياض عند فتح صفحة الاستردادات.`
+}
+
 function parseEmbeddedJson(message: string): Record<string, unknown> | null {
   const start = message.indexOf('{')
   if (start < 0) return null
@@ -111,6 +146,7 @@ export function translateA2UError(message: string): string {
   ) {
     return A2U_SEED_FORMAT_MSG
   }
+  if (isTooManyCancelledPayments(message)) return A2U_TOO_MANY_CANCELLED_MSG
   if (message.includes('ongoing_payment_found')) return A2U_ONGOING_MSG
   if (message.includes('missing_scope') && message.includes('wallet_address')) {
     return 'المستلم لم يفوّض عنوان محفظته بعد؛ يجب أن يعيد الدخول ويوافق على تفويض عنوان المحفظة، وبقي الاسترداد معلّقًا ظاهرًا.'
