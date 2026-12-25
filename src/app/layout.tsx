@@ -12,6 +12,7 @@ import { PiSdkScript } from '@/components/auth/PiSdkScript'
 import { PiPushProvider } from '@/components/notifications/PiPushProvider'
 import MobileBottomNav from '@/components/common/MobileBottomNav'
 import { PI_BROWSER_REDIRECT_SCRIPT } from '@/lib/pi/pi-browser-redirect-script'
+import { HYDRATION_GUARD_SCRIPT } from '@/lib/navigation/hydration-guard-script'
 import { resolveAppBaseUrl } from '@/lib/seo/base-url'
 import './globals.css'
 
@@ -66,6 +67,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={locale} dir={isRTL ? 'rtl' : 'ltr'} suppressHydrationWarning>
       <head>
+        {/* Pre-hydration stale-chunk guard: must run before any chunk
+            loads, or a frozen SSR page can never recover itself. */}
+        <script dangerouslySetInnerHTML={{ __html: HYDRATION_GUARD_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: PI_BROWSER_REDIRECT_SCRIPT }} />
         <script
           dangerouslySetInnerHTML={{

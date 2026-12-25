@@ -5,6 +5,13 @@ import {
   CHUNK_RECOVERY_KEY,
   shouldRecoverFromChunkError,
 } from '@/lib/navigation/stale-recovery-rules'
+import { CHUNK_RECOVERY_ATTEMPTS_KEY } from '@/lib/navigation/hydration-guard-script'
+
+declare global {
+  interface Window {
+    __MRI_HYDRATED__?: boolean
+  }
+}
 
 /**
  * After a fresh deployment, a long-lived Pi Browser session (e.g.
@@ -14,6 +21,21 @@ import {
  */
 export default function ChunkErrorRecovery() {
   useEffect(() => {
+    // Hydration succeeded: stand the pre-hydration guard down, reset
+    // its attempt cap, and strip the recovery cache-buster from the
+    // URL while preserving Next's history state (scroll/back).
+    window.__MRI_HYDRATED__ = true
+    try {
+      sessionStorage.removeItem(CHUNK_RECOVERY_ATTEMPTS_KEY)
+    } catch {}
+    try {
+      const url = new URL(window.location.href)
+      if (url.searchParams.has('_mri_recover')) {
+        url.searchParams.delete('_mri_recover')
+        window.history.replaceState(window.history.state, '', url.toString())
+      }
+    } catch {}
+
     const recover = (message: string) => {
       let lastRecoveryAt: number | null = null
       try {
