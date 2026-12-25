@@ -14,6 +14,9 @@ export const A2U_SEED_FORMAT_MSG =
 export const A2U_ONGOING_MSG =
   'يوجد دفع A2U جارٍ من التطبيق يجب إكماله أولًا قبل إنشاء دفع جديد؛ لم يُنشأ دفع ثانٍ ولم يتحرك مبلغ إضافي. أكمل الاسترداد الأقدم المعلّق أولًا ثم أعد المحاولة.'
 
+export const A2U_CANCELLED_PAYMENT_MSG =
+  'هذا الدفع ملغي عند Pi ولا يمكن إكماله، ولا يوجد له txid لأن لا معاملة على الشبكة. عومل الدفع الملغي مستبدَلًا (cancelled_payment) ولم يتحرك مبلغ، وسيُعاد إنشاء الاسترداد بعد تهدئة حد الدفعات الملغية عند فتح صفحة الاستردادات. لا ترسل مبلغًا يدويًا لهذا الدفع الملغي.'
+
 export const A2U_TOO_MANY_CANCELLED_MSG =
   'رفضت Pi إنشاء دفع A2U جديد لأن التطبيق لديه دفعات ملغية كثيرة (too_many_cancelled_payments). لم يُلغَ دفع جديد ولم يتحرك مبلغ، وبقي الاسترداد معلّقًا ظاهرًا. لا تعلن وثائق Pi الرسمية مدة لرفع هذا القيد، لذلك أوقفنا إعادة المحاولة المتكررة وجدولنا محاولة آمنة لاحقة.'
 
@@ -43,6 +46,16 @@ export function formatRetryAtRiyadh(date: Date): string {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(date)
+}
+
+/** A single cancelled payment (not the too_many_cancelled_payments limit). */
+export function isCancelledPaymentError(message: string): boolean {
+  return /cancelled_payment(?!s)/.test(message) || message.includes('عومل الدفع الملغي مستبدَلًا')
+}
+
+export function cancelledPaymentMessage(nextRetryAt?: Date): string {
+  if (!nextRetryAt) return A2U_CANCELLED_PAYMENT_MSG
+  return `${A2U_CANCELLED_PAYMENT_MSG} المحاولة الآلية التالية بعد ${formatRetryAtRiyadh(nextRetryAt)} بتوقيت الرياض.`
 }
 
 export function tooManyCancelledMessage(nextRetryAt: Date): string {
@@ -147,9 +160,15 @@ export function translateA2UError(message: string): string {
     return A2U_SEED_FORMAT_MSG
   }
   if (isTooManyCancelledPayments(message)) return A2U_TOO_MANY_CANCELLED_MSG
+  if (isCancelledPaymentError(message)) return A2U_CANCELLED_PAYMENT_MSG
   if (message.includes('ongoing_payment_found')) return A2U_ONGOING_MSG
   if (message.includes('missing_scope') && message.includes('wallet_address')) {
     return 'المستلم لم يفوّض عنوان محفظته بعد؛ يجب أن يعيد الدخول ويوافق على تفويض عنوان المحفظة، وبقي الاسترداد معلّقًا ظاهرًا.'
+  }
+  const body = parseEmbeddedJson(message)
+  const code = asNonEmptyString(body?.error)
+  if (code) {
+    return `رفضت Pi العملية (${code}) وبقي الاسترداد معلّقًا ظاهرًا ولم يتحرك مبلغ.`
   }
   return message
 }

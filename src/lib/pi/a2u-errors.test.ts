@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import {
+  A2U_CANCELLED_PAYMENT_MSG,
   A2U_ONGOING_MSG,
   A2U_SEED_FORMAT_MSG,
   A2U_SEED_MISMATCH_MSG,
   A2U_TOO_MANY_CANCELLED_MSG,
   cancelledPaymentsCooldownMinutes,
+  cancelledPaymentMessage,
   extractLinkedTxid,
+  isCancelledPaymentError,
   isTooManyCancelledPayments,
   nextCancelledPaymentsRetryAt,
   parseA2URecreateFields,
@@ -110,6 +113,23 @@ describe('translateA2UError', () => {
 
   it('passes unknown errors through unchanged', () => {
     expect(translateA2UError('horizon timeout')).toBe('horizon timeout')
+  })
+
+  it('translates cancelled_payment to explicit Arabic, never raw JSON', () => {
+    const raw =
+      'Pi complete failed: 400 {"error":"cancelled_payment","error_message":"This payment has been cancelled and cannot be completed.","payment":{"amount":10,"transaction":null}}'
+    expect(isCancelledPaymentError(raw)).toBe(true)
+    expect(translateA2UError(raw)).toBe(A2U_CANCELLED_PAYMENT_MSG)
+    expect(A2U_CANCELLED_PAYMENT_MSG).toContain('لا يوجد له txid')
+    expect(A2U_CANCELLED_PAYMENT_MSG).toContain('مستبدَلًا')
+    expect(A2U_CANCELLED_PAYMENT_MSG).not.toContain('{')
+    expect(cancelledPaymentMessage(new Date('2026-12-25T14:26:00.000Z'))).toContain('بتوقيت الرياض')
+  })
+
+  it('does not confuse the cancelled-payments limit with one cancelled payment', () => {
+    const raw = '{"error":"too_many_cancelled_payments"}'
+    expect(isCancelledPaymentError(raw)).toBe(false)
+    expect(translateA2UError(raw)).toBe(A2U_TOO_MANY_CANCELLED_MSG)
   })
 
   it('names the cancelled-payments limit without inventing a Pi duration', () => {

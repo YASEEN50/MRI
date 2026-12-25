@@ -24,7 +24,7 @@ describe('pending refunds auto-complete without owner txid', () => {
 
   it('persists explicit failure reason and stays pending on auto failure', () => {
     const escrow = read('src/lib/payment/instant-consult-escrow.ts')
-    expect(escrow).toContain('if (!auto.ok) return failPending(auto.message)')
+    expect(escrow).toContain('cancelledSuperseded: auto.cancelledSuperseded')
     expect(escrow).toContain('failureReason,')
     expect(escrow).toContain('retryable: true,')
     // Cancelled-payments limit: cooldown persisted, gate before claim.
@@ -40,6 +40,26 @@ describe('pending refunds auto-complete without owner txid', () => {
     // A recreated-but-unsubmitted payment keeps its piPaymentId on the
     // row so the next attempt submits it instead of paying a second one.
     expect(escrow).toContain('return failPending(payout.message)')
+  })
+
+  it('never completes a cancelled payment; supersedes and cools down', () => {
+    const payout = read('src/lib/pi/a2u-payout.ts')
+    // Manual path checks Pi state before completePayment and refuses.
+    const manualAt = payout.indexOf('export async function completeA2UPayout')
+    const checkAt = payout.indexOf('isCancelledUnsubmitted(dto)', manualAt)
+    const completeAt = payout.indexOf('piPaymentService.completePayment', manualAt)
+    expect(checkAt).toBeGreaterThan(manualAt)
+    expect(checkAt).toBeLessThan(completeAt)
+    expect(payout).toContain('cancelledSuperseded: true')
+    // No immediate recreation after cancelling: superseded stop only.
+    expect(payout).not.toContain('recreated = await sendA2UPayout')
+    const escrow = read('src/lib/payment/instant-consult-escrow.ts')
+    // Superseded row clears the active id and schedules the cooldown;
+    // a manual txid cannot bypass it without an active payment.
+    expect(escrow).toContain('piPaymentId: null, supersededPiPaymentId: piPaymentId')
+    expect(escrow).toContain('if (!txHash.trim() || !piPaymentId)')
+    expect(escrow).toContain('cancelledSuperseded: done.cancelledSuperseded')
+    expect(escrow).toContain('supersedesPaymentId: meta.supersededPiPaymentId')
   })
 
   it('sweep refuses to run without the app-wallet seed', () => {

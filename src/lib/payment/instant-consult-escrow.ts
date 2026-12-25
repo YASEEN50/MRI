@@ -7,7 +7,9 @@ import {
 } from '@/lib/payment/instant-consult-refund-split'
 import { sendA2UPayout } from '@/lib/pi/a2u-payout'
 import {
+  cancelledPaymentMessage,
   formatRetryAtRiyadh,
+  isCancelledPaymentError,
   isTooManyCancelledPayments,
   nextCancelledPaymentsRetryAt,
   tooManyCancelledMessage,
@@ -331,8 +333,11 @@ export async function completePatientRefundByAdmin(
   // Pi's too_many_cancelled_payments limit has no published duration.
   // Automatic attempts stop until the persisted nextRetryAt; opening the
   // refunds page after that time is the scheduled safe retry. A manual
-  // txid completion creates and cancels nothing, so it bypasses this.
-  if (!txHash.trim()) {
+  // txid completion of an ACTIVE payment creates and cancels nothing,
+  // so it bypasses this. But a superseded/cancelled payment has no
+  // active piPaymentId and must be recreated, so a manual txid cannot
+  // bypass the cooldown for it either.
+  if (!txHash.trim() || !piPaymentId) {
     const storedRetryAt =
       typeof meta.nextRetryAt === 'string' ? new Date(meta.nextRetryAt) : null
     const previousFailure =
@@ -378,16 +383,30 @@ export async function completePatientRefundByAdmin(
   })
   if (claimed.count === 0) return { ok: false, message: 'الاسترداد قيد المعالجة الآن، حدّث القائمة' }
 
-  const failPending = async (message: string, extra?: Record<string, unknown>) => {
+  const failPending = async (
+    message: string,
+    extra?: Record<string, unknown>,
+    opts?: { cancelledSuperseded?: boolean },
+  ) => {
     let failureReason = message
     let cooldown: Record<string, unknown> = {}
-    if (isTooManyCancelledPayments(message)) {
+    const superseded =
+      opts?.cancelledSuperseded === true || isCancelledPaymentError(message)
+    if (isTooManyCancelledPayments(message) || superseded) {
       const attempt = Number(meta.cancelledPaymentsAttempt ?? 0) + 1
       const nextRetryAt = nextCancelledPaymentsRetryAt(new Date(), attempt)
-      failureReason = tooManyCancelledMessage(nextRetryAt)
+      failureReason = superseded
+        ? cancelledPaymentMessage(nextRetryAt)
+        : tooManyCancelledMessage(nextRetryAt)
       cooldown = {
         cancelledPaymentsAttempt: attempt,
         nextRetryAt: nextRetryAt.toISOString(),
+        // Superseded cancelled payment is no longer the active payment:
+        // recreation after the cooldown creates a fresh one instead of
+        // ever completing the cancelled id again.
+        ...(superseded && piPaymentId
+          ? { piPaymentId: null, supersededPiPaymentId: piPaymentId }
+          : {}),
       }
     }
     await prisma.transaction.update({
@@ -424,6 +443,9 @@ export async function completePatientRefundByAdmin(
         instantConsultId: String(meta.instantConsultId ?? ''),
         adId: String(meta.adId ?? ''),
         refundTransactionId: transactionId,
+        ...(typeof meta.supersededPiPaymentId === 'string'
+          ? { supersedesPaymentId: meta.supersededPiPaymentId }
+          : {}),
       },
     })
     if (!payout.ok) {
@@ -460,7 +482,7 @@ export async function completePatientRefundByAdmin(
         amount: Number(meta.walletRefund ?? row.amountTotal),
       },
     })
-    if (!auto.ok) return failPending(auto.message)
+    if (!auto.ok) return failPending(auto.message, undefined, { cancelledSuperseded: auto.cancelledSuperseded })
     effectiveTxHash = auto.txHash
     if (auto.piPaymentId && auto.piPaymentId !== piPaymentId) {
       meta = { ...meta, piPaymentId: auto.piPaymentId, supersededPiPaymentId: piPaymentId }
@@ -468,7 +490,7 @@ export async function completePatientRefundByAdmin(
     }
   } else {
     const done = await completeA2UPayout(piPaymentId, effectiveTxHash)
-    if (!done.ok) return failPending(done.message)
+    if (!done.ok) return failPending(done.message, undefined, { cancelledSuperseded: done.cancelledSuperseded })
   }
 
   await prisma.$transaction(async (db) => {

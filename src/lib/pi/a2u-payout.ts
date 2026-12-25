@@ -6,8 +6,9 @@ import {
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
 import { isValidPiWalletSeed, resolveA2UCompletionMode } from '@/lib/pi/a2u-mode'
 import {
+  cancelledPaymentMessage,
   extractLinkedTxid,
-  parseA2URecreateFields,
+  isCancelledPaymentError,
   parseOngoingPaymentId,
   translateA2UError,
   type A2URecreateContext,
@@ -129,19 +130,18 @@ export async function submitAndCompleteA2U(
   options?: { recreateIfCancelledMismatch?: boolean; recreate?: A2URecreateContext },
 ): Promise<
   | { ok: true; txHash: string; piPaymentId?: string }
-  | { ok: false; message: string }
+  | { ok: false; message: string; cancelledSuperseded?: boolean }
 > {
+  void options
   if (!isAutoA2UConfigured()) return { ok: false, message: AUTO_A2U_NOT_CONFIGURED_MSG }
 
-  // Wallet-alignment repair, checked against Pi's own record immediately
-  // before acting: an unsubmitted payment from a previously connected
-  // wallet is cancelled (no transaction exists, so nothing was paid),
-  // then recreated once from the connected wallet whose seed is in
-  // Vercel. The recreation carries supersedesPaymentId so a retry that
-  // finds it still ongoing completes THAT payment instead of creating
-  // (and paying) another one. Callers completing an ongoing payment on
-  // behalf of a different payout pass recreateIfCancelledMismatch:false
-  // so only the cancelled payment's own refund row recreates it.
+  // A cancelled unsubmitted payment can never be completed and has no
+  // txid (transaction is null). Never submit/complete it, manually or
+  // automatically: treat it as superseded and let the refund row
+  // recreate it only after the too_many_cancelled_payments cooldown.
+  // Same for an unsubmitted payment from a previously connected wallet:
+  // cancel it (no transaction exists, so nothing was paid), then stop —
+  // recreating immediately is what trips Pi's cancelled-payments limit.
   const dto = await fetchPayment(piPaymentId)
   if (isUnsubmittedFromOtherWallet(dto) || isCancelledUnsubmitted(dto)) {
     if (dto && !isCancelledUnsubmitted(dto)) {
@@ -150,44 +150,13 @@ export async function submitAndCompleteA2U(
         await pi.cancelPayment(piPaymentId)
       } catch (err) {
         const raw = err instanceof Error ? err.message : 'فشل إلغاء دفع A2U غير المرسل'
+        if (isCancelledPaymentError(raw)) {
+          return { ok: false, message: cancelledPaymentMessage(), cancelledSuperseded: true }
+        }
         return { ok: false, message: translateA2UError(raw) }
       }
     }
-    if (options?.recreateIfCancelledMismatch === false) {
-      return {
-        ok: false,
-        message:
-          'أُلغي دفع A2U الجاري غير المرسل لأنه أُنشئ من محفظة تطبيق سابقة لا تطابق بذرتها الموضوعة؛ لم يتحرك مبلغ، وسيُعاد إنشاء الاسترداد من المحفظة المتصلة الحالية عند معالجة صفه.',
-      }
-    }
-    const fields = parseA2URecreateFields(dto, options?.recreate)
-    if (!fields.ok) {
-      return {
-        ok: false,
-        message:
-          fields.missing === 'uid'
-            ? 'أُلغي دفع A2U غير المرسل من محفظة سابقة، لكن معرّف Pi للمستلم (uid) ناقص في سجل الدفع وصف الاسترداد؛ بقي الاسترداد معلّقًا ظاهرًا ولم يتحرك مبلغ.'
-            : 'أُلغي دفع A2U غير المرسل من محفظة سابقة، لكن مبلغ إعادة الإنشاء (amount) ناقص أو غير صالح في سجل الدفع وصف الاسترداد؛ بقي الاسترداد معلّقًا ظاهرًا ولم يتحرك مبلغ.',
-      }
-    }
-    const recreated = await sendA2UPayout({
-      uid: fields.uid,
-      amount: fields.amount,
-      memo: dto?.memo || 'MRI — استرداد',
-      metadata: {
-        ...(dto?.metadata ?? {}),
-        supersedesPaymentId: piPaymentId,
-      },
-    })
-    if (recreated.ok && recreated.mode === 'completed') {
-      return { ok: true, txHash: recreated.txHash, piPaymentId: recreated.piPaymentId }
-    }
-    return {
-      ok: false,
-      message: recreated.ok
-        ? recreated.message
-        : `أُلغي الدفع غير المرسل من المحفظة السابقة وتعذرت إعادة إنشائه الآن، وبقي الاسترداد معلّقًا: ${recreated.message}`,
-    }
+    return { ok: false, message: cancelledPaymentMessage(), cancelledSuperseded: true }
   }
 
   return serialized(async () => {
@@ -210,6 +179,13 @@ export async function submitAndCompleteA2U(
     } catch (err) {
       const raw = err instanceof Error ? err.message : 'فشل إرسال A2U على الشبكة'
       console.error('[submitAndCompleteA2U]', piPaymentId, raw)
+      if (isCancelledPaymentError(raw)) {
+        return {
+          ok: false as const,
+          message: cancelledPaymentMessage(),
+          cancelledSuperseded: true,
+        }
+      }
       return { ok: false as const, message: translateA2UError(raw) }
     }
   })
@@ -261,13 +237,14 @@ export async function sendA2UPayout(input: {
         recreateIfCancelledMismatch: false,
       })
       if (!ongoing.ok) {
-        // A cancelled unsubmitted mismatch was cleared without moving
-        // money; creating this payout now is safe and intended.
-        if (!ongoing.message.includes('أُلغي دفع A2U الجاري')) {
-          return {
-            ok: false,
-            message: `تعذر إكمال دفع A2U الجاري أولًا، فلم يُنشأ دفع جديد: ${ongoing.message}`,
-          }
+        // Cancelled/superseded ongoing payment: do not create a new one
+        // now — recreation waits for the cancelled-payments cooldown,
+        // scheduled by the refund row from this explicit message.
+        return {
+          ok: false,
+          message: ongoing.cancelledSuperseded
+            ? ongoing.message
+            : `تعذر إكمال دفع A2U الجاري أولًا، فلم يُنشأ دفع جديد: ${ongoing.message}`,
         }
       } else if (
         typeof supersedes === 'string' &&
@@ -340,15 +317,28 @@ export async function sendA2UPayout(input: {
 export async function completeA2UPayout(
   piPaymentId: string,
   txHash: string,
-): Promise<{ ok: true } | { ok: false; message: string }> {
+): Promise<
+  { ok: true } | { ok: false; message: string; cancelledSuperseded?: boolean }
+> {
   const hash = txHash.trim()
   if (!hash) return { ok: false, message: 'txid مطلوب' }
+
+  // Never attempt to complete a cancelled payment, even with a manual
+  // txid: Pi rejects it (cancelled_payment) and it has no transaction.
+  // It is superseded; the refund row recreates it after the cooldown.
+  const dto = await fetchPayment(piPaymentId)
+  if (isCancelledUnsubmitted(dto)) {
+    return { ok: false, message: cancelledPaymentMessage(), cancelledSuperseded: true }
+  }
 
   try {
     await piPaymentService.completePayment(piPaymentId, hash)
     return { ok: true }
   } catch (err) {
     const raw = err instanceof Error ? err.message : 'فشل إتمام A2U'
+    if (isCancelledPaymentError(raw)) {
+      return { ok: false, message: cancelledPaymentMessage(), cancelledSuperseded: true }
+    }
     return { ok: false, message: translateA2UError(raw) }
   }
 }
