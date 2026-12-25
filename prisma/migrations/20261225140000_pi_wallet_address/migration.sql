@@ -1,1 +1,1 @@
-ALTER TABLE "User" ADD COLUMN "piWalletAddress" TEXT;
+ALTER TABLE "User" ADD COLUMN IF NOT EXISTS "piWalletAddress" TEXT;
