@@ -41,10 +41,6 @@ export async function POST(
     if (!appointment || appointment.deletedAt || appointment.doctorId !== doctor.id) {
       return fail('الموعد غير موجود', { code: 'NOT_FOUND', status: 404 })
     }
-    if (!appointment.isPaid && !appointment.isDepositPaid) {
-      return fail('هذا الموعد غير مدفوع، لا مبلغ لإعادته', { code: 'BAD_REQUEST', status: 400 })
-    }
-
     const result = await refundAppointmentPayments(id, parsed.data.reason, {
       amount: parsed.data.amount,
       initiatedByDoctorId: doctor.id,

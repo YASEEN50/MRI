@@ -184,17 +184,14 @@ export async function refundInstantConsultPayment(
         toAddress: payout.toAddress ?? null,
       }
     } else {
-      split = {
-        creditRefund: split.creditRefund + split.walletRefund,
-        walletRefund: 0,
-      }
-      walletMode = 'skipped'
+      // Wallet-paid portion stays wallet-bound: PENDING + retryable,
+      // never silently converted to internal credit / COMPLETED.
+      walletMode = 'pending'
+      a2uMeta = { failureReason: payout.message, retryable: true }
     }
   } else if (split.walletRefund > 0.0001) {
-    split = {
-      creditRefund: split.creditRefund + split.walletRefund,
-      walletRefund: 0,
-    }
+    walletMode = 'pending'
+    a2uMeta = { failureReason: 'MISSING_PI_UID', retryable: true }
   }
 
   const receiver = tx ? Number(tx.receiverAmount) : 0
@@ -315,20 +312,67 @@ export async function completePatientRefundByAdmin(
 ): Promise<{ ok: true } | { ok: false; message: string }> {
   const row = await prisma.transaction.findUnique({
     where: { id: transactionId },
-    include: { user: { select: { id: true } } },
+    include: { user: { select: { id: true, piUid: true, piUsername: true } } },
   })
   if (!row || row.type !== TransactionType.REFUND || row.status !== TransactionStatus.PENDING) {
     return { ok: false, message: 'طلب الاسترداد غير موجود أو مكتمل' }
   }
 
-  const meta = parseNotes(row.notes)
-  const piPaymentId = meta.piPaymentId as string | undefined
-  if (!piPaymentId) return { ok: false, message: 'معرف دفع Pi غير موجود' }
+  let alreadyCompletedOnChain = false
+  let meta = parseNotes(row.notes)
+  let piPaymentId = meta.piPaymentId as string | undefined
+  if (!piPaymentId) {
+    // Retryable pending claim whose A2U creation failed (or piUid was
+    // missing): create the payout now instead of dead-ending the queue.
+    // Claim the row by its exact notes first so two retries cannot pay twice.
+    if (!row.user?.piUid) {
+      return { ok: false, message: 'لا معرف Pi للمستلم بعد؛ الاسترداد باقٍ معلّقًا ظاهرًا ولم يتحول لرصيد داخلي' }
+    }
+    const claimed = await prisma.transaction.updateMany({
+      where: { id: transactionId, status: TransactionStatus.PENDING, notes: row.notes },
+      data: { notes: txNotes({ ...meta, walletMode: 'processing', retryStartedAt: new Date().toISOString() }) },
+    })
+    if (claimed.count === 0) return { ok: false, message: 'الاسترداد قيد المعالجة الآن، حدّث القائمة' }
+    const amount = Number(meta.walletRefund ?? row.amountTotal)
+    const payout = await sendA2UPayout({
+      uid: row.user.piUid,
+      amount,
+      memo: 'MRI — استرداد',
+      metadata: {
+        purpose: String(meta.purpose ?? 'REFUND_RETRY'),
+        appointmentId: String(meta.appointmentId ?? row.appointmentId ?? ''),
+        instantConsultId: String(meta.instantConsultId ?? ''),
+        adId: String(meta.adId ?? ''),
+        refundTransactionId: transactionId,
+      },
+    })
+    if (!payout.ok) {
+      await prisma.transaction.update({
+        where: { id: transactionId },
+        data: { status: TransactionStatus.PENDING, notes: txNotes({ ...meta, walletMode: 'pending', failureReason: payout.message, retryable: true }) },
+      })
+      return { ok: false, message: `تعذرت إعادة المحاولة وبقي الاسترداد معلّقًا ظاهرًا: ${payout.message}` }
+    }
+    meta = { ...meta, piPaymentId: payout.piPaymentId, toAddress: payout.toAddress ?? null, walletRefund: amount }
+    piPaymentId = payout.piPaymentId
+    if (payout.mode === 'pending') {
+      await prisma.transaction.update({
+        where: { id: transactionId },
+        data: { status: TransactionStatus.PENDING, notes: txNotes({ ...meta, walletMode: 'pending', retryable: true }) },
+      })
+      return { ok: false, message: 'أُنشئ دفع Pi وبقي الاسترداد معلّقًا ظاهرًا حتى يكتمل على الشبكة' }
+    }
+    // Completed on-chain: fall through to mark the row completed with txHash.
+    txHash = payout.txHash
+    alreadyCompletedOnChain = true
+  }
 
   const { completeA2UPayout, submitAndCompleteA2U } = await import('@/lib/pi/a2u-payout')
   // No txHash supplied: try automatic on-chain submission first.
   let effectiveTxHash = txHash.trim()
-  if (!effectiveTxHash) {
+  if (alreadyCompletedOnChain) {
+    // sendA2UPayout already submitted + completed on-chain.
+  } else if (!effectiveTxHash) {
     const auto = await submitAndCompleteA2U(piPaymentId)
     if (!auto.ok) return auto
     effectiveTxHash = auto.txHash

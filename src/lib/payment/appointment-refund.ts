@@ -2,7 +2,6 @@ import { TransactionStatus, TransactionType } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { sendA2UPayout } from '@/lib/pi/a2u-payout'
 import { buildInstantConsultRefundMessage } from '@/lib/payment/instant-consult-refund-split'
-import { ensureClientProfile } from '@/lib/client/patient-access'
 import { classifyAppointmentRefund, type AppointmentRefundMode } from '@/lib/payment/appointment-refund-mode'
 export type { AppointmentRefundMode } from '@/lib/payment/appointment-refund-mode'
 
@@ -48,7 +47,8 @@ export type AppointmentRefundOptions = {
  * Refund Pi paid for an appointment back to the patient, in full or in
  * part (owner decision 2026-12-23: the doctor may return the amount to
  * the patient). Extends the original cancellation refund; same payout
- * route (Pi A2U wallet, falling back to patient credit balance).
+ * route (Pi A2U wallet; a failed payout stays visibly PENDING and
+ * retryable, never silently converted to internal credit).
  *
  * Accounting, proportional to the refunded fraction of what was paid:
  * - the platform returns its 5% fee share (refund row carries a negative
@@ -72,9 +72,6 @@ export async function refundAppointmentPayments(
     select: { id: true, clientId: true, doctorId: true, isPaid: true, isDepositPaid: true },
   })
   if (!appointment) return { refunded: false, already: true, mode: 'no_payment' }
-  if (!appointment.isPaid && !appointment.isDepositPaid) {
-    return { refunded: false, already: true, mode: 'no_payment' }
-  }
 
   const paidTxs = await prisma.transaction.findMany({
     where: {
@@ -85,6 +82,9 @@ export async function refundAppointmentPayments(
     orderBy: { createdAt: 'asc' },
   })
   if (paidTxs.length === 0) {
+    if (!appointment.isPaid && !appointment.isDepositPaid) {
+      return { refunded: false, already: true, amount: 0, mode: 'no_payment' }
+    }
     // Owner preview payment marks isPaid without any financial
     // Transaction (no coins moved). Clear the flags and say so
     // explicitly instead of silently pretending a refund happened.
@@ -226,22 +226,18 @@ export async function refundAppointmentPayments(
       walletMode = 'pending'
       a2uMeta = { piPaymentId: payout.piPaymentId, toAddress: payout.toAddress ?? null }
     } else {
-      creditRefund = walletRefund
-      walletRefund = 0
-      walletMode = 'skipped'
+      // Money paid from a wallet must return to a wallet. A failed A2U
+      // creation is NOT internal credit and NOT completed: keep the
+      // claim PENDING in the owner queue, retryable from there.
+      walletMode = 'pending'
+      a2uMeta = { failureReason: payout.message, retryable: true }
     }
   } else if (walletRefund > 0.0001) {
-    creditRefund = walletRefund
-    walletRefund = 0
+    walletMode = 'pending'
+    a2uMeta = { failureReason: 'MISSING_PI_UID', retryable: true }
   }
 
-  // Credit fallback must land somewhere real: an owner-preview or
-  // doctor/facility patient may have no ClientProfile yet. Create the
-  // minimal profile first so money never vanishes while marked COMPLETED.
-  let creditProfileId = client.clientProfile?.id ?? null
-  if (creditRefund > 0.0001 && !creditProfileId) {
-    creditProfileId = (await ensureClientProfile(client.id)).id
-  }
+  const creditProfileId = client.clientProfile?.id ?? null
 
   const refundStatus =
     walletMode === 'pending' ? TransactionStatus.PENDING : TransactionStatus.COMPLETED
@@ -398,7 +394,7 @@ export async function refundAppointmentPayments(
       data: {
         userId: o.id,
         title: '💸 استرداد موعد بانتظار تحويلك',
-        body: `أرسل ${walletRefund.toFixed(4)} π من محفظة التطبيق إلى المريض ثم أدخل txid في قائمة الاستردادات المعلقة لإتمام الإعادة.`,
+        body: `استرداد ${walletRefund.toFixed(4)} π ظاهر في قائمة الاستردادات المعلقة وقابل لإعادة المحاولة آليًا من هناك؛ لم يصل محفظة المريض بعد ولم يتحول لرصيد داخلي.`,
         type: 'APPOINTMENT_REFUND_PENDING',
         data: { appointmentId, amount: walletRefund, href: '/owner/patient-refunds' },
       },

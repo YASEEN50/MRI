@@ -113,12 +113,10 @@ export async function PUT(
     if (status === AppointmentStatus.CANCELLED) {
       cancelRemindersForAppointment(id).catch(console.error)
       notifyAppointmentCancelled(id).catch(console.error)
-      if (appointment.isPaid || appointment.isDepositPaid) {
-        // Never swallow the refund outcome: wallet completed, wallet
-        // pending in the owner queue, internal credit, preview with no
-        // coins, or failure must be visible to the caller.
-        refund = await refundAppointmentPayments(id, cancelReason ?? 'إلغاء الموعد')
-      }
+      // Always attempt: a completed payment Transaction is the source
+      // of truth, not the isPaid flags (they can desync). No payment
+      // returns explicit no_payment; preview returns preview state.
+      refund = await refundAppointmentPayments(id, cancelReason ?? 'إلغاء الموعد')
     }
 
     if (status === AppointmentStatus.CONFIRMED) {

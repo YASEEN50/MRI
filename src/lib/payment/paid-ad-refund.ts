@@ -16,10 +16,9 @@ import {
  * platform earns nothing from a rejected ad.
  *
  * Payout route mirrors appointment refunds: Pi A2U to the advertiser
- * wallet, falling back to credit balance (client piCreditBalance, or a
- * doctor advertiser's piBalance). If neither route is available the ad
- * is left in refundStatus FAILED, a visible retryable state, and the
- * owners are notified; retryPaidAdRefund re-runs it.
+ * wallet only. A failed payout or missing piUid stays PENDING and
+ * visible in the owner refund queue, retryable from there; it is never
+ * silently converted to internal credit or marked completed.
  *
  * Double refunds are prevented by claiming refundStatus NONE/FAILED ->
  * PENDING atomically (updateMany) together with the rejection itself,
@@ -358,44 +357,44 @@ async function processClaimedRefund(
       )
       return { rejected: true, refundStatus: PaidAdRefundStatus.PENDING, amount, walletMode: 'pending' }
     }
-    // Wallet payout failed: fall through to credit balance.
+    // Wallet payout failed: keep the claim PENDING and visible.
+    return pendingRetryable(payout.message)
   }
 
-  // Fallback: credit balance, as appointment refunds do.
-  if (requester.clientProfile) {
-    await prisma.$transaction([
-      prisma.clientProfile.update({
-        where: { id: requester.clientProfile.id },
-        data: { piCreditBalance: { increment: amount } },
-      }),
-    ])
-    await finalizeRefund(ad, claimRow.id, amount, rejectionReason, 'credit', {})
-    await notify(
-      requesterUserId,
-      '↩️ تم رفض إعلانك وأُعيد مبلغك كاملاً',
-      `تم رفض إعلانك «${ad.title}» — السبب: ${rejectionReason}. أُضيف مبلغ ${amount.toFixed(4)} π كاملاً إلى رصيدك الائتماني دون أي خصم.`,
-      'PAID_AD_REJECTED_REFUNDED',
-      { adId: ad.id, amount, rejectionReason, walletMode: 'credit' },
-    )
-    return { rejected: true, refundStatus: PaidAdRefundStatus.COMPLETED, amount, walletMode: 'credit' }
-  }
-  if (requester.doctorProfile) {
-    await prisma.doctorProfile.update({
-      where: { id: requester.doctorProfile.id },
-      data: { piBalance: { increment: amount } },
+  return pendingRetryable('MISSING_PI_UID')
+
+  async function pendingRetryable(failureReason: string): Promise<PaidAdRefundResult> {
+    await prisma.transaction.update({
+      where: { id: claimRow.id },
+      data: {
+        status: TransactionStatus.PENDING,
+        notes: JSON.stringify({
+          purpose: 'PAID_AD_REFUND',
+          adId: ad.id,
+          rejectionReason,
+          walletMode: 'pending',
+          walletRefund: amount,
+          failureReason,
+          retryable: true,
+          piUsername: requester?.piUsername ?? null,
+        }),
+      },
     })
-    await finalizeRefund(ad, claimRow.id, amount, rejectionReason, 'credit', {})
     await notify(
       requesterUserId,
-      '↩️ تم رفض إعلانك وأُعيد مبلغك كاملاً',
-      `تم رفض إعلانك «${ad.title}» — السبب: ${rejectionReason}. أُضيف مبلغ ${amount.toFixed(4)} π كاملاً إلى رصيدك دون أي خصم.`,
-      'PAID_AD_REJECTED_REFUNDED',
-      { adId: ad.id, amount, rejectionReason, walletMode: 'credit' },
+      '💸 تم رفض إعلانك — إعادة المبلغ قيد التحويل',
+      `تم رفض إعلانك «${ad.title}» — السبب: ${rejectionReason}. مبلغ ${amount.toFixed(4)} π ظاهر في قائمة الاستردادات المعلقة وقابل لإعادة المحاولة؛ لم يصل محفظتك بعد ولم يتحول لرصيد داخلي.`,
+      'PAID_AD_REJECTED_REFUND_PENDING',
+      { adId: ad.id, amount, rejectionReason, walletMode: 'pending' },
     )
-    return { rejected: true, refundStatus: PaidAdRefundStatus.COMPLETED, amount, walletMode: 'credit' }
+    await notifyOwners(
+      '💸 إعادة مبلغ إعلان معلقة قابلة لإعادة المحاولة',
+      `«${ad.title}» — ${amount.toFixed(4)} π في قائمة الاستردادات المعلقة. السبب: ${failureReason}`,
+      'PAID_AD_REJECTED_REFUND_PENDING',
+      { adId: ad.id, amount, href: '/owner/patient-refunds' },
+    )
+    return { rejected: true, refundStatus: PaidAdRefundStatus.PENDING, amount, walletMode: 'pending', error: failureReason }
   }
-
-  return fail('لا محفظة Pi ولا رصيد ائتماني لصاحب الإعلان')
 }
 
 async function finalizeRefund(
