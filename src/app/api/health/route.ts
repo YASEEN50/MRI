@@ -7,8 +7,8 @@ import { getPiNetworkApiKey, isPiSandboxMode } from '@/lib/pi/pi-api-key'
 import {
   getPiWalletPrivateSeed,
   isAutoA2UConfigured,
-  isValidPiWalletSeed,
 } from '@/lib/pi/a2u-payout'
+import { deriveAppWalletAddress } from '@/lib/pi/app-wallet-address'
 
 export const runtime = 'nodejs'
 
@@ -19,6 +19,12 @@ export async function GET() {
     // اختبار اتصال قاعدة البيانات
     await prisma.$queryRaw`SELECT 1`
     const dbLatency = Date.now() - start
+
+    // Public address only — never any part of the seed. The owner tries
+    // candidate seeds one by one in Vercel alone, redeploys, then compares
+    // appWalletAddress here with the app wallet address in Pi Developer
+    // Portal to learn which seed is the MRI app-wallet seed.
+    const appWalletAddress = deriveAppWalletAddress(getPiWalletPrivateSeed())
 
     return NextResponse.json({
       status:    'ok',
@@ -34,15 +40,13 @@ export async function GET() {
         piNetwork: {
           mode:      isPiSandboxMode() ? 'sandbox' : 'live',
           payments:  getPiNetworkApiKey() ? 'configured' : 'missing_key',
-          // Boolean/status only — never the seed itself. Lets the owner
-          // confirm testnet auto-refunds are armed after setting
-          // PI_WALLET_PRIVATE_SEED in Vercel and redeploying.
-          autoA2UConfigured: isAutoA2UConfigured(),
+          autoA2UConfigured: isAutoA2UConfigured() && !!appWalletAddress,
           walletSeed: !getPiWalletPrivateSeed()
             ? 'missing'
-            : isValidPiWalletSeed(getPiWalletPrivateSeed())
+            : appWalletAddress
               ? 'configured'
               : 'invalid_format',
+          appWalletAddress,
         },
         sentry: {
           status: process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN
