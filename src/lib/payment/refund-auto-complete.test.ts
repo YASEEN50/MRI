@@ -60,6 +60,7 @@ describe('pending refunds auto-complete without owner txid', () => {
     expect(escrow).toContain('if (!txHash.trim() || !piPaymentId)')
     expect(escrow).toContain('cancelledSuperseded: done.cancelledSuperseded')
     expect(escrow).toContain('supersedesPaymentId: meta.supersededPiPaymentId')
+    expect(escrow).toContain('isCancelledPaymentError(previousFailure)')
   })
 
   it('sweep refuses to run without the app-wallet seed', () => {

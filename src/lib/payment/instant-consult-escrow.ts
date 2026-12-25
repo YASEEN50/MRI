@@ -372,6 +372,39 @@ export async function completePatientRefundByAdmin(
     }
   }
 
+  // Rows already failed with cancelled_payment (raw JSON persisted
+  // before this fix): supersede in the database only — no Pi attempt —
+  // and recreate once the cooldown from that failure has elapsed.
+  {
+    const previousFailure =
+      typeof meta.failureReason === 'string' ? meta.failureReason : ''
+    if (piPaymentId && isCancelledPaymentError(previousFailure)) {
+      const attempt = Number(meta.cancelledPaymentsAttempt ?? 0) + 1
+      const nextRetryAt = nextCancelledPaymentsRetryAt(row.updatedAt, attempt)
+      if (nextRetryAt.getTime() > Date.now()) {
+        const message = cancelledPaymentMessage(nextRetryAt)
+        await prisma.transaction.updateMany({
+          where: { id: transactionId, status: TransactionStatus.PENDING, notes: row.notes },
+          data: {
+            notes: txNotes({
+              ...meta,
+              piPaymentId: null,
+              supersededPiPaymentId: piPaymentId,
+              walletMode: 'pending',
+              failureReason: message,
+              retryable: true,
+              cancelledPaymentsAttempt: attempt,
+              nextRetryAt: nextRetryAt.toISOString(),
+            }),
+          },
+        })
+        return { ok: false, message }
+      }
+      meta = { ...meta, piPaymentId: null, supersededPiPaymentId: piPaymentId }
+      piPaymentId = undefined
+    }
+  }
+
   // Atomic claim for BOTH paths (existing piPaymentId auto-submit and
   // recreate-and-send): exact-notes updateMany means a double click, a
   // second tab, or auto-on-open racing the button can only win once, so
