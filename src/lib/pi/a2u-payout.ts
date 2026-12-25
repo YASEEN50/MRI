@@ -10,6 +10,7 @@ import {
   parseOngoingPaymentId,
   translateA2UError,
 } from '@/lib/pi/a2u-errors'
+import { deriveAppWalletAddress } from '@/lib/pi/app-wallet-address'
 
 export { isValidPiWalletSeed, resolveA2UCompletionMode } from '@/lib/pi/a2u-mode'
 
@@ -57,11 +58,131 @@ function serialized<T>(fn: () => Promise<T>): Promise<T> {
   return run
 }
 
+type PiPaymentDto = {
+  identifier?: string
+  amount?: number
+  memo?: string
+  metadata?: Record<string, unknown> | null
+  from_address?: string
+  to_address?: string
+  transaction?: { txid?: string } | null
+  status?: {
+    transaction_verified?: boolean
+    developer_completed?: boolean
+    cancelled?: boolean
+    user_cancelled?: boolean
+  }
+  user?: { uid?: string }
+}
+
+type PiClientWithPaymentOps = PiNetwork & {
+  getPayment: (paymentId: string) => Promise<PiPaymentDto>
+  cancelPayment: (paymentId: string) => Promise<PiPaymentDto>
+}
+
+async function fetchPayment(piPaymentId: string): Promise<PiPaymentDto | null> {
+  try {
+    const pi = getPiClient() as PiClientWithPaymentOps
+    return await pi.getPayment(piPaymentId)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * A payment created while a different app wallet was connected can never
+ * be signed by the seed now in Vercel: its from_address is fixed at
+ * creation, and changing the connected wallet afterwards does not move
+ * it. Per official pi-backend guidance, an incomplete payment with NO
+ * blockchain transaction may be cancelled; no money has moved, so
+ * cancelling and recreating it from the currently connected wallet
+ * (whose seed is in Vercel) cannot double-pay. A payment with any
+ * transaction, or already verified/completed, is never cancelled here.
+ */
+function isUnsubmittedFromOtherWallet(dto: PiPaymentDto | null): boolean {
+  if (!dto) return false
+  const seedAddress = deriveAppWalletAddress(getPiWalletPrivateSeed())
+  if (!seedAddress || !dto.from_address || dto.from_address === seedAddress) {
+    return false
+  }
+  if (dto.transaction?.txid) return false
+  if (dto.status?.transaction_verified) return false
+  if (dto.status?.developer_completed) return false
+  return true
+}
+
+function isCancelledUnsubmitted(dto: PiPaymentDto | null): boolean {
+  if (!dto) return false
+  if (!dto.status?.cancelled && !dto.status?.user_cancelled) return false
+  if (dto.transaction?.txid) return false
+  if (dto.status?.transaction_verified) return false
+  if (dto.status?.developer_completed) return false
+  return true
+}
+
 /** Submit an already-created A2U payment on-chain and complete it. */
 export async function submitAndCompleteA2U(
   piPaymentId: string,
+  options?: { recreateIfCancelledMismatch?: boolean },
 ): Promise<{ ok: true; txHash: string } | { ok: false; message: string }> {
   if (!isAutoA2UConfigured()) return { ok: false, message: AUTO_A2U_NOT_CONFIGURED_MSG }
+
+  // Wallet-alignment repair, checked against Pi's own record immediately
+  // before acting: an unsubmitted payment from a previously connected
+  // wallet is cancelled (no transaction exists, so nothing was paid),
+  // then recreated once from the connected wallet whose seed is in
+  // Vercel. The recreation carries supersedesPaymentId so a retry that
+  // finds it still ongoing completes THAT payment instead of creating
+  // (and paying) another one. Callers completing an ongoing payment on
+  // behalf of a different payout pass recreateIfCancelledMismatch:false
+  // so only the cancelled payment's own refund row recreates it.
+  const dto = await fetchPayment(piPaymentId)
+  if (isUnsubmittedFromOtherWallet(dto) || isCancelledUnsubmitted(dto)) {
+    if (dto && !isCancelledUnsubmitted(dto)) {
+      try {
+        const pi = getPiClient() as PiClientWithPaymentOps
+        await pi.cancelPayment(piPaymentId)
+      } catch (err) {
+        const raw = err instanceof Error ? err.message : 'فشل إلغاء دفع A2U غير المرسل'
+        return { ok: false, message: translateA2UError(raw) }
+      }
+    }
+    if (options?.recreateIfCancelledMismatch === false) {
+      return {
+        ok: false,
+        message:
+          'أُلغي دفع A2U الجاري غير المرسل لأنه أُنشئ من محفظة تطبيق سابقة لا تطابق بذرتها الموضوعة؛ لم يتحرك مبلغ، وسيُعاد إنشاء الاسترداد من المحفظة المتصلة الحالية عند معالجة صفه.',
+      }
+    }
+    const uid = dto?.user?.uid
+    const amount = typeof dto?.amount === 'number' ? dto.amount : NaN
+    if (!uid || !Number.isFinite(amount) || amount <= 0) {
+      return {
+        ok: false,
+        message:
+          'أُلغي دفع A2U غير المرسل من محفظة سابقة، لكن بيانات إعادة إنشائه ناقصة؛ بقي الاسترداد معلّقًا ظاهرًا ولم يتحرك مبلغ.',
+      }
+    }
+    const recreated = await sendA2UPayout({
+      uid,
+      amount,
+      memo: dto?.memo || 'MRI — استرداد',
+      metadata: {
+        ...(dto?.metadata ?? {}),
+        supersedesPaymentId: piPaymentId,
+      },
+    })
+    if (recreated.ok && recreated.mode === 'completed') {
+      return { ok: true, txHash: recreated.txHash }
+    }
+    return {
+      ok: false,
+      message: recreated.ok
+        ? recreated.message
+        : `أُلغي الدفع غير المرسل من المحفظة السابقة وتعذرت إعادة إنشائه الآن، وبقي الاسترداد معلّقًا: ${recreated.message}`,
+    }
+  }
+
   return serialized(async () => {
     try {
       const pi = getPiClient()
@@ -123,11 +244,35 @@ export async function sendA2UPayout(input: {
       const raw = err instanceof Error ? err.message : ''
       const ongoingId = parseOngoingPaymentId(raw)
       if (!ongoingId) throw err
-      const ongoing = await submitAndCompleteA2U(ongoingId)
+      // If the ongoing payment is this payout's own recreation (same
+      // supersedesPaymentId), completing it IS this payout: never create
+      // another one after it, or the refund would be paid twice.
+      const ongoingDto = await fetchPayment(ongoingId)
+      const supersedes = input.metadata?.supersedesPaymentId
+      const ongoingSupersedes = ongoingDto?.metadata?.supersedesPaymentId
+      const ongoing = await submitAndCompleteA2U(ongoingId, {
+        recreateIfCancelledMismatch: false,
+      })
       if (!ongoing.ok) {
+        // A cancelled unsubmitted mismatch was cleared without moving
+        // money; creating this payout now is safe and intended.
+        if (!ongoing.message.includes('أُلغي دفع A2U الجاري')) {
+          return {
+            ok: false,
+            message: `تعذر إكمال دفع A2U الجاري أولًا، فلم يُنشأ دفع جديد: ${ongoing.message}`,
+          }
+        }
+      } else if (
+        typeof supersedes === 'string' &&
+        supersedes &&
+        ongoingSupersedes === supersedes
+      ) {
         return {
-          ok: false,
-          message: `تعذر إكمال دفع A2U الجاري أولًا، فلم يُنشأ دفع جديد: ${ongoing.message}`,
+          ok: true,
+          mode: 'completed',
+          piPaymentId: ongoingId,
+          txHash: ongoing.txHash,
+          toAddress: ongoingDto?.to_address,
         }
       }
       payment = await createPayment()
