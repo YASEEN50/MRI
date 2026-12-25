@@ -29,8 +29,9 @@ describe('pending refunds auto-complete without owner txid', () => {
     // Cancelled-payments limit: cooldown persisted, gate before claim.
     expect(escrow).toContain('isTooManyCancelledPayments(previousFailure)')
     expect(escrow).toContain('nextRetryAt: nextRetryAt.toISOString()')
-    expect(escrow.indexOf('storedRetryAt.getTime() > Date.now()')).toBeLessThan(
-      escrow.indexOf("walletMode: 'processing'"),
+    const completeAt = escrow.indexOf('export async function completePatientRefundByAdmin')
+    expect(escrow.indexOf('storedRetryAt.getTime() > Date.now()', completeAt)).toBeLessThan(
+      escrow.indexOf("walletMode: 'processing'", completeAt),
     )
     // A recreated-but-unsubmitted payment keeps its piPaymentId on the
     // row so the next attempt submits it instead of paying a second one.
