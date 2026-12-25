@@ -13,7 +13,7 @@ export async function GET() {
 
     const doctor = await prisma.doctorProfile.findUnique({
       where: { userId: auth.context.userId },
-      select: { id: true, piBalance: true },
+      select: { id: true, piBalance: true, piPendingBalance: true },
     })
     if (!doctor) return ok(null)
 
@@ -123,6 +123,7 @@ export async function GET() {
       })),
       earnings: {
         piBalance: Number(doctor.piBalance),
+        piPendingBalance: Number(doctor.piPendingBalance),
         ...(analyticsLevel !== 'basic'
           ? {
               totalReceived: Number(earningsSum._sum.receiverAmount ?? 0),

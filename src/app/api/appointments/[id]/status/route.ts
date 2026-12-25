@@ -12,6 +12,7 @@ import {
 import { notifyReviewRequested } from '@/lib/reviews/notifications'
 import { canActAsPatient, isAppointmentOwner } from '@/lib/client/patient-access'
 import { refundAppointmentPayments } from '@/lib/payment/appointment-refund'
+import { releaseAppointmentDoctorShares } from '@/lib/payment/platform-fee'
 import {
   canSetDoctorNotes,
   canTransitionAppointmentStatus,
@@ -124,6 +125,7 @@ export async function PUT(
     }
 
     if (status === AppointmentStatus.COMPLETED) {
+      await releaseAppointmentDoctorShares(id).catch(console.error)
       notifyReviewRequested(id).catch(console.error)
     }
 

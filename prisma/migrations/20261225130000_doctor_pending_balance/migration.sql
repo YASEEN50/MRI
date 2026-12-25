@@ -1,0 +1,1 @@
+ALTER TABLE "DoctorProfile" ADD COLUMN "piPendingBalance" DECIMAL(12,4) NOT NULL DEFAULT 0;

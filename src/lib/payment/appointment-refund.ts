@@ -175,7 +175,7 @@ export async function refundAppointmentPayments(
   if (options.initiatedByDoctorId && appointment.doctorId) {
     const doctor = await prisma.doctorProfile.findUnique({
       where: { id: appointment.doctorId },
-      select: { piBalance: true },
+      select: { piBalance: true, piPendingBalance: true },
     })
     const referrals = await prisma.referral.findMany({
       where: { appointmentId, isPaidReferral: true, toDoctorId: { not: null } },
@@ -187,7 +187,7 @@ export async function refundAppointmentPayments(
       const left = settled - Number(r.settlementReversedAmount)
       return sum + (fullyRefunded ? left : Math.min(left, round4(settled * fraction)))
     }, 0)
-    if (Number(doctor?.piBalance ?? 0) + expectedReversal < doctorShare - 0.0001) {
+    if (Number(doctor?.piBalance ?? 0) + Number(doctor?.piPendingBalance ?? 0) + expectedReversal < doctorShare - 0.0001) {
       await prisma.transaction.update({
         where: { id: claim.id },
         data: {
@@ -330,17 +330,22 @@ export async function refundAppointmentPayments(
       }
     }
 
-    // Claw back the doctor's share of the refunded amount.
+    // Claw back the doctor's share: held pending balance first (cancel
+    // before completion never touches withdrawable), then piBalance.
     if (appointment.doctorId && doctorShare > 0.0001) {
       const doctor = await db.doctorProfile.findUnique({
         where: { id: appointment.doctorId },
-        select: { piBalance: true },
+        select: { piBalance: true, piPendingBalance: true },
       })
-      const clawback = Math.min(doctorShare, Math.max(0, Number(doctor?.piBalance ?? 0)))
-      if (clawback > 0.0001) {
+      const fromPending = Math.min(doctorShare, Math.max(0, Number(doctor?.piPendingBalance ?? 0)))
+      const fromBalance = Math.min(doctorShare - fromPending, Math.max(0, Number(doctor?.piBalance ?? 0)))
+      if (fromPending > 0.0001 || fromBalance > 0.0001) {
         await db.doctorProfile.update({
           where: { id: appointment.doctorId },
-          data: { piBalance: { decrement: clawback } },
+          data: {
+            ...(fromPending > 0.0001 ? { piPendingBalance: { decrement: fromPending } } : {}),
+            ...(fromBalance > 0.0001 ? { piBalance: { decrement: fromBalance } } : {}),
+          },
         })
       }
     }

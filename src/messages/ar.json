@@ -2216,6 +2216,7 @@
     "statsCompleted": "استشارات مكتملة",
     "statsRating": "متوسط التقييم",
     "statsPiBalance": "رصيدك المتاح (π)",
+    "statsPiPending": "رصيد معلّق حتى إكمال المواعيد",
     "toolsHeading": "أقسام وأدوات الطبيب",
     "recentAppointments": "أحدث المواعيد",
     "fullScheduleLink": "عرض الجدول الكامل",

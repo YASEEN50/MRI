@@ -2216,6 +2216,7 @@
     "statsCompleted": "Terminés",
     "statsRating": "Note",
     "statsPiBalance": "Solde Pi (π)",
+    "statsPiPending": "En attente jusqu’à la fin des rendez-vous",
     "toolsHeading": "Outils et espace médecin",
     "recentAppointments": "Rendez-vous récents",
     "fullScheduleLink": "Agenda complet",

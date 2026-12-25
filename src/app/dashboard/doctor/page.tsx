@@ -30,6 +30,7 @@ interface HubAnalytics {
   }
   earnings?: {
     piBalance?: number
+    piPendingBalance?: number
   }
 }
 
@@ -167,6 +168,7 @@ export default function UnifiedDoctorDashboard() {
   const completedCount = analytics?.overview?.completedTotal ?? 0
   const avgRating = analytics?.reviews?.average ?? 0
   const piBalance = analytics?.earnings?.piBalance ?? 0
+  const piPendingBalance = analytics?.earnings?.piPendingBalance ?? 0
 
   return (
     <DashboardShell>
@@ -269,6 +271,7 @@ export default function UnifiedDoctorDashboard() {
           <div className="rounded-2xl p-4 bg-purple-500/10 border border-purple-500/25">
             <p className="text-xs text-purple-200">{t('statsPiBalance')}</p>
             <p className="text-2xl font-bold text-purple-300 mt-1" dir="ltr">{piBalance.toFixed(4)} π</p>
+            <p className="text-xs text-slate-400 mt-1">{t('statsPiPending')}: <span dir="ltr">{piPendingBalance.toFixed(4)} π</span></p>
           </div>
         </div>
 

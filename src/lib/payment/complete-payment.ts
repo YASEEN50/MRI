@@ -104,7 +104,7 @@ export async function finalizeCompletedPiPayment(params: {
         Number(transaction.receiverAmount),
       )
       if (transaction.doctorId) {
-        await settleDoctorPayment(transaction)
+        await settleDoctorPayment(transaction, { holdUntilAppointmentCompleted: true })
       }
       return {
         message: 'تم الدفع بنجاح',

@@ -51,7 +51,7 @@ export async function settleDoctorPayment(transaction: {
   receiverAmount: { toString(): string } | number
   platformFee: { toString(): string } | number
   amountTotal: { toString(): string } | number
-}): Promise<void> {
+}, options: { holdUntilAppointmentCompleted?: boolean } = {}): Promise<void> {
   if (!transaction.doctorId) return
 
   const receiver = Number(transaction.receiverAmount)
@@ -67,22 +67,25 @@ export async function settleDoctorPayment(transaction: {
   const meta = parseNotes(row?.notes ?? null)
   if (meta.doctorSettled === true) return
 
+  const hold = options.holdUntilAppointmentCompleted === true
   const doctor = await prisma.doctorProfile.update({
     where: { id: transaction.doctorId },
-    data:  { piBalance: { increment: receiver } },
+    data: hold
+      ? { piPendingBalance: { increment: receiver } }
+      : { piBalance: { increment: receiver } },
     select: { userId: true, piBalance: true },
   })
 
   await prisma.transaction.update({
     where: { id: transaction.id },
-    data: { notes: txNotes({ ...meta, doctorSettled: true }) },
+    data: { notes: txNotes({ ...meta, doctorSettled: true, ...(hold ? { doctorHeld: true } : {}) }) },
   })
 
   await prisma.notification.create({
     data: {
       userId: doctor.userId,
       title: '💰 مستحقات جديدة',
-      body:  `أُضيف ${receiver.toFixed(4)} π لرصيدك. خُصمت عمولة المنصة (${total > 0 ? Math.round((fee / total) * 1000) / 10 : Math.round(PLATFORM_FEE_RATE * 100)}%): ${fee.toFixed(4)} π من ${total.toFixed(4)} π.`,
+      body:  hold ? `حُجزت حصتك ${receiver.toFixed(4)} π في رصيدك المعلّق وتُحرَّر بعد إكمال الموعد. عمولة المنصة ${fee.toFixed(4)} π من ${total.toFixed(4)} π.` : `أُضيف ${receiver.toFixed(4)} π لرصيدك. خُصمت عمولة المنصة (${total > 0 ? Math.round((fee / total) * 1000) / 10 : Math.round(PLATFORM_FEE_RATE * 100)}%): ${fee.toFixed(4)} π من ${total.toFixed(4)} π.`,
       type:  'DOCTOR_PAYMENT_SETTLED',
       data:  {
         transactionId:  transaction.id,
@@ -92,4 +95,54 @@ export async function settleDoctorPayment(transaction: {
       },
     },
   })
+}
+
+/**
+ * On appointment completion: move held doctor shares to withdrawable
+ * piBalance. Idempotent via doctorReleased flag; platform fee was split
+ * at payment and is only recognised now.
+ */
+export async function releaseAppointmentDoctorShares(appointmentId: string): Promise<number> {
+  const candidates = await prisma.transaction.findMany({
+    where: { status: 'COMPLETED', doctorId: { not: null }, notes: { contains: appointmentId } },
+    select: { id: true, doctorId: true, receiverAmount: true, notes: true },
+    take: 20,
+  })
+  let released = 0
+  for (const tx of candidates) {
+    const meta = parseNotes(tx.notes)
+    if (meta.appointmentId !== appointmentId || meta.doctorHeld !== true || meta.doctorReleased === true) continue
+    const amount = Number(tx.receiverAmount)
+    if (!tx.doctorId || amount <= 0) continue
+    await prisma.$transaction(async (db) => {
+      const doctor = await db.doctorProfile.findUnique({
+        where: { id: tx.doctorId! },
+        select: { piPendingBalance: true, userId: true },
+      })
+      const move = Math.min(amount, Math.max(0, Number(doctor?.piPendingBalance ?? 0)))
+      if (move > 0.0001) {
+        await db.doctorProfile.update({
+          where: { id: tx.doctorId! },
+          data: { piPendingBalance: { decrement: move }, piBalance: { increment: move } },
+        })
+      }
+      await db.transaction.update({
+        where: { id: tx.id },
+        data: { notes: txNotes({ ...meta, doctorReleased: true, releasedAmount: move }) },
+      })
+      if (doctor && move > 0.0001) {
+        await db.notification.create({
+          data: {
+            userId: doctor.userId,
+            title: '💰 حُرّرت مستحقاتك',
+            body: `اكتمل الموعد وحُرّرت حصتك ${move.toFixed(4)} π إلى رصيدك القابل للسحب.`,
+            type: 'DOCTOR_PAYMENT_SETTLED',
+            data: { transactionId: tx.id, receiverAmount: move, appointmentId },
+          },
+        })
+      }
+      released += move
+    })
+  }
+  return released
 }
