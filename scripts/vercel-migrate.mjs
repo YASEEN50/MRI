@@ -2,7 +2,7 @@
 /**
  * Retry prisma migrate deploy on Vercel (Neon cold start + advisory lock / P1002).
  */
-import { execSync } from 'node:child_process'
+import { execSync, spawnSync } from 'node:child_process'
 
 const MAX_ATTEMPTS = 6
 const BASE_DELAY_MS = 20_000
@@ -73,7 +73,36 @@ function wakeDatabase(env) {
 }
 
 function runMigrate(env) {
-  execSync('npx prisma migrate deploy', { stdio: 'inherit', env })
+  const result = spawnSync('npx', ['prisma', 'migrate', 'deploy'], {
+    env,
+    encoding: 'utf8',
+  })
+  const output = `${result.stdout ?? ''}${result.stderr ?? ''}`
+  process.stdout.write(output)
+  if (result.status === 0) return
+
+  // A migration that failed mid-deploy (P3009) blocks every later deploy.
+  // Our column migrations are idempotent (ADD COLUMN IF NOT EXISTS), so
+  // mark the failed ones rolled back and retry once in the same build.
+  const failed = [...output.matchAll(/The `([^`]+)` migration started at .* failed/g)].map(
+    (m) => m[1],
+  )
+  const names = [...new Set(failed)]
+  if (output.includes('P3009') && names.length > 0) {
+    for (const name of names) {
+      console.warn(`[vercel-migrate] resolving failed migration ${name} as rolled back`)
+      spawnSync('npx', ['prisma', 'migrate', 'resolve', '--rolled-back', name], {
+        env,
+        stdio: 'inherit',
+      })
+    }
+    const retry = spawnSync('npx', ['prisma', 'migrate', 'deploy'], {
+      env,
+      stdio: 'inherit',
+    })
+    if (retry.status === 0) return
+  }
+  throw new Error(`prisma migrate deploy exited with ${result.status}`)
 }
 
 async function main() {
