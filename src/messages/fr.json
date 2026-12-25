@@ -2314,7 +2314,14 @@
     },
     "bookingsBtn": "Réservations",
     "viewPublicProfile": "Voir mon profil public",
-    "approvalPendingBanner": "Votre profil médical est en cours de vérification — il peut être masqué jusqu’à validation."
+    "approvalPendingBanner": "Votre profil médical est en cours de vérification — il peut être masqué jusqu’à validation.",
+    "withdrawLink": "Retirer",
+    "groups": {
+      "clinical": "Clinique quotidienne",
+      "practice": "Agenda et contenu",
+      "finance": "Finances et performance",
+      "account": "Aide et suivi personnel"
+    }
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Consultation instantanée",

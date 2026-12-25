@@ -2314,7 +2314,14 @@
     },
     "bookingsBtn": "Bookings",
     "viewPublicProfile": "View public profile",
-    "approvalPendingBanner": "Your medical profile is under review — it may not appear to patients until approved."
+    "approvalPendingBanner": "Your medical profile is under review — it may not appear to patients until approved.",
+    "withdrawLink": "Withdraw",
+    "groups": {
+      "clinical": "Daily Clinic",
+      "practice": "Schedule & Content",
+      "finance": "Finance & Performance",
+      "account": "Help & My Care"
+    }
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Instant Consultation",

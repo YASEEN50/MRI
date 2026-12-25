@@ -2314,7 +2314,14 @@
     },
     "bookingsBtn": "Reservas",
     "viewPublicProfile": "Ver perfil público",
-    "approvalPendingBanner": "Tu perfil médico está en revisión — puede no mostrarse hasta ser aprobado."
+    "approvalPendingBanner": "Tu perfil médico está en revisión — puede no mostrarse hasta ser aprobado.",
+    "withdrawLink": "Retirar",
+    "groups": {
+      "clinical": "Clínica diaria",
+      "practice": "Agenda y contenido",
+      "finance": "Finanzas y rendimiento",
+      "account": "Ayuda y mi atención"
+    }
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Consulta instantánea",

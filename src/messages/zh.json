@@ -2314,7 +2314,14 @@
     },
     "bookingsBtn": "预约",
     "viewPublicProfile": "查看公开主页",
-    "approvalPendingBanner": "您的医生资料正在审核中，审核通过前可能不会向患者展示。"
+    "approvalPendingBanner": "您的医生资料正在审核中，审核通过前可能不会向患者展示。",
+    "withdrawLink": "申请提现",
+    "groups": {
+      "clinical": "日常接诊",
+      "practice": "排班与内容",
+      "finance": "财务与数据",
+      "account": "帮助与个人就诊"
+    }
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ 即时问诊",

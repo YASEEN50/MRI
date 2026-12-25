@@ -56,23 +56,45 @@ interface HubAppointment {
   videoJoinPath?: string | null
 }
 
-const HUB_SECTIONS: ReadonlyArray<{ key: string; href: string; icon: DashboardIconName; color: string }> = [
-    { key: 'bookings', href: '/dashboard/doctor/schedule', icon: 'calendar', color: '#10b981' },
-    { key: 'instantConsult', href: '/dashboard/doctor/instant-consult', icon: 'bolt', color: '#f59e0b' },
-    { key: 'chat', href: '/dashboard/doctor/chat', icon: 'message', color: '#38bdf8' },
-    { key: 'labs', href: '/dashboard/doctor/labs', icon: 'flask', color: '#06b6d4' },
-    { key: 'referrals', href: '/dashboard/doctor/referrals', icon: 'handshake', color: '#f472b6' },
-    { key: 'availability', href: '/dashboard/doctor/availability', icon: 'clock', color: '#60a5fa' },
-    { key: 'publications', href: '/dashboard/doctor/publications', icon: 'edit', color: '#fb923c' },
-    { key: 'analytics', href: '/dashboard/doctor/analytics', icon: 'chart', color: '#818cf8' },
-    { key: 'withdrawals', href: '/dashboard/doctor/withdrawals', icon: 'banknote', color: '#34d399' },
-    { key: 'transactions', href: '/dashboard/doctor/transactions', icon: 'scroll', color: '#fbbf24' },
-    { key: 'paymentSettings', href: '/dashboard/doctor/payment-settings', icon: 'card', color: '#a78bfa' },
-    { key: 'premio', href: '/dashboard/doctor/premio', icon: 'gem', color: '#c084fc' },
-    { key: 'settings', href: '/dashboard/doctor/settings', icon: 'hospital', color: '#2dd4bf' },
-    { key: 'support', href: '/dashboard/support', icon: 'message', color: '#38bdf8' },
-    { key: 'personalCare', href: '/dashboard/client/appointments', icon: 'stethoscope', color: '#22d3ee' },
-  ]
+type HubSectionItem = { key: string; href: string; icon: DashboardIconName; color: string }
+type HubGroup = { id: 'clinical' | 'practice' | 'finance' | 'account'; items: ReadonlyArray<HubSectionItem> }
+
+const HUB_GROUPS: ReadonlyArray<HubGroup> = [
+  {
+    id: 'clinical',
+    items: [
+      { key: 'instantConsult', href: '/dashboard/doctor/instant-consult', icon: 'bolt', color: '#f59e0b' },
+      { key: 'chat', href: '/dashboard/doctor/chat', icon: 'message', color: '#38bdf8' },
+      { key: 'labs', href: '/dashboard/doctor/labs', icon: 'flask', color: '#06b6d4' },
+      { key: 'referrals', href: '/dashboard/doctor/referrals', icon: 'handshake', color: '#f472b6' },
+    ],
+  },
+  {
+    id: 'practice',
+    items: [
+      { key: 'availability', href: '/dashboard/doctor/availability', icon: 'clock', color: '#60a5fa' },
+      { key: 'settings', href: '/dashboard/doctor/settings', icon: 'hospital', color: '#2dd4bf' },
+      { key: 'publications', href: '/dashboard/doctor/publications', icon: 'edit', color: '#fb923c' },
+    ],
+  },
+  {
+    id: 'finance',
+    items: [
+      { key: 'withdrawals', href: '/dashboard/doctor/withdrawals', icon: 'banknote', color: '#34d399' },
+      { key: 'transactions', href: '/dashboard/doctor/transactions', icon: 'scroll', color: '#fbbf24' },
+      { key: 'paymentSettings', href: '/dashboard/doctor/payment-settings', icon: 'card', color: '#a78bfa' },
+      { key: 'analytics', href: '/dashboard/doctor/analytics', icon: 'chart', color: '#818cf8' },
+      { key: 'premio', href: '/dashboard/doctor/premio', icon: 'gem', color: '#c084fc' },
+    ],
+  },
+  {
+    id: 'account',
+    items: [
+      { key: 'personalCare', href: '/dashboard/client/appointments', icon: 'stethoscope', color: '#22d3ee' },
+      { key: 'support', href: '/dashboard/support', icon: 'message', color: '#38bdf8' },
+    ],
+  },
+]
 
 export default function UnifiedDoctorDashboard() {
   const { isLoading, isAuthenticated } = useRequireAuth({ roles: [Role.DOCTOR] })
@@ -172,19 +194,19 @@ export default function UnifiedDoctorDashboard() {
 
   return (
     <DashboardShell>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         {isOwnerPreview && (
-          <div className="mb-6 rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-purple-500/15 via-indigo-500/10 to-emerald-500/10 border border-purple-400/30">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
+          <div className="mb-5 rounded-2xl p-3.5 sm:p-4 bg-gradient-to-r from-purple-500/15 via-indigo-500/10 to-emerald-500/10 border border-purple-400/30">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="min-w-0">
                 <p className="text-purple-200 font-semibold text-sm">
                   {t('previewTitle')}
                 </p>
-                <p className="text-slate-300 text-xs mt-1">
+                <p className="text-slate-300 text-xs mt-0.5 line-clamp-2 sm:line-clamp-none">
                   {t('previewDesc')}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handleCreatePreviewSample}
@@ -281,11 +303,14 @@ export default function UnifiedDoctorDashboard() {
           </div>
         )}
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="rounded-2xl p-4 bg-white/[0.03] border border-white/[0.08]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6 sm:mb-8">
+          <Link
+            href="/dashboard/doctor/schedule"
+            className="rounded-2xl p-4 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-amber-400/30 transition-all"
+          >
             <p className="text-xs text-slate-400">{t('statsUpcoming')}</p>
             <p className="text-2xl font-bold text-amber-400 mt-1">{upcomingCount}</p>
-          </div>
+          </Link>
           <div className="rounded-2xl p-4 bg-white/[0.03] border border-white/[0.08]">
             <p className="text-xs text-slate-400">{t('statsCompleted')}</p>
             <p className="text-2xl font-bold text-emerald-400 mt-1">{completedCount}</p>
@@ -294,14 +319,20 @@ export default function UnifiedDoctorDashboard() {
             <p className="text-xs text-slate-400">{t('statsRating')}</p>
             <p className="text-2xl font-bold text-sky-400 mt-1 inline-flex items-center gap-1.5">{avgRating > 0 ? <><DashboardIcon name="star" className="w-5 h-5 text-amber-400" /> {avgRating}</> : '—'}</p>
           </div>
-          <div className="rounded-2xl p-4 bg-purple-500/10 border border-purple-500/25">
+          <Link
+            href="/dashboard/doctor/withdrawals"
+            className="rounded-2xl p-4 bg-purple-500/10 hover:bg-purple-500/15 border border-purple-500/25 hover:border-purple-400/45 transition-all group"
+          >
             <p className="text-xs text-purple-200">{t('statsPiBalance')}</p>
             <p className="text-2xl font-bold text-purple-300 mt-1" dir="ltr">{piBalance.toFixed(4)} π</p>
-            <p className="text-xs text-slate-400 mt-1">{t('statsPiPending')}: <span dir="ltr">{piPendingBalance.toFixed(4)} π</span></p>
-          </div>
+            <div className="flex flex-wrap items-center justify-between gap-1 mt-1">
+              <p className="text-[11px] text-slate-400">{t('statsPiPending')}: <span dir="ltr">{piPendingBalance.toFixed(4)} π</span></p>
+              <span className="text-[11px] font-medium text-emerald-300 group-hover:text-emerald-200">{t('withdrawLink')} {arrow}</span>
+            </div>
+          </Link>
         </div>
 
-        <div className="rounded-2xl p-5 bg-white/[0.03] border border-white/[0.08]">
+        <div className="rounded-2xl p-5 bg-white/[0.03] border border-white/[0.08] mb-8">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-white font-semibold text-base">
               {t('recentAppointments')}
@@ -356,36 +387,52 @@ export default function UnifiedDoctorDashboard() {
           )}
         </div>
 
-        <h2 className="text-white font-semibold text-base mb-4">
-          {t('toolsHeading')}
-        </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
-          {HUB_SECTIONS.map(sec => (
-            <Link
-              key={sec.href}
-              href={sec.href}
-              className="rounded-2xl p-4 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/20 transition-all flex items-start gap-3 group"
-            >
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                style={{ background: `${sec.color}18`, border: `1px solid ${sec.color}33`, color: sec.color }}
-              >
-                <DashboardIcon name={sec.icon} className="w-5 h-5" />
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-white font-semibold text-base">
+            {t('toolsHeading')}
+          </h2>
+        </div>
+        <div className="space-y-6 mb-8">
+          {HUB_GROUPS.map(group => (
+            <section key={group.id} aria-labelledby={`doctor-group-${group.id}`}>
+              <div className="flex items-center gap-3 mb-3">
+                <h3
+                  id={`doctor-group-${group.id}`}
+                  className="text-xs font-semibold text-slate-400 shrink-0"
+                >
+                  {t(`groups.${group.id}`)}
+                </h3>
+                <div className="h-px flex-1 bg-white/[0.06]" />
               </div>
-              <div className="min-w-0">
-                <p className="text-white text-sm font-semibold group-hover:text-emerald-300 transition-colors">
-                  {t(`sections.${sec.key}.title`)}
-                </p>
-                <p className="text-slate-400 text-xs mt-1 leading-relaxed">
-                  {t(`sections.${sec.key}.desc`)}
-                </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {group.items.map(sec => (
+                  <Link
+                    key={sec.href}
+                    href={sec.href}
+                    className="rounded-2xl p-4 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/20 transition-all flex items-start gap-3 group"
+                  >
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                      style={{ background: `${sec.color}18`, border: `1px solid ${sec.color}33`, color: sec.color }}
+                    >
+                      <DashboardIcon name={sec.icon} className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-white text-sm font-semibold group-hover:text-emerald-300 transition-colors">
+                        {t(`sections.${sec.key}.title`)}
+                      </p>
+                      <p className="text-slate-400 text-xs mt-1 leading-relaxed">
+                        {t(`sections.${sec.key}.desc`)}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
               </div>
-            </Link>
+            </section>
           ))}
         </div>
 
         <div className="mt-8">
-          {settings?.id && <CopyPublicLink role="DOCTOR" profileId={settings.id} className="mb-4" />}
           <FollowerInsights />
         </div>
       </div>

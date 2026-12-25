@@ -2314,7 +2314,14 @@
     },
     "bookingsBtn": "Rezervasyonlar",
     "viewPublicProfile": "Herkese açık profili gör",
-    "approvalPendingBanner": "Doktor profiliniz incelemede — onaylanana kadar hastalara görünmeyebilir."
+    "approvalPendingBanner": "Doktor profiliniz incelemede — onaylanana kadar hastalara görünmeyebilir.",
+    "withdrawLink": "Çekim yap",
+    "groups": {
+      "clinical": "Günlük Klinik",
+      "practice": "Program ve İçerik",
+      "finance": "Finans ve Performans",
+      "account": "Yardım ve Kişisel Bakım"
+    }
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Anında Danışma",

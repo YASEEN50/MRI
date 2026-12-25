@@ -97,6 +97,14 @@ function roundPi(n: number): number {
   return Math.round(n * 10000) / 10000
 }
 
+/** Avoid repeating "د." / "Dr." when a doctor's firstName already contains a prefix. */
+export function formatDoctorWithdrawalName(firstName: string, lastName: string): string {
+  const full = [firstName, lastName].map((s) => s.trim()).filter(Boolean).join(' ')
+  if (!full) return 'طبيب'
+  if (/^(?:د\.|د\s+|dr\.?\s+)/i.test(full)) return full
+  return `د. ${full}`
+}
+
 export function mapWithdrawalRow(r: {
   id: string
   amount: { toString(): string } | number
@@ -126,7 +134,7 @@ export function mapWithdrawalRow(r: {
     createdAt: r.createdAt.toISOString(),
     reviewedAt: r.reviewedAt?.toISOString() ?? null,
     doctorName: r.doctor
-      ? `د. ${r.doctor.firstName} ${r.doctor.lastName}`
+      ? formatDoctorWithdrawalName(r.doctor.firstName, r.doctor.lastName)
       : undefined,
     doctorContact:
       r.doctor?.user.piUsername ?? r.doctor?.user.email ?? undefined,

@@ -2314,7 +2314,14 @@
     },
     "bookingsBtn": "Бронирования",
     "viewPublicProfile": "Открыть публичный профиль",
-    "approvalPendingBanner": "Профиль врача на проверке — может быть скрыт до одобрения."
+    "approvalPendingBanner": "Профиль врача на проверке — может быть скрыт до одобрения.",
+    "withdrawLink": "Вывести",
+    "groups": {
+      "clinical": "Ежедневная практика",
+      "practice": "Расписание и контент",
+      "finance": "Финансы и аналитика",
+      "account": "Помощь и мой уход"
+    }
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Мгновенная консультация",

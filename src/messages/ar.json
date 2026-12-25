@@ -2314,7 +2314,14 @@
     },
     "bookingsBtn": "الحجوزات",
     "viewPublicProfile": "عرض صفحتي العامة",
-    "approvalPendingBanner": "ملفك الطبي قيد المراجعة والاعتماد — قد لا يظهر للمرضى حتى تتم الموافقة."
+    "approvalPendingBanner": "ملفك الطبي قيد المراجعة والاعتماد — قد لا يظهر للمرضى حتى تتم الموافقة.",
+    "withdrawLink": "سحب المستحقات",
+    "groups": {
+      "clinical": "العيادة اليومية",
+      "practice": "الجدول والمحتوى",
+      "finance": "المالية والأداء",
+      "account": "المساعدة وحسابي"
+    }
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ الاستشارة الفورية",

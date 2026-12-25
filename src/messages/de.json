@@ -2314,7 +2314,14 @@
     },
     "bookingsBtn": "Buchungen",
     "viewPublicProfile": "Öffentliches Profil ansehen",
-    "approvalPendingBanner": "Ihr Arztprofil wird geprüft — bis zur Freigabe möglicherweise nicht sichtbar."
+    "approvalPendingBanner": "Ihr Arztprofil wird geprüft — bis zur Freigabe möglicherweise nicht sichtbar.",
+    "withdrawLink": "Auszahlen",
+    "groups": {
+      "clinical": "Tägliche Praxis",
+      "practice": "Zeitplan & Inhalte",
+      "finance": "Finanzen & Leistung",
+      "account": "Hilfe & meine Versorgung"
+    }
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Sofortberatung",
