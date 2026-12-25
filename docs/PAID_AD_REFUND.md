@@ -81,3 +81,29 @@ Developer Portal, then redeploy. Never send the seed in chat. Prefer a
 dedicated app wallet holding only operational refund funds. Until this
 is set, refunds stay pending and the UI/API say automatic refund is not
 activated instead of promising it.
+
+## Testnet vs mainnet wallet (2026-12-25)
+
+The 5-distinct-wallets condition gates only creating the MAINNET app
+wallet. On testnet, automatic refunds need only the TESTNET app
+wallet's private seed on the server:
+
+1. Pi Browser -> Develop (Pi Developer Portal) -> the MRI **testnet**
+   app -> App Wallet / wallet configuration. Reveal/copy the private
+   seed (starts with `S`, 56 characters) of the connected testnet app
+   wallet. It must be the same wallet Pi returns as the payment's
+   from-address, and it needs a test-Pi balance for refunds + fees.
+2. Vercel -> MRI project -> Settings -> Environment Variables ->
+   `PI_WALLET_PRIVATE_SEED` = that seed, Production environment.
+   Never send the seed in chat or commit it; never use a
+   `NEXT_PUBLIC_` name for it.
+3. Redeploy, then check `/api/health`:
+   `piNetwork.autoA2UConfigured: true` and `walletSeed: configured`
+   (status only, the seed itself is never exposed).
+
+With that set, rejection/cancellation refunds submit and complete
+on-chain automatically on testnet with no owner approval. A real Pi
+payment is never fake-completed with a SIM txid: simulation happens
+only in local development with no Pi API key configured. When the
+mainnet wallet exists later, replace the seed with the mainnet app
+wallet's seed in the same variable.

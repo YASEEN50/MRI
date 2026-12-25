@@ -1,10 +1,12 @@
 import PiNetwork from 'pi-backend'
 import {
   getPiNetworkApiKey,
-  isPiSandboxMode,
   isPiPaymentsConfigured,
 } from '@/lib/pi/pi-api-key'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
+import { isValidPiWalletSeed, resolveA2UCompletionMode } from '@/lib/pi/a2u-mode'
+
+export { isValidPiWalletSeed, resolveA2UCompletionMode } from '@/lib/pi/a2u-mode'
 
 export type A2UPayoutResult =
   | { ok: true; mode: 'completed'; piPaymentId: string; txHash: string; toAddress?: string }
@@ -27,11 +29,11 @@ export function getPiWalletPrivateSeed(): string | undefined {
 }
 
 export function isAutoA2UConfigured(): boolean {
-  return !!getPiNetworkApiKey() && !!getPiWalletPrivateSeed()
+  return !!getPiNetworkApiKey() && isValidPiWalletSeed(getPiWalletPrivateSeed())
 }
 
 export const AUTO_A2U_NOT_CONFIGURED_MSG =
-  'الإرجاع الآلي غير مفعّل: أضف PI_WALLET_PRIVATE_SEED (سر محفظة التطبيق من Pi Developer Portal) في Vercel Production ثم أعد النشر. حتى ذلك الحين يبقى الإتمام يدويًا من قائمة الاستردادات المعلّقة.'
+  'الإرجاع الآلي غير مفعّل: أضف PI_WALLET_PRIVATE_SEED (سر محفظة تطبيق التست نت من Pi Developer Portal) في Vercel Production ثم أعد النشر. حتى ذلك الحين يبقى الإتمام يدويًا من قائمة الاستردادات المعلّقة.'
 
 function getPiClient(): PiNetwork {
   const apiKey = getPiNetworkApiKey()
@@ -95,11 +97,12 @@ export async function sendA2UPayout(input: {
       metadata: input.metadata,
     })
 
-    const shouldAutoComplete =
-      isPiSandboxMode() ||
-      (process.env.NODE_ENV !== 'production' && !isPiPaymentsConfigured())
+    const completionMode = resolveA2UCompletionMode({
+      paymentsConfigured: isPiPaymentsConfigured(),
+      walletSeed: getPiWalletPrivateSeed(),
+    })
 
-    if (shouldAutoComplete) {
+    if (completionMode === 'simulate') {
       const txHash = `SIM_A2U_REFUND_${payment.paymentId}`
       await piPaymentService.completePayment(payment.paymentId, txHash)
       return {
@@ -111,7 +114,7 @@ export async function sendA2UPayout(input: {
       }
     }
 
-    if (isAutoA2UConfigured()) {
+    if (completionMode === 'auto') {
       const submitted = await submitAndCompleteA2U(payment.paymentId)
       if (submitted.ok) {
         return {

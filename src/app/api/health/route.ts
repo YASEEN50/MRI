@@ -4,6 +4,11 @@ import { NextResponse } from 'next/server'
 import { getMissingR2EnvVars, getStorageProvider } from '@/infrastructure/storage/storage.factory'
 import { prisma } from '@/lib/prisma'
 import { getPiNetworkApiKey, isPiSandboxMode } from '@/lib/pi/pi-api-key'
+import {
+  getPiWalletPrivateSeed,
+  isAutoA2UConfigured,
+  isValidPiWalletSeed,
+} from '@/lib/pi/a2u-payout'
 
 export const runtime = 'nodejs'
 
@@ -29,6 +34,15 @@ export async function GET() {
         piNetwork: {
           mode:      isPiSandboxMode() ? 'sandbox' : 'live',
           payments:  getPiNetworkApiKey() ? 'configured' : 'missing_key',
+          // Boolean/status only — never the seed itself. Lets the owner
+          // confirm testnet auto-refunds are armed after setting
+          // PI_WALLET_PRIVATE_SEED in Vercel and redeploying.
+          autoA2UConfigured: isAutoA2UConfigured(),
+          walletSeed: !getPiWalletPrivateSeed()
+            ? 'missing'
+            : isValidPiWalletSeed(getPiWalletPrivateSeed())
+              ? 'configured'
+              : 'invalid_format',
         },
         sentry: {
           status: process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN
