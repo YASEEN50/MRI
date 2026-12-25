@@ -8,7 +8,8 @@ const read = (rel: string) => readFileSync(join(process.cwd(), rel), 'utf8')
 describe('pending refunds auto-complete without owner txid', () => {
   it('claims the row atomically before either completion path', () => {
     const escrow = read('src/lib/payment/instant-consult-escrow.ts')
-    const claimAt = escrow.indexOf("walletMode: 'processing'")
+    const claimAnchorAt = escrow.indexOf('// Atomic claim for BOTH paths')
+    const claimAt = escrow.indexOf("walletMode: 'processing'", claimAnchorAt)
     const recreateAt = escrow.indexOf('if (!piPaymentId) {', claimAt)
     const autoSubmitAt = escrow.indexOf('submitAndCompleteA2U(piPaymentId, {')
     expect(claimAt).toBeGreaterThan(-1)
@@ -29,10 +30,13 @@ describe('pending refunds auto-complete without owner txid', () => {
     // Cancelled-payments limit: cooldown persisted, gate before claim.
     expect(escrow).toContain('isTooManyCancelledPayments(previousFailure)')
     expect(escrow).toContain('nextRetryAt: nextRetryAt.toISOString()')
-    const completeAt = escrow.indexOf('export async function completePatientRefundByAdmin')
-    expect(escrow.indexOf('storedRetryAt.getTime() > Date.now()', completeAt)).toBeLessThan(
-      escrow.indexOf("walletMode: 'processing'", completeAt),
+    const gateAt = escrow.indexOf('storedRetryAt.getTime() > Date.now()')
+    const claimAt = escrow.indexOf(
+      "walletMode: 'processing'",
+      escrow.indexOf('// Atomic claim for BOTH paths'),
     )
+    expect(gateAt).toBeGreaterThan(-1)
+    expect(gateAt).toBeLessThan(claimAt)
     // A recreated-but-unsubmitted payment keeps its piPaymentId on the
     // row so the next attempt submits it instead of paying a second one.
     expect(escrow).toContain('return failPending(payout.message)')
