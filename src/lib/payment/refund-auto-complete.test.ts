@@ -24,7 +24,14 @@ describe('pending refunds auto-complete without owner txid', () => {
   it('persists explicit failure reason and stays pending on auto failure', () => {
     const escrow = read('src/lib/payment/instant-consult-escrow.ts')
     expect(escrow).toContain('if (!auto.ok) return failPending(auto.message)')
-    expect(escrow).toContain("failureReason: message, retryable: true")
+    expect(escrow).toContain('failureReason,')
+    expect(escrow).toContain('retryable: true,')
+    // Cancelled-payments limit: cooldown persisted, gate before claim.
+    expect(escrow).toContain('isTooManyCancelledPayments(previousFailure)')
+    expect(escrow).toContain('nextRetryAt: nextRetryAt.toISOString()')
+    expect(escrow.indexOf('storedRetryAt.getTime() > Date.now()')).toBeLessThan(
+      escrow.indexOf("walletMode: 'processing'"),
+    )
     // A recreated-but-unsubmitted payment keeps its piPaymentId on the
     // row so the next attempt submits it instead of paying a second one.
     expect(escrow).toContain('return failPending(payout.message)')
