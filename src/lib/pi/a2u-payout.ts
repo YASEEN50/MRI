@@ -5,6 +5,11 @@ import {
 } from '@/lib/pi/pi-api-key'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
 import { isValidPiWalletSeed, resolveA2UCompletionMode } from '@/lib/pi/a2u-mode'
+import {
+  extractLinkedTxid,
+  parseOngoingPaymentId,
+  translateA2UError,
+} from '@/lib/pi/a2u-errors'
 
 export { isValidPiWalletSeed, resolveA2UCompletionMode } from '@/lib/pi/a2u-mode'
 
@@ -60,13 +65,24 @@ export async function submitAndCompleteA2U(
   return serialized(async () => {
     try {
       const pi = getPiClient()
-      const txHash = await pi.submitPayment(piPaymentId)
+      let txHash: string
+      try {
+        txHash = await pi.submitPayment(piPaymentId)
+      } catch (err) {
+        // Already submitted on-chain (e.g. completed via the ongoing
+        // payment path): reconcile by completing with the linked txid
+        // instead of submitting — and paying — a second time.
+        const raw = err instanceof Error ? err.message : ''
+        const linkedTxid = extractLinkedTxid(raw)
+        if (!linkedTxid) throw err
+        txHash = linkedTxid
+      }
       await pi.completePayment(piPaymentId, txHash)
       return { ok: true as const, txHash }
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'فشل إرسال A2U على الشبكة'
-      console.error('[submitAndCompleteA2U]', piPaymentId, message)
-      return { ok: false as const, message }
+      const raw = err instanceof Error ? err.message : 'فشل إرسال A2U على الشبكة'
+      console.error('[submitAndCompleteA2U]', piPaymentId, raw)
+      return { ok: false as const, message: translateA2UError(raw) }
     }
   })
 }
@@ -89,13 +105,33 @@ export async function sendA2UPayout(input: {
     return { ok: false, message: 'مبلغ A2U غير صالح' }
   }
 
-  try {
-    const payment = await piPaymentService.createA2UPayment({
+  const createPayment = () =>
+    piPaymentService.createA2UPayment({
       uid: input.uid,
       amount,
       memo: input.memo,
       metadata: input.metadata,
     })
+
+  try {
+    let payment: Awaited<ReturnType<typeof createPayment>>
+    try {
+      payment = await createPayment()
+    } catch (err) {
+      // Pi allows one ongoing A2U per user/app: complete THAT payment
+      // first instead of creating a second, then retry this payout once.
+      const raw = err instanceof Error ? err.message : ''
+      const ongoingId = parseOngoingPaymentId(raw)
+      if (!ongoingId) throw err
+      const ongoing = await submitAndCompleteA2U(ongoingId)
+      if (!ongoing.ok) {
+        return {
+          ok: false,
+          message: `تعذر إكمال دفع A2U الجاري أولًا، فلم يُنشأ دفع جديد: ${ongoing.message}`,
+        }
+      }
+      payment = await createPayment()
+    }
 
     const completionMode = resolveA2UCompletionMode({
       paymentsConfigured: isPiPaymentsConfigured(),
@@ -142,9 +178,9 @@ export async function sendA2UPayout(input: {
       message: AUTO_A2U_NOT_CONFIGURED_MSG,
     }
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'فشل A2U'
-    console.error('[sendA2UPayout]', message)
-    return { ok: false, message }
+    const raw = err instanceof Error ? err.message : 'فشل A2U'
+    console.error('[sendA2UPayout]', raw)
+    return { ok: false, message: translateA2UError(raw) }
   }
 }
 
@@ -160,7 +196,7 @@ export async function completeA2UPayout(
     await piPaymentService.completePayment(piPaymentId, hash)
     return { ok: true }
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'فشل إتمام A2U'
-    return { ok: false, message }
+    const raw = err instanceof Error ? err.message : 'فشل إتمام A2U'
+    return { ok: false, message: translateA2UError(raw) }
   }
 }

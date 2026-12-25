@@ -1,0 +1,79 @@
+/**
+ * Pure helpers for Pi A2U error handling: identifying an ongoing payment
+ * that must complete before a new one can be created, reconciling an
+ * already-submitted payment, and translating raw Pi/pi-backend errors
+ * into explicit Arabic reasons the owner can act on.
+ */
+
+export const A2U_SEED_MISMATCH_MSG =
+  'السر الموضوع في Vercel باسم PI_WALLET_PRIVATE_SEED ليس سر محفظة التطبيق المتصلة في Pi Developer Portal، لذلك رفضت Pi التوقيع. استبدله بسر محفظة تطبيق التست نت المتصلة بالتطبيق نفسه (يبدأ بـS وطوله 56 حرفًا، لا عبارة كلمات محفظتك الشخصية)، ثم أعد النشر وافتح صفحة الاستردادات. لا ترسل السر في المحادثة أبدًا.'
+
+export const A2U_SEED_FORMAT_MSG =
+  'صيغة سر محفظة التطبيق في Vercel غير صحيحة: المطلوب سر محفظة تطبيق التست نت المتصلة في Pi Developer Portal، يبدأ بـS وطوله 56 حرفًا، لا عبارة كلمات. صحّحه في PI_WALLET_PRIVATE_SEED ثم أعد النشر، ولا ترسله في المحادثة أبدًا.'
+
+export const A2U_ONGOING_MSG =
+  'يوجد دفع A2U جارٍ من التطبيق يجب إكماله أولًا قبل إنشاء دفع جديد؛ لم يُنشأ دفع ثانٍ ولم يتحرك مبلغ إضافي. أكمل الاسترداد الأقدم المعلّق أولًا ثم أعد المحاولة.'
+
+function parseEmbeddedJson(message: string): Record<string, unknown> | null {
+  const start = message.indexOf('{')
+  if (start < 0) return null
+  try {
+    const parsed = JSON.parse(message.slice(start)) as unknown
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : null
+  } catch {
+    return null
+  }
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === 'object' ? (value as Record<string, unknown>) : null
+}
+
+function asNonEmptyString(value: unknown): string | null {
+  return typeof value === 'string' && value.trim() ? value.trim() : null
+}
+
+/** Ongoing A2U payment identifier from a Pi ongoing_payment_found error. */
+export function parseOngoingPaymentId(message: string): string | null {
+  if (!message.includes('ongoing_payment_found')) return null
+  const body = parseEmbeddedJson(message)
+  const payment = asRecord(body?.payment)
+  const fromJson =
+    asNonEmptyString(payment?.identifier) ??
+    asNonEmptyString(payment?.payment_id) ??
+    asNonEmptyString(body?.paymentId) ??
+    asNonEmptyString(body?.payment_id) ??
+    asNonEmptyString(body?.identifier)
+  if (fromJson) return fromJson
+  const match = message.match(/"(?:identifier|payment_id|paymentId)"\s*:\s*"([^"]+)"/)
+  return match?.[1] ?? null
+}
+
+/** txid from pi-backend's already-submitted payment error. */
+export function extractLinkedTxid(message: string): string | null {
+  if (!message.includes('already has a linked txid')) return null
+  const body = parseEmbeddedJson(message)
+  const fromJson = asNonEmptyString(body?.txid)
+  if (fromJson) return fromJson
+  const match = message.match(/"txid"\s*:\s*"([^"]+)"/)
+  return match?.[1] ?? null
+}
+
+/** Explicit Arabic reason for raw Pi / pi-backend A2U errors. */
+export function translateA2UError(message: string): string {
+  if (message.includes('You should use a private seed of your app wallet')) {
+    return A2U_SEED_MISMATCH_MSG
+  }
+  if (
+    message.includes("Wallet private seed must starts with 'S'") ||
+    message.includes('Wallet private seed must be 56-character long') ||
+    /invalid (secret|seed)/i.test(message)
+  ) {
+    return A2U_SEED_FORMAT_MSG
+  }
+  if (message.includes('ongoing_payment_found')) return A2U_ONGOING_MSG
+  if (message.includes('missing_scope') && message.includes('wallet_address')) {
+    return 'المستلم لم يفوّض عنوان محفظته بعد؛ يجب أن يعيد الدخول ويوافق على تفويض عنوان المحفظة، وبقي الاسترداد معلّقًا ظاهرًا.'
+  }
+  return message
+}
