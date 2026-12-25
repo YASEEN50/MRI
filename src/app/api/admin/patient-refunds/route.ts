@@ -1,26 +1,16 @@
 import { NextRequest } from 'next/server'
-import { z } from 'zod'
 import { requireAdminPermission, ADMIN_PERMISSION_KEYS } from '@/lib/admin/permissions'
-import { ok, fromAppError, serverError, fromZodError, fail } from '@/lib/api-response'
+import { ok, fromAppError, serverError, fail } from '@/lib/api-response'
 import {
   autoCompletePendingPatientRefunds,
   completePatientRefundByAdmin,
   listPendingPatientRefunds,
 } from '@/lib/payment/instant-consult-escrow'
+import {
+  PatientRefundCompleteSchema,
+  patientRefundValidationMessage,
+} from '@/lib/payment/patient-refund-request'
 import { isAutoA2UConfigured } from '@/lib/pi/a2u-payout'
-
-const CompleteSchema = z
-  .object({
-    // 'auto' completes one row on-chain with the app-wallet seed (no
-    // owner txid); 'auto-all' sweeps the whole pending queue; 'complete'
-    // is the manual txid fallback.
-    action: z.enum(['auto', 'auto-all', 'complete']).default('complete'),
-    transactionId: z.string().uuid().optional(),
-    txHash: z.string().min(8).max(128).optional().default(''),
-  })
-  .refine((v) => v.action === 'auto-all' || !!v.transactionId, {
-    message: 'transactionId مطلوب',
-  })
 
 export async function GET() {
   try {
@@ -41,8 +31,13 @@ export async function POST(req: NextRequest) {
     if (!auth.success) return fromAppError(auth.error)
 
     const body = await req.json()
-    const parsed = CompleteSchema.safeParse(body)
-    if (!parsed.success) return fromZodError(parsed.error)
+    const parsed = PatientRefundCompleteSchema.safeParse(body)
+    if (!parsed.success) {
+      return fail(patientRefundValidationMessage(parsed.error), {
+        code: 'VALIDATION_ERROR',
+        status: 400,
+      })
+    }
 
     if (parsed.data.action === 'auto-all') {
       const sweep = await autoCompletePendingPatientRefunds()

@@ -37,7 +37,9 @@ describe('pending refunds auto-complete without owner txid', () => {
   it('API exposes autoConfigured and auto actions; UI auto-runs once', () => {
     const route = read('src/app/api/admin/patient-refunds/route.ts')
     expect(route).toContain('autoConfigured: isAutoA2UConfigured()')
-    expect(route).toContain("z.enum(['auto', 'auto-all', 'complete'])")
+    expect(route).toContain('PatientRefundCompleteSchema.safeParse(body)')
+    const request = read('src/lib/payment/patient-refund-request.ts')
+    expect(request).toContain("z.enum(['auto', 'auto-all', 'complete'])")
     const panel = read('src/components/admin/PatientRefundsPanel.tsx')
     expect(panel).toContain("action: 'auto-all'")
     expect(panel).toContain('autoAttemptedRef.current = true')
