@@ -104,7 +104,7 @@ export default function MobileBottomNav() {
         aria-label={t('ariaLabel')}
         className="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-white/10 bg-background-deep pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-4 h-16 px-1">
+        <div className="grid grid-cols-4 h-[4.25rem] px-1">
           {items.map((item) => {
             const active = item.key === activeKey
             const label = t(item.labelKey)
@@ -120,7 +120,7 @@ export default function MobileBottomNav() {
                 href={item.href}
                 {...(isInstant ? {} : { prefetch: false })}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex flex-col items-center justify-center h-full gap-1 transition-colors ${
+                className={`relative flex min-w-0 flex-col items-center justify-center h-full gap-0.5 px-0.5 pt-1 pb-1.5 transition-colors ${
                   active
                     ? 'text-accent'
                     : 'text-slate-400 hover:text-slate-200'
@@ -134,7 +134,7 @@ export default function MobileBottomNav() {
                 )}
                 <NavIcon name={item.icon} active={active} />
                 <span
-                  className={`text-[11px] leading-none truncate max-w-[5.5rem] ${
+                  className={`max-w-full truncate px-0.5 text-center text-[11px] leading-[1.45] ${
                     active ? 'font-semibold' : 'font-medium'
                   }`}
                 >

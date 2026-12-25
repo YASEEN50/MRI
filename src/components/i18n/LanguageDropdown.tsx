@@ -69,7 +69,7 @@ export function LanguageDropdown({
       ? 'inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold border border-emerald-400/50 bg-emerald-500/15 text-emerald-100 hover:bg-emerald-500/25 transition-all disabled:opacity-60 shadow-sm'
       : variant === 'settings'
         ? 'flex w-full items-center justify-between gap-2 px-4 py-3 rounded-xl text-sm font-medium border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.08] transition-all disabled:opacity-60'
-        : 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white transition-all disabled:opacity-60'
+        : 'inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white transition-all disabled:opacity-60'
 
   return (
     <div ref={rootRef} className="relative inline-block">
@@ -83,8 +83,15 @@ export function LanguageDropdown({
         className={buttonClass}
       >
         <GlobeIcon className={variant === 'compact' ? 'w-4 h-4' : 'w-5 h-5'} />
-        <span aria-hidden="true">{active.flag}</span>
-        <span>{active.nativeLabel}</span>
+        <span
+          aria-hidden="true"
+          className={variant === 'compact' ? 'hidden min-[480px]:inline' : undefined}
+        >
+          {active.flag}
+        </span>
+        <span className={variant === 'compact' ? 'hidden min-[480px]:inline' : undefined}>
+          {active.nativeLabel}
+        </span>
         <span aria-hidden="true" className={`text-[10px] opacity-70 transition-transform ${open ? 'rotate-180' : ''}`}>
           ▾
         </span>

@@ -61,6 +61,15 @@ export default function NotificationBell() {
   }, [session, load])
 
   useEffect(() => {
+    if (!open) return
+    function handleKey(e: KeyboardEvent) {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => document.removeEventListener('keydown', handleKey)
+  }, [open])
+
+  useEffect(() => {
     function handleOutside(e: MouseEvent) {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
     }
@@ -113,7 +122,7 @@ export default function NotificationBell() {
         type="button"
         aria-label={t('ui.bellAria')}
         onClick={() => setOpen((prev) => !prev)}
-        className="relative p-2 rounded-lg text-slate-400 hover:text-accent hover:bg-primary/10 transition-all"
+        className="relative shrink-0 p-2 rounded-lg text-slate-400 hover:text-accent hover:bg-primary/10 transition-all"
       >
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
@@ -124,14 +133,14 @@ export default function NotificationBell() {
           />
         </svg>
         {unread > 0 && (
-          <span className="absolute top-1 end-1 w-4 h-4 bg-red-500 rounded-full flex items-center justify-center text-white text-[10px] font-bold">
+          <span className="absolute top-0.5 end-0.5 min-w-4 h-4 px-0.5 bg-red-500 rounded-full flex items-center justify-center text-white text-[10px] font-bold">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
       </button>
 
       {open && (
-        <div className="absolute top-full mt-2 w-80 max-w-[calc(100vw-2rem)] bg-surface-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50 end-0">
+        <div className="fixed inset-x-3 top-[4.25rem] sm:absolute sm:inset-x-auto sm:top-full sm:mt-2 sm:w-80 sm:end-0 bg-surface-elevated border border-white/10 rounded-2xl shadow-2xl overflow-hidden z-50">
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/5">
             <h3 className="font-semibold text-white text-sm">{t('ui.title')}</h3>
             {unread > 0 && (

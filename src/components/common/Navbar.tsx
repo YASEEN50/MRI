@@ -155,7 +155,7 @@ export default function Navbar(_props: NavbarProps) {
 
   return (
     <nav className="sticky top-0 z-50 bg-background/95 border-b border-white/[0.06]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
 
           <Link href="/" className="flex items-center gap-2.5 flex-shrink-0 group">
@@ -182,25 +182,26 @@ export default function Navbar(_props: NavbarProps) {
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 sm:gap-1.5 min-w-0">
             <div className="hidden md:block"><SearchBar /></div>
             {isOwnerPreview && (
               <button
                 type="button"
                 onClick={() => void handleExitPreview()}
                 disabled={exitingPreview}
-                className="px-2.5 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/35 text-xs font-semibold text-purple-200 transition-all disabled:opacity-50"
+                aria-label={exitingPreview ? ts('exitingOwner') : ts('ownerBtn')}
+                title={exitingPreview ? ts('exitingOwner') : ts('ownerBtn')}
+                className="shrink-0 px-2 py-1.5 sm:px-2.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/35 text-xs font-semibold text-purple-200 transition-all disabled:opacity-50"
               >
-                {exitingPreview
-                  ? ts('exitingOwner')
-                  : ts('ownerBtn')}
+                <span aria-hidden="true" className="min-[480px]:hidden">👑</span>
+                <span className="hidden min-[480px]:inline">
+                  {exitingPreview
+                    ? ts('exitingOwner')
+                    : ts('ownerBtn')}
+                </span>
               </button>
             )}
-            {isLoggedIn && (
-              <div className="hidden md:block">
-                <NotificationBell />
-              </div>
-            )}
+            {isLoggedIn && <NotificationBell />}
 
             {pathname !== '/' && pathname !== '/profile' && (
               <LanguageDropdown variant="compact" />
@@ -209,7 +210,7 @@ export default function Navbar(_props: NavbarProps) {
             {isLoggedIn ? (
               <div className="relative">
                 <button onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-primary/10 border border-white/10 transition-all">
+                  className="flex items-center gap-2 px-1.5 sm:px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-primary/10 border border-white/10 transition-all">
                   <div className="w-7 h-7 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-xs font-bold text-white">
                     {session.user.email?.[0]?.toUpperCase() ?? session.user.piUsername?.[0]?.toUpperCase() ?? 'U'}
                   </div>
@@ -271,7 +272,7 @@ export default function Navbar(_props: NavbarProps) {
             )}
 
             <button onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5">
+              className="md:hidden shrink-0 p-1.5 sm:p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5">
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 {menuOpen
                   ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
