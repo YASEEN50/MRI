@@ -4,6 +4,17 @@ import type { User, Role } from '@prisma/client'
 export interface VerifiedPiUser {
   uid: string
   username: string
+  /** From verified /v2/me only; present when wallet_address scope granted. */
+  walletAddress?: string
+}
+
+/** Identity fields to persist; wallet address only when Pi returned one. */
+function piIdentityData(piUser: VerifiedPiUser) {
+  return {
+    piUid: piUser.uid,
+    piUsername: piUser.username,
+    ...(piUser.walletAddress ? { piWalletAddress: piUser.walletAddress } : {}),
+  }
 }
 
 export type ResolvePiLoginResult = {
@@ -68,8 +79,7 @@ export async function resolvePiLoginUser(
         const linkedOwner = await prisma.user.update({
           where: { id: seededOwner.id },
           data: {
-            piUid: piUser.uid,
-            piUsername: piUser.username,
+            ...piIdentityData(piUser),
             isActive: true,
             updatedAt: new Date(),
           },
@@ -92,11 +102,19 @@ export async function resolvePiLoginUser(
     if (existing.piUsername !== piUser.username) {
       await clearUsernameConflict(piUser.username, existing.id)
     }
+    const walletChanged =
+      !!piUser.walletAddress && existing.piWalletAddress !== piUser.walletAddress
     const user =
-      existing.piUsername !== piUser.username
+      existing.piUsername !== piUser.username || walletChanged
         ? await prisma.user.update({
             where: { id: existing.id },
-            data: { piUsername: piUser.username, updatedAt: new Date() },
+            data: {
+              piUsername: piUser.username,
+              ...(piUser.walletAddress
+                ? { piWalletAddress: piUser.walletAddress }
+                : {}),
+              updatedAt: new Date(),
+            },
           })
         : existing
     return { user, isNewUser: false }
@@ -111,8 +129,7 @@ export async function resolvePiLoginUser(
       const linkedOwner = await prisma.user.update({
         where: { id: seededOwner.id },
         data: {
-          piUid: piUser.uid,
-          piUsername: piUser.username,
+          ...piIdentityData(piUser),
           isActive: true,
           updatedAt: new Date(),
         },
@@ -123,8 +140,7 @@ export async function resolvePiLoginUser(
     await clearUsernameConflict(piUser.username)
     const ownerUser = await prisma.user.create({
       data: {
-        piUid: piUser.uid,
-        piUsername: piUser.username,
+        ...piIdentityData(piUser),
         role: 'OWNER',
         isActive: true,
       },
@@ -134,8 +150,7 @@ export async function resolvePiLoginUser(
 
   const user = await prisma.user.create({
     data: {
-      piUid: piUser.uid,
-      piUsername: piUser.username,
+      ...piIdentityData(piUser),
       role: options?.roleOnCreate ?? 'CLIENT',
       isActive: true,
     },
@@ -155,11 +170,18 @@ export async function linkPiToUser(
   if (!target) throw new Error('USER_NOT_FOUND')
   if (target.piUid) {
     if (target.piUid === piUser.uid) {
-      return target.piUsername === piUser.username
+      const walletChanged =
+        !!piUser.walletAddress && target.piWalletAddress !== piUser.walletAddress
+      return target.piUsername === piUser.username && !walletChanged
         ? target
         : prisma.user.update({
             where: { id: target.id },
-            data: { piUsername: piUser.username },
+            data: {
+              piUsername: piUser.username,
+              ...(piUser.walletAddress
+                ? { piWalletAddress: piUser.walletAddress }
+                : {}),
+            },
           })
     }
     throw new Error('PI_ALREADY_LINKED')
@@ -198,8 +220,7 @@ export async function linkPiToUser(
   return prisma.user.update({
     where: { id: targetUserId },
     data: {
-      piUid: piUser.uid,
-      piUsername: piUser.username,
+      ...piIdentityData(piUser),
       updatedAt: new Date(),
     },
   })

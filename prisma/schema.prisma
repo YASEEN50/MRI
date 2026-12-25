@@ -238,6 +238,9 @@ model User {
   // Pi Network
   piUid         String?   @unique
   piUsername    String?   @unique
+  // Verified Pi wallet address (wallet_address scope, from /v2/me only).
+  // Needed so A2U refunds/withdrawals can resolve the recipient key.
+  piWalletAddress String?
 
   // Soft delete
   deletedAt     DateTime?

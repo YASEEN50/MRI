@@ -16,8 +16,9 @@ interface PiPaymentData {
 interface PiAuthResult {
   accessToken: string
   user: {
-    uid:      string
-    username: string
+    uid:             string
+    username:        string
+    wallet_address?: string
   }
 }
 

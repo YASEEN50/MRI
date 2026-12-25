@@ -1904,7 +1904,9 @@
     "linking": "Linking to Pi...",
     "linkButton": "π Link Pi Network account",
     "linkSuccess": "Pi account linked successfully",
-    "linkError": "Failed to link Pi account"
+    "linkError": "Failed to link Pi account",
+    "reauthorizeDesc": "Allow Pi wallet refunds: re-authorize so MRI can return Pi to your wallet automatically.",
+    "reauthorizeButton": "π Re-authorize Pi wallet"
   },
   "privacyData": {
     "title": "Privacy & Data 🔒",
@@ -2818,7 +2820,7 @@
       "collect3": "Doctor and facility verification documents.",
       "collect4": "Payment data: Pi payment IDs, amounts, blockchain txids, and payment purpose (appointment, consult, Premio, ad).",
       "piTitle": "Pi Network & Payments",
-      "piText": "Authentication and payments use Pi Network. We verify you with Pi access tokens (username, payments scopes). We do not store your wallet private key. Payment records prevent fraud and confirm services.",
+      "piText": "Authentication and payments use Pi Network. We verify you with Pi access tokens (username, payments, wallet_address scopes). We do not store your wallet private key. Payment records prevent fraud and confirm services.",
       "useTitle": "How We Use Data",
       "use1": "Booking, consultations, and messaging.",
       "use2": "Identity and credential verification.",

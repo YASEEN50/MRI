@@ -165,7 +165,7 @@ async function withTimeout<T>(promise: Promise<T>, ms: number, code: string): Pr
   }
 }
 
-/** await Pi.init fully before authenticate (username + payments scopes) */
+/** await Pi.init fully before authenticate (username + payments + wallet_address scopes) */
 export async function initPiSdk(forcedSandbox?: boolean): Promise<void> {
   await waitForPiSdk(15_000)
   const sandbox = forcedSandbox ?? await resolvePiSandbox()

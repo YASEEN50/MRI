@@ -1904,7 +1904,9 @@
     "linking": "Pi ile bağlanıyor...",
     "linkButton": "π Pi Network hesabını bağla",
     "linkSuccess": "Pi hesabı başarıyla bağlandı",
-    "linkError": "Pi hesabı bağlanamadı"
+    "linkError": "Pi hesabı bağlanamadı",
+    "reauthorizeDesc": "Pi iadelerine izin verin: MRI'ın Pi'yi cüzdanınıza otomatik iade edebilmesi için yeniden yetkilendirin.",
+    "reauthorizeButton": "π Pi cüzdanını yeniden yetkilendir"
   },
   "privacyData": {
     "title": "Gizlilik ve Veriler 🔒",

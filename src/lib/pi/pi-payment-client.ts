@@ -16,9 +16,20 @@ export async function requirePiBrowserForPayment(): Promise<void> {
 export async function authenticateForPiPayments(): Promise<void> {
   await requirePiBrowserForPayment()
   await initPiSdk()
-  await Promise.resolve(
+  const auth = await Promise.resolve(
     window.Pi!.authenticate([...PI_AUTH_SCOPES], resolveIncompletePiPayment),
   )
+  // Persist the verified wallet address (wallet_address scope) so future
+  // A2U refunds/withdrawals can resolve this user's public key. Best
+  // effort only: a refresh failure must never block the payment itself.
+  try {
+    await fetch('/api/auth/pi-wallet-refresh', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ accessToken: auth.accessToken }),
+    })
+  } catch { /* ignore */ }
 }
 
 export interface PiPayApprovePayload {

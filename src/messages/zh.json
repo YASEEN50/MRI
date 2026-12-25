@@ -1904,7 +1904,9 @@
     "linking": "正在绑定 Pi...",
     "linkButton": "π 绑定 Pi Network 账号",
     "linkSuccess": "Pi 账号绑定成功",
-    "linkError": "绑定 Pi 账号失败"
+    "linkError": "绑定 Pi 账号失败",
+    "reauthorizeDesc": "允许 Pi 退款：重新授权，以便 MRI 可以自动将 Pi 退回您的钱包。",
+    "reauthorizeButton": "π 重新授权 Pi 钱包"
   },
   "privacyData": {
     "title": "隐私与数据 🔒",

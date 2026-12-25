@@ -1904,7 +1904,9 @@
     "linking": "Vinculando con Pi...",
     "linkButton": "π Vincular cuenta Pi Network",
     "linkSuccess": "Cuenta Pi vinculada correctamente",
-    "linkError": "Error al vincular la cuenta Pi"
+    "linkError": "Error al vincular la cuenta Pi",
+    "reauthorizeDesc": "Permite reembolsos Pi: vuelve a autorizar para que MRI pueda devolver Pi a tu billetera automáticamente.",
+    "reauthorizeButton": "π Volver a autorizar la billetera Pi"
   },
   "privacyData": {
     "title": "Privacidad y datos 🔒",

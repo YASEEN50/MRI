@@ -20,6 +20,7 @@ export async function GET() {
         emailVerified: true,
         piUid: true,
         piUsername: true,
+        piWalletAddress: true,
         role: true,
         passwordHash: true,
       },
@@ -39,6 +40,7 @@ export async function GET() {
       piUsername:    user.piUsername,
       hasEmail:      !!user.email,
       hasPi:         !!user.piUid,
+      hasPiWalletAddress: !!user.piWalletAddress,
       hasPassword:   !!user.passwordHash,
       unified:       !!user.email && !!user.piUid,
     })

@@ -100,7 +100,7 @@ window.PiAuth = (function () {
       })
   }
 
-  var PI_SCOPES = ['username', 'payments']
+  var PI_SCOPES = ['username', 'payments', 'wallet_address']
 
   function withTimeout(promise, ms, code) {
     return new Promise(function (resolve, reject) {

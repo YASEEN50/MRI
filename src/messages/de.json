@@ -1904,7 +1904,9 @@
     "linking": "Verknüpfung mit Pi...",
     "linkButton": "π Pi Network-Konto verknüpfen",
     "linkSuccess": "Pi-Konto erfolgreich verknüpft",
-    "linkError": "Verknüpfung des Pi-Kontos fehlgeschlagen"
+    "linkError": "Verknüpfung des Pi-Kontos fehlgeschlagen",
+    "reauthorizeDesc": "Pi-Rückerstattungen erlauben: Erneut autorisieren, damit MRI Pi automatisch an Ihre Wallet zurücksenden kann.",
+    "reauthorizeButton": "π Pi-Wallet erneut autorisieren"
   },
   "privacyData": {
     "title": "Datenschutz & Daten 🔒",

@@ -1904,7 +1904,9 @@
     "linking": "Liaison avec Pi...",
     "linkButton": "π Lier le compte Pi Network",
     "linkSuccess": "Compte Pi lié avec succès",
-    "linkError": "Échec de la liaison du compte Pi"
+    "linkError": "Échec de la liaison du compte Pi",
+    "reauthorizeDesc": "Autorisez les remboursements Pi : réautorisez pour que MRI puisse renvoyer les Pi vers votre portefeuille automatiquement.",
+    "reauthorizeButton": "π Réautoriser le portefeuille Pi"
   },
   "privacyData": {
     "title": "Confidentialité et données 🔒",
