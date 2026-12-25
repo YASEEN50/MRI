@@ -3381,11 +3381,11 @@
     "title": "↩️ Remboursements patients (A2U)",
     "subtitle": "Transférer les π remboursés du portefeuille de l’app vers celui du patient",
     "whenTitle": "Quand apparaissent-ils ici ?",
-    "whenBody": "Lorsqu’une consultation instantanée est refusée ou expire — la part payée depuis le portefeuille Pi est remboursée A2U. En Sandbox c’est automatique ; en Production envoyez π puis saisissez le txid.",
+    "whenBody": "En cas de rejet, la part payée depuis le portefeuille Pi est remboursée automatiquement. Ce qui apparaît ici est en attente temporaire et se finalise à l’ouverture de cette page ou via le bouton automatique, sans approbation ni txid manuel.",
     "enterTxid": "❌ Saisissez le txid de la blockchain",
     "failedFallback": "Échec",
     "confirmedMsg": "✅ Remboursement patient confirmé",
-    "waitingCount": "{count} remboursements en attente de txid",
+    "waitingCount": "{count} remboursement(s) en attente de finalisation automatique",
     "empty": "Aucun remboursement en attente",
     "patientFallback": "patient",
     "amountToWallet": "{amount} π → portefeuille",
@@ -3395,7 +3395,13 @@
     "purposePaidAd": "Remboursement annonce refusée",
     "purposeAppointment": "Remboursement de rendez-vous",
     "purposeInstant": "Remboursement consultation instantanée",
-    "sendExactInstruction": "Envoyez exactement {amount} π du portefeuille de l’application au destinataire, puis saisissez le txid — rien n’est arrivé avant."
+    "sendExactInstruction": "{amount} π seront envoyés automatiquement depuis le portefeuille de l’application ; les pièces ne sont pas encore arrivées.",
+    "autoCompleteBtn": "⚡ Finaliser automatiquement",
+    "autoCompletingMsg": "⏳ Finalisation automatique sur la chaîne…",
+    "autoDoneMsg": "✅ {count} remboursement(s) finalisé(s) automatiquement",
+    "autoNotConfiguredMsg": "⚠️ Remboursements automatiques non actifs : ajoutez le secret du portefeuille testnet PI_WALLET_PRIVATE_SEED dans Vercel Production et redéployez, puis ouvrez cette page.",
+    "manualFallbackLabel": "Secours manuel uniquement si l’automatique échoue :",
+    "failureReasonLabel": "Dernier échec"
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",

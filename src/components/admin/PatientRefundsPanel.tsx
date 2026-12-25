@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
@@ -19,6 +19,8 @@ interface RefundRow {
   appointmentId?: string | null
   purpose?: string | null
   adId?: string | null
+  walletMode?: string | null
+  failureReason?: string | null
   piUsername: string | null
   createdAt: string
   patientContact?: string
@@ -34,13 +36,17 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
   const [msg, setMsg] = useState('')
   const [txInputs, setTxInputs] = useState<Record<string, string>>({})
   const [busy, setBusy] = useState<string | null>(null)
+  const [autoConfigured, setAutoConfigured] = useState(false)
+  const autoAttemptedRef = useRef(false)
 
   const load = useCallback(async () => {
     setLoading(true)
     try {
       const res = await fetch('/api/admin/patient-refunds')
       const data = await res.json()
-      setRows(data.data ?? [])
+      const payload = data.data ?? {}
+      setRows(Array.isArray(payload) ? payload : payload.rows ?? [])
+      setAutoConfigured(!Array.isArray(payload) && payload.autoConfigured === true)
     } finally {
       setLoading(false)
     }
@@ -56,6 +62,50 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
   useEffect(() => {
     if (status === 'authenticated') void load()
   }, [status, load])
+
+  // Automatic completion on page open: once per load, only when the
+  // app-wallet seed is configured. The ref guard plus the server-side
+  // atomic claim make a re-render or second tab unable to pay twice.
+  useEffect(() => {
+    if (!autoConfigured || rows.length === 0 || autoAttemptedRef.current) return
+    autoAttemptedRef.current = true
+    void (async () => {
+      setMsg(t('autoCompletingMsg'))
+      const res = await fetch('/api/admin/patient-refunds', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'auto-all' }),
+      })
+      const data = await res.json()
+      const sweep = data.data
+      if (sweep && sweep.completed > 0) {
+        setMsg(t('autoDoneMsg', { count: sweep.completed }))
+      } else if (sweep?.failed?.length) {
+        setMsg(`❌ ${sweep.failed[0].message}`)
+      } else {
+        setMsg('')
+      }
+      await load()
+    })()
+  }, [autoConfigured, rows.length, load, t])
+
+  async function autoComplete(transactionId: string) {
+    setBusy(transactionId)
+    setMsg(t('autoCompletingMsg'))
+    const res = await fetch('/api/admin/patient-refunds', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'auto', transactionId }),
+    })
+    const data = await res.json()
+    if (!data.success || data.data?.error) {
+      setMsg(`❌ ${data.error?.message ?? data.data?.message ?? t('failedFallback')}`)
+    } else {
+      setMsg(t('confirmedMsg'))
+    }
+    await load()
+    setBusy(null)
+  }
 
   async function complete(transactionId: string) {
     const txHash = txInputs[transactionId]?.trim()
@@ -100,6 +150,10 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
         </p>
       </div>
 
+      {!autoConfigured && rows.length > 0 && (
+        <p className="mb-4 text-sm text-amber-300">{t('autoNotConfiguredMsg')}</p>
+      )}
+
       {msg && (
         <p className={`mb-4 text-sm ${msg.startsWith('❌') ? 'text-red-400' : 'text-emerald-400'}`}>
           {msg}
@@ -138,7 +192,22 @@ export default function PatientRefundsPanel({ backHref = '/owner' }: { backHref?
               {r.toAddress && (
                 <p className="text-slate-500 text-xs mb-2 break-all">→ {r.toAddress}</p>
               )}
+              {r.failureReason && (
+                <p className="text-red-300 text-xs mb-2 break-all">
+                  {t('failureReasonLabel')}: {r.failureReason}
+                </p>
+              )}
               <div className="flex flex-wrap gap-2 mt-3">
+                <button
+                  onClick={() => autoComplete(r.id)}
+                  disabled={busy === r.id}
+                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white rounded-xl text-sm font-medium disabled:opacity-50"
+                >
+                  {busy === r.id ? '...' : t('autoCompleteBtn')}
+                </button>
+              </div>
+              <p className="text-slate-500 text-xs mt-4 mb-2">{t('manualFallbackLabel')}</p>
+              <div className="flex flex-wrap gap-2">
                 <input
                   type="text"
                   placeholder={t('txidPlaceholder')}

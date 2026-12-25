@@ -3381,11 +3381,11 @@
     "title": "↩️ 患者退款 (A2U)",
     "subtitle": "将应退 π 从应用钱包转回患者钱包",
     "whenTitle": "何时显示在此处？",
-    "whenBody": "当即时咨询被拒绝或超时，从 Pi 钱包支付的部分将以 A2U 退款。Sandbox 会自动完成；Production 请从应用钱包转出 π 并填写 txid。",
+    "whenBody": "预订、即时咨询或付费广告被拒绝时，Pi 钱包支付部分将自动退回。此处显示的是临时待处理项，打开此页或点击自动按钮即可完成，无需所有者批准或手动 txid。",
     "enterTxid": "❌ 请输入区块链 txid",
     "failedFallback": "失败",
     "confirmedMsg": "✅ 已确认患者退款",
-    "waitingCount": "{count} 笔退款等待 txid",
+    "waitingCount": "{count} 笔退款等待自动完成",
     "empty": "暂无待处理退款",
     "patientFallback": "患者",
     "amountToWallet": "{amount} π → 钱包",
@@ -3395,7 +3395,13 @@
     "purposePaidAd": "被拒付费广告退款",
     "purposeAppointment": "预约退款",
     "purposeInstant": "即时咨询退款",
-    "sendExactInstruction": "从应用钱包向收款人准确发送 {amount} π，然后在此输入 txid — 在此之前币未到账。"
+    "sendExactInstruction": "将从应用钱包自动发送 {amount} π 给收款人；发送完成前币尚未到账。",
+    "autoCompleteBtn": "⚡ 立即自动完成",
+    "autoCompletingMsg": "⏳ 正在链上自动完成…",
+    "autoDoneMsg": "✅ 已自动完成 {count} 笔退款",
+    "autoNotConfiguredMsg": "⚠️ 自动退款尚未启用：在 Vercel Production 添加测试网应用钱包密钥 PI_WALLET_PRIVATE_SEED 并重新部署，然后打开此页即可自动完成待处理退款，无需 txid。",
+    "manualFallbackLabel": "仅当自动完成失败时才手动处理：",
+    "failureReasonLabel": "上次失败原因"
   },
   "adminFraudEvents": {
     "backToAdmin": "管理后台",

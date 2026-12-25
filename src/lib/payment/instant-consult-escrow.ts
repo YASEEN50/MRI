@@ -321,18 +321,35 @@ export async function completePatientRefundByAdmin(
   let alreadyCompletedOnChain = false
   let meta = parseNotes(row.notes)
   let piPaymentId = meta.piPaymentId as string | undefined
+
+  // Atomic claim for BOTH paths (existing piPaymentId auto-submit and
+  // recreate-and-send): exact-notes updateMany means a double click, a
+  // second tab, or auto-on-open racing the button can only win once, so
+  // the same refund can never be submitted twice. Every failure below
+  // restores the row to pending with an explicit persisted reason.
+  const claimed = await prisma.transaction.updateMany({
+    where: { id: transactionId, status: TransactionStatus.PENDING, notes: row.notes },
+    data: { notes: txNotes({ ...meta, walletMode: 'processing', retryStartedAt: new Date().toISOString() }) },
+  })
+  if (claimed.count === 0) return { ok: false, message: 'الاسترداد قيد المعالجة الآن، حدّث القائمة' }
+
+  const failPending = async (message: string, extra?: Record<string, unknown>) => {
+    await prisma.transaction.update({
+      where: { id: transactionId },
+      data: {
+        status: TransactionStatus.PENDING,
+        notes: txNotes({ ...meta, ...extra, walletMode: 'pending', failureReason: message, retryable: true }),
+      },
+    })
+    return { ok: false as const, message }
+  }
+
   if (!piPaymentId) {
     // Retryable pending claim whose A2U creation failed (or piUid was
     // missing): create the payout now instead of dead-ending the queue.
-    // Claim the row by its exact notes first so two retries cannot pay twice.
     if (!row.user?.piUid) {
-      return { ok: false, message: 'لا معرف Pi للمستلم بعد؛ الاسترداد باقٍ معلّقًا ظاهرًا ولم يتحول لرصيد داخلي' }
+      return failPending('لا معرف Pi للمستلم بعد؛ الاسترداد باقٍ معلّقًا ظاهرًا ولم يتحول لرصيد داخلي')
     }
-    const claimed = await prisma.transaction.updateMany({
-      where: { id: transactionId, status: TransactionStatus.PENDING, notes: row.notes },
-      data: { notes: txNotes({ ...meta, walletMode: 'processing', retryStartedAt: new Date().toISOString() }) },
-    })
-    if (claimed.count === 0) return { ok: false, message: 'الاسترداد قيد المعالجة الآن، حدّث القائمة' }
     const amount = Number(meta.walletRefund ?? row.amountTotal)
     const payout = await sendA2UPayout({
       uid: row.user.piUid,
@@ -347,20 +364,15 @@ export async function completePatientRefundByAdmin(
       },
     })
     if (!payout.ok) {
-      await prisma.transaction.update({
-        where: { id: transactionId },
-        data: { status: TransactionStatus.PENDING, notes: txNotes({ ...meta, walletMode: 'pending', failureReason: payout.message, retryable: true }) },
-      })
-      return { ok: false, message: `تعذرت إعادة المحاولة وبقي الاسترداد معلّقًا ظاهرًا: ${payout.message}` }
+      return failPending(`تعذرت إعادة المحاولة وبقي الاسترداد معلّقًا ظاهرًا: ${payout.message}`)
     }
     meta = { ...meta, piPaymentId: payout.piPaymentId, toAddress: payout.toAddress ?? null, walletRefund: amount }
     piPaymentId = payout.piPaymentId
     if (payout.mode === 'pending') {
-      await prisma.transaction.update({
-        where: { id: transactionId },
-        data: { status: TransactionStatus.PENDING, notes: txNotes({ ...meta, walletMode: 'pending', retryable: true }) },
-      })
-      return { ok: false, message: 'أُنشئ دفع Pi وبقي الاسترداد معلّقًا ظاهرًا حتى يكتمل على الشبكة' }
+      // Created on Pi but not submitted: keep the new piPaymentId on the
+      // row so the next auto attempt submits THIS payment instead of
+      // creating (and potentially paying) a second one.
+      return failPending(payout.message)
     }
     // Completed on-chain: fall through to mark the row completed with txHash.
     txHash = payout.txHash
@@ -373,12 +385,15 @@ export async function completePatientRefundByAdmin(
   if (alreadyCompletedOnChain) {
     // sendA2UPayout already submitted + completed on-chain.
   } else if (!effectiveTxHash) {
+    // Automatic completion: sign + submit + complete with the app-wallet
+    // seed, no owner txid. Missing seed or insufficient wallet balance
+    // surfaces here as an explicit persisted reason, row stays pending.
     const auto = await submitAndCompleteA2U(piPaymentId)
-    if (!auto.ok) return auto
+    if (!auto.ok) return failPending(auto.message)
     effectiveTxHash = auto.txHash
   } else {
     const done = await completeA2UPayout(piPaymentId, effectiveTxHash)
-    if (!done.ok) return done
+    if (!done.ok) return failPending(done.message)
   }
 
   await prisma.$transaction(async (db) => {
@@ -417,4 +432,35 @@ export async function completePatientRefundByAdmin(
   }
 
   return { ok: true }
+}
+
+/**
+ * Automatic completion sweep for the pending refund queue: when the
+ * app-wallet seed is configured, every pending row is signed, submitted
+ * and completed on-chain with no owner txid. Runs sequentially (Pi
+ * sequence numbers allow one submission at a time per wallet); each row
+ * is atomically claimed inside completePatientRefundByAdmin, so a sweep
+ * racing a button click or a second tab cannot pay twice. Failures stay
+ * pending with their explicit reason persisted on the row.
+ */
+export async function autoCompletePendingPatientRefunds(): Promise<{
+  configured: boolean
+  attempted: number
+  completed: number
+  failed: { id: string; message: string }[]
+  message?: string
+}> {
+  const { isAutoA2UConfigured, AUTO_A2U_NOT_CONFIGURED_MSG } = await import('@/lib/pi/a2u-payout')
+  if (!isAutoA2UConfigured()) {
+    return { configured: false, attempted: 0, completed: 0, failed: [], message: AUTO_A2U_NOT_CONFIGURED_MSG }
+  }
+  const rows = await listPendingPatientRefunds()
+  let completed = 0
+  const failed: { id: string; message: string }[] = []
+  for (const row of rows) {
+    const result = await completePatientRefundByAdmin(row.id, '')
+    if (result.ok) completed += 1
+    else failed.push({ id: row.id, message: result.message })
+  }
+  return { configured: true, attempted: rows.length, completed, failed }
 }

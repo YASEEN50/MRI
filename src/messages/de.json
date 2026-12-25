@@ -3381,11 +3381,11 @@
     "title": "↩️ Patientenerstattungen (A2U)",
     "subtitle": "Erstattete π aus der App-Wallet an die Patienten-Wallet senden",
     "whenTitle": "Wann erscheinen Erstattungen hier?",
-    "whenBody": "Bei abgelehnter oder abgelaufener Sofortberatung wird der per Pi-Wallet gezahlte Teil per A2U erstattet. In Sandbox automatisch; in Production π senden und txid eingeben.",
+    "whenBody": "Bei Ablehnung wird der aus der Pi-Wallet gezahlte Teil automatisch zurückerstattet. Hier Gezeigtes ist vorübergehend ausstehend und wird beim Öffnen dieser Seite oder per Automatik-Button abgeschlossen — ohne Genehmigung und ohne manuelle txid.",
     "enterTxid": "❌ txid aus der Blockchain eingeben",
     "failedFallback": "Fehlgeschlagen",
     "confirmedMsg": "✅ Erstattung bestätigt",
-    "waitingCount": "{count} Erstattungen warten auf txid",
+    "waitingCount": "{count} Rückerstattung(en) warten auf automatischen Abschluss",
     "empty": "Keine offenen Erstattungen",
     "patientFallback": "Patient",
     "amountToWallet": "{amount} π → Wallet",
@@ -3395,7 +3395,13 @@
     "purposePaidAd": "Erstattung abgelehnte Anzeige",
     "purposeAppointment": "Termin-Erstattung",
     "purposeInstant": "Sofortberatung-Erstattung",
-    "sendExactInstruction": "Senden Sie genau {amount} π aus der App-Wallet an den Empfänger und geben Sie dann die txid ein — vorher ist nichts angekommen."
+    "sendExactInstruction": "{amount} π werden automatisch aus der App-Wallet gesendet; die Coins sind noch nicht angekommen.",
+    "autoCompleteBtn": "⚡ Automatisch abschließen",
+    "autoCompletingMsg": "⏳ Automatischer Abschluss auf der Chain…",
+    "autoDoneMsg": "✅ {count} Rückerstattung(en) automatisch abgeschlossen",
+    "autoNotConfiguredMsg": "⚠️ Automatische Rückerstattungen nicht aktiv: Testnet-App-Wallet-Secret PI_WALLET_PRIVATE_SEED in Vercel Production hinzufügen, neu deployen, dann diese Seite öffnen.",
+    "manualFallbackLabel": "Manueller Fallback nur bei Fehlschlag der Automatik:",
+    "failureReasonLabel": "Letzter Fehler"
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",

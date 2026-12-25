@@ -3381,11 +3381,11 @@
     "title": "↩️ Reembolsos a pacientes (A2U)",
     "subtitle": "Transferir π reembolsados de la billetera de la app a la del paciente",
     "whenTitle": "¿Cuándo aparecen aquí?",
-    "whenBody": "Al rechazar o expirar una consulta instantánea, la parte pagada con billetera Pi se reembolsa A2U. En Sandbox es automático; en Production envía π e introduce el txid.",
+    "whenBody": "Al rechazarse una reserva, consulta o anuncio pagado, la parte pagada desde la billetera Pi vuelve automáticamente. Lo que aparece aquí está pendiente temporalmente y se completa al abrir esta página o con el botón automático, sin aprobación ni txid manual.",
     "enterTxid": "❌ Introduce el txid de la blockchain",
     "failedFallback": "Falló",
     "confirmedMsg": "✅ Reembolso confirmado",
-    "waitingCount": "{count} reembolsos esperando txid",
+    "waitingCount": "{count} reembolso(s) pendiente(s) de finalización automática",
     "empty": "No hay reembolsos pendientes",
     "patientFallback": "paciente",
     "amountToWallet": "{amount} π → billetera",
@@ -3395,7 +3395,13 @@
     "purposePaidAd": "Reembolso de anuncio rechazado",
     "purposeAppointment": "Reembolso de cita",
     "purposeInstant": "Reembolso de consulta instantánea",
-    "sendExactInstruction": "Envía exactamente {amount} π desde la cartera de la app al destinatario y luego introduce el txid — antes no ha llegado nada."
+    "sendExactInstruction": "Se enviarán {amount} π automáticamente desde la billetera de la app; las monedas aún no han llegado.",
+    "autoCompleteBtn": "⚡ Completar automáticamente",
+    "autoCompletingMsg": "⏳ Completando automáticamente en la cadena…",
+    "autoDoneMsg": "✅ {count} reembolso(s) completado(s) automáticamente",
+    "autoNotConfiguredMsg": "⚠️ Reembolsos automáticos no activos: añade el secreto de la billetera testnet PI_WALLET_PRIVATE_SEED en Vercel Production y vuelve a desplegar, luego abre esta página.",
+    "manualFallbackLabel": "Respaldo manual solo si falla lo automático:",
+    "failureReasonLabel": "Último fallo"
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",

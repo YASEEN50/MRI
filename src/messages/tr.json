@@ -3381,11 +3381,11 @@
     "title": "↩️ Hasta İadeleri (A2U)",
     "subtitle": "İade edilen π tutarını uygulama cüzdanından hasta cüzdanına gönderin",
     "whenTitle": "Burada ne zaman görünür?",
-    "whenBody": "Anında danışmanlık reddedildiğinde veya süresi dolduğunda Pi cüzdanından ödenen kısım A2U iade edilir. Sandbox ortamında otomatik yapılır; Production ortamında π gönderip txid girin.",
+    "whenBody": "Reddedilen rezervasyon, anlık danışma veya ücretli reklamda Pi cüzdanından ödenen kısım otomatik iade edilir. Burada görünenler geçici olarak beklemededir; bu sayfa açıldığında veya otomatik düğmeyle, onay ve manuel txid olmadan tamamlanır.",
     "enterTxid": "❌ Blokzincir txid değerini girin",
     "failedFallback": "Başarısız",
     "confirmedMsg": "✅ Hasta iadesi onaylandı",
-    "waitingCount": "txid bekleyen {count} iade",
+    "waitingCount": "{count} iade otomatik tamamlama bekliyor",
     "empty": "Bekleyen iade yok",
     "patientFallback": "hasta",
     "amountToWallet": "{amount} π → cüzdan",
@@ -3395,7 +3395,13 @@
     "purposePaidAd": "Reddedilen ilan iadesi",
     "purposeAppointment": "Randevu iadesi",
     "purposeInstant": "Anlık danışma iadesi",
-    "sendExactInstruction": "Uygulama cüzdanından alıcıya tam {amount} π gönderin, sonra txid girin — öncesinde para ulaşmamıştır."
+    "sendExactInstruction": "{amount} π uygulama cüzdanından otomatik gönderilecek; paralar henüz ulaşmadı.",
+    "autoCompleteBtn": "⚡ Şimdi otomatik tamamla",
+    "autoCompletingMsg": "⏳ Zincirde otomatik tamamlanıyor…",
+    "autoDoneMsg": "✅ {count} iade otomatik tamamlandı",
+    "autoNotConfiguredMsg": "⚠️ Otomatik iadeler aktif değil: testnet uygulama cüzdanı sırrı PI_WALLET_PRIVATE_SEED değerini Vercel Production ortamına ekleyip yeniden dağıtın, sonra bu sayfayı açın.",
+    "manualFallbackLabel": "Yalnızca otomatik başarısız olursa manuel yedek:",
+    "failureReasonLabel": "Son hata nedeni"
   },
   "adminFraudEvents": {
     "backToAdmin": "Yönetim",

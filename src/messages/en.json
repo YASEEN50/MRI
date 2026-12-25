@@ -3381,11 +3381,11 @@
     "title": "↩️ Patient Refunds (A2U)",
     "subtitle": "Transfer refunded π from app wallet to patient wallet",
     "whenTitle": "When do refunds appear here?",
-    "whenBody": "When an instant consultation is rejected or expires — the portion paid from a Pi wallet is refunded A2U. In Sandbox it happens automatically; in Production send π from the app wallet and enter txid.",
+    "whenBody": "When a booking, instant consult, or paid ad is rejected, the Pi-wallet portion returns automatically upon rejection. Anything shown here is temporarily pending and completes automatically when this page opens or via the auto-complete button — no owner approval and no manual txid.",
     "enterTxid": "❌ Enter txid from the blockchain",
     "failedFallback": "Failed",
     "confirmedMsg": "✅ Patient refund confirmed",
-    "waitingCount": "{count} refunds awaiting txid",
+    "waitingCount": "{count} refund(s) pending automatic completion",
     "empty": "No pending refunds",
     "patientFallback": "patient",
     "amountToWallet": "{amount} π → wallet",
@@ -3395,7 +3395,13 @@
     "purposePaidAd": "Rejected paid-ad refund",
     "purposeAppointment": "Appointment booking refund",
     "purposeInstant": "Instant consult refund",
-    "sendExactInstruction": "Send exactly {amount} π from the app wallet to the recipient (@username or address below), then enter the txid here — coins have not arrived before that."
+    "sendExactInstruction": "{amount} π will be sent automatically from the app wallet to the recipient; coins have not arrived until sending completes.",
+    "autoCompleteBtn": "⚡ Auto-complete now",
+    "autoCompletingMsg": "⏳ Auto-completing on-chain…",
+    "autoDoneMsg": "✅ {count} refund(s) auto-completed and coins reached the wallets",
+    "autoNotConfiguredMsg": "⚠️ Automatic refunds are not active yet: add the testnet app-wallet secret PI_WALLET_PRIVATE_SEED in Vercel Production and redeploy, then open this page and pending refunds complete automatically with no txid.",
+    "manualFallbackLabel": "Manual fallback only if automatic completion fails:",
+    "failureReasonLabel": "Last failure reason"
   },
   "adminFraudEvents": {
     "backToAdmin": "Admin",

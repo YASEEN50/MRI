@@ -25,6 +25,8 @@ export function mapPatientRefundRow(r: {
     appointmentId: (meta.appointmentId as string | null) ?? (r as { appointmentId?: string | null }).appointmentId ?? null,
     purpose: (meta.purpose as string | null) ?? null,
     adId: (meta.adId as string | null) ?? null,
+    walletMode: (meta.walletMode as string | null) ?? null,
+    failureReason: (meta.failureReason as string | null) ?? null,
     piUsername: (meta.piUsername as string | null) ?? r.user?.piUsername ?? null,
     createdAt: r.createdAt.toISOString(),
     patientContact: r.user?.piUsername ?? r.user?.email ?? undefined,
