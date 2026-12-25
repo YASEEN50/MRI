@@ -49,7 +49,7 @@ export async function POST(
       amount: parsed.data.amount,
       initiatedByDoctorId: doctor.id,
     })
-    if (!result.refunded) {
+    if (!result.refunded && result.mode !== 'preview_no_transaction') {
       return fail(result.error ?? 'تعذر تنفيذ الاسترداد', { code: 'BAD_REQUEST', status: 400 })
     }
     return ok(result)
