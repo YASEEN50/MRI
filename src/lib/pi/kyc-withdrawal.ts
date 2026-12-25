@@ -1,17 +1,15 @@
-import { isPiSandboxMode } from '@/lib/pi/pi-api-key'
-import { PiSdkService } from '@/infrastructure/pi-network/pi-sdk.service'
-
-/** Pi KYC must be verified before doctor A2U withdrawals (skipped in sandbox). */
-export async function requirePiKycForWithdrawal(piUid: string): Promise<{ ok: true } | { ok: false; message: string }> {
-  if (isPiSandboxMode()) return { ok: true }
-
-  const kyc = await new PiSdkService().getKYCStatus(piUid)
-  if (!kyc.verified) {
-    return {
-      ok: false,
-      message: 'يجب إكمال التحقق KYC على Pi Network قبل سحب المستحقات إلى محفظتك',
-    }
-  }
-
+/**
+ * Pi's Platform API exposes no KYC status: UserDTO is uid, username and
+ * granted scopes only, and there is no documented /v2/users/{uid}
+ * endpoint. The previous check invented that endpoint and rejected
+ * every doctor. Withdrawal protection now lives in
+ * requestDoctorWithdrawal: Pi-authenticated piUid bound to the account,
+ * platform-approved professional verification, atomic balance lock and
+ * one open request. Pi itself enforces KYC for mainnet wallets.
+ * Kept as a no-op for import compatibility.
+ */
+export async function requirePiKycForWithdrawal(
+  _piUid: string,
+): Promise<{ ok: true }> {
   return { ok: true }
 }

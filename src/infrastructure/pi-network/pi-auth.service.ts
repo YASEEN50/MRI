@@ -6,8 +6,6 @@
 import { prisma } from '@/lib/prisma'
 import { verifyPiAccessToken } from '@/lib/pi/verify-access-token'
 import { resolvePiLoginUser } from '@/lib/auth/account-linking'
-import { PiSdkService } from './pi-sdk.service'
-import { getPiNetworkApiKey } from '@/lib/pi/pi-api-key'
 
 export interface PiAuthResult {
   userId: string
@@ -17,12 +15,6 @@ export interface PiAuthResult {
 }
 
 export class PiAuthService {
-  private readonly piSdk: PiSdkService | null
-
-  constructor() {
-    this.piSdk = getPiNetworkApiKey() ? new PiSdkService() : null
-  }
-
   async authenticateWithAccessToken(accessToken: string): Promise<PiAuthResult | null> {
     const piUser = await verifyPiAccessToken(accessToken)
     if (!piUser) return null
@@ -43,22 +35,6 @@ export class PiAuthService {
         where: { id: user.id },
         data: { piUsername: piUser.username },
       })
-    }
-
-    // تحديث KYC إذا كان متاحاً (يتطلب PI_API_KEY)
-    if (this.piSdk) {
-      const kycStatus = await this.piSdk.getKYCStatus(piUser.uid)
-      if (kycStatus.verified) {
-        const doctorProfile = await prisma.doctorProfile.findUnique({
-          where: { userId: user.id },
-        })
-        if (doctorProfile && !doctorProfile.piKycVerified) {
-          await prisma.doctorProfile.update({
-            where: { id: doctorProfile.id },
-            data: { piKycVerified: true },
-          })
-        }
-      }
     }
 
     return {

@@ -5,7 +5,6 @@ import {
 } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service'
-import { requirePiKycForWithdrawal } from '@/lib/pi/kyc-withdrawal'
 import { getPlatformConfig } from '@/lib/payment/platform-config'
 
 export const MIN_DOCTOR_WITHDRAWAL_PI = 1
@@ -69,6 +68,7 @@ export async function requestDoctorWithdrawal(
     select: {
       id: true,
       piBalance: true,
+      approvalStatus: true,
       user: { select: { piUid: true, piUsername: true } },
     },
   })
@@ -80,8 +80,15 @@ export async function requestDoctorWithdrawal(
     }
   }
 
-  const kycCheck = await requirePiKycForWithdrawal(doctor.user.piUid)
-  if (!kycCheck.ok) return kycCheck
+  // Pi's Platform API exposes no KYC status (UserDTO is uid/username/
+  // scopes only), so the old invented /v2/users/{uid} kyc_verified check
+  // rejected every doctor. Protection is: Pi-authenticated piUid bound
+  // to this account + platform-approved professional verification +
+  // atomic balance lock + one open request. Pi itself enforces KYC for
+  // mainnet wallet migration/receiving.
+  if (doctor.approvalStatus !== 'APPROVED') {
+    return { ok: false, message: 'يجب اعتماد توثيقك المهني في المنصة قبل سحب المستحقات' }
+  }
 
   const balance = Number(doctor.piBalance)
   if (amount > balance + 0.0001) {

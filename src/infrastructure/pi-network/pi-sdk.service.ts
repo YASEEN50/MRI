@@ -12,10 +12,6 @@ export interface PiUserInfo {
   roles: string[]
 }
 
-export interface PiKYCStatus {
-  verified: boolean
-}
-
 export class PiSdkService {
   private readonly apiKey: string
   private readonly baseUrl = 'https://api.minepi.com'
@@ -40,26 +36,6 @@ export class PiSdkService {
     const me = await verifyPiAccessToken(accessToken)
     if (!me) return null
     return { uid: me.uid, username: me.username, roles: [] }
-  }
-
-  // -------------------------------------------------------------------------
-  // Get user KYC status
-  // -------------------------------------------------------------------------
-  async getKYCStatus(piUid: string): Promise<PiKYCStatus> {
-    if (!this.apiKey) return { verified: false }
-    try {
-      const res = await fetch(`${this.baseUrl}/v2/users/${piUid}`, {
-        headers: this.headers,
-      })
-
-      if (!res.ok) return { verified: false }
-
-      const data = await res.json()
-      return { verified: data.kyc_verified === true }
-    } catch (err) {
-      console.error('[Pi SDK] getKYCStatus error:', err)
-      return { verified: false }
-    }
   }
 
   // -------------------------------------------------------------------------
