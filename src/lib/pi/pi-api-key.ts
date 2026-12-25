@@ -4,6 +4,15 @@ export function getPiNetworkApiKey(): string | undefined {
   return key?.trim() || undefined
 }
 
+/** Which env var supplies the effective key (name only, never the value).
+ * PI_NETWORK_API_KEY wins over PI_API_KEY, so a stale mainnet key left in
+ * the first silently overrides a testnet key in the second. */
+export function getPiApiKeySource(): 'PI_NETWORK_API_KEY' | 'PI_API_KEY' | null {
+  if (process.env.PI_NETWORK_API_KEY?.trim()) return 'PI_NETWORK_API_KEY'
+  if (process.env.PI_API_KEY?.trim()) return 'PI_API_KEY'
+  return null
+}
+
 export function isPiPaymentsConfigured(): boolean {
   return !!getPiNetworkApiKey()
 }

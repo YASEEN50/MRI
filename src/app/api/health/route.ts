@@ -3,7 +3,8 @@
 import { NextResponse } from 'next/server'
 import { getMissingR2EnvVars, getStorageProvider } from '@/infrastructure/storage/storage.factory'
 import { prisma } from '@/lib/prisma'
-import { getPiNetworkApiKey, isPiSandboxMode } from '@/lib/pi/pi-api-key'
+import { getPiApiKeySource, getPiNetworkApiKey, isPiSandboxMode } from '@/lib/pi/pi-api-key'
+import { diagnoseApiKeyApp } from '@/lib/pi/api-key-diagnostic'
 import {
   getPiWalletPrivateSeed,
   isAutoA2UConfigured,
@@ -25,6 +26,9 @@ export async function GET() {
     // appWalletAddress here with the app wallet address in Pi Developer
     // Portal to learn which seed is the MRI app-wallet seed.
     const appWalletAddress = deriveAppWalletAddress(getPiWalletPrivateSeed())
+    // Which app/network the effective API key belongs to, from the
+    // incomplete A2U payments it can see. Public fields only.
+    const apiKeyApp = await diagnoseApiKeyApp(getPiNetworkApiKey())
 
     return NextResponse.json({
       status:    'ok',
@@ -47,6 +51,8 @@ export async function GET() {
               ? 'configured'
               : 'invalid_format',
           appWalletAddress,
+          apiKeySource: getPiApiKeySource(),
+          apiKeyApp,
         },
         sentry: {
           status: process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN
