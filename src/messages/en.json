@@ -547,7 +547,14 @@
       "labs_title": "Lab Orders",
       "labs_subtitle": "Accept doctor orders and upload results directly to patient & doctor",
       "referrals_title": "Incoming Referrals",
-      "referrals_subtitle": "Manage doctor referrals sent to your facility"
+      "referrals_subtitle": "Manage doctor referrals sent to your facility",
+      "stat_confirmed": "Confirmed",
+      "overview_approval_pending": "Facility profile is pending approval.",
+      "overview_license_expiring": "Notice: Facility license expires in {days} days — please update it in settings.",
+      "overview_recent_appointments": "Recent appointments",
+      "overview_view_all_appointments": "View all appointments",
+      "overview_no_appointments": "No appointments yet.",
+      "overview_quick_actions": "Quick management"
     },
     "admin": {
       "pending_title": "Pending Requests",
@@ -2149,7 +2156,8 @@
     "trustCredentials": "Doctor credentials reviewed and verified before listing",
     "trustLicense": "Practice licence registered on the platform",
     "trustFileConsent": "Your unified medical file is viewed only with your consent",
-    "bookWithPi": "Book with Pi"
+    "bookWithPi": "Book with Pi",
+    "ownerPreviewNotice": "Owner preview mode — this page is hidden from patients without an active Premio subscription."
   },
   "facilityDetail": {
     "verifiedBadge": "Verified ✓",
@@ -2304,7 +2312,9 @@
         "desc": "Open a support request and follow the reply"
       }
     },
-    "bookingsBtn": "Bookings"
+    "bookingsBtn": "Bookings",
+    "viewPublicProfile": "View public profile",
+    "approvalPendingBanner": "Your medical profile is under review — it may not appear to patients until approved."
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Instant Consultation",
@@ -4203,6 +4213,8 @@
     "preview_no_transaction": "ℹ️ Preview demo payment with no coins — nothing to refund; payment flags cleared",
     "already_refunded": "ℹ️ This appointment was already refunded",
     "no_payment": "ℹ️ No paid amount for this appointment",
-    "failed": "⚠️ Refund failed — contact support"
+    "failed": "⚠️ Refund failed — contact support",
+    "badgeCompleted": "Refunded {amount} π to wallet",
+    "badgePending": "Refund of {amount} π pending"
   }
 }

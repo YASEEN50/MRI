@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 
 const DAY_KEYS = [
@@ -38,6 +39,9 @@ export default function FacilityAvailabilityPage() {
   const router = useRouter()
   const t = useTranslations()
   const tf = useTranslations('dashboard.facility')
+  const { dir } = useAppLocale()
+  const backArrow = dir === 'rtl' ? '→' : '←'
+  const forwardArrow = dir === 'rtl' ? '←' : '→'
   const tdoc = useTranslations('dashboard.doctor')
   const tdays = useTranslations('dashboard.days')
 
@@ -129,7 +133,7 @@ export default function FacilityAvailabilityPage() {
         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
           <div>
             <Link href="/dashboard/facility/overview" className="text-slate-400 hover:text-white text-sm">
-              ← {tf('overview_title')}
+              {backArrow} {tf('overview_title')}
             </Link>
             <h1 className="text-2xl font-bold text-white mt-2">{tf('availability_title')}</h1>
             <p className="text-slate-400 text-sm mt-1">{tf('availability_subtitle')}</p>

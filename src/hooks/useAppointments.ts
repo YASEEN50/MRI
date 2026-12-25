@@ -38,6 +38,9 @@ export interface Appointment {
   doctorDetails?: { id: string; specialization?: string; avatarUrl?: string }
   facility?:   string
   clientName?: string
+  refundStatus?: 'COMPLETED' | 'PENDING' | null
+  refundAmount?: number | null
+  refundFailureReason?: string | null
   hasReview?:  boolean
   reviewRating?: number
   medicalRecordId?: string | null

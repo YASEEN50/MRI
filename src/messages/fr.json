@@ -547,7 +547,14 @@
       "labs_title": "Demandes de labo",
       "labs_subtitle": "Accepter les demandes et envoyer les résultats",
       "referrals_title": "Orientations reçues",
-      "referrals_subtitle": "Gérer les orientations médicales reçues"
+      "referrals_subtitle": "Gérer les orientations médicales reçues",
+      "stat_confirmed": "Confirmés",
+      "overview_approval_pending": "Le profil de l’établissement est en attente de validation.",
+      "overview_license_expiring": "Alerte : la licence expire dans {days} jours — veuillez la mettre à jour.",
+      "overview_recent_appointments": "Rendez-vous récents",
+      "overview_view_all_appointments": "Voir tous les rendez-vous",
+      "overview_no_appointments": "Aucun rendez-vous pour le moment.",
+      "overview_quick_actions": "Gestion rapide"
     },
     "admin": {
       "pending_title": "Demandes en attente",
@@ -2149,7 +2156,8 @@
     "trustCredentials": "Diplômes du médecin vérifiés avant publication",
     "trustLicense": "Licence d’exercice enregistrée sur la plateforme",
     "trustFileConsent": "Votre dossier médical unifié n’est consulté qu’avec votre accord",
-    "bookWithPi": "Réserver avec Pi"
+    "bookWithPi": "Réserver avec Pi",
+    "ownerPreviewNotice": "Mode aperçu propriétaire — cette page est masquée aux patients sans abonnement Premio actif."
   },
   "facilityDetail": {
     "verifiedBadge": "Vérifié ✓",
@@ -2304,7 +2312,9 @@
         "desc": "Ouvrez une demande et suivez la réponse"
       }
     },
-    "bookingsBtn": "Réservations"
+    "bookingsBtn": "Réservations",
+    "viewPublicProfile": "Voir mon profil public",
+    "approvalPendingBanner": "Votre profil médical est en cours de vérification — il peut être masqué jusqu’à validation."
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Consultation instantanée",
@@ -4203,6 +4213,8 @@
     "preview_no_transaction": "ℹ️ Paiement de démonstration sans pièces — rien à rembourser",
     "already_refunded": "ℹ️ Ce rendez-vous a déjà été remboursé",
     "no_payment": "ℹ️ Aucun montant payé pour ce rendez-vous",
-    "failed": "⚠️ Échec du remboursement — contactez le support"
+    "failed": "⚠️ Échec du remboursement — contactez le support",
+    "badgeCompleted": "Remboursé {amount} π sur le portefeuille",
+    "badgePending": "Remboursement de {amount} π en attente"
   }
 }

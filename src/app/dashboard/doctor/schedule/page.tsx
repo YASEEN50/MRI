@@ -500,6 +500,25 @@ export default function DoctorSchedulePage() {
                     <p className="text-slate-300 text-sm">{apt.clientName ?? tb('patientFallback')}</p>
                     <p className="text-slate-500 text-xs mt-0.5">{new Date(apt.scheduledAt).toLocaleString(dateLocale)} · {t(`appointment.status.${apt.status}` as 'appointment.status.CANCELLED')}</p>
                     {apt.cancelReason && <p className="text-slate-500 text-xs mt-0.5">{apt.cancelReason}</p>}
+                    {apt.refundStatus && (
+                      <div className="mt-1.5 space-y-1">
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-[11px] font-medium border ${
+                            apt.refundStatus === 'COMPLETED'
+                              ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
+                              : 'bg-amber-500/10 border-amber-500/25 text-amber-300'
+                          }`}
+                        >
+                          <DashboardIcon name={apt.refundStatus === 'COMPLETED' ? 'check' : 'clock'} className="w-3 h-3 shrink-0" />
+                          {apt.refundStatus === 'COMPLETED'
+                            ? trf('badgeCompleted', { amount: (apt.refundAmount ?? 0).toFixed(4) })
+                            : trf('badgePending', { amount: (apt.refundAmount ?? 0).toFixed(4) })}
+                        </span>
+                        {apt.refundStatus === 'PENDING' && apt.refundFailureReason && (
+                          <p className="text-[11px] text-amber-300/80">{apt.refundFailureReason}</p>
+                        )}
+                      </div>
+                    )}
                   </div>
                   <Link href={`/dashboard/case/${apt.id}`} className="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 rounded-lg text-xs font-medium">{tCase('open')}</Link>
                 </div>

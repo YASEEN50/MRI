@@ -36,7 +36,10 @@ export default function FacilityAppointmentsPage() {
   const td = useTranslations('dashboard')
   const tx = useTranslations('dashboardExtra')
   const ts = useTranslations('appointment.surgery')
-  const { dateLocale } = useAppLocale()
+  const trf = useTranslations('appointmentRefund')
+  const { dir, dateLocale } = useAppLocale()
+  const backArrow = dir === 'rtl' ? '→' : '←'
+  const [refundToast, setRefundToast] = useState('')
 
   const [activeFilter, setActiveFilter] = useState<string>('all')
   const [purposeFilter, setPurposeFilter] = useState<'all' | 'SURGERY'>('all')
@@ -61,6 +64,7 @@ export default function FacilityAppointmentsPage() {
     cancelAppointment,
     noShowAppointment,
     refetch,
+    lastRefund,
   } = useAppointments({
     limit: 50,
     ...(activeFilter !== 'all' ? { status: activeFilter } : {}),
@@ -84,6 +88,22 @@ export default function FacilityAppointmentsPage() {
       .then((d) => setDoctors(d.data ?? []))
       .catch(() => {})
   }, [session, status, router])
+
+  useEffect(() => {
+    if (!lastRefund?.mode) return
+    const key = lastRefund.mode as
+      | 'wallet_completed'
+      | 'wallet_pending'
+      | 'internal_credit'
+      | 'preview_no_transaction'
+      | 'already_refunded'
+      | 'no_payment'
+      | 'failed'
+    setRefundToast(trf(key, { amount: lastRefund.amount ?? 0 }))
+    const timer = window.setTimeout(() => setRefundToast(''), 8000)
+    return () => window.clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lastRefund])
 
   const pending = appointments.filter((a) => a.status === 'PENDING')
   const upcoming = appointments.filter((a) => a.status === 'CONFIRMED')
@@ -116,12 +136,18 @@ export default function FacilityAppointmentsPage() {
         <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
           <div>
             <Link href="/dashboard/facility/overview" className="text-slate-400 hover:text-white text-sm">
-              ← {tf('overview_title')}
+              {backArrow} {tf('overview_title')}
             </Link>
             <h1 className="text-2xl font-bold text-white mt-2">{tf('appointments_title')}</h1>
             <p className="text-slate-400 text-sm mt-1">{tf('appointments_subtitle', { count: total })}</p>
           </div>
         </div>
+
+        {refundToast && (
+          <div className="mb-5 rounded-xl px-4 py-3 text-sm bg-emerald-500/10 border border-emerald-500/25 text-emerald-200">
+            {refundToast}
+          </div>
+        )}
 
         <div className="grid grid-cols-3 gap-3 mb-6">
           <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import Link from 'next/link'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
@@ -37,6 +38,9 @@ export default function FacilityDoctorsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const tf = useTranslations('dashboard.facility')
+  const { dir } = useAppLocale()
+  const backArrow = dir === 'rtl' ? '→' : '←'
+  const forwardArrow = dir === 'rtl' ? '←' : '→'
   const tx = useTranslations('dashboardExtra')
 
   const [doctors, setDoctors] = useState<FacilityDoctor[]>([])
@@ -171,7 +175,7 @@ export default function FacilityDoctorsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
             <Link href="/dashboard/facility/overview" className="text-slate-400 hover:text-white text-sm">
-              ← {tf('overview_title')}
+              {backArrow} {tf('overview_title')}
             </Link>
             <h1 className="text-2xl font-bold text-white mt-2">{tf('doctors_title')}</h1>
             <p className="text-slate-400 text-sm mt-1">{tf('doctors_count', { count: doctors.length })}</p>

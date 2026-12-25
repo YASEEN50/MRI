@@ -46,7 +46,9 @@ export default function FacilityOnCallPage() {
   const router = useRouter()
   const tf = useTranslations('dashboard.facility')
   const tx = useTranslations('dashboardExtra')
-  const { locale, dateLocale } = useAppLocale()
+  const { locale, dir, dateLocale } = useAppLocale()
+  const backArrow = dir === 'rtl' ? '→' : '←'
+  const forwardArrow = dir === 'rtl' ? '←' : '→'
   const isAr = locale === 'ar'
   const [departments, setDepartments] = useState<Department[]>([])
   const [departmentDoctors, setDepartmentDoctors] = useState<DeptDoctor[]>([])
@@ -175,7 +177,7 @@ export default function FacilityOnCallPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
           <Link href="/dashboard/facility/departments" className="text-slate-400 hover:text-white text-sm">
-            ← {tf('departments_title')}
+            {backArrow} {tf('departments_title')}
           </Link>
           <h1 className="text-2xl font-bold text-white mt-2">{tf('on_call_title')}</h1>
           <p className="text-slate-400 text-sm mt-1">{tf('on_call_subtitle')}</p>
@@ -237,7 +239,7 @@ export default function FacilityOnCallPage() {
                       href={`/dashboard/facility/department-doctors?department=${departmentId}`}
                       className="text-teal-400 text-xs mt-1 inline-block hover:underline"
                     >
-                      {tf('dept_doctors_link')} →
+                      {tf('dept_doctors_link')} {forwardArrow}
                     </Link>
                   )}
                 </div>

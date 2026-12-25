@@ -547,7 +547,14 @@
       "labs_title": "Órdenes de laboratorio",
       "labs_subtitle": "Aceptar órdenes y subir resultados directamente",
       "referrals_title": "Derivaciones recibidas",
-      "referrals_subtitle": "Gestionar derivaciones enviadas a su centro"
+      "referrals_subtitle": "Gestionar derivaciones enviadas a su centro",
+      "stat_confirmed": "Confirmadas",
+      "overview_approval_pending": "El perfil del centro está pendiente de aprobación.",
+      "overview_license_expiring": "Aviso: la licencia vence en {days} días — actualízala en ajustes.",
+      "overview_recent_appointments": "Citas recientes",
+      "overview_view_all_appointments": "Ver todas las citas",
+      "overview_no_appointments": "No hay citas todavía.",
+      "overview_quick_actions": "Gestión rápida"
     },
     "admin": {
       "pending_title": "Solicitudes pendientes",
@@ -2149,7 +2156,8 @@
     "trustCredentials": "Credenciales del médico revisadas y verificadas antes de publicarse",
     "trustLicense": "Licencia profesional registrada en la plataforma",
     "trustFileConsent": "Tu historial médico unificado solo se ve con tu consentimiento",
-    "bookWithPi": "Reservar con Pi"
+    "bookWithPi": "Reservar con Pi",
+    "ownerPreviewNotice": "Vista previa del propietario — esta página está oculta sin suscripción Premio activa."
   },
   "facilityDetail": {
     "verifiedBadge": "Verificado ✓",
@@ -2304,7 +2312,9 @@
         "desc": "Abre una solicitud y sigue la respuesta"
       }
     },
-    "bookingsBtn": "Reservas"
+    "bookingsBtn": "Reservas",
+    "viewPublicProfile": "Ver perfil público",
+    "approvalPendingBanner": "Tu perfil médico está en revisión — puede no mostrarse hasta ser aprobado."
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Consulta instantánea",
@@ -4203,6 +4213,8 @@
     "preview_no_transaction": "ℹ️ Pago de demostración sin monedas — nada que reembolsar",
     "already_refunded": "ℹ️ Esta cita ya fue reembolsada",
     "no_payment": "ℹ️ Sin importe pagado para esta cita",
-    "failed": "⚠️ Reembolso fallido — contacta con soporte"
+    "failed": "⚠️ Reembolso fallido — contacta con soporte",
+    "badgeCompleted": "Reembolsado {amount} π a la billetera",
+    "badgePending": "Reembolso de {amount} π pendiente"
   }
 }

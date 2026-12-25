@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 import { CountryCitySelect } from '@/components/geo/CountryCitySelect'
 import { DashboardIcon } from '@/components/dashboard/DashboardIcon'
@@ -35,6 +36,9 @@ export default function FacilitySettingsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const tf = useTranslations('dashboard.facility')
+  const { dir } = useAppLocale()
+  const backArrow = dir === 'rtl' ? '→' : '←'
+  const forwardArrow = dir === 'rtl' ? '←' : '→'
   const tFac = useTranslations('facilities')
 
   const [profile, setProfile] = useState<FacilityProfile | null>(null)
@@ -173,7 +177,7 @@ export default function FacilitySettingsPage() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
           <Link href="/dashboard/facility/overview" className="text-slate-400 hover:text-white text-sm">
-            ← {tf('overview_title')}
+            {backArrow} {tf('overview_title')}
           </Link>
           <h1 className="text-2xl font-bold text-white mt-2">{tf('settings_title')}</h1>
           <p className="text-slate-400 text-sm mt-1">{tf('settings_subtitle')}</p>
@@ -368,7 +372,7 @@ export default function FacilitySettingsPage() {
                 target="_blank"
                 className="text-teal-400 hover:underline"
               >
-                {tf('settings_view_public')} →
+                {tf('settings_view_public')} {forwardArrow}
               </Link>
             </div>
           </>

@@ -547,7 +547,14 @@
       "labs_title": "طلبات التحاليل",
       "labs_subtitle": "استقبال طلبات الأطباء ورفع النتائج مباشرة للمريض والطبيب",
       "referrals_title": "الإحالات الواردة",
-      "referrals_subtitle": "استقبال إحالات الأطباء للمستشفى أو المختبر"
+      "referrals_subtitle": "استقبال إحالات الأطباء للمستشفى أو المختبر",
+      "stat_confirmed": "المؤكدة",
+      "overview_approval_pending": "ملف المنشأة قيد المراجعة والاعتماد.",
+      "overview_license_expiring": "تنبيه: ترخيص المنشأة ينتهي خلال {days} يوم — يرجى التحديث من الإعدادات.",
+      "overview_recent_appointments": "أحدث المواعيد",
+      "overview_view_all_appointments": "عرض كل المواعيد",
+      "overview_no_appointments": "لا توجد مواعيد حالياً.",
+      "overview_quick_actions": "إدارة سريعة"
     },
     "admin": {
       "pending_title": "الطلبات المعلقة",
@@ -2149,7 +2156,8 @@
     "trustCredentials": "شهادات الطبيب مراجعة وموثقة قبل ظهوره في المنصة",
     "trustLicense": "ترخيص مزاولة مسجل في المنصة",
     "trustFileConsent": "ملفك الطبي الموحد لا يطّلع عليه الطبيب إلا بموافقتك",
-    "bookWithPi": "احجز بـ Pi"
+    "bookWithPi": "احجز بـ Pi",
+    "ownerPreviewNotice": "وضع معاينة المالك — هذه الصفحة غير ظاهرة للمرضى بدون اشتراك Premio فعّال."
   },
   "facilityDetail": {
     "verifiedBadge": "معتمدة ✓",
@@ -2304,7 +2312,9 @@
         "desc": "افتح طلب دعم وتابع رد فريق المنصة"
       }
     },
-    "bookingsBtn": "الحجوزات"
+    "bookingsBtn": "الحجوزات",
+    "viewPublicProfile": "عرض صفحتي العامة",
+    "approvalPendingBanner": "ملفك الطبي قيد المراجعة والاعتماد — قد لا يظهر للمرضى حتى تتم الموافقة."
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ الاستشارة الفورية",
@@ -4203,6 +4213,8 @@
     "preview_no_transaction": "ℹ️ دفع معاينة تجريبي بلا عملات — لا مبلغ يُسترد، وصُفّرت حالة الدفع",
     "already_refunded": "ℹ️ مبلغ هذا الموعد مُسترد مسبقًا",
     "no_payment": "ℹ️ لا مبلغ مدفوع لهذا الموعد",
-    "failed": "⚠️ تعذّر الاسترداد — تواصل مع الدعم"
+    "failed": "⚠️ تعذّر الاسترداد — تواصل مع الدعم",
+    "badgeCompleted": "تم استرداد {amount} π إلى محفظتك",
+    "badgePending": "استرداد {amount} π قيد الإتمام"
   }
 }

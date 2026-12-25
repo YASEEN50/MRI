@@ -239,7 +239,18 @@ export default function UnifiedDoctorDashboard() {
               {[settings?.specialization, settings?.city].filter(Boolean).join(' · ') || t('subtitleDefault')}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {settings?.id && (
+              <>
+                <Link
+                  href={`/doctors/${settings.id}`}
+                  className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-teal-300 text-sm font-medium transition-all"
+                >
+                  <span className="inline-flex items-center gap-1.5"><DashboardIcon name="eye" className="w-4 h-4" /> {t('viewPublicProfile')} {arrow}</span>
+                </Link>
+                <CopyPublicLink role="DOCTOR" profileId={settings.id} variant="compact" />
+              </>
+            )}
             <Link
               href="/dashboard/doctor/schedule"
               className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-all"
@@ -254,6 +265,21 @@ export default function UnifiedDoctorDashboard() {
             </Link>
           </div>
         </div>
+
+        {settings?.approvalStatus && settings.approvalStatus !== 'APPROVED' && (
+          <div className="mb-6 rounded-2xl p-4 bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-amber-200 text-sm inline-flex items-center gap-2">
+              <DashboardIcon name="clock" className="w-4 h-4 shrink-0" />
+              <span>{t('approvalPendingBanner')}</span>
+            </p>
+            <Link
+              href="/dashboard/doctor/settings"
+              className="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-xs font-semibold"
+            >
+              {t('settingsBtn')} {arrow}
+            </Link>
+          </div>
+        )}
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="rounded-2xl p-4 bg-white/[0.03] border border-white/[0.08]">

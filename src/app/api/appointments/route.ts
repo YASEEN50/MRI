@@ -1,6 +1,6 @@
 // src/app/api/appointments/route.ts
 import { NextRequest } from 'next/server'
-import { AppointmentPurpose, Role } from '@prisma/client'
+import { AppointmentPurpose, Role, TransactionStatus, TransactionType } from '@prisma/client'
 import { cleanOptionalText, resolveInitialTravelStatus } from '@/lib/appointments/surgery'
 import { requireAuth, requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
 import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
@@ -118,6 +118,44 @@ export async function GET(req: NextRequest) {
       prisma.appointment.count({ where }),
     ])
 
+    const cancelledIds = appointments
+      .filter((a: any) => a.status === 'CANCELLED')
+      .map((a: any) => a.id as string)
+    const refundByAppointment = new Map<string, { status: 'COMPLETED' | 'PENDING'; amount: number; failureReason: string | null }>()
+    if (cancelledIds.length > 0) {
+      const refundRows = await prisma.transaction.findMany({
+        where: {
+          appointmentId: { in: cancelledIds },
+          type: TransactionType.REFUND,
+          status: { in: [TransactionStatus.COMPLETED, TransactionStatus.PENDING] },
+        },
+        orderBy: { createdAt: 'desc' },
+        select: { appointmentId: true, status: true, amountTotal: true, notes: true },
+      })
+      for (const r of refundRows) {
+        if (!r.appointmentId || refundByAppointment.has(r.appointmentId)) continue
+        let failureReason: string | null = null
+        try {
+          const parsedNotes = JSON.parse(r.notes ?? '{}') as Record<string, unknown>
+          if (typeof parsedNotes.failureReason === 'string' && parsedNotes.failureReason.trim()) {
+            failureReason = parsedNotes.failureReason
+          }
+        } catch {
+          failureReason = null
+        }
+        refundByAppointment.set(r.appointmentId, {
+          status: r.status === TransactionStatus.COMPLETED ? 'COMPLETED' : 'PENDING',
+          amount: Number(r.amountTotal),
+          failureReason,
+        })
+      }
+    }
+    const canSeeRefundReason =
+      auth.context.role === Role.DOCTOR ||
+      auth.context.role === Role.FACILITY ||
+      auth.context.role === Role.ADMIN ||
+      auth.context.role === Role.OWNER
+
     return ok(
       appointments.map((a: any) => ({
         id:           a.id,
@@ -175,6 +213,11 @@ export async function GET(req: NextRequest) {
         })(),
         medicalRecordsCount: Array.isArray(a.medicalRecords) ? a.medicalRecords.length : 0,
         reviewRating: a.review?.rating ?? null,
+        refundStatus: refundByAppointment.get(a.id)?.status ?? null,
+        refundAmount: refundByAppointment.get(a.id)?.amount ?? null,
+        refundFailureReason: canSeeRefundReason
+          ? (refundByAppointment.get(a.id)?.failureReason ?? null)
+          : null,
         ...appointmentVideoFields({
           id: a.id,
           type: a.type,

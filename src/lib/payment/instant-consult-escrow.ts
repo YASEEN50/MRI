@@ -175,7 +175,14 @@ export async function refundInstantConsultPayment(
       uid: piUid,
       amount: split.walletRefund,
       memo: 'MRI — استرداد استشارة فورية',
-      metadata: { purpose: 'INSTANT_CONSULT_REFUND', instantConsultId },
+      metadata: {
+        purpose: 'INSTANT_CONSULT_REFUND',
+        instantConsultId,
+        refundTransactionId: pendingRefund.id,
+      },
+      onOngoingCompleted: async ({ piPaymentId: doneId, txHash: doneTxHash }) => {
+        await reconcileCompletedA2URefundRow(doneId, doneTxHash)
+      },
     })
 
     if (payout.ok && payout.mode === 'completed') {
@@ -190,6 +197,8 @@ export async function refundInstantConsultPayment(
       a2uMeta = {
         piPaymentId: payout.piPaymentId,
         toAddress: payout.toAddress ?? null,
+        failureReason: payout.message,
+        retryable: true,
       }
     } else {
       // Wallet-paid portion stays wallet-bound: PENDING + retryable,
@@ -562,6 +571,88 @@ export async function completePatientRefundByAdmin(
   }
 
   return { ok: true }
+}
+
+/**
+ * Reconcile a PENDING refund row whose A2U payment has already completed
+ * on-chain (for example, completed while clearing an ongoing_payment_found
+ * error for a newer refund). Idempotent via status: PENDING atomic claim.
+ */
+export async function reconcileCompletedA2URefundRow(
+  piPaymentId: string,
+  txHash: string,
+): Promise<boolean> {
+  if (!piPaymentId || !txHash) return false
+  const candidates = await prisma.transaction.findMany({
+    where: {
+      type: TransactionType.REFUND,
+      status: TransactionStatus.PENDING,
+      notes: { contains: piPaymentId },
+    },
+    take: 10,
+  })
+  const row = candidates.find((c) => parseNotes(c.notes).piPaymentId === piPaymentId)
+  if (!row) return false
+  const meta = parseNotes(row.notes)
+  const completed = await prisma.$transaction(async (db) => {
+    const claimed = await db.transaction.updateMany({
+      where: { id: row.id, status: TransactionStatus.PENDING },
+      data: {
+        status: TransactionStatus.COMPLETED,
+        txHash,
+        notes: txNotes({
+          ...meta,
+          walletMode: 'completed',
+          completedAt: new Date().toISOString(),
+          reconciledFromOngoing: true,
+        }),
+      },
+    })
+    if (claimed.count === 0) return false
+    if (meta.purpose === 'PAID_AD_REFUND' && typeof meta.adId === 'string') {
+      await db.paidAdvertisement.updateMany({
+        where: { id: meta.adId, refundStatus: 'PENDING' },
+        data: { refundStatus: 'COMPLETED', refundedAt: new Date(), refundFailureReason: null },
+      })
+    }
+    if (
+      meta.purpose === 'APPOINTMENT_REFUND' &&
+      meta.partial !== true &&
+      Array.isArray(meta.originalTransactionIds) &&
+      meta.originalTransactionIds.length > 0
+    ) {
+      await db.transaction.updateMany({
+        where: {
+          id: { in: meta.originalTransactionIds.filter((x): x is string => typeof x === 'string') },
+          status: TransactionStatus.COMPLETED,
+        },
+        data: { status: TransactionStatus.REFUNDED },
+      })
+    }
+    return true
+  })
+  if (completed && row.userId) {
+    await prisma.notification.create({
+      data: {
+        userId: row.userId,
+        title: '✅ وصل الاسترداد إلى محفظة Pi',
+        body: `تم تحويل ${Number(meta.walletRefund ?? row.amountTotal).toFixed(4)} π إلى محفظتك`,
+        type: meta.purpose === 'PAID_AD_REFUND'
+          ? 'PAID_AD_REJECTED_REFUNDED'
+          : meta.purpose === 'APPOINTMENT_REFUND'
+            ? 'APPOINTMENT_REFUNDED'
+            : 'INSTANT_CONSULT_REFUNDED',
+        data: {
+          transactionId: row.id,
+          instantConsultId: String(meta.instantConsultId ?? ''),
+          appointmentId: String(meta.appointmentId ?? row.appointmentId ?? ''),
+          adId: String(meta.adId ?? ''),
+          purpose: String(meta.purpose ?? ''),
+        },
+      },
+    }).catch(() => {})
+  }
+  return completed
 }
 
 /**

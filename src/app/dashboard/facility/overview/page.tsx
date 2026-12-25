@@ -9,10 +9,24 @@ import Link from 'next/link'
 import { DashboardIcon, type DashboardIconName } from '@/components/dashboard/DashboardIcon'
 import CopyPublicLink from '@/components/profile/CopyPublicLink'
 import FollowerInsights from '@/components/follows/FollowerInsights'
+import { useAppLocale } from '@/hooks/useAppLocale'
+
+interface FacilityRecentAppointment {
+  id: string
+  status: string
+  scheduledAt: string
+  clientName?: string
+  doctor?: string | null
+  reason?: string | null
+}
 
 interface OverviewStats {
   facilityId: string
   name: string
+  approvalStatus?: string
+  approvalNotes?: string | null
+  licenseNumber?: string
+  licenseExpiryDate?: string | null
   totalDoctors: number
   activeDoctors: number
   departmentsCount: number
@@ -34,17 +48,29 @@ export default function FacilityOverviewPage() {
   const ta = useTranslations('dashboard.admin')
   const td = useTranslations('dashboard')
   const tx = useTranslations('dashboardExtra')
+  const { dir, dateLocale } = useAppLocale()
+  const arrow = dir === 'rtl' ? '←' : '→'
   const isOwnerPreview = Boolean(session?.user?.isOwnerPreview)
   const [exitingPreview, setExitingPreview] = useState(false)
   const [stats, setStats] = useState<OverviewStats | null>(null)
+  const [recentAppointments, setRecentAppointments] = useState<FacilityRecentAppointment[]>([])
   const [loading, setLoading] = useState(true)
 
   const fetchData = useCallback(async () => {
     try {
-      const res = await fetch('/api/facility/overview', { cache: 'no-store' })
+      const [res, apRes] = await Promise.all([
+        fetch('/api/facility/overview', { cache: 'no-store' }),
+        fetch('/api/appointments?limit=5', { cache: 'no-store' }).catch(() => null),
+      ])
       const data = await res.json()
       if (res.ok && data.data) {
         setStats(data.data as OverviewStats)
+      }
+      if (apRes?.ok) {
+        const apJson = await apRes.json().catch(() => null)
+        if (apJson?.success && Array.isArray(apJson.data)) {
+          setRecentAppointments(apJson.data as FacilityRecentAppointment[])
+        }
       }
     } catch {
       /* ignore */
@@ -85,6 +111,7 @@ export default function FacilityOverviewPage() {
   const statCards = stats
     ? [
     { label: tf('stat_pending'), value: stats.pendingAppointments, icon: 'clock' as DashboardIconName, color: 'text-amber-400' },
+    { label: tf('stat_confirmed'), value: stats.confirmedAppointments, icon: 'calendar' as DashboardIconName, color: 'text-sky-400' },
     { label: tf('stat_on_call_now'), value: stats.activeShiftsNow, icon: 'stethoscope' as DashboardIconName, color: 'text-rose-400' },
     { label: tf('stat_total_appointments'), value: stats.totalAppointments, icon: 'calendar' as DashboardIconName, color: 'text-emerald-400' },
     { label: tf('stat_completed'), value: stats.completedAppointments, icon: 'check' as DashboardIconName, color: 'text-teal-400' },
@@ -132,7 +159,7 @@ export default function FacilityOverviewPage() {
                 href={`/facilities/${stats.facilityId}`}
                 className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-teal-400 text-xs font-medium"
               >
-                {tf('settings_view_public')} →
+                {tf('settings_view_public')} {arrow}
               </Link>
               <CopyPublicLink role="FACILITY" profileId={stats.facilityId} variant="compact" />
             </div>
@@ -147,6 +174,47 @@ export default function FacilityOverviewPage() {
           </div>
         ) : (
           <>
+            {stats?.approvalStatus && stats.approvalStatus !== 'APPROVED' && (
+              <div className="mb-4 rounded-2xl p-4 bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-amber-200 text-sm font-medium inline-flex items-center gap-1.5">
+                    <DashboardIcon name="clock" className="w-4 h-4 shrink-0" />
+                    {tf('overview_approval_pending')}
+                  </p>
+                  {stats.approvalNotes && (
+                    <p className="text-amber-100/80 text-xs mt-1">{stats.approvalNotes}</p>
+                  )}
+                </div>
+                <Link
+                  href="/dashboard/facility/settings"
+                  className="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-100 text-xs font-semibold"
+                >
+                  {tf('settings_title')} {arrow}
+                </Link>
+              </div>
+            )}
+
+            {(() => {
+              const exp = stats?.licenseExpiryDate ? new Date(stats.licenseExpiryDate) : null
+              const daysLeft = exp ? Math.ceil((exp.getTime() - Date.now()) / 86400000) : null
+              const licenseExpiringSoon = daysLeft !== null && daysLeft <= 30
+              if (!licenseExpiringSoon) return null
+              return (
+                <div className="mb-4 rounded-2xl p-4 bg-rose-500/10 border border-rose-500/25 flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-rose-200 text-sm inline-flex items-center gap-1.5">
+                    <DashboardIcon name="file" className="w-4 h-4 shrink-0" />
+                    {tf('overview_license_expiring', { days: Math.max(daysLeft ?? 0, 0) })}
+                  </p>
+                  <Link
+                    href="/dashboard/facility/settings"
+                    className="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-100 text-xs font-semibold"
+                  >
+                    {tf('settings_title')} {arrow}
+                  </Link>
+                </div>
+              )
+            })()}
+
             {stats && !stats.hasAvailability && (
               <div className="mb-6 rounded-2xl p-4 bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
                 <p className="text-amber-300 text-sm inline-flex items-center gap-1.5"><DashboardIcon name="clock" className="w-4 h-4 shrink-0" /> {tf('overview_setup_availability_hint')}</p>
@@ -154,7 +222,7 @@ export default function FacilityOverviewPage() {
                   href="/dashboard/facility/availability"
                   className="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 text-xs font-semibold"
                 >
-                  {tf('availability_title')} →
+                  {tf('availability_title')} {arrow}
                 </Link>
               </div>
             )}
@@ -169,6 +237,48 @@ export default function FacilityOverviewPage() {
               ))}
             </div>
 
+            <div className="rounded-2xl p-5 bg-white/[0.03] border border-white/[0.08] mb-8">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-white font-semibold text-base">{tf('overview_recent_appointments')}</h2>
+                <Link href="/dashboard/facility/appointments" className="text-xs text-teal-400 hover:underline">
+                  {tf('overview_view_all_appointments')} {arrow}
+                </Link>
+              </div>
+              {recentAppointments.length === 0 ? (
+                <p className="text-slate-400 text-sm py-3">{tf('overview_no_appointments')}</p>
+              ) : (
+                <div className="space-y-2.5">
+                  {recentAppointments.map((a) => (
+                    <div
+                      key={a.id}
+                      className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-white text-sm font-medium truncate">
+                          {a.clientName || '—'} ·{' '}
+                          <span className="text-xs text-slate-400">
+                            {new Date(a.scheduledAt).toLocaleString(dateLocale, { dateStyle: 'medium', timeStyle: 'short' })}
+                          </span>
+                        </p>
+                        {(a.doctor || a.reason) && (
+                          <p className="text-slate-400 text-xs mt-0.5 truncate">
+                            {[a.doctor, a.reason].filter(Boolean).join(' · ')}
+                          </p>
+                        )}
+                      </div>
+                      <Link
+                        href="/dashboard/facility/appointments"
+                        className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 text-xs font-medium shrink-0"
+                      >
+                        {tf('appointments_title')} {arrow}
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <h2 className="text-white font-semibold text-base mb-4">{tf('overview_quick_actions')}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
                 href="/dashboard/facility/appointments"

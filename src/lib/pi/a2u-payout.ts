@@ -143,6 +143,12 @@ export async function submitAndCompleteA2U(
   // cancel it (no transaction exists, so nothing was paid), then stop —
   // recreating immediately is what trips Pi's cancelled-payments limit.
   const dto = await fetchPayment(piPaymentId)
+  // If Pi already completed this payment on-chain (e.g. finished during a
+  // previous timeout or ongoing-payment path), reconcile immediately with
+  // its linked txid instead of failing on re-submission.
+  if (dto?.status?.developer_completed && dto.transaction?.txid) {
+    return { ok: true as const, txHash: dto.transaction.txid }
+  }
   if (isUnsubmittedFromOtherWallet(dto) || isCancelledUnsubmitted(dto)) {
     if (dto && !isCancelledUnsubmitted(dto)) {
       try {
@@ -203,6 +209,7 @@ export async function sendA2UPayout(input: {
   amount: number
   memo: string
   metadata?: Record<string, unknown>
+  onOngoingCompleted?: (ongoing: { piPaymentId: string; txHash: string }) => Promise<void>
 }): Promise<A2UPayoutResult> {
   const amount = roundPi(input.amount)
   if (amount < 0.0001) {
@@ -259,6 +266,9 @@ export async function sendA2UPayout(input: {
           toAddress: ongoingDto?.to_address,
         }
       }
+      // Sync the earlier completed ongoing payment back to our database so
+      // its refund row does not remain stuck PENDING in the queue.
+      await input.onOngoingCompleted?.({ piPaymentId: ongoingId, txHash: ongoing.txHash }).catch(() => {})
       payment = await createPayment()
     }
 

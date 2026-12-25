@@ -154,7 +154,7 @@ export async function POST(req: NextRequest) {
       const createdProfile = await prisma.doctorProfile.create({
         data: {
           userId: dbUser.id,
-          firstName: dbUser.piUsername ? `د. ${dbUser.piUsername}` : 'د. المالك',
+          firstName: dbUser.piUsername ? dbUser.piUsername : 'المالك',
           lastName: '(معاينة)',
           specialization: 'طب عام وباطنية',
           subSpecialization: 'معاينة المنصة السريرية',

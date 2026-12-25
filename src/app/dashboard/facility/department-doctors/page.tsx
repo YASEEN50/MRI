@@ -5,6 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
+import { useAppLocale } from '@/hooks/useAppLocale'
 import DashboardShell from '@/components/dashboard/DashboardShell'
 
 interface Department {
@@ -38,6 +39,9 @@ function DepartmentDoctorsContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const tf = useTranslations('dashboard.facility')
+  const { dir } = useAppLocale()
+  const backArrow = dir === 'rtl' ? '→' : '←'
+  const forwardArrow = dir === 'rtl' ? '←' : '→'
   const tx = useTranslations('dashboardExtra')
 
   const [departments, setDepartments] = useState<Department[]>([])
@@ -161,7 +165,7 @@ function DepartmentDoctorsContent() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
           <Link href="/dashboard/facility/departments" className="text-slate-400 hover:text-white text-sm">
-            ← {tf('departments_title')}
+            {backArrow} {tf('departments_title')}
           </Link>
           <h1 className="text-2xl font-bold text-white mt-2">{tf('dept_doctors_title')}</h1>
           <p className="text-slate-400 text-sm mt-1">{tf('dept_doctors_subtitle')}</p>
@@ -309,7 +313,7 @@ function DepartmentDoctorsContent() {
                 href="/dashboard/facility/on-call"
                 className="text-teal-400 hover:underline text-sm"
               >
-                {tf('on_call_link')} →
+                {tf('on_call_link')} {forwardArrow}
               </Link>
             </div>
           </>

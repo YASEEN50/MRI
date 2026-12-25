@@ -22,7 +22,8 @@ export default function FacilityReviewsPage() {
   const { data: session, status } = useSession()
   const router = useRouter()
   const tf = useTranslations('dashboard.facility')
-  const { dateLocale } = useAppLocale()
+  const { dir, dateLocale } = useAppLocale()
+  const backArrow = dir === 'rtl' ? '→' : '←'
 
   const [averageRating, setAverageRating] = useState(0)
   const [totalReviews, setTotalReviews] = useState(0)
@@ -61,7 +62,7 @@ export default function FacilityReviewsPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
           <Link href="/dashboard/facility/overview" className="text-slate-400 hover:text-white text-sm">
-            ← {tf('overview_title')}
+            {backArrow} {tf('overview_title')}
           </Link>
           <h1 className="text-2xl font-bold text-white mt-2">{tf('reviews_title')}</h1>
           <p className="text-slate-400 text-sm mt-1">{tf('reviews_subtitle')}</p>

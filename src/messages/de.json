@@ -547,7 +547,14 @@
       "labs_title": "Laboraufträge",
       "labs_subtitle": "Aufträge annehmen und Ergebnisse direkt hochladen",
       "referrals_title": "Eingehende Überweisungen",
-      "referrals_subtitle": "Überweisungen an Ihre Einrichtung verwalten"
+      "referrals_subtitle": "Überweisungen an Ihre Einrichtung verwalten",
+      "stat_confirmed": "Bestätigt",
+      "overview_approval_pending": "Einrichtungsprofil wartet auf Freigabe.",
+      "overview_license_expiring": "Hinweis: Die Lizenz läuft in {days} Tagen ab — bitte in den Einstellungen aktualisieren.",
+      "overview_recent_appointments": "Neueste Termine",
+      "overview_view_all_appointments": "Alle Termine anzeigen",
+      "overview_no_appointments": "Noch keine Termine.",
+      "overview_quick_actions": "Schnellverwaltung"
     },
     "admin": {
       "pending_title": "Ausstehende Anfragen",
@@ -2149,7 +2156,8 @@
     "trustCredentials": "Qualifikationen des Arztes vor der Listung geprüft und verifiziert",
     "trustLicense": "Berufslizenz auf der Plattform registriert",
     "trustFileConsent": "Ihre einheitliche Krankenakte wird nur mit Ihrer Zustimmung eingesehen",
-    "bookWithPi": "Mit Pi buchen"
+    "bookWithPi": "Mit Pi buchen",
+    "ownerPreviewNotice": "Inhaber-Vorschau — ohne aktives Premio-Abo für Patienten nicht sichtbar."
   },
   "facilityDetail": {
     "verifiedBadge": "Verifiziert ✓",
@@ -2304,7 +2312,9 @@
         "desc": "Supportanfrage öffnen und Antwort verfolgen"
       }
     },
-    "bookingsBtn": "Buchungen"
+    "bookingsBtn": "Buchungen",
+    "viewPublicProfile": "Öffentliches Profil ansehen",
+    "approvalPendingBanner": "Ihr Arztprofil wird geprüft — bis zur Freigabe möglicherweise nicht sichtbar."
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Sofortberatung",
@@ -4203,6 +4213,8 @@
     "preview_no_transaction": "ℹ️ Vorschau-Demozahlung ohne Coins — nichts zu erstatten",
     "already_refunded": "ℹ️ Dieser Termin wurde bereits erstattet",
     "no_payment": "ℹ️ Kein bezahlter Betrag für diesen Termin",
-    "failed": "⚠️ Rückerstattung fehlgeschlagen — Support kontaktieren"
+    "failed": "⚠️ Rückerstattung fehlgeschlagen — Support kontaktieren",
+    "badgeCompleted": "{amount} π an Wallet erstattet",
+    "badgePending": "Erstattung über {amount} π ausstehend"
   }
 }

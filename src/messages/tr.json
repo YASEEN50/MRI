@@ -547,7 +547,14 @@
       "labs_title": "Lab Talepleri",
       "labs_subtitle": "Talepleri kabul et ve sonuçları doğrudan yükle",
       "referrals_title": "Gelen Sevkler",
-      "referrals_subtitle": "Tesisinize gönderilen doktor sevklerini yönetin"
+      "referrals_subtitle": "Tesisinize gönderilen doktor sevklerini yönetin",
+      "stat_confirmed": "Onaylanan",
+      "overview_approval_pending": "Kurum profili onay bekliyor.",
+      "overview_license_expiring": "Uyarı: Kurum lisansının bitmesine {days} gün kaldı — lütfen ayarlardan güncelleyin.",
+      "overview_recent_appointments": "Son randevular",
+      "overview_view_all_appointments": "Tüm randevuları gör",
+      "overview_no_appointments": "Henüz randevu yok.",
+      "overview_quick_actions": "Hızlı yönetim"
     },
     "admin": {
       "pending_title": "Bekleyen Talepler",
@@ -2149,7 +2156,8 @@
     "trustCredentials": "Doktor belgeleri listelenmeden önce incelendi ve doğrulandı",
     "trustLicense": "Çalışma ruhsatı platformda kayıtlı",
     "trustFileConsent": "Birleşik tıbbi dosyanız yalnızca onayınızla görüntülenir",
-    "bookWithPi": "Pi ile randevu al"
+    "bookWithPi": "Pi ile randevu al",
+    "ownerPreviewNotice": "Sahip önizleme modu — aktif Premio aboneliği olmadan hastalara gizlidir."
   },
   "facilityDetail": {
     "verifiedBadge": "Doğrulandı ✓",
@@ -2304,7 +2312,9 @@
         "desc": "Destek talebi açın ve yanıtı takip edin"
       }
     },
-    "bookingsBtn": "Rezervasyonlar"
+    "bookingsBtn": "Rezervasyonlar",
+    "viewPublicProfile": "Herkese açık profili gör",
+    "approvalPendingBanner": "Doktor profiliniz incelemede — onaylanana kadar hastalara görünmeyebilir."
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Anında Danışma",
@@ -4203,6 +4213,8 @@
     "preview_no_transaction": "ℹ️ Coinsiz önizleme demo ödemesi — iade edilecek bir şey yok",
     "already_refunded": "ℹ️ Bu randevu zaten iade edildi",
     "no_payment": "ℹ️ Bu randevu için ödenen tutar yok",
-    "failed": "⚠️ İade başarısız — destekle iletişime geçin"
+    "failed": "⚠️ İade başarısız — destekle iletişime geçin",
+    "badgeCompleted": "{amount} π cüzdana iade edildi",
+    "badgePending": "{amount} π iadesi beklemede"
   }
 }

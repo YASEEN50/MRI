@@ -39,7 +39,8 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
 
   await expireStalePremios()
 
-  const doctor = await prisma.doctorProfile.findFirst({
+  const session = await getServerSession(authOptions)
+  let doctor = await prisma.doctorProfile.findFirst({
     where: doctorProfilePublicWhere({ id }),
     include: {
       credentials: { where: { deletedAt: null }, orderBy: { year: 'desc' } },
@@ -57,10 +58,37 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
     },
   })
 
+  let isOwnerSelfPreview = false
+  if (!doctor && session?.user?.id) {
+    const dbUser = await prisma.user.findFirst({
+      where: { id: session.user.id, deletedAt: null, isActive: true },
+      select: { id: true, role: true },
+    })
+    if (dbUser?.role === 'OWNER') {
+      doctor = await prisma.doctorProfile.findFirst({
+        where: { id, userId: dbUser.id, deletedAt: null },
+        include: {
+          credentials: { where: { deletedAt: null }, orderBy: { year: 'desc' } },
+          reviews: {
+            where: { isVisible: true, deletedAt: null },
+            take: 6, orderBy: { createdAt: 'desc' },
+            include: { client: { include: { clientProfile: { select: { firstName: true, lastName: true } } } } },
+          },
+          publications: {
+            where: { status: 'PUBLISHED', deletedAt: null },
+            take: 3, orderBy: { publishedAt: 'desc' },
+            select: { id: true, title: true, type: true, viewCount: true, publishedAt: true },
+          },
+          availability: { where: { isActive: true }, orderBy: { dayOfWeek: 'asc' } },
+        },
+      })
+      if (doctor) isOwnerSelfPreview = true
+    }
+  }
+
   if (!doctor) notFound()
 
   const premioTier = await getDoctorPremioTierByProfileId(id)
-  const session = await getServerSession(authOptions)
   const viewerUserId = session?.user?.id ?? null
   const followState = await getFollowState({
     viewerUserId,
@@ -88,6 +116,14 @@ export default async function DoctorPage({ params }: { params: Promise<{ id: str
   return (
     <div className="min-h-screen bg-background flex flex-col" dir={dir}>
       <Navbar locale={locale} />
+
+      {isOwnerSelfPreview && (
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-4 w-full">
+          <div className="rounded-xl px-4 py-2.5 bg-purple-500/15 border border-purple-400/30 text-purple-200 text-xs font-medium">
+            {t('ownerPreviewNotice')}
+          </div>
+        </div>
+      )}
 
       {/* Hero Banner */}
       <div className="relative overflow-hidden mpi-hero-glow border-b border-medical/25">

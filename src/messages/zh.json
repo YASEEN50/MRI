@@ -547,7 +547,14 @@
       "labs_title": "检验订单",
       "labs_subtitle": "接收医生订单并直接上传结果",
       "referrals_title": "收到的转诊",
-      "referrals_subtitle": "管理医生转诊至本机构的病例"
+      "referrals_subtitle": "管理医生转诊至本机构的病例",
+      "stat_confirmed": "已确认",
+      "overview_approval_pending": "机构资料正在等待审核。",
+      "overview_license_expiring": "提醒：机构许可证将于 {days} 天后到期，请在设置中更新。",
+      "overview_recent_appointments": "近期预约",
+      "overview_view_all_appointments": "查看全部预约",
+      "overview_no_appointments": "暂无预约记录。",
+      "overview_quick_actions": "快捷管理"
     },
     "admin": {
       "pending_title": "待处理申请",
@@ -2149,7 +2156,8 @@
     "trustCredentials": "医生资质在上架前已审核认证",
     "trustLicense": "执业执照已在平台登记",
     "trustFileConsent": "您的统一医疗档案仅在您同意后查看",
-    "bookWithPi": "用 Pi 预约"
+    "bookWithPi": "用 Pi 预约",
+    "ownerPreviewNotice": "所有者预览模式 — 未开通 Premio 订阅时对患者隐藏。"
   },
   "facilityDetail": {
     "verifiedBadge": "已认证 ✓",
@@ -2304,7 +2312,9 @@
         "desc": "提交支持请求并跟踪回复"
       }
     },
-    "bookingsBtn": "预约"
+    "bookingsBtn": "预约",
+    "viewPublicProfile": "查看公开主页",
+    "approvalPendingBanner": "您的医生资料正在审核中，审核通过前可能不会向患者展示。"
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ 即时问诊",
@@ -4203,6 +4213,8 @@
     "preview_no_transaction": "ℹ️ 无币的预览演示付款——无可退款",
     "already_refunded": "ℹ️ 此预约已退款",
     "no_payment": "ℹ️ 此预约无已付金额",
-    "failed": "⚠️ 退款失败——请联系支持"
+    "failed": "⚠️ 退款失败——请联系支持",
+    "badgeCompleted": "已退回 {amount} π 至钱包",
+    "badgePending": "{amount} π 退款处理中"
   }
 }

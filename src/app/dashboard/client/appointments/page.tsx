@@ -260,6 +260,7 @@ function AppointmentCard({
   const td = useTranslations('dashboard')
   const tx = useTranslations('dashboardExtra')
   const tCase = useTranslations('caseFile')
+  const trf = useTranslations('appointmentRefund')
   const date = new Date(apt.scheduledAt)
 
   const paymentStatus = apt.isPaid
@@ -310,6 +311,22 @@ function AppointmentCard({
           )}
           {apt.cancelReason && (
             <p className="text-red-400/70 text-xs mt-1">{td('cancel_reason_label')}: {apt.cancelReason}</p>
+          )}
+          {apt.status === 'CANCELLED' && apt.refundStatus && (
+            <p
+              className={`mt-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border ${
+                apt.refundStatus === 'COMPLETED'
+                  ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
+                  : 'bg-amber-500/10 border-amber-500/25 text-amber-300'
+              }`}
+            >
+              <DashboardIcon name={apt.refundStatus === 'COMPLETED' ? 'check' : 'clock'} className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                {apt.refundStatus === 'COMPLETED'
+                  ? trf('badgeCompleted', { amount: (apt.refundAmount ?? 0).toFixed(4) })
+                  : trf('badgePending', { amount: (apt.refundAmount ?? 0).toFixed(4) })}
+              </span>
+            </p>
           )}
 
           {apt.fee && (

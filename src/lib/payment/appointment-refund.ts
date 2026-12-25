@@ -1,6 +1,7 @@
 import { TransactionStatus, TransactionType } from '@prisma/client'
 import { prisma } from '@/lib/prisma'
 import { sendA2UPayout } from '@/lib/pi/a2u-payout'
+import { reconcileCompletedA2URefundRow } from '@/lib/payment/instant-consult-escrow'
 import { buildInstantConsultRefundMessage } from '@/lib/payment/instant-consult-refund-split'
 import { classifyAppointmentRefund, type AppointmentRefundMode } from '@/lib/payment/appointment-refund-mode'
 export type { AppointmentRefundMode } from '@/lib/payment/appointment-refund-mode'
@@ -362,6 +363,15 @@ export async function refundAppointmentPayments(
         where: { id: appointmentId },
         data: { isPaid: false, isDepositPaid: false },
       })
+      if (walletMode === 'completed') {
+        await db.transaction.updateMany({
+          where: {
+            id: { in: paidTxs.map(t => t.id) },
+            status: TransactionStatus.COMPLETED,
+          },
+          data: { status: TransactionStatus.REFUNDED },
+        })
+      }
     }
 
     await db.transaction.update({

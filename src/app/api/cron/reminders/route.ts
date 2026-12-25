@@ -8,6 +8,7 @@ import {
   expireStaleInstantConsults,
   finalizeExpiredInstantSessions,
 } from '@/lib/instant-consult/service'
+import { autoCompletePendingPatientRefunds } from '@/lib/payment/instant-consult-escrow'
 import { requireEnv } from '@/lib/env'
 import { safeSecretEquals } from '@/lib/security/timing-safe'
 
@@ -23,8 +24,12 @@ export async function GET(req: NextRequest) {
     const result = await processDueReminders()
     await expireStaleInstantConsults()
     const completedSessions = await finalizeExpiredInstantSessions()
-    console.log('[Cron/Reminders]', result, { completedSessions })
-    return NextResponse.json({ success: true, ...result, completedSessions })
+    const refunds = await autoCompletePendingPatientRefunds().catch((err) => {
+      console.error('[Cron/Reminders refunds]', err)
+      return null
+    })
+    console.log('[Cron/Reminders]', result, { completedSessions, refunds })
+    return NextResponse.json({ success: true, ...result, completedSessions, refunds })
   } catch (err) {
     console.error('[Cron/Reminders] Error:', err)
     return NextResponse.json({ error: 'Internal error' }, { status: 500 })
