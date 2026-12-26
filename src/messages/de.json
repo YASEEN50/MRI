@@ -1457,7 +1457,7 @@
     "registerFailed": "Kontoerstellung fehlgeschlagen",
     "roles": {
       "CLIENT": {
-        "label": "Kunde / Kunde",
+        "label": "Kunde",
         "description": "Termine und Beratungen buchen"
       },
       "DOCTOR": {

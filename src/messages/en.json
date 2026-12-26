@@ -1457,7 +1457,7 @@
     "registerFailed": "Account creation failed",
     "roles": {
       "CLIENT": {
-        "label": "Client / Client",
+        "label": "Client",
         "description": "Book appointments & consultations"
       },
       "DOCTOR": {
@@ -1524,7 +1524,7 @@
     "connectionError": "Connection error",
     "roles": {
       "CLIENT": {
-        "label": "Client / Client",
+        "label": "Client",
         "subtitle": "Find medical care",
         "description": "Book appointments, track your medical record, and connect with doctors."
       },

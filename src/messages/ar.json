@@ -1457,7 +1457,7 @@
     "registerFailed": "فشل إنشاء الحساب",
     "roles": {
       "CLIENT": {
-        "label": "عميل / عميل",
+        "label": "عميل",
         "description": "حجز مواعيد واستشارات"
       },
       "DOCTOR": {

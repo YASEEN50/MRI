@@ -1457,7 +1457,7 @@
     "registerFailed": "Échec de création du compte",
     "roles": {
       "CLIENT": {
-        "label": "Client / Client",
+        "label": "Client",
         "description": "Réserver des rendez-vous et consultations"
       },
       "DOCTOR": {

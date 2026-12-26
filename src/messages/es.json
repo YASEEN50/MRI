@@ -1457,7 +1457,7 @@
     "registerFailed": "No se pudo crear la cuenta",
     "roles": {
       "CLIENT": {
-        "label": "Cliente / Cliente",
+        "label": "Cliente",
         "description": "Reservar citas y consultas"
       },
       "DOCTOR": {
