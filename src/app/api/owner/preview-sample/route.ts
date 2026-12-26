@@ -101,7 +101,7 @@ export async function POST(req: NextRequest) {
       patientProfile = await prisma.clientProfile.create({
         data: {
           userId: patientUser.id,
-          firstName: 'مريض',
+          firstName: 'عميل',
           lastName: 'تجريبي (معاينة)',
           bloodType: 'O+',
           allergies: ['البنسلين'],
@@ -167,7 +167,7 @@ export async function POST(req: NextRequest) {
         scheduledAt,
         duration: 30,
         reason: 'موعد معاينة تجريبي — استشارة فيديو وإصدار وصفة طبية',
-        notes: 'تم إنشاء هذا الموعد من وضع معاينة المالك لاختبار غرفة الفيديو وملف المريض والوصفة.',
+        notes: 'تم إنشاء هذا الموعد من وضع معاينة المالك لاختبار غرفة الفيديو وملف العميل والوصفة.',
         fee: 5,
         isPaid: true,
         paidAt: new Date(),

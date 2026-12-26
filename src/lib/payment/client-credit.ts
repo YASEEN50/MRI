@@ -26,7 +26,7 @@ export async function applyCreditToInstantConsult(
     where: { userId: clientUserId },
     select: { id: true, piCreditBalance: true },
   })
-  if (!profile) return { ok: false, message: 'ملف المريض غير موجود' }
+  if (!profile) return { ok: false, message: 'ملف العميل غير موجود' }
 
   const consult = await prisma.instantConsultRequest.findFirst({
     where: {

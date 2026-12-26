@@ -1,7 +1,7 @@
 /** Pi Browser app shell — routes point to Next.js (see docs/PI_ROUTES.md) */
 window.PiApp = (function () {
   var ROLE_LABELS = {
-    CLIENT: 'مريض',
+    CLIENT: 'عميل',
     DOCTOR: 'طبيب',
     FACILITY: 'منشأة',
     ADMIN: 'أدمن',

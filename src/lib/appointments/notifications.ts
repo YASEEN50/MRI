@@ -33,7 +33,7 @@ export async function notifyAppointmentBooked(appointmentId: string) {
   if (!apt) return
 
   const when = formatAppointmentWhen(apt.scheduledAt)
-  const clientLabel = apt.client?.email ?? 'مريض'
+  const clientLabel = apt.client?.email ?? 'عميل'
 
   if (apt.doctor?.userId) {
     await createNotification(
@@ -88,7 +88,7 @@ export async function notifyAppointmentConfirmed(appointmentId: string) {
     await createNotification(
       apt.doctor.userId,
       '💻 موعد عن بعد مؤكد',
-      `موعد افتراضي مع مريض في ${when}.`,
+      `موعد افتراضي مع عميل في ${when}.`,
       'APPOINTMENT_CONFIRMED',
       { appointmentId, videoPath },
     )

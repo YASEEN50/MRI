@@ -149,12 +149,12 @@ export async function POST(req: NextRequest) {
       where: { id: parsed.data.clientUserId },
       select: { id: true },
     })
-    if (!clientUser) return notFound('Patient not found')
+    if (!clientUser) return notFound('Client not found')
 
     const clientProfile = await ensureClientProfile(clientUser.id)
     const hasRelationship = await assertDoctorPatientRelationship(doctor.id, clientProfile.id)
     if (!hasRelationship) {
-      return badRequest('No confirmed appointment or active consultation with this patient')
+      return badRequest('No confirmed appointment or active consultation with this client')
     }
 
     if (parsed.data.appointmentId) {
@@ -163,7 +163,7 @@ export async function POST(req: NextRequest) {
         doctorProfileId: doctor.id,
         clientProfileId: clientProfile.id,
       })
-      if (!validAppt) return badRequest('Invalid appointment for this patient')
+      if (!validAppt) return badRequest('Invalid appointment for this client')
     }
 
     let facility: { id: string; userId: string; name: string } | null = null

@@ -79,7 +79,7 @@ async function sendReminderEmail(reminder: any) {
 
   const clientName  = apt.client?.clientProfile
     ? `${apt.client.clientProfile.firstName} ${apt.client.clientProfile.lastName}`
-    : 'عزيزي المريض'
+    : 'عزيزي العميل'
 
   const doctorName   = apt.doctor
     ? `د. ${apt.doctor.firstName} ${apt.doctor.lastName}`

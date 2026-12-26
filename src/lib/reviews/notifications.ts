@@ -51,7 +51,7 @@ export async function notifyReviewReceived(reviewId: string) {
   })
   if (!review) return
 
-  const clientLabel = review.client?.email ?? 'مريض'
+  const clientLabel = review.client?.email ?? 'عميل'
   const payload = {
     reviewId,
     rating: review.rating,

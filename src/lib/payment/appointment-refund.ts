@@ -109,7 +109,7 @@ export async function refundAppointmentPayments(
       clientProfile: { select: { id: true } },
     },
   })
-  if (!client) return { refunded: false, already: true, mode: 'failed', error: 'حساب المريض غير موجود' }
+  if (!client) return { refunded: false, already: true, mode: 'failed', error: 'حساب العميل غير موجود' }
 
   // Claim the refund under the appointment row lock so two concurrent
   // refunds cannot together exceed what was paid.
@@ -409,7 +409,7 @@ export async function refundAppointmentPayments(
       data: {
         userId: o.id,
         title: '💸 استرداد موعد بانتظار تحويلك',
-        body: `استرداد ${walletRefund.toFixed(4)} π ظاهر في قائمة الاستردادات المعلقة وقابل لإعادة المحاولة آليًا من هناك؛ لم يصل محفظة المريض بعد ولم يتحول لرصيد داخلي.`,
+        body: `استرداد ${walletRefund.toFixed(4)} π ظاهر في قائمة الاستردادات المعلقة وقابل لإعادة المحاولة آليًا من هناك؛ لم يصل محفظة العميل بعد ولم يتحول لرصيد داخلي.`,
         type: 'APPOINTMENT_REFUND_PENDING',
         data: { appointmentId, amount: walletRefund, href: '/owner/patient-refunds' },
       },

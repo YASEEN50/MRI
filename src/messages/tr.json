@@ -216,7 +216,7 @@
       "filterSurgery": "Ameliyat ve Seyahat",
       "scheduleSurgeryBtn": "Ameliyat Planla",
       "scheduleModalTitle": "Ameliyat Randevusu Planla",
-      "patientLabel": "Hasta",
+      "patientLabel": "Müşteri",
       "procedureLabel": "İşlem Adı",
       "procedurePlaceholder": "örn. Diz protezi, kalp kateterizasyonu...",
       "destinationLabel": "Varış Noktası",
@@ -237,17 +237,17 @@
       "confirmTravelBtn": "Seyahat Planını Onayla",
       "awaitingClearanceHint": "Seyahat rezervasyonu yapmadan önce lütfen doktorunuzun veya hastanenin ameliyat öncesi kontrollerinizi onaylamasını bekleyin.",
       "inPersonOnlyHint": "Ameliyat randevuları yalnızca hastanede yüz yüze yapılır.",
-      "clearToTravelCheckbox": "Hastanın hemen seyahat etmesine izin ver (tüm ameliyat öncesi kontroller tamamlandı)",
+      "clearToTravelCheckbox": "Müşterinin hemen seyahat etmesine izin ver (tüm ameliyat öncesi kontroller tamamlandı)",
       "requiredFieldsError": "Lütfen işlem adını, tarihi ve saati girin",
       "confirmScheduleBtn": "Ameliyatı Onayla",
       "saveBtn": "Kaydet",
       "cancelBtn": "İptal",
       "saveError": "Ameliyat ve seyahat bilgileri kaydedilemedi",
-      "scheduledToast": "Ameliyat planlandı ve hastaya bildirildi"
+      "scheduledToast": "Ameliyat planlandı ve müşteriye bildirildi"
     },
     "timezone": {
       "providerTime": "Hastane saati ({country}): {time} ({offset})",
-      "patientTime": "Hasta saati ({country}): {time} ({offset})",
+      "patientTime": "Müşteri saati ({country}): {time} ({offset})",
       "bookingZoneDiff": "Saatler {zone} ({offset}) — yerel saatiniz: {localOffset} ({diff})",
       "bookingZoneSame": "Saatler {zone} ({offset})"
     }
@@ -279,7 +279,7 @@
     "paid": "Ödendi",
     "deposit_paid": "Depozito ödendi",
     "unpaid": "Ödenmedi",
-    "patient_label": "Hasta",
+    "patient_label": "Müşteri",
     "doctor_label": "Doktor",
     "upcoming_section": "Yaklaşan Randevular",
     "completed_section": "Tamamlanan Randevular",
@@ -317,14 +317,14 @@
     "client": {
       "title": "Randevularım",
       "pending_review_banner": "⭐ {count} randevu{plural} değerlendirmenizi bekliyor",
-      "pending_review_hint": "Deneyiminizi paylaşarak diğer hastalara yardımcı olun",
-      "previewTitle": "Sahip Önizleme Modu — Demo Hasta Hesabı",
+      "pending_review_hint": "Deneyiminizi paylaşarak diğer müşterilere yardımcı olun",
+      "previewTitle": "Sahip Önizleme Modu — Demo Müşteri Hesabı",
       "previewDesc": "Yalnızca platform sahibi için rezervasyon, ödeme, laboratuvar ve ameliyat seyahat akışlarını test etmeye yönelik demo hesap.",
       "previewExitBtn": "Sahibe Dön"
     },
     "doctor": {
       "schedule_title": "Randevu Takvimi",
-      "verification_review": "Doğrulama inceleniyor — onaylanana kadar hasta kabul edemezsiniz",
+      "verification_review": "Doğrulama inceleniyor — onaylanana kadar müşteri kabul edemezsiniz",
       "verification_unverified": "Hesabınız doğrulanmadı — tıbbi kimlik doğrulamasını tamamlamak için buraya tıklayın",
       "verification_cta": "Doğrulamak için tıklayın →",
       "availability_title": "Müsaitlik",
@@ -355,19 +355,19 @@
       "stats_reviews_sub": "{count} değerlendirme",
       "stats_publications_sub": "aktif yayın",
       "stats_pi_commission": "%5 komisyon sonrası",
-      "empty_chat_hint": "Henüz hasta görüşmesi yok.",
-      "patient_fallback": "Hasta"
+      "empty_chat_hint": "Henüz müşteri görüşmesi yok.",
+      "patient_fallback": "Müşteri"
     },
     "referrals": {
-      "title": "Hasta Sevkleri",
-      "subtitle": "Hastaları uzman meslektaşlarınıza sevk edin ve tamamlandığında Pi kazanın",
+      "title": "Müşteri Sevkleri",
+      "subtitle": "Müşterileri uzman meslektaşlarınıza sevk edin ve tamamlandığında Pi kazanın",
       "reward_hint": "Tamamlanma ödülü: sevk eden doktora {amount} π",
       "tab_all": "Tümü",
       "tab_sent": "Gönderilen",
       "tab_received": "Alınan",
       "new_referral": "+ Yeni Sevk",
       "empty": "Henüz sevk yok",
-      "patient": "Hasta",
+      "patient": "Müşteri",
       "from": "Gönderen",
       "to": "Alan",
       "reason": "Sevk nedeni",
@@ -376,8 +376,8 @@
       "accept": "Kabul Et",
       "complete": "Tamamla + ödül",
       "cancel": "İptal",
-      "create_title": "Hasta Sevk Et",
-      "select_patient": "Hasta seçin",
+      "create_title": "Müşteri Sevk Et",
+      "select_patient": "Müşteri seçin",
       "select_doctor": "Alıcı doktoru seçin",
       "search_doctor": "İsim veya uzmanlığa göre ara...",
       "submit": "Sevki Gönder",
@@ -392,15 +392,15 @@
       "target_doctor": "Doktora",
       "target_facility": "Hastane / Laboratuvara",
       "select_facility": "Tesis seçin",
-      "awaiting_patient_consent": "Hasta onayı bekleniyor",
+      "awaiting_patient_consent": "Müşteri onayı bekleniyor",
       "paid_referral": "Ücretli sevk (ilk ödeme kapsamında)",
-      "unpaid_transfer": "Ücretsiz aktarım (hasta ücretinizi öder)",
+      "unpaid_transfer": "Ücretsiz aktarım (müşteri ücretinizi öder)",
       "referral_type": "Sevk türü",
       "awaiting_receiver_consent": "Onayınız bekleniyor",
-      "awaiting_patient_consent_badge": "Hasta onayı bekleniyor",
+      "awaiting_patient_consent_badge": "Müşteri onayı bekleniyor",
       "reject": "Reddet",
       "settlement_amount": "Yeni doktor için uzlaşma tutarı (π)",
-      "settlement_amount_hint": "Anlaşmanıza göre: yeni doktor onaylamadan önce tutarı görür ve sevk, onun ve hastanın onayından sonra etkinleştiğinde bakiyenizden ödenir. Hasta ekstra bir şey ödemez.",
+      "settlement_amount_hint": "Anlaşmanıza göre: yeni doktor onaylamadan önce tutarı görür ve sevk, onun ve müşterinin onayından sonra etkinleştiğinde bakiyenizden ödenir. Müşteri ekstra bir şey ödemez.",
       "settlement_agreed": "Anlaşılan uzlaşma {amount} π",
       "settlement_settled": "Ödendi"
     },
@@ -471,7 +471,7 @@
       "appointments_empty": "Henüz randevu yok",
       "appointments_filter_all": "Tümü",
       "appointments_all_doctors": "Tüm doktorlar",
-      "appointments_client": "Hasta",
+      "appointments_client": "Müşteri",
       "appointments_confirm": "Onayla",
       "appointments_complete": "Tamamla",
       "appointments_no_show": "Gelmedi",
@@ -541,7 +541,7 @@
       "settings_license": "Lisans No",
       "settings_license_expiry": "Lisans Bitiş Tarihi",
       "reviews_title": "Kurum Değerlendirmeleri",
-      "reviews_subtitle": "Hasta puanları ve yorumları",
+      "reviews_subtitle": "Müşteri puanları ve yorumları",
       "reviews_count_label": "Toplam Değerlendirme",
       "reviews_empty": "Henüz değerlendirme yok",
       "labs_title": "Lab Talepleri",
@@ -570,7 +570,7 @@
       "documents": "📄 Belgeler",
       "manage_doctors_desc": "Bağlı doktorları görüntüleyin ve yönetin",
       "appointments_link": "Randevular",
-      "appointments_desc": "Hasta randevularını yönetin",
+      "appointments_desc": "Müşteri randevularını yönetin",
       "facility_profile": "Kurum Profili",
       "facility_profile_desc": "Kurum bilgilerini düzenleyin",
       "table_name": "Ad",
@@ -595,7 +595,7 @@
       "back_to_list": "Geri",
       "end_conversation": "Sohbeti bitir",
       "end_confirm": "Bu görüşmeyi bitirmek istiyor musunuz? Yeni mesaj gönderemeyeceksiniz.",
-      "end_confirm_doctor": "Oturumu bitirip bu hastayla sohbeti kapatmak istiyor musunuz?",
+      "end_confirm_doctor": "Oturumu bitirip bu müşteriyle sohbeti kapatmak istiyor musunuz?",
       "ending": "Bitiriliyor...",
       "conversation_ended": "Görüşme sona erdi",
       "back_to_chat": "Sohbete Dön",
@@ -796,7 +796,7 @@
       },
       "DOCTOR_APPROVED": {
         "title": "Hesap Doğrulandı",
-        "body": "Tebrikler! Başvurunuz onaylandı, hasta kabul edebilirsiniz."
+        "body": "Tebrikler! Başvurunuz onaylandı, müşteri kabul edebilirsiniz."
       },
       "DOCTOR_REJECTED": {
         "title": "Doğrulama Reddedildi",
@@ -1060,7 +1060,7 @@
     "treasury_pending_payouts": "Bekleyen Ödemeler",
     "treasury_refunds_pending": "bekleyen iadeler",
     "stat_users": "Kullanıcılar",
-    "stat_patients": "hasta",
+    "stat_patients": "müşteri",
     "stat_doctors": "Doktorlar",
     "stat_facilities": "Kurumlar",
     "stat_appointments": "Randevular",
@@ -1069,7 +1069,7 @@
     "stat_pending": "beklemede",
     "stat_completed_pct": "tamamlandı",
     "stat_successful": "başarılı ziyaret",
-    "stat_rating": "hasta değerlendirmesi",
+    "stat_rating": "müşteri değerlendirmesi",
     "rate_completion": "Randevu Tamamlanma",
     "rate_doctors": "Onaylı Doktorlar",
     "rate_activity": "Platform Faaliyeti",
@@ -1091,7 +1091,7 @@
     "qa_accounts_desc": "Askıya al / doğrulamayı iptal et",
     "qa_withdrawals": "Doktor Para Çekme İşlemleri",
     "qa_withdrawals_desc": "π ödemeleri gönder",
-    "qa_refunds": "Hasta İadeleri",
+    "qa_refunds": "Müşteri İadeleri",
     "qa_refunds_desc": "A2U danışma iadeleri",
     "qa_moderation": "Denetim",
     "qa_moderation_desc": "Kötüye kullanım bildirimleri",
@@ -1108,18 +1108,18 @@
     "qa_publications_desc": "Tıbbi makaleler",
     "qa_support": "Destek Talepleri",
     "qa_support_desc": "Kullanıcı yardımı",
-    "qa_my_care": "Hasta Olarak Kullan",
+    "qa_my_care": "Müşteri Olarak Kullan",
     "qa_my_care_desc": "Randevu ve anında danışma",
     "suspicious_docs": "Şüpheli Belgeler",
     "fraud_events": "Dolandırıcılık Olayları",
     "admin_hub": "Admin Paneli",
-    "qa_users": "Üyeler ve Hastalar",
-    "qa_users_desc": "Tüm kullanıcı ve hasta dizini",
+    "qa_users": "Üyeler ve Müşteriler",
+    "qa_users_desc": "Tüm kullanıcı ve müşteri dizini",
     "usersDir": {
-      "title": "Üye ve Hasta Dizini",
-      "subtitle": "Tüm hastaları, doktorları, kurumları ve yöneticileri görüntüleyin ve yönetin",
+      "title": "Üye ve Müşteri Dizini",
+      "subtitle": "Tüm müşterileri, doktorları, kurumları ve yöneticileri görüntüleyin ve yönetin",
       "tab_all": "Tümü",
-      "tab_clients": "Hastalar",
+      "tab_clients": "Müşteriler",
       "tab_doctors": "Doktorlar",
       "tab_facilities": "Kurumlar",
       "tab_admins": "Yöneticiler",
@@ -1128,7 +1128,7 @@
       "search_btn": "Ara",
       "clear_btn": "Temizle",
       "matching_count": "{count} üye",
-      "role_client": "Hasta",
+      "role_client": "Müşteri",
       "role_doctor": "Doktor",
       "role_facility": "Kurum",
       "role_admin": "Yönetici",
@@ -1166,7 +1166,7 @@
     "fraud_intelligence": "Dolandırıcılık Analizi",
     "finance_error": "Finansal özet şu anda yüklenemedi.",
     "refresh": "Yenile",
-    "preview_client": "Hasta Önizleme"
+    "preview_client": "Müşteri Önizleme"
   },
   "adminPanel": {
     "hub": {
@@ -1202,7 +1202,7 @@
       "action_moderation": "İçerik Denetimi",
       "action_support_tickets": "Destek Talepleri",
       "action_withdrawals": "Doktor Çekimleri",
-      "action_patient_refunds": "Hasta İadeleri",
+      "action_patient_refunds": "Müşteri İadeleri",
       "action_verification_stats": "Doğrulama İstatistikleri",
       "action_fraud_events": "Sahtecilik Olayları",
       "action_suspicious_docs": "Şüpheli Belgeler",
@@ -1457,7 +1457,7 @@
     "registerFailed": "Hesap oluşturulamadı",
     "roles": {
       "CLIENT": {
-        "label": "Hasta / Danışan",
+        "label": "Müşteri / Danışan",
         "description": "Randevu ve danışmanlık al"
       },
       "DOCTOR": {
@@ -1524,19 +1524,19 @@
     "connectionError": "Bağlantı hatası",
     "roles": {
       "CLIENT": {
-        "label": "Danışan / Hasta",
+        "label": "Danışan / Müşteri",
         "subtitle": "Tıbbi bakım arayın",
         "description": "Randevu alın, sağlık kaydınızı takip edin ve doktorlarla iletişim kurun."
       },
       "DOCTOR": {
         "label": "Doktor",
         "subtitle": "Tıbbi hizmet sunun",
-        "description": "Randevularınızı yönetin, hastalarınızla görüşün ve pratiğinizi geliştirin."
+        "description": "Randevularınızı yönetin, müşterilerinizle görüşün ve pratiğinizi geliştirin."
       },
       "FACILITY": {
         "label": "Kurum",
         "subtitle": "Tıp merkezi veya kuruluş",
-        "description": "Sağlık ekibinizi yönetin, hastaları kabul edin ve hizmetlerinizi büyütün."
+        "description": "Sağlık ekibinizi yönetin, müşterileri kabul edin ve hizmetlerinizi büyütün."
       }
     }
   },
@@ -1790,12 +1790,12 @@
     "reasonNotAccepted": "Talep henüz kabul edilmedi",
     "reasonDisabled": "Görüntülü görüşmeler devre dışı",
     "reasonUnavailable": "Görüşme kullanılamıyor",
-    "patientLabel": "🩺 Hasta:",
-    "defaultPatientName": "Hasta",
+    "patientLabel": "🩺 Müşteri:",
+    "defaultPatientName": "Müşteri",
     "defaultUserName": "Kullanıcı",
-    "patientRecordsBtn": "📂 Hasta Kayıtları ve Tahliller",
+    "patientRecordsBtn": "📂 Müşteri Kayıtları ve Tahliller",
     "issueRxBtn": "💊 Reçete / Rapor Düzenle",
-    "rxSavedToast": "✅ Rapor ve reçete kaydedildi, hastaya bildirildi",
+    "rxSavedToast": "✅ Rapor ve reçete kaydedildi, müşteriye bildirildi",
     "embed": {
       "initError": "Gömülü görüşme yüklenemedi.",
       "joinHeading": "Görüntülü Görüşmeye Katıl",
@@ -1846,7 +1846,7 @@
       "humanReviewDesc": "Uzman ekibimiz her belgenin doğruluğunu kontrol etmektedir",
       "expectedTimeTitle": "Tahmini süre: 1–3 iş günü",
       "expectedTimeDesc": "Karar verildiğinde size bildirim gönderilecektir",
-      "patientAccessTitle": "Onay beklerken hesabınızı hasta olarak kullanın",
+      "patientAccessTitle": "Onay beklerken hesabınızı müşteri olarak kullanın",
       "patientAccessDesc": "Belgeleriniz incelenirken doktorlara göz atabilir ve randevu alabilirsiniz.",
       "bookDoctorBtn": "👨‍⚕️ Doktordan Randevu Al",
       "myAppointmentsBtn": "📅 Randevularım",
@@ -2024,7 +2024,7 @@
     "healthStatuses": {
       "GOOD": "Sağlıklı",
       "MONITORING": "Tıbbi takip altında",
-      "SICK": "Hasta",
+      "SICK": "Müşteri",
       "RECOVERING": "İyileşiyor",
       "CHRONIC": "Kronik hastalık",
       "PREGNANT": "Hamile",
@@ -2127,10 +2127,10 @@
     "credentialVerified": "✓ Doğrulandı",
     "publicationsTitle": "Tıbbi Yayınlar",
     "viewAll": "Tümünü gör",
-    "patientReviewsTitle": "Hasta Değerlendirmeleri",
+    "patientReviewsTitle": "Müşteri Değerlendirmeleri",
     "allReviewsLink": "Tüm değerlendirmeler ({count})",
     "patientInitial": "H",
-    "anonymousPatient": "Hasta",
+    "anonymousPatient": "Müşteri",
     "bookAppointmentTitle": "Randevu Al",
     "contactTitle": "İletişim Bilgileri",
     "licenseLabel": "Lisans: {license}",
@@ -2157,7 +2157,7 @@
     "trustLicense": "Çalışma ruhsatı platformda kayıtlı",
     "trustFileConsent": "Birleşik tıbbi dosyanız yalnızca onayınızla görüntülenir",
     "bookWithPi": "Pi ile randevu al",
-    "ownerPreviewNotice": "Sahip önizleme modu — aktif Premio aboneliği olmadan hastalara gizlidir."
+    "ownerPreviewNotice": "Sahip önizleme modu — aktif Premio aboneliği olmadan müşterilere gizlidir."
   },
   "facilityDetail": {
     "verifiedBadge": "Doğrulandı ✓",
@@ -2173,9 +2173,9 @@
     "floorLabel": "Kat {floor}",
     "medicalStaffTitle": "Sağlık Ekibi ({count} doktor)",
     "yearsExp": "{count} yıl deneyim",
-    "patientReviewsTitle": "Hasta Değerlendirmeleri",
+    "patientReviewsTitle": "Müşteri Değerlendirmeleri",
     "patientInitial": "H",
-    "anonymousPatient": "Hasta",
+    "anonymousPatient": "Müşteri",
     "bookAppointmentTitle": "Randevu Al",
     "facilityInfoTitle": "Kurum Bilgileri",
     "licenseLabel": "Lisans No: {license}",
@@ -2231,11 +2231,11 @@
     "recentAppointments": "Son Randevular",
     "fullScheduleLink": "Tüm Takvim",
     "noAppointments": "Henüz randevu yok.",
-    "patientFallback": "Hasta",
+    "patientFallback": "Müşteri",
     "joinVideo": "Videoya Katıl",
     "manageOrRx": "Yönet / Reçete",
     "previewTitle": "👑 Sahip Doktor Önizleme Modu Aktif",
-    "previewDesc": "Takvim, video görüşme, hasta dosyaları ve reçeteleri güvenle test edip istediğiniz an sahip paneline dönebilirsiniz.",
+    "previewDesc": "Takvim, video görüşme, müşteri dosyaları ve reçeteleri güvenle test edip istediğiniz an sahip paneline dönebilirsiniz.",
     "previewCreateLoading": "Hazırlanıyor...",
     "previewCreateBtn": "🧪 Örnek Randevu Oluştur",
     "previewExitLoading": "Dönülüyor...",
@@ -2249,14 +2249,14 @@
     "sections": {
       "schedule": {
         "title": "Takvim ve Reçeteler",
-        "desc": "Randevu, hasta dosyası ve reçete yönetimi"
+        "desc": "Randevu, müşteri dosyası ve reçete yönetimi"
       },
       "instantConsult": {
         "title": "Anında Danışma",
         "desc": "Acil canlı video taleplerini kabul et"
       },
       "chat": {
-        "title": "Hasta Sohbeti",
+        "title": "Müşteri Sohbeti",
         "desc": "Mesaj takibi ve reçete düzenleme"
       },
       "settings": {
@@ -2289,7 +2289,7 @@
       },
       "referrals": {
         "title": "Sevkler",
-        "desc": "Hastaları uzmanlara yönlendir"
+        "desc": "Müşterileri uzmanlara yönlendir"
       },
       "premio": {
         "title": "Premio Planı",
@@ -2314,7 +2314,7 @@
     },
     "bookingsBtn": "Rezervasyonlar",
     "viewPublicProfile": "Herkese açık profili gör",
-    "approvalPendingBanner": "Doktor profiliniz incelemede — onaylanana kadar hastalara görünmeyebilir.",
+    "approvalPendingBanner": "Doktor profiliniz incelemede — onaylanana kadar müşterilere görünmeyebilir.",
     "withdrawLink": "Çekim yap",
     "groups": {
       "clinical": "Günlük Klinik",
@@ -2325,16 +2325,16 @@
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Anında Danışma",
-    "pageSubtitle": "Acil olmayan hızlı hasta taleplerini alın",
+    "pageSubtitle": "Acil olmayan hızlı müşteri taleplerini alın",
     "feeRequiredWarning": "⚠️ Çevrimiçi olmadan önce ücreti (π) belirleyip kaydedin",
-    "onlineSuccess": "Artık çevrimiçisiniz — hastalar sizi görebilir ✅",
+    "onlineSuccess": "Artık çevrimiçisiniz — müşteriler sizi görebilir ✅",
     "offlineSuccess": "Uygunluk kapatıldı",
     "savedSuccess": "Kaydedildi ✅",
     "acceptError": "Talep kabul edilemedi",
     "acceptSuccess": "✅ Talep kabul edildi",
     "rejectError": "Talep reddedilemedi",
     "broadcastDismissed": "Yayın yok sayıldı — süre dolana veya atanan doktor reddedene kadar iade yapılmaz",
-    "rejectedRefunded": "Talep reddedildi — tutar hasta bakiyesine iade edildi",
+    "rejectedRefunded": "Talep reddedildi — tutar müşteri bakiyesine iade edildi",
     "availableNowTitle": "Anında danışma için şimdi müsait",
     "availableNowHint": "Etkinleştirildiğinde /consult-now sayfasında görünürsünüz",
     "statusOnline": "🟢 Müsait",
@@ -2351,39 +2351,39 @@
     "ignoreBtn": "Yoksay",
     "rejectBtn": "Reddet",
     "continueChat": "Sohbete devam et",
-    "patientRecordsBtn": "📂 Hasta Kayıtları ve Tahliller",
+    "patientRecordsBtn": "📂 Müşteri Kayıtları ve Tahliller",
     "issueRxBtn": "💊 Rapor / Reçete Yaz",
-    "rxSavedToast": "✅ Rapor ve reçete hastaya gönderildi"
+    "rxSavedToast": "✅ Rapor ve reçete müşteriye gönderildi"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "Kazancınız (%5 komisyon sonrası)",
-    "patientRecordsBtn": "📂 Hasta Kayıtları ve Tahliller",
+    "patientRecordsBtn": "📂 Müşteri Kayıtları ve Tahliller",
     "editRxBtn": "💊 Reçeteyi / Raporu Düzenle",
     "issueRxBtn": "💊 Rapor / Reçete Yaz",
-    "rxSavedToast": "✅ Rapor ve reçete kaydedildi, hasta bilgilendirildi",
+    "rxSavedToast": "✅ Rapor ve reçete kaydedildi, müşteri bilgilendirildi",
     "withdrawEarnings": "💸 Kazancı Çek",
-    "refundBtn": "Hastaya iade et",
-    "refundTitle": "Hastaya tutarı iade et",
+    "refundBtn": "Müşteriye iade et",
+    "refundTitle": "Müşteriye tutarı iade et",
     "refundAmount": "Tutar (π) — kalanın tamamı için boş bırakın",
-    "refundReason": "Neden (hasta görür)",
+    "refundReason": "Neden (müşteri görür)",
     "refundSubmit": "İadeyi gerçekleştir",
-    "refundDone": "Tutar hastaya iade edildi",
-    "refundHint": "Payınız, platform ücreti orantılı iade edildikten sonra bakiyenizden düşülür ve hastaya nedeniyle bildirim gider.",
+    "refundDone": "Tutar müşteriye iade edildi",
+    "refundHint": "Payınız, platform ücreti orantılı iade edildikten sonra bakiyenizden düşülür ve müşteriye nedeniyle bildirim gider.",
     "rxPageBack": "↩ Geri",
     "rxPageBackSchedule": "Rezervasyonlar",
     "rxPageOpenCase": "📁 Vaka dosyası"
   },
   "medicalModals": {
     "records": {
-      "title": "📂 Hasta Dosyası ve Kayıtlar",
+      "title": "📂 Müşteri Dosyası ve Kayıtlar",
       "subtitleFallback": "Sizinle paylaşılan sağlık verileri ve belgeler",
       "closeAria": "Kapat",
-      "loadError": "Hasta dosyası yüklenemedi",
+      "loadError": "Müşteri dosyası yüklenemedi",
       "connectionError": "Sunucuya bağlanılamadı",
       "ageYears": "{age} yaş",
       "male": "Erkek",
       "female": "Kadın",
-      "patientDataFallback": "Kayıtlı hasta bilgileri",
+      "patientDataFallback": "Kayıtlı müşteri bilgileri",
       "bloodType": "🩸 Kan Grubu: {type}",
       "allergiesLabel": "⚠️ Alerjiler:",
       "chronicLabel": "🩺 Kronik Hastalıklar:",
@@ -2391,7 +2391,7 @@
       "tabRx": "Reçeteler ve Raporlar",
       "tabLabs": "Tahliller ve Ekler",
       "empty": "Bu bölümde paylaşılan kayıt veya dosya yok",
-      "uploadedByPatient": "Hasta tarafından yüklendi",
+      "uploadedByPatient": "Müşteri tarafından yüklendi",
       "byYou": "Sizin tarafınızdan",
       "diagnosisLabel": "Tanı: {diagnosis}",
       "medicationsLabel": "💊 İlaçlar ({count}):",
@@ -2410,7 +2410,7 @@
     "rxForm": {
       "titleEdit": "Tıbbi Rapor ve Reçeteyi Düzenle",
       "titleCreate": "Muayene Raporu ve Reçete Oluştur",
-      "patientLabel": "Hasta: {name}",
+      "patientLabel": "Müşteri: {name}",
       "subtitleDefault": "Eczacıya gösterilebilecek resmi reçete olarak sunulur",
       "closeAria": "Kapat",
       "diagnosisRequired": "Lütfen tıbbi tanıyı girin",
@@ -2433,7 +2433,7 @@
       "followUpLabel": "Kontrol Notu (isteğe bağlı)",
       "followUpPlaceholder": "örn. 2 hafta sonra tahlil sonucuyla kontrol",
       "savingBtn": "Kaydediliyor...",
-      "submitEditBtn": "Kaydet ve Hastayı Bilgilendir",
+      "submitEditBtn": "Kaydet ve Müşteriyi Bilgilendir",
       "submitCreateBtn": "Rapor ve Reçeteyi Gönder",
       "cancelBtn": "İptal",
       "defaults": {
@@ -2455,8 +2455,8 @@
       "doctorFallback": "Doğrulanmış Doktor",
       "specialtyLabel": "Uzmanlık: {value}",
       "licenseLabel": "Lisans No: {value}",
-      "patientSection": "Hasta Bilgileri",
-      "patientFallback": "Hasta",
+      "patientSection": "Müşteri Bilgileri",
+      "patientFallback": "Müşteri",
       "bloodTypeLabel": "Kan Grubu: {value}",
       "allergyWarning": "⚠️ Alerjiler: {value}",
       "diagnosisLabel": "Tanı",
@@ -2483,12 +2483,12 @@
     "commissionSuffix": "platform komisyonu kesilir — kalan %95 bakiyenize eklenir.",
     "withdrawLink": "Kazançları çek → Pi cüzdanı",
     "feeTitle": "Danışmanlık Ücreti (π Pi)",
-    "feeDesc": "Hastanın randevu alırken gördüğü tutar — yalnızca Pi",
+    "feeDesc": "Müşterinin randevu alırken gördüğü tutar — yalnızca Pi",
     "feePlaceholder": "Örnek: 10",
     "policies": {
       "PAY_BEFORE_BOOKING": {
         "label": "Randevudan Önce Tam Ödeme",
-        "description": "Hasta randevu sırasında tutarın tamamını Pi ile öder"
+        "description": "Müşteri randevu sırasında tutarın tamamını Pi ile öder"
       },
       "DEPOSIT_AND_PAY_LATER": {
         "label": "Kapora + Sonradan Ödeme",
@@ -2496,12 +2496,12 @@
       },
       "PAY_ON_SERVICE": {
         "label": "Hizmet Sonrası Ödeme",
-        "description": "Hasta randevu tamamlandıktan sonra Pi ile öder (varsayılan)"
+        "description": "Müşteri randevu tamamlandıktan sonra Pi ile öder (varsayılan)"
       }
     },
     "depositTitle": "Ön Kapora Oranı",
     "depositAmountLabel": "Randevu anındaki tutar (%{pct})",
-    "payOnServiceNote": "🤝 Hasta ücreti ({fee} π) görüşmeden sonra öder — ön ödeme süresi gerekmez",
+    "payOnServiceNote": "🤝 Müşteri ücreti ({fee} π) görüşmeden sonra öder — ön ödeme süresi gerekmez",
     "deadlineTitle": "Randevudan Önce Ödeme Süresi",
     "hoursUnit": "saat",
     "pendingRuleNote": "ℹ️ Bekleyen randevularınız varken ödeme politikasını değiştiremezsiniz",
@@ -2598,7 +2598,7 @@
     "yearsOfExperience": "Deneyim Yılı",
     "clinicPhone": "Klinik Telefonu",
     "doctorBio": "Doktor Biyografisi",
-    "bioPlaceholder": "Deneyiminiz ve hasta takip yaklaşımınız hakkında kısa bilgi...",
+    "bioPlaceholder": "Deneyiminiz ve müşteri takip yaklaşımınız hakkında kısa bilgi...",
     "consultationLanguages": "Danışmanlık Dilleri",
     "lang": {
       "ar": "Arapça",
@@ -2705,7 +2705,7 @@
   },
   "footer": {
     "tagline": "Güvenilir Tıp Platformu",
-    "description": "Hastaları doğrulanmış doktor ve sağlık kurumlarıyla buluşturan bütünleşik platform — randevu, danışma ve güvenilir içerik.",
+    "description": "Müşterileri doğrulanmış doktor ve sağlık kurumlarıyla buluşturan bütünleşik platform — randevu, danışma ve güvenilir içerik.",
     "quickLinksTitle": "Hızlı bağlantılar",
     "supportTitle": "Destek",
     "aboutTitle": "MRI Hakkında",
@@ -2805,7 +2805,7 @@
       "title": "Hakkımızda",
       "subtitle": "Güvenilir Tıp Platformu",
       "visionTitle": "Vizyonumuz",
-      "visionText": "Hastaları sıkı kimlik ve belge doğrulamasından geçmiş doktor ve sağlık kurumlarıyla güvenli bir platformda buluşturuyoruz.",
+      "visionText": "Müşterileri sıkı kimlik ve belge doğrulamasından geçmiş doktor ve sağlık kurumlarıyla güvenli bir platformda buluşturuyoruz.",
       "offerTitle": "Hizmetlerimiz",
       "offer1": "Doğrulanmış doktorlardan randevu alma",
       "offer2": "Onaylı sağlık kurumlarını arama",
@@ -2888,10 +2888,10 @@
     "requestPaidAd": "Ücretli reklam talep et",
     "ownerPanelBack": "Sahip Paneli",
     "ratingOutOf": "{max} üzerinden {value}",
-    "chatPatientRecords": "📂 Hasta dosyası",
+    "chatPatientRecords": "📂 Müşteri dosyası",
     "chatRxReport": "💊 Reçete / Rapor",
     "chatCancel": "İptal",
-    "chatRxSaved": "✅ Rapor ve reçete oluşturuldu, hasta bilgilendirildi",
+    "chatRxSaved": "✅ Rapor ve reçete oluşturuldu, müşteri bilgilendirildi",
     "adCloseLabel": "Reklamı kapat",
     "adVisitCta": "İncele",
     "adPreviewMedia": "Reklam görselini önizle"
@@ -3035,7 +3035,7 @@
     "premioSubscriptions": "Premio Abonelikleri ({count} aktif)",
     "paidAds": "Ücretli Reklamlar ({count} aktif)",
     "withdrawalsLink": "💸 Doktor Çekimleri ({count})",
-    "refundsLink": "↩️ Hasta İadeleri ({count})",
+    "refundsLink": "↩️ Müşteri İadeleri ({count})",
     "settingsLink": "⚙️ Komisyon ve Çekim Limitini Düzenle",
     "recentTransactions": "Son 25 Finansal İşlem",
     "refreshBtn": "🔄 Yenile",
@@ -3055,7 +3055,7 @@
       "premioPurchase": "Premio Aboneliği",
       "paidAd": "Ücretli Reklam",
       "doctorWithdrawal": "Doktor Çekimi",
-      "refund": "Hasta İadesi",
+      "refund": "Müşteri İadesi",
       "referralReward": "Davet Ödülü"
     }
   },
@@ -3066,7 +3066,7 @@
     "roles": {
       "DOCTOR": "👨‍⚕️ Doktor",
       "FACILITY": "🏥 Kurum",
-      "CLIENT": "👤 Hasta",
+      "CLIENT": "👤 Müşteri",
       "ADMIN": "🛡️ Yönetici"
     },
     "approvals": {
@@ -3398,16 +3398,16 @@
     }
   },
   "adminPatientRefunds": {
-    "title": "↩️ Hasta İadeleri (A2U)",
-    "subtitle": "İade edilen π tutarını uygulama cüzdanından hasta cüzdanına gönderin",
+    "title": "↩️ Müşteri İadeleri (A2U)",
+    "subtitle": "İade edilen π tutarını uygulama cüzdanından müşteri cüzdanına gönderin",
     "whenTitle": "Burada ne zaman görünür?",
     "whenBody": "Reddedilen rezervasyon, anlık danışma veya ücretli reklamda Pi cüzdanından ödenen kısım otomatik iade edilir. Burada görünenler geçici olarak beklemededir; bu sayfa açıldığında veya otomatik düğmeyle, onay ve manuel txid olmadan tamamlanır.",
     "enterTxid": "❌ Blokzincir txid değerini girin",
     "failedFallback": "Başarısız",
-    "confirmedMsg": "✅ Hasta iadesi onaylandı",
+    "confirmedMsg": "✅ Müşteri iadesi onaylandı",
     "waitingCount": "{count} iade otomatik tamamlama bekliyor",
     "empty": "Bekleyen iade yok",
-    "patientFallback": "hasta",
+    "patientFallback": "müşteri",
     "amountToWallet": "{amount} π → cüzdan",
     "creditRefundNote": "+ {amount} π platform bakiyesine otomatik eklendi",
     "txidPlaceholder": "Blokzincir txid",
@@ -3968,7 +3968,7 @@
     "clickToSelect": "Seçmek için dokunun",
     "submitForReviewBtn": "İncelemeye Gönder {arrow}",
     "approvedTitle": "Doğrulanmış Doktor",
-    "approvedDesc": "Tıbbi kimliğiniz başarıyla doğrulandı. Artık kısıtlama olmadan hasta kabul edebilirsiniz.",
+    "approvedDesc": "Tıbbi kimliğiniz başarıyla doğrulandı. Artık kısıtlama olmadan müşteri kabul edebilirsiniz.",
     "inReviewTitle": "Talebiniz İnceleniyor",
     "inReviewDesc": "Talebiniz inceleme ekibine ulaştı. Genellikle 1–3 iş günü sürer. Karar verildiğinde bildirim alacaksınız.",
     "rejectedTitle": "Talep Reddedildi",
@@ -4004,9 +4004,9 @@
   },
   "labOrders": {
     "doctorTitle": "Laboratuvar İstekleri ve Partnerler",
-    "doctorSubtitle": "Hastaları kendi ülkelerindeki onaylı laboratuvarlara yönlendirin ve sonuçları doğrudan alın",
+    "doctorSubtitle": "Müşterileri kendi ülkelerindeki onaylı laboratuvarlara yönlendirin ve sonuçları doğrudan alın",
     "facilityTitle": "Gelen Laboratuvar İstekleri",
-    "facilitySubtitle": "İstekleri kabul edin ve sonuçları doğrudan hasta ile doktora yükleyin",
+    "facilitySubtitle": "İstekleri kabul edin ve sonuçları doğrudan müşteri ile doktora yükleyin",
     "clientTitle": "Tıbbi Laboratuvar İstekleri",
     "clientSubtitle": "Testlerinizi ülkenizdeki onaylı bir laboratuvarda yaptırın ve sonuçları doktorunuzla paylaşın",
     "newOrderBtn": "Yeni Laboratuvar İsteği",
@@ -4025,21 +4025,21 @@
     "emptyFacilityOrders": "Gelen laboratuvar isteği yok",
     "emptyClientOrders": "Henüz laboratuvar isteğiniz yok",
     "emptyDirectory": "Eşleşen onaylı laboratuvar bulunamadı",
-    "noLabAssigned": "Laboratuvar atanmadı — hasta ülkesinde bir laboratuvar seçebilir",
+    "noLabAssigned": "Laboratuvar atanmadı — müşteri ülkesinde bir laboratuvar seçebilir",
     "orderedBy": "İsteyen",
     "labNotesLabel": "Laboratuvar notları",
     "clinicalNotesLabel": "Klinik notlar",
     "clinicalNotesPlaceholder": "ör. 8 saat açlık gerekli",
-    "selectPatient": "Hasta",
+    "selectPatient": "Müşteri",
     "selectLab": "Partner / onaylı laboratuvar",
-    "letPatientChoose": "Hasta kendi ülkesinde seçsin",
+    "letPatientChoose": "Müşteri kendi ülkesinde seçsin",
     "chooseOption": "Seçiniz...",
     "priorityLabel": "Öncelik",
     "testsLabel": "İstenen testler",
     "testsPlaceholder": "Testleri virgül veya yeni satırla ayırın",
     "submitOrder": "İsteği Gönder",
     "orderCreated": "Laboratuvar isteği oluşturuldu ve bildirimler gönderildi",
-    "validationOrder": "Bir hasta seçin ve en az bir test girin",
+    "validationOrder": "Bir müşteri seçin ve en az bir test girin",
     "actionFailed": "İşlem başarısız oldu",
     "viewResult": "Sonucu Gör",
     "markReviewed": "İncelendi Olarak İşaretle",
@@ -4086,7 +4086,7 @@
     "subtitle": "Tüm bakım süreciniz tek sayfada: randevu, laboratuvar istekleri, sonuçlar, reçete, ameliyat ve seyahat kararı.",
     "open": "📁 Birleşik vaka yolu",
     "appointment": "Randevu",
-    "patient": "Hasta",
+    "patient": "Müşteri",
     "doctor": "Doktor",
     "facility": "Kurum",
     "date": "Tarih",
@@ -4124,7 +4124,7 @@
   },
   "publicProfileLink": {
     "title": "Randevu sayfamın bağlantısı",
-    "desc": "Bu, herkese açık randevu sayfanızın bağlantısıdır. Hastalarınızla WhatsApp, Telegram veya herhangi bir yerde paylaşın; sayfanızı açıp doğrudan randevu alsınlar. İlanınızda da kullanın.",
+    "desc": "Bu, herkese açık randevu sayfanızın bağlantısıdır. Müşterilerinizle WhatsApp, Telegram veya herhangi bir yerde paylaşın; sayfanızı açıp doğrudan randevu alsınlar. İlanınızda da kullanın.",
     "copy": "Sayfamın bağlantısını kopyala",
     "copied": "Kopyalandı",
     "copyManual": "Otomatik kopyalama başarısız oldu. Bağlantıyı seçip elle kopyalayın.",
@@ -4180,7 +4180,7 @@
   "doctorBookings": {
     "title": "Rezervasyonlar",
     "subtitle": "Sizden rezervasyon yapan herkes",
-    "searchPlaceholder": "Hasta adı veya neden ara...",
+    "searchPlaceholder": "Müşteri adı veya neden ara...",
     "sortSoonest": "En yakın önce",
     "sortLatest": "En yeni önce",
     "tabs": {
@@ -4192,12 +4192,12 @@
     "chatBtn": "Sohbet",
     "cancelBtn": "Rezervasyonu iptal et",
     "cancelTitle": "Bu rezervasyon iptal edilsin mi?",
-    "cancelPaidHint": "Ödenmiş rezervasyon: hastanın Pi cüzdanına iade kuyruğuyla tam iade, ücret kesilmeden, bildirimle.",
-    "cancelReasonPlaceholder": "İptal nedeni (hastaya gider)",
+    "cancelPaidHint": "Ödenmiş rezervasyon: müşterinin Pi cüzdanına iade kuyruğuyla tam iade, ücret kesilmeden, bildirimle.",
+    "cancelReasonPlaceholder": "İptal nedeni (müşteriye gider)",
     "cancelConfirm": "İptali onayla",
     "cancelDone": "Rezervasyon iptal edildi, iade başladı",
     "emptySearch": "Eşleşen rezervasyon yok",
-    "patientFallback": "Hasta"
+    "patientFallback": "Müşteri"
   },
   "myAds": {
     "title": "İlanlarım ve iade durumu",

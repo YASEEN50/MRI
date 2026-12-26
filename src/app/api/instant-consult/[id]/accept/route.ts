@@ -64,7 +64,7 @@ export async function POST(
       if (expired.count > 0) {
         await refundInstantConsultPayment(id)
       }
-      return badRequest('انتهت مهلة قبول الطلب — تم استرداد المبلغ للمريض')
+      return badRequest('انتهت مهلة قبول الطلب — تم استرداد المبلغ للعميل')
     }
 
     if (await doctorHasActiveInstantSession(doctor.id, id)) {

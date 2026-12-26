@@ -148,7 +148,7 @@ export async function POST(req: NextRequest) {
       select: { id: true },
     })
     if (!hasClientRelation) {
-      return fail('يمكنك إحالة مرضى لديك موعد مؤكد أو مكتمل معهم فقط', { code: 'BAD_REQUEST', status: 400 })
+      return fail('يمكنك إحالة عملاء لديك موعد مؤكد أو مكتمل معهم فقط', { code: 'BAD_REQUEST', status: 400 })
     }
 
     let coveredFeeAmount: number | undefined
@@ -165,7 +165,7 @@ export async function POST(req: NextRequest) {
         select: { id: true, fee: true, depositAmount: true },
       })
       if (!paidAppointment) {
-        return fail('الإحالة المدفوعة تتطلب موعداً مدفوعاً أصلاً مع هذا المريض', { code: 'BAD_REQUEST', status: 400 })
+        return fail('الإحالة المدفوعة تتطلب موعداً مدفوعاً أصلاً مع هذا العميل', { code: 'BAD_REQUEST', status: 400 })
       }
       appointmentId = paidAppointment.id
       coveredFeeAmount = Number(paidAppointment.fee ?? paidAppointment.depositAmount ?? 0) || undefined
@@ -190,7 +190,7 @@ export async function POST(req: NextRequest) {
           status: { in: ['PENDING', 'ACCEPTED'] },
         },
       })
-      if (duplicate) return fail('توجد إحالة نشطة لهذا المريض مع نفس الطبيب', { code: 'BAD_REQUEST', status: 400 })
+      if (duplicate) return fail('توجد إحالة نشطة لهذا العميل مع نفس الطبيب', { code: 'BAD_REQUEST', status: 400 })
 
       const patientFeeAmount = isPaidReferral
         ? undefined
@@ -198,7 +198,7 @@ export async function POST(req: NextRequest) {
           ? Number(toDoctor.consultationFee)
           : undefined
       if (!isPaidReferral && !patientFeeAmount) {
-        return fail('التحويل غير المدفوع يتطلب أن يكون للطبيب الجديد سعر استشارة محدد ليراه المريض قبل الموافقة', { code: 'BAD_REQUEST', status: 400 })
+        return fail('التحويل غير المدفوع يتطلب أن يكون للطبيب الجديد سعر استشارة محدد ليراه العميل قبل الموافقة', { code: 'BAD_REQUEST', status: 400 })
       }
       if (!isPaidReferral && settlementAmount !== undefined) {
         return fail('مبلغ التسوية للإحالة المدفوعة فقط', { code: 'BAD_REQUEST', status: 400 })
@@ -254,7 +254,7 @@ export async function POST(req: NextRequest) {
         status: { in: ['PENDING', 'ACCEPTED'] },
       },
     })
-    if (duplicate) return fail('توجد إحالة نشطة لهذا المريض مع نفس المنشأة', { code: 'BAD_REQUEST', status: 400 })
+    if (duplicate) return fail('توجد إحالة نشطة لهذا العميل مع نفس المنشأة', { code: 'BAD_REQUEST', status: 400 })
     if (!isPaidReferral) {
       return fail('التحويل غير المدفوع متاح إلى طبيب بسعر استشارة محدد فقط، أو اختر إحالة مدفوعة للمنشأة', { code: 'BAD_REQUEST', status: 400 })
     }

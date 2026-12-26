@@ -207,7 +207,7 @@ async function createPendingTransaction(userId: string, role: Role, payment: PiP
       where: { userId },
       select: { id: true },
     })
-    if (!profile) throw new Error('ملف المريض غير موجود')
+    if (!profile) throw new Error('ملف العميل غير موجود')
 
     const consult = await prisma.instantConsultRequest.findFirst({
       where: {

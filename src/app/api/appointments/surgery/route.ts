@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
       select: { id: true, isActive: true },
     })
     if (!patient || !patient.isActive) {
-      return fail('حساب المريض غير موجود أو غير نشط', { code: 'NOT_FOUND', status: 404 })
+      return fail('حساب العميل غير موجود أو غير نشط', { code: 'NOT_FOUND', status: 404 })
     }
 
     let resolvedDoctorId: string | null = null
@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
         ? await assertDoctorPatientRelationship(doctor.id, clientProfileId)
         : false
       if (!hasRelationship) {
-        return forbidden('يجب وجود استشارة أو موعد سابق مع المريض قبل جدولة عملية جراحية')
+        return forbidden('يجب وجود استشارة أو موعد سابق مع العميل قبل جدولة عملية جراحية')
       }
 
       resolvedDoctorId = doctor.id
@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
         }),
       ])
       if (!existingApt && !existingRef) {
-        return forbidden('يجب وجود موعد أو إحالة سابقة مع المريض قبل جدولة عملية جراحية')
+        return forbidden('يجب وجود موعد أو إحالة سابقة مع العميل قبل جدولة عملية جراحية')
       }
 
       resolvedFacilityId = facility.id

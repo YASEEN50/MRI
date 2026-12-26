@@ -78,7 +78,7 @@ async function resolveDoctorAndSession(params: {
       where: { id: room.clientId },
       select: { userId: true },
     })
-    if (!cp) return { error: 'ملف المريض غير موجود' as const }
+    if (!cp) return { error: 'ملف العميل غير موجود' as const }
     clientUserId = cp.userId
     if (room.appointmentId) {
       appointmentId = room.appointmentId
@@ -99,7 +99,7 @@ async function resolveDoctorAndSession(params: {
   }
 
   if (!clientProfileId || !clientUserId) {
-    return { error: 'تعذر تحديد بيانات المريض' as const }
+    return { error: 'تعذر تحديد بيانات العميل' as const }
   }
 
   return { doctor, appointmentId, instantConsultId, clientProfileId, clientUserId }

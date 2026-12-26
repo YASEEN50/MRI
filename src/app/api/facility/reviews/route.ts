@@ -42,7 +42,7 @@ export async function GET() {
           ? `${r.client.clientProfile.firstName} ${r.client.clientProfile.lastName}`
           : r.client.piUsername
             ? `@${r.client.piUsername}`
-            : 'Patient',
+            : 'Client',
         doctorName: r.doctor ? `د. ${r.doctor.firstName} ${r.doctor.lastName}` : null,
       })),
     })

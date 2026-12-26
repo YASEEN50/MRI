@@ -98,7 +98,7 @@ export function formatPrescriptionClipboardText(params: {
       `الطبيب: ${doctorName}${doctorSpecialty ? ` (${doctorSpecialty})` : ''}${doctorLicense ? ` — ترخيص: ${doctorLicense}` : ''}`,
     )
   }
-  if (patientName) lines.push(`المريض: ${patientName}`)
+  if (patientName) lines.push(`العميل: ${patientName}`)
   lines.push(`التشخيص: ${payload.diagnosis}`)
   if (payload.report) lines.push(`التقرير: ${payload.report}`)
   if (payload.medications.length > 0) {

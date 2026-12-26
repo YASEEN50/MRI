@@ -114,7 +114,7 @@ export async function sendDoctorApprovedEmail(email: string, doctorName: string)
     html: emailCard(
       'تهانينا! تم اعتماد حسابك 🎉',
       `<p style="color:#94a3b8">مرحباً د. <strong style="color:white">${doctorName}</strong>،</p>
-       <p style="color:#94a3b8">تمت الموافقة على طلب التحقق. يمكنك الآن استقبال المرضى وإدارة مواعيدك.</p>`,
+       <p style="color:#94a3b8">تمت الموافقة على طلب التحقق. يمكنك الآن استقبال العملاء وإدارة مواعيدك.</p>`,
       `${BASE_URL}/dashboard/doctor`,
       'الذهاب للوحة التحكم',
       '#10b981',

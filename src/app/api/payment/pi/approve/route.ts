@@ -159,7 +159,7 @@ export async function POST(req: NextRequest) {
         where: { userId: auth.context.userId },
         select: { id: true },
       })
-      if (!profile) return fail('ملف المريض غير موجود', { code: 'NOT_FOUND', status: 404 })
+      if (!profile) return fail('ملف العميل غير موجود', { code: 'NOT_FOUND', status: 404 })
 
       const consult = await prisma.instantConsultRequest.findFirst({
         where: {

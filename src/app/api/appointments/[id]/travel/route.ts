@@ -223,11 +223,11 @@ export async function PATCH(
         notifRows.push({
           userId: recipient.userId,
           type: 'SURGERY_TRAVEL_UPDATED',
-          title: 'تحديث خطة سفر المريض للعملية',
+          title: 'تحديث خطة سفر العميل للعملية',
           body:
             nextStatus === TravelReadinessStatus.CONFIRMED_TRAVEL
-              ? 'أكّد المريض خطة السفر وموعد الوصول لإجراء العملية.'
-              : 'حدّث المريض بيانات السفر أو تاريخ الوصول المتوقع.',
+              ? 'أكّد العميل خطة السفر وموعد الوصول لإجراء العملية.'
+              : 'حدّث العميل بيانات السفر أو تاريخ الوصول المتوقع.',
           data: { appointmentId: id, actionPath: recipient.path },
         })
       }

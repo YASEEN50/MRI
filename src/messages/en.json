@@ -216,7 +216,7 @@
       "filterSurgery": "Surgery & Travel",
       "scheduleSurgeryBtn": "Schedule Surgery",
       "scheduleModalTitle": "Schedule Surgery Appointment",
-      "patientLabel": "Patient",
+      "patientLabel": "Client",
       "procedureLabel": "Procedure Name",
       "procedurePlaceholder": "e.g. Knee replacement, cardiac catheterization...",
       "destinationLabel": "Destination",
@@ -237,17 +237,17 @@
       "confirmTravelBtn": "Confirm Travel Plan",
       "awaitingClearanceHint": "Please wait for your doctor or hospital to clear your pre-op checks before booking travel.",
       "inPersonOnlyHint": "Surgery appointments are in-person at the hospital only.",
-      "clearToTravelCheckbox": "Clear patient to travel immediately (all pre-op checks complete)",
+      "clearToTravelCheckbox": "Clear client to travel immediately (all pre-op checks complete)",
       "requiredFieldsError": "Please enter procedure name, date, and time",
       "confirmScheduleBtn": "Confirm Surgery",
       "saveBtn": "Save",
       "cancelBtn": "Cancel",
       "saveError": "Could not save surgery and travel details",
-      "scheduledToast": "Surgery scheduled and patient notified"
+      "scheduledToast": "Surgery scheduled and client notified"
     },
     "timezone": {
       "providerTime": "Hospital time ({country}): {time} ({offset})",
-      "patientTime": "Patient time ({country}): {time} ({offset})",
+      "patientTime": "Client time ({country}): {time} ({offset})",
       "bookingZoneDiff": "Slots use {zone} ({offset}) — your local zone is {localOffset} (diff {diff})",
       "bookingZoneSame": "Slots use {zone} ({offset})"
     }
@@ -279,7 +279,7 @@
     "paid": "Paid",
     "deposit_paid": "Deposit paid",
     "unpaid": "Unpaid",
-    "patient_label": "Patient",
+    "patient_label": "Client",
     "doctor_label": "Doctor",
     "upcoming_section": "Upcoming Appointments",
     "completed_section": "Completed Appointments",
@@ -317,14 +317,14 @@
     "client": {
       "title": "My Appointments",
       "pending_review_banner": "⭐ {count} appointment{plural} awaiting your review",
-      "pending_review_hint": "Help other patients by sharing your experience",
-      "previewTitle": "Owner Preview Mode — Demo Patient Account",
-      "previewDesc": "Demo patient account for the owner only — test booking (including self-booking your preview profile), payments, labs, and surgery travel.",
+      "pending_review_hint": "Help other clients by sharing your experience",
+      "previewTitle": "Owner Preview Mode — Demo Client Account",
+      "previewDesc": "Demo client account for the owner only — test booking (including self-booking your preview profile), payments, labs, and surgery travel.",
       "previewExitBtn": "Back to Owner"
     },
     "doctor": {
       "schedule_title": "Appointment Schedule",
-      "verification_review": "Verification under review — you cannot receive patients until approved",
+      "verification_review": "Verification under review — you cannot receive clients until approved",
       "verification_unverified": "Your account is not verified — click here to complete medical identity verification",
       "verification_cta": "Click to verify →",
       "availability_title": "Availability",
@@ -355,19 +355,19 @@
       "stats_reviews_sub": "{count} reviews",
       "stats_publications_sub": "active publications",
       "stats_pi_commission": "after 5% commission",
-      "empty_chat_hint": "No patient conversations yet.",
-      "patient_fallback": "Patient"
+      "empty_chat_hint": "No client conversations yet.",
+      "patient_fallback": "Client"
     },
     "referrals": {
-      "title": "Patient Referrals",
-      "subtitle": "Refer patients to specialist colleagues and earn Pi when completed",
+      "title": "Client Referrals",
+      "subtitle": "Refer clients to specialist colleagues and earn Pi when completed",
       "reward_hint": "Completion reward: {amount} π to referring doctor",
       "tab_all": "All",
       "tab_sent": "Sent",
       "tab_received": "Received",
       "new_referral": "+ New Referral",
       "empty": "No referrals yet",
-      "patient": "Patient",
+      "patient": "Client",
       "from": "From",
       "to": "To",
       "reason": "Referral reason",
@@ -376,8 +376,8 @@
       "accept": "Accept",
       "complete": "Complete + reward",
       "cancel": "Cancel",
-      "create_title": "Refer a Patient",
-      "select_patient": "Select patient",
+      "create_title": "Refer a Client",
+      "select_patient": "Select client",
       "select_doctor": "Select receiving doctor",
       "search_doctor": "Search by name or specialization...",
       "submit": "Send Referral",
@@ -392,15 +392,15 @@
       "target_doctor": "To Doctor",
       "target_facility": "To Hospital / Lab",
       "select_facility": "Select Hospital or Lab",
-      "awaiting_patient_consent": "Awaiting patient consent",
+      "awaiting_patient_consent": "Awaiting client consent",
       "paid_referral": "Paid referral (covered by original payment)",
-      "unpaid_transfer": "Unpaid transfer (patient pays your fee)",
+      "unpaid_transfer": "Unpaid transfer (client pays your fee)",
       "referral_type": "Referral type",
       "awaiting_receiver_consent": "Awaiting your approval",
-      "awaiting_patient_consent_badge": "Awaiting patient consent",
+      "awaiting_patient_consent_badge": "Awaiting client consent",
       "reject": "Reject",
       "settlement_amount": "Settlement amount for the new doctor (π)",
-      "settlement_amount_hint": "By your agreement: the new doctor sees it before consenting, and it is settled from your balance when the referral activates after their and the patient consent. The patient pays nothing extra.",
+      "settlement_amount_hint": "By your agreement: the new doctor sees it before consenting, and it is settled from your balance when the referral activates after their and the client consent. The client pays nothing extra.",
       "settlement_agreed": "Agreed settlement {amount} π",
       "settlement_settled": "Settled"
     },
@@ -471,7 +471,7 @@
       "appointments_empty": "No appointments yet",
       "appointments_filter_all": "All",
       "appointments_all_doctors": "All doctors",
-      "appointments_client": "Patient",
+      "appointments_client": "Client",
       "appointments_confirm": "Confirm",
       "appointments_complete": "Complete",
       "appointments_no_show": "No show",
@@ -507,10 +507,10 @@
       "stat_on_call_now": "On Call Now",
       "stat_rating": "Overall Rating",
       "availability_title": "Facility Working Hours",
-      "availability_subtitle": "Set weekly hours to allow direct patient bookings",
+      "availability_subtitle": "Set weekly hours to allow direct client bookings",
       "availability_saved": "Facility working hours saved successfully ✅",
       "save_availability": "Save Working Hours",
-      "overview_setup_availability_hint": "Working hours not configured yet — add hours so patients can book directly",
+      "overview_setup_availability_hint": "Working hours not configured yet — add hours so clients can book directly",
       "close_panel": "Close",
       "save_btn": "Save",
       "edit_btn": "Edit",
@@ -541,11 +541,11 @@
       "settings_license": "License No.",
       "settings_license_expiry": "License Expiry Date",
       "reviews_title": "Facility Reviews",
-      "reviews_subtitle": "Patient ratings and feedback for your facility",
+      "reviews_subtitle": "Client ratings and feedback for your facility",
       "reviews_count_label": "Total Reviews",
       "reviews_empty": "No facility reviews yet",
       "labs_title": "Lab Orders",
-      "labs_subtitle": "Accept doctor orders and upload results directly to patient & doctor",
+      "labs_subtitle": "Accept doctor orders and upload results directly to client & doctor",
       "referrals_title": "Incoming Referrals",
       "referrals_subtitle": "Manage doctor referrals sent to your facility",
       "stat_confirmed": "Confirmed",
@@ -570,7 +570,7 @@
       "documents": "📄 Documents",
       "manage_doctors_desc": "View and manage affiliated doctors",
       "appointments_link": "Appointments",
-      "appointments_desc": "Manage patient appointments",
+      "appointments_desc": "Manage client appointments",
       "facility_profile": "Facility Profile",
       "facility_profile_desc": "Edit facility information",
       "table_name": "Name",
@@ -595,7 +595,7 @@
       "back_to_list": "Back to list",
       "end_conversation": "End chat",
       "end_confirm": "End this conversation? You will not be able to send new messages.",
-      "end_confirm_doctor": "End the session and close the chat with this patient?",
+      "end_confirm_doctor": "End the session and close the chat with this client?",
       "ending": "Ending...",
       "conversation_ended": "Conversation ended",
       "back_to_chat": "Back to messaging",
@@ -796,7 +796,7 @@
       },
       "DOCTOR_APPROVED": {
         "title": "Account Verified",
-        "body": "Congratulations! Your request was approved and you can now accept patients."
+        "body": "Congratulations! Your request was approved and you can now accept clients."
       },
       "DOCTOR_REJECTED": {
         "title": "Verification Rejected",
@@ -1060,7 +1060,7 @@
     "treasury_pending_payouts": "Pending Payouts & Refunds",
     "treasury_refunds_pending": "pending refunds",
     "stat_users": "Users",
-    "stat_patients": "patients",
+    "stat_patients": "clients",
     "stat_doctors": "Doctors",
     "stat_facilities": "Facilities",
     "stat_appointments": "Appointments",
@@ -1069,7 +1069,7 @@
     "stat_pending": "pending",
     "stat_completed_pct": "completed",
     "stat_successful": "successful visits",
-    "stat_rating": "patient reviews",
+    "stat_rating": "client reviews",
     "rate_completion": "Appointment Completion",
     "rate_doctors": "Verified Doctors",
     "rate_activity": "Platform Activity",
@@ -1091,7 +1091,7 @@
     "qa_accounts_desc": "Suspend / revoke verification",
     "qa_withdrawals": "Doctor Withdrawals",
     "qa_withdrawals_desc": "Send π payouts",
-    "qa_refunds": "Patient Refunds",
+    "qa_refunds": "Client Refunds",
     "qa_refunds_desc": "A2U consult refunds",
     "qa_moderation": "Moderation",
     "qa_moderation_desc": "Abuse reports",
@@ -1108,18 +1108,18 @@
     "qa_publications_desc": "Medical articles",
     "qa_support": "Support Tickets",
     "qa_support_desc": "User assistance",
-    "qa_my_care": "Use as Patient",
+    "qa_my_care": "Use as Client",
     "qa_my_care_desc": "Book & instant consult",
     "suspicious_docs": "Suspicious Documents",
     "fraud_events": "Fraud Events",
     "admin_hub": "Admin Workspace",
-    "qa_users": "Members & Patients",
-    "qa_users_desc": "Full user & patient directory",
+    "qa_users": "Members & Clients",
+    "qa_users_desc": "Full user & client directory",
     "usersDir": {
-      "title": "Members & Patients Directory",
-      "subtitle": "Browse and manage all patients, doctors, facilities, and admins on the platform",
+      "title": "Members & Clients Directory",
+      "subtitle": "Browse and manage all clients, doctors, facilities, and admins on the platform",
       "tab_all": "All Members",
-      "tab_clients": "Patients",
+      "tab_clients": "Clients",
       "tab_doctors": "Doctors",
       "tab_facilities": "Facilities",
       "tab_admins": "Admins",
@@ -1128,7 +1128,7 @@
       "search_btn": "Search",
       "clear_btn": "Clear",
       "matching_count": "{count} matching members",
-      "role_client": "Patient",
+      "role_client": "Client",
       "role_doctor": "Doctor",
       "role_facility": "Facility",
       "role_admin": "Admin",
@@ -1166,7 +1166,7 @@
     "fraud_intelligence": "Fraud Intelligence",
     "finance_error": "Unable to load the financial summary right now.",
     "refresh": "Refresh",
-    "preview_client": "Preview as Patient"
+    "preview_client": "Preview as Client"
   },
   "adminPanel": {
     "hub": {
@@ -1202,7 +1202,7 @@
       "action_moderation": "Content Moderation & Reports",
       "action_support_tickets": "Support Tickets",
       "action_withdrawals": "Doctor Withdrawals",
-      "action_patient_refunds": "Patient Refunds",
+      "action_patient_refunds": "Client Refunds",
       "action_verification_stats": "Verification Stats",
       "action_fraud_events": "Fraud Events",
       "action_suspicious_docs": "Suspicious Documents",
@@ -1457,7 +1457,7 @@
     "registerFailed": "Account creation failed",
     "roles": {
       "CLIENT": {
-        "label": "Patient / Client",
+        "label": "Client / Client",
         "description": "Book appointments & consultations"
       },
       "DOCTOR": {
@@ -1524,19 +1524,19 @@
     "connectionError": "Connection error",
     "roles": {
       "CLIENT": {
-        "label": "Patient / Client",
+        "label": "Client / Client",
         "subtitle": "Find medical care",
         "description": "Book appointments, track your medical record, and connect with doctors."
       },
       "DOCTOR": {
         "label": "Doctor",
         "subtitle": "Provide medical services",
-        "description": "Manage your schedule, connect with patients, and grow your practice."
+        "description": "Manage your schedule, connect with clients, and grow your practice."
       },
       "FACILITY": {
         "label": "Facility",
         "subtitle": "Medical center or institution",
-        "description": "Manage your medical staff, welcome patients, and expand facility services."
+        "description": "Manage your medical staff, welcome clients, and expand facility services."
       }
     }
   },
@@ -1717,7 +1717,7 @@
     "rateBtn": "⭐ Rate",
     "cancelBtn": "Cancel",
     "cancelConfirm": "Do you want to cancel this appointment?",
-    "cancelReason": "Cancelled by patient"
+    "cancelReason": "Cancelled by client"
   },
   "ratingPage": {
     "subtitle": "Share your experience to help others",
@@ -1790,12 +1790,12 @@
     "reasonNotAccepted": "Request has not been accepted yet",
     "reasonDisabled": "Video calls are currently disabled",
     "reasonUnavailable": "Call is unavailable",
-    "patientLabel": "🩺 Patient:",
-    "defaultPatientName": "Patient",
+    "patientLabel": "🩺 Client:",
+    "defaultPatientName": "Client",
     "defaultUserName": "User",
-    "patientRecordsBtn": "📂 Patient Records & Labs",
+    "patientRecordsBtn": "📂 Client Records & Labs",
     "issueRxBtn": "💊 Issue Prescription / Report",
-    "rxSavedToast": "✅ Report & prescription saved and patient notified",
+    "rxSavedToast": "✅ Report & prescription saved and client notified",
     "embed": {
       "initError": "Could not load embedded call.",
       "joinHeading": "Join Video Call",
@@ -1833,7 +1833,7 @@
       "stepHumanReview": "Manual review",
       "stepApproval": "Accreditation & activation",
       "requiredTitle": "Required: Upload Verification Documents",
-      "requiredDesc": "Your account cannot be activated without verifying your identity and medical license. This protects patient safety.",
+      "requiredDesc": "Your account cannot be activated without verifying your identity and medical license. This protects client safety.",
       "docDegree": "🎓 University degree certificate",
       "docLicense": "📋 Medical practice license",
       "docDataflow": "📊 Dataflow report",
@@ -1846,7 +1846,7 @@
       "humanReviewDesc": "Our specialist team checks each document for authenticity and identity match",
       "expectedTimeTitle": "Expected time: 1–3 business days",
       "expectedTimeDesc": "You will receive a notification once a decision is made",
-      "patientAccessTitle": "Use your account as a patient while awaiting approval",
+      "patientAccessTitle": "Use your account as a client while awaiting approval",
       "patientAccessDesc": "You can browse doctors, book appointments, use instant consultations, and access your records while your credentials are reviewed.",
       "bookDoctorBtn": "👨‍⚕️ Book a Doctor",
       "myAppointmentsBtn": "📅 My Appointments & Records",
@@ -2127,10 +2127,10 @@
     "credentialVerified": "✓ Verified",
     "publicationsTitle": "Medical Publications",
     "viewAll": "View all",
-    "patientReviewsTitle": "Patient Reviews",
+    "patientReviewsTitle": "Client Reviews",
     "allReviewsLink": "All reviews ({count})",
     "patientInitial": "P",
-    "anonymousPatient": "Patient",
+    "anonymousPatient": "Client",
     "bookAppointmentTitle": "Book Appointment",
     "contactTitle": "Contact Information",
     "licenseLabel": "License: {license}",
@@ -2157,7 +2157,7 @@
     "trustLicense": "Practice licence registered on the platform",
     "trustFileConsent": "Your unified medical file is viewed only with your consent",
     "bookWithPi": "Book with Pi",
-    "ownerPreviewNotice": "Owner preview mode — this page is hidden from patients without an active Premio subscription."
+    "ownerPreviewNotice": "Owner preview mode — this page is hidden from clients without an active Premio subscription."
   },
   "facilityDetail": {
     "verifiedBadge": "Verified ✓",
@@ -2173,9 +2173,9 @@
     "floorLabel": "Floor {floor}",
     "medicalStaffTitle": "Medical Staff ({count} doctors)",
     "yearsExp": "{count} yrs experience",
-    "patientReviewsTitle": "Patient Reviews",
+    "patientReviewsTitle": "Client Reviews",
     "patientInitial": "P",
-    "anonymousPatient": "Patient",
+    "anonymousPatient": "Client",
     "bookAppointmentTitle": "Book Appointment",
     "facilityInfoTitle": "Facility Information",
     "licenseLabel": "License No.: {license}",
@@ -2231,11 +2231,11 @@
     "recentAppointments": "Recent Appointments",
     "fullScheduleLink": "Full Schedule",
     "noAppointments": "No appointments yet.",
-    "patientFallback": "Patient",
+    "patientFallback": "Client",
     "joinVideo": "Join Video",
     "manageOrRx": "Manage / Rx",
     "previewTitle": "👑 Owner Doctor-Preview Mode Active",
-    "previewDesc": "Test schedule, video calls, patient medical records and prescriptions safely, then return to Owner Panel anytime.",
+    "previewDesc": "Test schedule, video calls, client medical records and prescriptions safely, then return to Owner Panel anytime.",
     "previewCreateLoading": "Preparing...",
     "previewCreateBtn": "🧪 Create Sample Visit",
     "previewExitLoading": "Returning...",
@@ -2249,15 +2249,15 @@
     "sections": {
       "schedule": {
         "title": "Schedule & Rx",
-        "desc": "Manage visits, patient records & Rx"
+        "desc": "Manage visits, client records & Rx"
       },
       "instantConsult": {
         "title": "Instant Consult",
         "desc": "Accept urgent live video consultations"
       },
       "chat": {
-        "title": "Patient Chat",
-        "desc": "Follow up with patients & issue Rx"
+        "title": "Client Chat",
+        "desc": "Follow up with clients & issue Rx"
       },
       "settings": {
         "title": "Clinic & Map Settings",
@@ -2289,7 +2289,7 @@
       },
       "referrals": {
         "title": "Referrals",
-        "desc": "Refer patients across specialists"
+        "desc": "Refer clients across specialists"
       },
       "premio": {
         "title": "Premio Plan",
@@ -2314,7 +2314,7 @@
     },
     "bookingsBtn": "Bookings",
     "viewPublicProfile": "View public profile",
-    "approvalPendingBanner": "Your medical profile is under review — it may not appear to patients until approved.",
+    "approvalPendingBanner": "Your medical profile is under review — it may not appear to clients until approved.",
     "withdrawLink": "Withdraw",
     "groups": {
       "clinical": "Daily Clinic",
@@ -2325,16 +2325,16 @@
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Instant Consultation",
-    "pageSubtitle": "Receive urgent non-emergency patient requests",
+    "pageSubtitle": "Receive urgent non-emergency client requests",
     "feeRequiredWarning": "⚠️ Set the consultation fee (π) and save before going online",
-    "onlineSuccess": "You are now online — patients can see you ✅",
+    "onlineSuccess": "You are now online — clients can see you ✅",
     "offlineSuccess": "Availability turned off",
     "savedSuccess": "Saved ✅",
     "acceptError": "Failed to accept request",
     "acceptSuccess": "✅ Request accepted",
     "rejectError": "Failed to reject request",
-    "broadcastDismissed": "Broadcast ignored — patient is not refunded until it expires or the assigned doctor declines",
-    "rejectedRefunded": "Request declined — amount refunded to patient platform balance",
+    "broadcastDismissed": "Broadcast ignored — client is not refunded until it expires or the assigned doctor declines",
+    "rejectedRefunded": "Request declined — amount refunded to client platform balance",
     "availableNowTitle": "Available now for instant consult",
     "availableNowHint": "When enabled, your name appears on /consult-now (Premio not required)",
     "statusOnline": "🟢 Available",
@@ -2343,7 +2343,7 @@
     "durationLabel": "Session Duration (min)",
     "saveSettings": "Save Settings",
     "incomingTitle": "Incoming Requests",
-    "incomingHint": "You have {seconds} seconds to accept after patient payment",
+    "incomingHint": "You have {seconds} seconds to accept after client payment",
     "noIncoming": "No requests right now",
     "broadcastBadge": "📡 Broadcast — {spec}",
     "generalSpecialty": "General",
@@ -2351,39 +2351,39 @@
     "ignoreBtn": "Ignore",
     "rejectBtn": "Decline",
     "continueChat": "Continue chat",
-    "patientRecordsBtn": "📂 Patient Records & Labs",
+    "patientRecordsBtn": "📂 Client Records & Labs",
     "issueRxBtn": "💊 Issue Report / Rx",
-    "rxSavedToast": "✅ Report and prescription issued and sent to patient"
+    "rxSavedToast": "✅ Report and prescription issued and sent to client"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "Your earnings (after 5% fee)",
-    "patientRecordsBtn": "📂 Patient Records & Labs",
+    "patientRecordsBtn": "📂 Client Records & Labs",
     "editRxBtn": "💊 Edit Rx / Report",
     "issueRxBtn": "💊 Issue Report / Rx",
-    "rxSavedToast": "✅ Report and prescription saved and patient notified",
+    "rxSavedToast": "✅ Report and prescription saved and client notified",
     "withdrawEarnings": "💸 Withdraw Earnings",
-    "refundBtn": "Refund patient",
-    "refundTitle": "Refund the patient",
+    "refundBtn": "Refund client",
+    "refundTitle": "Refund the client",
     "refundAmount": "Amount (π) — leave empty for a full refund of the remainder",
-    "refundReason": "Reason (the patient sees it)",
+    "refundReason": "Reason (the client sees it)",
     "refundSubmit": "Process refund",
-    "refundDone": "Amount refunded to the patient",
-    "refundHint": "Your share is deducted from your balance after the platform fee is returned proportionally, and the patient is notified with the reason.",
+    "refundDone": "Amount refunded to the client",
+    "refundHint": "Your share is deducted from your balance after the platform fee is returned proportionally, and the client is notified with the reason.",
     "rxPageBack": "↩ Back",
     "rxPageBackSchedule": "Bookings",
     "rxPageOpenCase": "📁 Case file"
   },
   "medicalModals": {
     "records": {
-      "title": "📂 Patient Profile & Records",
+      "title": "📂 Client Profile & Records",
       "subtitleFallback": "Health data and records shared with you",
       "closeAria": "Close",
-      "loadError": "Could not load patient records",
+      "loadError": "Could not load client records",
       "connectionError": "Could not connect to server",
       "ageYears": "{age} yrs",
       "male": "Male",
       "female": "Female",
-      "patientDataFallback": "Registered patient details",
+      "patientDataFallback": "Registered client details",
       "bloodType": "🩸 Blood Type: {type}",
       "allergiesLabel": "⚠️ Allergies:",
       "chronicLabel": "🩺 Chronic Conditions:",
@@ -2391,7 +2391,7 @@
       "tabRx": "Prescriptions & Reports",
       "tabLabs": "Labs & Attachments",
       "empty": "No shared medical records or lab files in this section",
-      "uploadedByPatient": "Uploaded by patient",
+      "uploadedByPatient": "Uploaded by client",
       "byYou": "By you",
       "diagnosisLabel": "Diagnosis: {diagnosis}",
       "medicationsLabel": "💊 Medications ({count}):",
@@ -2410,8 +2410,8 @@
     "rxForm": {
       "titleEdit": "Edit Medical Report & Prescription",
       "titleCreate": "Issue Exam Report & Prescription",
-      "patientLabel": "Patient: {name}",
-      "subtitleDefault": "Shown to the patient as an official prescription for pharmacists",
+      "patientLabel": "Client: {name}",
+      "subtitleDefault": "Shown to the client as an official prescription for pharmacists",
       "closeAria": "Close",
       "diagnosisRequired": "Please enter the medical diagnosis",
       "saveError": "Could not save prescription",
@@ -2433,8 +2433,8 @@
       "followUpLabel": "Follow-up Note (optional)",
       "followUpPlaceholder": "e.g. Follow up in 2 weeks with lab results",
       "savingBtn": "Saving & sending...",
-      "submitEditBtn": "Save Update & Notify Patient",
-      "submitCreateBtn": "Issue Report & Rx to Patient",
+      "submitEditBtn": "Save Update & Notify Client",
+      "submitCreateBtn": "Issue Report & Rx to Client",
       "cancelBtn": "Cancel",
       "defaults": {
         "dosage": "As directed",
@@ -2455,8 +2455,8 @@
       "doctorFallback": "Verified Doctor",
       "specialtyLabel": "Specialty: {value}",
       "licenseLabel": "License No.: {value}",
-      "patientSection": "Patient Details",
-      "patientFallback": "Patient",
+      "patientSection": "Client Details",
+      "patientFallback": "Client",
       "bloodTypeLabel": "Blood Type: {value}",
       "allergyWarning": "⚠️ Drug/Food Allergies: {value}",
       "diagnosisLabel": "Diagnosis",
@@ -2483,12 +2483,12 @@
     "commissionSuffix": "platform commission is automatically deducted from each payment — the remaining 95% is credited to your balance.",
     "withdrawLink": "Withdraw earnings → Pi wallet",
     "feeTitle": "Consultation Fee (π Pi)",
-    "feeDesc": "The amount shown to patients at booking — in Pi only",
+    "feeDesc": "The amount shown to clients at booking — in Pi only",
     "feePlaceholder": "Example: 10",
     "policies": {
       "PAY_BEFORE_BOOKING": {
         "label": "Full Payment Before Booking",
-        "description": "Patient pays the full amount in Pi when booking"
+        "description": "Client pays the full amount in Pi when booking"
       },
       "DEPOSIT_AND_PAY_LATER": {
         "label": "Deposit + Pay Later",
@@ -2496,12 +2496,12 @@
       },
       "PAY_ON_SERVICE": {
         "label": "Pay After Service",
-        "description": "Patient pays in Pi after the appointment (default)"
+        "description": "Client pays in Pi after the appointment (default)"
       }
     },
     "depositTitle": "Advance Deposit Percentage",
     "depositAmountLabel": "Amount due at booking ({pct}%)",
-    "payOnServiceNote": "🤝 Patient pays the fee ({fee} π) after the visit — no advance payment deadline needed",
+    "payOnServiceNote": "🤝 Client pays the fee ({fee} π) after the visit — no advance payment deadline needed",
     "deadlineTitle": "Payment Deadline Before Appointment",
     "hoursUnit": "hours",
     "pendingRuleNote": "ℹ️ You cannot change your payment policy while you have pending appointments",
@@ -2598,7 +2598,7 @@
     "yearsOfExperience": "Years of Experience",
     "clinicPhone": "Clinic Phone",
     "doctorBio": "Doctor Bio",
-    "bioPlaceholder": "Brief clinical background and patient care approach...",
+    "bioPlaceholder": "Brief clinical background and client care approach...",
     "consultationLanguages": "Consultation Languages",
     "lang": {
       "ar": "Arabic",
@@ -2705,7 +2705,7 @@
   },
   "footer": {
     "tagline": "Trusted Medical Platform",
-    "description": "Integrated medical platform connecting patients with verified doctors and facilities — booking, consults, and trusted content.",
+    "description": "Integrated medical platform connecting clients with verified doctors and facilities — booking, consults, and trusted content.",
     "quickLinksTitle": "Quick links",
     "supportTitle": "Support",
     "aboutTitle": "About MRI",
@@ -2805,14 +2805,14 @@
       "title": "About Us",
       "subtitle": "Trusted Medical Platform",
       "visionTitle": "Our Vision",
-      "visionText": "We connect patients with verified doctors and healthcare facilities through a secure digital platform, with strict identity and credential verification for every medical interaction.",
+      "visionText": "We connect clients with verified doctors and healthcare facilities through a secure digital platform, with strict identity and credential verification for every medical interaction.",
       "offerTitle": "What We Offer",
       "offer1": "Appointment booking with verified doctors",
       "offer2": "Search for approved medical facilities",
       "offer3": "Multi-stage verification for doctors and facilities",
       "offer4": "Medical publications and scientific content",
       "trustTitle": "Trust & Safety",
-      "trustText": "Every doctor and facility undergoes human review before appearing publicly. We use identity checks, face matching, and official document verification to protect patients."
+      "trustText": "Every doctor and facility undergoes human review before appearing publicly. We use identity checks, face matching, and official document verification to protect clients."
     },
     "contact": {
       "title": "Contact Us",
@@ -2888,10 +2888,10 @@
     "requestPaidAd": "Request a paid ad",
     "ownerPanelBack": "Owner Panel",
     "ratingOutOf": "{value} of {max}",
-    "chatPatientRecords": "📂 Patient records",
+    "chatPatientRecords": "📂 Client records",
     "chatRxReport": "💊 Rx / Report",
     "chatCancel": "Cancel",
-    "chatRxSaved": "✅ Report and prescription issued and patient notified",
+    "chatRxSaved": "✅ Report and prescription issued and client notified",
     "adCloseLabel": "Dismiss ad",
     "adVisitCta": "Learn more",
     "adPreviewMedia": "Preview ad image"
@@ -3035,7 +3035,7 @@
     "premioSubscriptions": "Premio Subscriptions ({count} active)",
     "paidAds": "Paid Ads ({count} active)",
     "withdrawalsLink": "💸 Doctor Withdrawals ({count})",
-    "refundsLink": "↩️ Patient Refunds ({count})",
+    "refundsLink": "↩️ Client Refunds ({count})",
     "settingsLink": "⚙️ Adjust Commission & Withdrawal Limit",
     "recentTransactions": "Last 25 Financial Transactions",
     "refreshBtn": "🔄 Refresh",
@@ -3055,7 +3055,7 @@
       "premioPurchase": "Premio Subscription",
       "paidAd": "Paid Ad",
       "doctorWithdrawal": "Doctor Withdrawal",
-      "refund": "Patient Refund",
+      "refund": "Client Refund",
       "referralReward": "Referral Reward"
     }
   },
@@ -3066,7 +3066,7 @@
     "roles": {
       "DOCTOR": "👨‍⚕️ Doctor",
       "FACILITY": "🏥 Facility",
-      "CLIENT": "👤 Patient",
+      "CLIENT": "👤 Client",
       "ADMIN": "🛡️ Admin"
     },
     "approvals": {
@@ -3398,16 +3398,16 @@
     }
   },
   "adminPatientRefunds": {
-    "title": "↩️ Patient Refunds (A2U)",
-    "subtitle": "Transfer refunded π from app wallet to patient wallet",
+    "title": "↩️ Client Refunds (A2U)",
+    "subtitle": "Transfer refunded π from app wallet to client wallet",
     "whenTitle": "When do refunds appear here?",
     "whenBody": "When a booking, instant consult, or paid ad is rejected, the Pi-wallet portion returns automatically upon rejection. Anything shown here is temporarily pending and completes automatically when this page opens or via the auto-complete button — no owner approval and no manual txid.",
     "enterTxid": "❌ Enter txid from the blockchain",
     "failedFallback": "Failed",
-    "confirmedMsg": "✅ Patient refund confirmed",
+    "confirmedMsg": "✅ Client refund confirmed",
     "waitingCount": "{count} refund(s) pending automatic completion",
     "empty": "No pending refunds",
-    "patientFallback": "patient",
+    "patientFallback": "client",
     "amountToWallet": "{amount} π → wallet",
     "creditRefundNote": "+ {amount} π automatically added to platform credit",
     "txidPlaceholder": "txid from blockchain",
@@ -3968,7 +3968,7 @@
     "clickToSelect": "Click to select",
     "submitForReviewBtn": "Submit for Review {arrow}",
     "approvedTitle": "Verified Doctor",
-    "approvedDesc": "Your medical identity has been successfully verified. You can now receive patients without restrictions.",
+    "approvedDesc": "Your medical identity has been successfully verified. You can now receive clients without restrictions.",
     "inReviewTitle": "Your Request Is Under Review",
     "inReviewDesc": "Your request has reached the human review team. It usually takes 1–3 business days. You will receive a notification once a decision is made.",
     "rejectedTitle": "Request Rejected",
@@ -4004,9 +4004,9 @@
   },
   "labOrders": {
     "doctorTitle": "Lab Orders & Partners",
-    "doctorSubtitle": "Direct patients to verified labs in their country and receive results directly",
+    "doctorSubtitle": "Direct clients to verified labs in their country and receive results directly",
     "facilityTitle": "Incoming Lab Orders",
-    "facilitySubtitle": "Accept orders and upload results straight to the patient and doctor",
+    "facilitySubtitle": "Accept orders and upload results straight to the client and doctor",
     "clientTitle": "Medical Lab Orders",
     "clientSubtitle": "Complete tests at a verified local lab and share results automatically with your doctor",
     "newOrderBtn": "New Lab Order",
@@ -4025,21 +4025,21 @@
     "emptyFacilityOrders": "No incoming lab orders",
     "emptyClientOrders": "No lab orders yet",
     "emptyDirectory": "No matching verified labs found",
-    "noLabAssigned": "No lab assigned yet — patient can pick a local verified lab",
+    "noLabAssigned": "No lab assigned yet — client can pick a local verified lab",
     "orderedBy": "Ordered by",
     "labNotesLabel": "Lab notes",
     "clinicalNotesLabel": "Clinical notes",
     "clinicalNotesPlaceholder": "e.g. 8-hour fasting required",
-    "selectPatient": "Patient",
+    "selectPatient": "Client",
     "selectLab": "Partner / Verified lab",
-    "letPatientChoose": "Let patient choose a lab in their country",
+    "letPatientChoose": "Let client choose a lab in their country",
     "chooseOption": "Select...",
     "priorityLabel": "Priority",
     "testsLabel": "Requested tests",
     "testsPlaceholder": "Enter tests separated by comma or new line",
     "submitOrder": "Send Order",
     "orderCreated": "Lab order created and notifications sent",
-    "validationOrder": "Select a patient and enter at least one test",
+    "validationOrder": "Select a client and enter at least one test",
     "actionFailed": "Operation failed",
     "viewResult": "View Result",
     "markReviewed": "Mark Reviewed",
@@ -4086,7 +4086,7 @@
     "subtitle": "Your whole care path on one page: appointment, lab orders, results, prescription, surgery and travel decision.",
     "open": "📁 Unified case path",
     "appointment": "Appointment",
-    "patient": "Patient",
+    "patient": "Client",
     "doctor": "Doctor",
     "facility": "Facility",
     "date": "Date",
@@ -4124,7 +4124,7 @@
   },
   "publicProfileLink": {
     "title": "My booking page link",
-    "desc": "This is your public booking page link. Share it with your patients on WhatsApp, Telegram or anywhere so they open your page and book directly, and use it in your ad too.",
+    "desc": "This is your public booking page link. Share it with your clients on WhatsApp, Telegram or anywhere so they open your page and book directly, and use it in your ad too.",
     "copy": "Copy my page link",
     "copied": "Copied",
     "copyManual": "Automatic copy failed. Select the link and copy it manually.",
@@ -4180,7 +4180,7 @@
   "doctorBookings": {
     "title": "Bookings",
     "subtitle": "Everyone who booked with you in one place",
-    "searchPlaceholder": "Search patient name or booking reason...",
+    "searchPlaceholder": "Search client name or booking reason...",
     "sortSoonest": "Soonest first",
     "sortLatest": "Latest first",
     "tabs": {
@@ -4192,12 +4192,12 @@
     "chatBtn": "Chat",
     "cancelBtn": "Cancel booking",
     "cancelTitle": "Cancel this booking?",
-    "cancelPaidHint": "This booking is paid: the patient will be refunded in full to their Pi wallet via the pending refunds queue, with no platform fee deducted, and notified.",
-    "cancelReasonPlaceholder": "Cancellation reason (sent to patient)",
+    "cancelPaidHint": "This booking is paid: the client will be refunded in full to their Pi wallet via the pending refunds queue, with no platform fee deducted, and notified.",
+    "cancelReasonPlaceholder": "Cancellation reason (sent to client)",
     "cancelConfirm": "Confirm cancellation",
-    "cancelDone": "Booking cancelled and patient refund started",
+    "cancelDone": "Booking cancelled and client refund started",
     "emptySearch": "No bookings match your search",
-    "patientFallback": "Patient"
+    "patientFallback": "Client"
   },
   "myAds": {
     "title": "My ads & refund status",

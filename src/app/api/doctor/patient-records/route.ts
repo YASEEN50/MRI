@@ -79,7 +79,7 @@ export async function GET(req: NextRequest) {
         chronicDiseases: true,
       },
     })
-    if (!patient) return badRequest('ملف المريض غير موجود')
+    if (!patient) return badRequest('ملف العميل غير موجود')
 
     const now = new Date()
     const records = await prisma.medicalRecord.findMany({

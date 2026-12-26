@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(resolveAppBaseUrl()),
   title: { default: 'MRI', template: '%s | MRI' },
-  description: 'MRI — منصة طبية موثوقة تربط المرضى بالأطباء والمنشآت المعتمدة',
+  description: 'MRI — منصة طبية موثوقة تربط العملاء بالأطباء والمنشآت المعتمدة',
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -50,12 +50,12 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'MRI',
     title: 'MRI — Medical Platform',
-    description: 'MRI — منصة طبية موثوقة تربط المرضى بالأطباء والمنشآت المعتمدة',
+    description: 'MRI — منصة طبية موثوقة تربط العملاء بالأطباء والمنشآت المعتمدة',
   },
   twitter: {
     card: 'summary',
     title: 'MRI — Medical Platform',
-    description: 'MRI — منصة طبية موثوقة تربط المرضى بالأطباء والمنشآت المعتمدة',
+    description: 'MRI — منصة طبية موثوقة تربط العملاء بالأطباء والمنشآت المعتمدة',
   },
 }
 

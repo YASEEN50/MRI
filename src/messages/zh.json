@@ -216,7 +216,7 @@
       "filterSurgery": "手术与跨境就医",
       "scheduleSurgeryBtn": "安排手术",
       "scheduleModalTitle": "安排手术预约",
-      "patientLabel": "患者",
+      "patientLabel": "客户",
       "procedureLabel": "手术名称",
       "procedurePlaceholder": "例如：膝关节置换、心导管检查...",
       "destinationLabel": "目的地",
@@ -237,17 +237,17 @@
       "confirmTravelBtn": "确认出行计划",
       "awaitingClearanceHint": "请等待您的医生或医院确认术前检查通过后再预订出行。",
       "inPersonOnlyHint": "手术预约仅限在医院现场进行。",
-      "clearToTravelCheckbox": "批准患者立即出行（所有术前检查已完成）",
+      "clearToTravelCheckbox": "批准客户立即出行（所有术前检查已完成）",
       "requiredFieldsError": "请输入手术名称、日期和时间",
       "confirmScheduleBtn": "确认手术",
       "saveBtn": "保存",
       "cancelBtn": "取消",
       "saveError": "无法保存手术与出行详情",
-      "scheduledToast": "手术已安排并已通知患者"
+      "scheduledToast": "手术已安排并已通知客户"
     },
     "timezone": {
       "providerTime": "医院当地时间（{country}）：{time}（{offset}）",
-      "patientTime": "患者当地时间（{country}）：{time}（{offset}）",
+      "patientTime": "客户当地时间（{country}）：{time}（{offset}）",
       "bookingZoneDiff": "预约时段基于 {zone}（{offset}），您的本地时区为 {localOffset}（时差 {diff}）",
       "bookingZoneSame": "预约时段基于 {zone}（{offset}）"
     }
@@ -279,7 +279,7 @@
     "paid": "已支付",
     "deposit_paid": "定金已支付",
     "unpaid": "未支付",
-    "patient_label": "患者",
+    "patient_label": "客户",
     "doctor_label": "医生",
     "upcoming_section": "即将就诊",
     "completed_section": "已完成预约",
@@ -293,7 +293,7 @@
     "rate": "评分",
     "rate_now": "立即评分",
     "cancel_reason_prompt": "取消原因：",
-    "client_cancel_default": "由患者取消",
+    "client_cancel_default": "由客户取消",
     "breadcrumb_schedule": "日程",
     "back_to_schedule": "← 日程",
     "nav": {
@@ -317,14 +317,14 @@
     "client": {
       "title": "我的预约",
       "pending_review_banner": "⭐ {count} 个预约{plural}等待您的评价",
-      "pending_review_hint": "分享您的体验，帮助其他患者",
-      "previewTitle": "所有者预览模式 — 演示患者账号",
-      "previewDesc": "仅供平台所有者使用的演示患者账号，可用于演示预约（含预约本人演示档案）、支付、检验与手术行程。",
+      "pending_review_hint": "分享您的体验，帮助其他客户",
+      "previewTitle": "所有者预览模式 — 演示客户账号",
+      "previewDesc": "仅供平台所有者使用的演示客户账号，可用于演示预约（含预约本人演示档案）、支付、检验与手术行程。",
       "previewExitBtn": "返回所有者"
     },
     "doctor": {
       "schedule_title": "预约日程",
-      "verification_review": "认证审核中 — 获批前您无法接收患者",
+      "verification_review": "认证审核中 — 获批前您无法接收客户",
       "verification_unverified": "您的账号尚未认证 — 点击此处完成医疗身份认证",
       "verification_cta": "点击认证 →",
       "availability_title": "接诊时间",
@@ -355,19 +355,19 @@
       "stats_reviews_sub": "{count} 条评价",
       "stats_publications_sub": "篇已发布文章",
       "stats_pi_commission": "扣除 5% 佣金后",
-      "empty_chat_hint": "暂无患者对话。",
-      "patient_fallback": "患者"
+      "empty_chat_hint": "暂无客户对话。",
+      "patient_fallback": "客户"
     },
     "referrals": {
-      "title": "患者转诊",
-      "subtitle": "将患者转诊给专科同行，完成后赚取 Pi",
+      "title": "客户转诊",
+      "subtitle": "将客户转诊给专科同行，完成后赚取 Pi",
       "reward_hint": "完成奖励：{amount} π 发放给转诊医生",
       "tab_all": "全部",
       "tab_sent": "已发送",
       "tab_received": "已收到",
       "new_referral": "+ 新建转诊",
       "empty": "暂无转诊",
-      "patient": "患者",
+      "patient": "客户",
       "from": "来自",
       "to": "转至",
       "reason": "转诊原因",
@@ -376,8 +376,8 @@
       "accept": "接受",
       "complete": "完成 + 奖励",
       "cancel": "取消",
-      "create_title": "转诊患者",
-      "select_patient": "选择患者",
+      "create_title": "转诊客户",
+      "select_patient": "选择客户",
       "select_doctor": "选择接收医生",
       "search_doctor": "按姓名或专科搜索...",
       "submit": "发送转诊",
@@ -392,15 +392,15 @@
       "target_doctor": "转至医生",
       "target_facility": "转至医院/实验室",
       "select_facility": "选择机构",
-      "awaiting_patient_consent": "等待患者同意",
+      "awaiting_patient_consent": "等待客户同意",
       "paid_referral": "付费转诊（包含在原付款中）",
-      "unpaid_transfer": "未付费转诊（患者支付您的费用）",
+      "unpaid_transfer": "未付费转诊（客户支付您的费用）",
       "referral_type": "转诊类型",
       "awaiting_receiver_consent": "等待您的批准",
-      "awaiting_patient_consent_badge": "等待患者同意",
+      "awaiting_patient_consent_badge": "等待客户同意",
       "reject": "拒绝",
       "settlement_amount": "给新医生的结算金额 (π)",
-      "settlement_amount_hint": "按你们的约定：新医生在同意前会看到该金额，转诊在他和患者同意后激活时从您的余额中结算。患者无需额外付款。",
+      "settlement_amount_hint": "按你们的约定：新医生在同意前会看到该金额，转诊在他和客户同意后激活时从您的余额中结算。客户无需额外付款。",
       "settlement_agreed": "约定结算 {amount} π",
       "settlement_settled": "已结算"
     },
@@ -471,7 +471,7 @@
       "appointments_empty": "暂无预约",
       "appointments_filter_all": "全部",
       "appointments_all_doctors": "全部医生",
-      "appointments_client": "患者",
+      "appointments_client": "客户",
       "appointments_confirm": "确认",
       "appointments_complete": "完成",
       "appointments_no_show": "未到诊",
@@ -507,10 +507,10 @@
       "stat_on_call_now": "当前值班",
       "stat_rating": "综合评分",
       "availability_title": "机构营业时间",
-      "availability_subtitle": "设置每周营业时间以接收患者直接预约",
+      "availability_subtitle": "设置每周营业时间以接收客户直接预约",
       "availability_saved": "营业时间保存成功 ✅",
       "save_availability": "保存营业时间",
-      "overview_setup_availability_hint": "尚未设置营业时间 — 请先设置以便患者直接预约",
+      "overview_setup_availability_hint": "尚未设置营业时间 — 请先设置以便客户直接预约",
       "close_panel": "关闭",
       "save_btn": "保存",
       "edit_btn": "编辑",
@@ -541,7 +541,7 @@
       "settings_license": "许可证号",
       "settings_license_expiry": "许可证到期日",
       "reviews_title": "机构评价",
-      "reviews_subtitle": "患者对您机构的评分与反馈",
+      "reviews_subtitle": "客户对您机构的评分与反馈",
       "reviews_count_label": "总评价数",
       "reviews_empty": "暂无机构评价",
       "labs_title": "检验订单",
@@ -570,7 +570,7 @@
       "documents": "📄 文件",
       "manage_doctors_desc": "查看和管理关联医生",
       "appointments_link": "预约",
-      "appointments_desc": "管理患者预约",
+      "appointments_desc": "管理客户预约",
       "facility_profile": "机构资料",
       "facility_profile_desc": "编辑机构信息",
       "table_name": "姓名",
@@ -595,7 +595,7 @@
       "back_to_list": "返回列表",
       "end_conversation": "结束聊天",
       "end_confirm": "结束此对话？之后您将无法发送新消息。",
-      "end_confirm_doctor": "结束问诊并关闭与该患者的聊天？",
+      "end_confirm_doctor": "结束问诊并关闭与该客户的聊天？",
       "ending": "结束中...",
       "conversation_ended": "对话已结束",
       "back_to_chat": "返回聊天",
@@ -796,7 +796,7 @@
       },
       "DOCTOR_APPROVED": {
         "title": "账号已认证",
-        "body": "恭喜！您的申请已通过，现在可以接诊患者。"
+        "body": "恭喜！您的申请已通过，现在可以接诊客户。"
       },
       "DOCTOR_REJECTED": {
         "title": "认证未通过",
@@ -1060,7 +1060,7 @@
     "treasury_pending_payouts": "待处理付款",
     "treasury_refunds_pending": "笔待处理退款",
     "stat_users": "用户",
-    "stat_patients": "位患者",
+    "stat_patients": "位客户",
     "stat_doctors": "医生",
     "stat_facilities": "医疗机构",
     "stat_appointments": "预约",
@@ -1069,7 +1069,7 @@
     "stat_pending": "待处理",
     "stat_completed_pct": "已完成",
     "stat_successful": "次成功就诊",
-    "stat_rating": "患者评价",
+    "stat_rating": "客户评价",
     "rate_completion": "预约完成情况",
     "rate_doctors": "认证医生",
     "rate_activity": "平台活跃度",
@@ -1091,7 +1091,7 @@
     "qa_accounts_desc": "暂停 / 撤销认证",
     "qa_withdrawals": "医生提现",
     "qa_withdrawals_desc": "发送 π 付款",
-    "qa_refunds": "患者退款",
+    "qa_refunds": "客户退款",
     "qa_refunds_desc": "A2U 问诊退款",
     "qa_moderation": "内容审核",
     "qa_moderation_desc": "滥用举报",
@@ -1108,18 +1108,18 @@
     "qa_publications_desc": "医疗文章",
     "qa_support": "客服工单",
     "qa_support_desc": "用户协助",
-    "qa_my_care": "作为患者使用",
+    "qa_my_care": "作为客户使用",
     "qa_my_care_desc": "预约与即时问诊",
     "suspicious_docs": "可疑文档",
     "fraud_events": "欺诈事件",
     "admin_hub": "管理员面板",
-    "qa_users": "成员与患者",
-    "qa_users_desc": "完整用户与患者名录",
+    "qa_users": "成员与客户",
+    "qa_users_desc": "完整用户与客户名录",
     "usersDir": {
-      "title": "成员与患者名录",
-      "subtitle": "查看并管理平台上的所有患者、医生、医疗机构和管理员",
+      "title": "成员与客户名录",
+      "subtitle": "查看并管理平台上的所有客户、医生、医疗机构和管理员",
       "tab_all": "全部成员",
-      "tab_clients": "患者",
+      "tab_clients": "客户",
       "tab_doctors": "医生",
       "tab_facilities": "机构",
       "tab_admins": "管理员",
@@ -1128,7 +1128,7 @@
       "search_btn": "搜索",
       "clear_btn": "清除",
       "matching_count": "共 {count} 位成员",
-      "role_client": "患者",
+      "role_client": "客户",
       "role_doctor": "医生",
       "role_facility": "机构",
       "role_admin": "管理员",
@@ -1166,7 +1166,7 @@
     "fraud_intelligence": "欺诈情报",
     "finance_error": "暂时无法加载财务摘要。",
     "refresh": "刷新",
-    "preview_client": "预览患者端"
+    "preview_client": "预览客户端"
   },
   "adminPanel": {
     "hub": {
@@ -1202,7 +1202,7 @@
       "action_moderation": "内容审核与举报",
       "action_support_tickets": "客服工单",
       "action_withdrawals": "医生提现",
-      "action_patient_refunds": "患者退款",
+      "action_patient_refunds": "客户退款",
       "action_verification_stats": "审核统计",
       "action_fraud_events": "欺诈事件",
       "action_suspicious_docs": "可疑证件",
@@ -1457,7 +1457,7 @@
     "registerFailed": "创建账户失败",
     "roles": {
       "CLIENT": {
-        "label": "患者 / 用户",
+        "label": "客户 / 用户",
         "description": "预约挂号与在线问诊"
       },
       "DOCTOR": {
@@ -1524,19 +1524,19 @@
     "connectionError": "连接错误",
     "roles": {
       "CLIENT": {
-        "label": "患者 / 用户",
+        "label": "客户 / 用户",
         "subtitle": "寻找医疗服务",
         "description": "预约门诊、跟踪健康档案并与医生在线沟通。"
       },
       "DOCTOR": {
         "label": "医生",
         "subtitle": "提供医疗服务",
-        "description": "管理预约日程、联系患者并拓展您的执业服务。"
+        "description": "管理预约日程、联系客户并拓展您的执业服务。"
       },
       "FACILITY": {
         "label": "医疗机构",
         "subtitle": "医疗中心或专业机构",
-        "description": "管理医疗团队、接诊患者并完善机构服务。"
+        "description": "管理医疗团队、接诊客户并完善机构服务。"
       }
     }
   },
@@ -1717,10 +1717,10 @@
     "rateBtn": "⭐ 评价",
     "cancelBtn": "取消",
     "cancelConfirm": "确定要取消该预约吗？",
-    "cancelReason": "患者主动取消"
+    "cancelReason": "客户主动取消"
   },
   "ratingPage": {
-    "subtitle": "分享您的就诊体验，帮助更多患者",
+    "subtitle": "分享您的就诊体验，帮助更多客户",
     "appointmentTitle": "评价预约",
     "backToAppointments": "返回我的预约",
     "appointmentNotFound": "未找到该预约",
@@ -1758,7 +1758,7 @@
     "openChatBtn": "进入对话",
     "startVideoBtn": "📹 开启视频通话",
     "completedTitle": "✅ 问诊已结束",
-    "completedSubtitle": "请分享本次问诊体验，帮助其他患者",
+    "completedSubtitle": "请分享本次问诊体验，帮助其他客户",
     "rateConsultBtn": "⭐ 评价此次问诊",
     "newConsultBtn": "发起新问诊",
     "tryAgainBtn": "重新尝试",
@@ -1790,12 +1790,12 @@
     "reasonNotAccepted": "医生尚未接单",
     "reasonDisabled": "视频通话功能暂未开启",
     "reasonUnavailable": "当前无法加入通话",
-    "patientLabel": "🩺 患者：",
-    "defaultPatientName": "患者",
+    "patientLabel": "🩺 客户：",
+    "defaultPatientName": "客户",
     "defaultUserName": "用户",
-    "patientRecordsBtn": "📂 患者病历与检验报告",
+    "patientRecordsBtn": "📂 客户病历与检验报告",
     "issueRxBtn": "💊 开具处方 / 诊疗报告",
-    "rxSavedToast": "✅ 报告与处方已保存并通知患者",
+    "rxSavedToast": "✅ 报告与处方已保存并通知客户",
     "embed": {
       "initError": "无法加载内置视频窗口。",
       "joinHeading": "加入视频通话",
@@ -1833,7 +1833,7 @@
       "stepHumanReview": "人工审核",
       "stepApproval": "认证并激活",
       "requiredTitle": "待办：上传资质验证文件",
-      "requiredDesc": "为保障患者安全，未完成身份与执业资格核验前无法激活医生账户。",
+      "requiredDesc": "为保障客户安全，未完成身份与执业资格核验前无法激活医生账户。",
       "docDegree": "🎓 大学学位证书",
       "docLicense": "📋 医师执业许可证",
       "docDataflow": "📊 Dataflow 核验结果",
@@ -1846,7 +1846,7 @@
       "humanReviewDesc": "专业审核团队正在核验每份材料的真实性与身份一致性",
       "expectedTimeTitle": "预计时间：1–3 个工作日",
       "expectedTimeDesc": "审核结果出来后将向您发送通知",
-      "patientAccessTitle": "等待认证期间可先以患者身份使用平台",
+      "patientAccessTitle": "等待认证期间可先以客户身份使用平台",
       "patientAccessDesc": "审核期间您可正常浏览医生、预约挂号、发起即时问诊及查看健康记录。",
       "bookDoctorBtn": "👨‍⚕️ 预约医生",
       "myAppointmentsBtn": "📅 我的预约与病历",
@@ -2032,7 +2032,7 @@
       "UNSPECIFIED": "未指定"
     },
     "roles": {
-      "CLIENT": "患者",
+      "CLIENT": "客户",
       "DOCTOR": "医生",
       "FACILITY": "医疗机构",
       "ADMIN": "管理员",
@@ -2127,10 +2127,10 @@
     "credentialVerified": "✓ 已核验",
     "publicationsTitle": "医学文献",
     "viewAll": "查看全部",
-    "patientReviewsTitle": "患者评价",
+    "patientReviewsTitle": "客户评价",
     "allReviewsLink": "全部评价 ({count})",
     "patientInitial": "患",
-    "anonymousPatient": "患者",
+    "anonymousPatient": "客户",
     "bookAppointmentTitle": "预约挂号",
     "contactTitle": "联系方式",
     "licenseLabel": "执业证号：{license}",
@@ -2157,7 +2157,7 @@
     "trustLicense": "执业执照已在平台登记",
     "trustFileConsent": "您的统一医疗档案仅在您同意后查看",
     "bookWithPi": "用 Pi 预约",
-    "ownerPreviewNotice": "所有者预览模式 — 未开通 Premio 订阅时对患者隐藏。"
+    "ownerPreviewNotice": "所有者预览模式 — 未开通 Premio 订阅时对客户隐藏。"
   },
   "facilityDetail": {
     "verifiedBadge": "已认证 ✓",
@@ -2173,9 +2173,9 @@
     "floorLabel": "{floor} 楼",
     "medicalStaffTitle": "医疗团队（{count} 位医生）",
     "yearsExp": "{count} 年经验",
-    "patientReviewsTitle": "患者评价",
+    "patientReviewsTitle": "客户评价",
     "patientInitial": "患",
-    "anonymousPatient": "患者",
+    "anonymousPatient": "客户",
     "bookAppointmentTitle": "预约挂号",
     "facilityInfoTitle": "机构信息",
     "licenseLabel": "许可证号：{license}",
@@ -2231,11 +2231,11 @@
     "recentAppointments": "最近预约",
     "fullScheduleLink": "查看完整日程",
     "noAppointments": "暂无预约。",
-    "patientFallback": "患者",
+    "patientFallback": "客户",
     "joinVideo": "进入视频",
     "manageOrRx": "管理 / 处方",
     "previewTitle": "👑 所有者医生预览模式已开启",
-    "previewDesc": "可安全体验日程、视频问诊、患者病历和开具处方，随时返回所有者面板。",
+    "previewDesc": "可安全体验日程、视频问诊、客户病历和开具处方，随时返回所有者面板。",
     "previewCreateLoading": "正在准备...",
     "previewCreateBtn": "🧪 创建示例就诊",
     "previewExitLoading": "正在返回...",
@@ -2249,14 +2249,14 @@
     "sections": {
       "schedule": {
         "title": "日程与处方",
-        "desc": "管理预约、患者病历与处方"
+        "desc": "管理预约、客户病历与处方"
       },
       "instantConsult": {
         "title": "即时问诊",
         "desc": "接收紧急在线视频问诊"
       },
       "chat": {
-        "title": "患者聊天",
+        "title": "客户聊天",
         "desc": "跟进消息并开具报告处方"
       },
       "settings": {
@@ -2289,7 +2289,7 @@
       },
       "referrals": {
         "title": "转诊管理",
-        "desc": "在专科医生间转诊患者"
+        "desc": "在专科医生间转诊客户"
       },
       "premio": {
         "title": "Premio 计划",
@@ -2314,7 +2314,7 @@
     },
     "bookingsBtn": "预约",
     "viewPublicProfile": "查看公开主页",
-    "approvalPendingBanner": "您的医生资料正在审核中，审核通过前可能不会向患者展示。",
+    "approvalPendingBanner": "您的医生资料正在审核中，审核通过前可能不会向客户展示。",
     "withdrawLink": "申请提现",
     "groups": {
       "clinical": "日常接诊",
@@ -2325,16 +2325,16 @@
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ 即时问诊",
-    "pageSubtitle": "接收患者的紧急非危重问诊请求",
+    "pageSubtitle": "接收客户的紧急非危重问诊请求",
     "feeRequiredWarning": "⚠️ 上线前请先设置问诊费用 (π) 并保存",
-    "onlineSuccess": "您已上线 — 患者现在可以看到您 ✅",
+    "onlineSuccess": "您已上线 — 客户现在可以看到您 ✅",
     "offlineSuccess": "已关闭接诊状态",
     "savedSuccess": "已保存 ✅",
     "acceptError": "接受请求失败",
     "acceptSuccess": "✅ 已接受请求",
     "rejectError": "拒绝请求失败",
     "broadcastDismissed": "已忽略广播请求 — 在过期或指定医生拒绝前不会退款",
-    "rejectedRefunded": "已拒绝请求 — 费用已退回患者平台余额",
+    "rejectedRefunded": "已拒绝请求 — 费用已退回客户平台余额",
     "availableNowTitle": "当前可接即时问诊",
     "availableNowHint": "开启后将显示在 /consult-now（无需 Premio）",
     "statusOnline": "🟢 在线",
@@ -2343,7 +2343,7 @@
     "durationLabel": "会话时长 (分钟)",
     "saveSettings": "保存设置",
     "incomingTitle": "待处理请求",
-    "incomingHint": "患者付款后您有 {seconds} 秒时间接单",
+    "incomingHint": "客户付款后您有 {seconds} 秒时间接单",
     "noIncoming": "当前没有请求",
     "broadcastBadge": "📡 广播 — {spec}",
     "generalSpecialty": "全科",
@@ -2351,39 +2351,39 @@
     "ignoreBtn": "忽略",
     "rejectBtn": "拒绝",
     "continueChat": "继续聊天",
-    "patientRecordsBtn": "📂 患者病历与检验报告",
+    "patientRecordsBtn": "📂 客户病历与检验报告",
     "issueRxBtn": "💊 开具报告 / 处方",
-    "rxSavedToast": "✅ 报告和处方已发送给患者"
+    "rxSavedToast": "✅ 报告和处方已发送给客户"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "您的净收益（扣除 5% 服务费）",
-    "patientRecordsBtn": "📂 患者病历与检验报告",
+    "patientRecordsBtn": "📂 客户病历与检验报告",
     "editRxBtn": "💊 编辑处方 / 报告",
     "issueRxBtn": "💊 开具报告 / 处方",
-    "rxSavedToast": "✅ 报告与处方已保存并通知患者",
+    "rxSavedToast": "✅ 报告与处方已保存并通知客户",
     "withdrawEarnings": "💸 提现收益",
-    "refundBtn": "退款给患者",
-    "refundTitle": "向患者退款",
+    "refundBtn": "退款给客户",
+    "refundTitle": "向客户退款",
     "refundAmount": "金额 (π) — 留空则全额退还剩余款项",
-    "refundReason": "原因（患者可见）",
+    "refundReason": "原因（客户可见）",
     "refundSubmit": "执行退款",
-    "refundDone": "已退款给患者",
-    "refundHint": "平台费按比例退回后，您的份额将从余额中扣除，患者会收到附原因的通知。",
+    "refundDone": "已退款给客户",
+    "refundHint": "平台费按比例退回后，您的份额将从余额中扣除，客户会收到附原因的通知。",
     "rxPageBack": "↩ 返回",
     "rxPageBackSchedule": "预约",
     "rxPageOpenCase": "📁 病例档案"
   },
   "medicalModals": {
     "records": {
-      "title": "📂 患者档案与病历",
-      "subtitleFallback": "患者与您共享的健康数据与记录",
+      "title": "📂 客户档案与病历",
+      "subtitleFallback": "客户与您共享的健康数据与记录",
       "closeAria": "关闭",
-      "loadError": "无法加载患者病历",
+      "loadError": "无法加载客户病历",
       "connectionError": "无法连接服务器",
       "ageYears": "{age} 岁",
       "male": "男",
       "female": "女",
-      "patientDataFallback": "已登记的患者信息",
+      "patientDataFallback": "已登记的客户信息",
       "bloodType": "🩸 血型：{type}",
       "allergiesLabel": "⚠️ 过敏史：",
       "chronicLabel": "🩺 慢性病：",
@@ -2391,7 +2391,7 @@
       "tabRx": "处方与报告",
       "tabLabs": "化验与附件",
       "empty": "该分类下暂无共享病历或附件",
-      "uploadedByPatient": "由患者上传",
+      "uploadedByPatient": "由客户上传",
       "byYou": "由您开具",
       "diagnosisLabel": "诊断：{diagnosis}",
       "medicationsLabel": "💊 药物 ({count})：",
@@ -2410,8 +2410,8 @@
     "rxForm": {
       "titleEdit": "编辑医疗报告与处方",
       "titleCreate": "开具诊疗报告与处方",
-      "patientLabel": "患者：{name}",
-      "subtitleDefault": "将作为正式电子处方展示给患者与药师",
+      "patientLabel": "客户：{name}",
+      "subtitleDefault": "将作为正式电子处方展示给客户与药师",
       "closeAria": "关闭",
       "diagnosisRequired": "请填写医疗诊断",
       "saveError": "无法保存处方",
@@ -2433,8 +2433,8 @@
       "followUpLabel": "复诊备注（选填）",
       "followUpPlaceholder": "例如：两周后携带化验单复诊",
       "savingBtn": "正在保存并发送...",
-      "submitEditBtn": "保存更新并通知患者",
-      "submitCreateBtn": "向患者签发报告与处方",
+      "submitEditBtn": "保存更新并通知客户",
+      "submitCreateBtn": "向客户签发报告与处方",
       "cancelBtn": "取消",
       "defaults": {
         "dosage": "遵医嘱",
@@ -2455,8 +2455,8 @@
       "doctorFallback": "认证医生",
       "specialtyLabel": "专科：{value}",
       "licenseLabel": "执业证号：{value}",
-      "patientSection": "患者信息",
-      "patientFallback": "患者",
+      "patientSection": "客户信息",
+      "patientFallback": "客户",
       "bloodTypeLabel": "血型：{value}",
       "allergyWarning": "⚠️ 过敏提示：{value}",
       "diagnosisLabel": "诊断",
@@ -2483,12 +2483,12 @@
     "commissionSuffix": "平台手续费，其余 95% 计入您的余额。",
     "withdrawLink": "提现收益 → Pi 钱包",
     "feeTitle": "问诊费用 (π Pi)",
-    "feeDesc": "患者预约时看到的金额 — 仅限 Pi",
+    "feeDesc": "客户预约时看到的金额 — 仅限 Pi",
     "feePlaceholder": "例如：10",
     "policies": {
       "PAY_BEFORE_BOOKING": {
         "label": "预约前全额付款",
-        "description": "患者预约时通过 Pi 支付全额费用"
+        "description": "客户预约时通过 Pi 支付全额费用"
       },
       "DEPOSIT_AND_PAY_LATER": {
         "label": "定金 + 服务后付尾款",
@@ -2496,12 +2496,12 @@
       },
       "PAY_ON_SERVICE": {
         "label": "服务后付款",
-        "description": "患者在问诊完成后用 Pi 付款（默认）"
+        "description": "客户在问诊完成后用 Pi 付款（默认）"
       }
     },
     "depositTitle": "预付定金比例",
     "depositAmountLabel": "预约时应付 ({pct}%)",
-    "payOnServiceNote": "🤝 患者在问诊完成后支付 ({fee} π) — 无需提前付款期限",
+    "payOnServiceNote": "🤝 客户在问诊完成后支付 ({fee} π) — 无需提前付款期限",
     "deadlineTitle": "预约前付款期限",
     "hoursUnit": "小时",
     "pendingRuleNote": "ℹ️ 存在待处理预约时无法更改付款政策",
@@ -2705,7 +2705,7 @@
   },
   "footer": {
     "tagline": "值得信赖的医疗平台",
-    "description": "连接患者与认证医生及医疗机构的一体化平台 — 预约、问诊与可信内容。",
+    "description": "连接客户与认证医生及医疗机构的一体化平台 — 预约、问诊与可信内容。",
     "quickLinksTitle": "快速链接",
     "supportTitle": "支持",
     "aboutTitle": "关于 MRI",
@@ -2805,7 +2805,7 @@
       "title": "关于我们",
       "subtitle": "值得信赖的医疗平台",
       "visionTitle": "我们的愿景",
-      "visionText": "我们通过安全的数字平台连接患者与经过严格身份和资质审核的医生及医疗机构。",
+      "visionText": "我们通过安全的数字平台连接客户与经过严格身份和资质审核的医生及医疗机构。",
       "offerTitle": "我们提供",
       "offer1": "与认证医生预约问诊",
       "offer2": "检索已获批的医疗机构",
@@ -2888,10 +2888,10 @@
     "requestPaidAd": "申请付费广告",
     "ownerPanelBack": "所有者面板",
     "ratingOutOf": "{value} / {max}",
-    "chatPatientRecords": "📂 患者病历",
+    "chatPatientRecords": "📂 客户病历",
     "chatRxReport": "💊 处方 / 报告",
     "chatCancel": "取消",
-    "chatRxSaved": "✅ 已开具报告和处方并通知患者",
+    "chatRxSaved": "✅ 已开具报告和处方并通知客户",
     "adCloseLabel": "关闭广告",
     "adVisitCta": "了解详情",
     "adPreviewMedia": "预览广告图片"
@@ -3035,7 +3035,7 @@
     "premioSubscriptions": "Premio 订阅（{count} 个有效）",
     "paidAds": "付费广告（{count} 个有效）",
     "withdrawalsLink": "💸 医生提现 ({count})",
-    "refundsLink": "↩️ 患者退款 ({count})",
+    "refundsLink": "↩️ 客户退款 ({count})",
     "settingsLink": "⚙️ 调整佣金与提现额度",
     "recentTransactions": "最近 25 笔财务交易",
     "refreshBtn": "🔄 刷新",
@@ -3055,7 +3055,7 @@
       "premioPurchase": "Premio 订阅",
       "paidAd": "付费广告",
       "doctorWithdrawal": "医生提现",
-      "refund": "患者退款",
+      "refund": "客户退款",
       "referralReward": "邀请奖励"
     }
   },
@@ -3066,7 +3066,7 @@
     "roles": {
       "DOCTOR": "👨‍⚕️ 医生",
       "FACILITY": "🏥 机构",
-      "CLIENT": "👤 患者",
+      "CLIENT": "👤 客户",
       "ADMIN": "🛡️ 管理员"
     },
     "approvals": {
@@ -3398,16 +3398,16 @@
     }
   },
   "adminPatientRefunds": {
-    "title": "↩️ 患者退款 (A2U)",
-    "subtitle": "将应退 π 从应用钱包转回患者钱包",
+    "title": "↩️ 客户退款 (A2U)",
+    "subtitle": "将应退 π 从应用钱包转回客户钱包",
     "whenTitle": "何时显示在此处？",
     "whenBody": "预订、即时咨询或付费广告被拒绝时，Pi 钱包支付部分将自动退回。此处显示的是临时待处理项，打开此页或点击自动按钮即可完成，无需所有者批准或手动 txid。",
     "enterTxid": "❌ 请输入区块链 txid",
     "failedFallback": "失败",
-    "confirmedMsg": "✅ 已确认患者退款",
+    "confirmedMsg": "✅ 已确认客户退款",
     "waitingCount": "{count} 笔退款等待自动完成",
     "empty": "暂无待处理退款",
-    "patientFallback": "患者",
+    "patientFallback": "客户",
     "amountToWallet": "{amount} π → 钱包",
     "creditRefundNote": "+ {amount} π 已自动退回平台余额",
     "txidPlaceholder": "区块链 txid",
@@ -3968,7 +3968,7 @@
     "clickToSelect": "点击选择",
     "submitForReviewBtn": "提交审核 {arrow}",
     "approvedTitle": "已认证医生",
-    "approvedDesc": "您的医疗身份已成功认证，现在可以无限制接诊患者。",
+    "approvedDesc": "您的医疗身份已成功认证，现在可以无限制接诊客户。",
     "inReviewTitle": "您的申请正在审核中",
     "inReviewDesc": "您的申请已送达人工审核团队，通常需要 1-3 个工作日，结果确定后会通知您。",
     "rejectedTitle": "申请已拒绝",
@@ -4004,9 +4004,9 @@
   },
   "labOrders": {
     "doctorTitle": "检验单与合作实验室",
-    "doctorSubtitle": "指引患者前往所在国家的认证实验室完成检验，并直接接收报告结果",
+    "doctorSubtitle": "指引客户前往所在国家的认证实验室完成检验，并直接接收报告结果",
     "facilityTitle": "收到的检验订单",
-    "facilitySubtitle": "接单并将检验结果直接上传给患者与医生",
+    "facilitySubtitle": "接单并将检验结果直接上传给客户与医生",
     "clientTitle": "医学检验单",
     "clientSubtitle": "在您所在国家的认证实验室完成检验，结果将自动同步给您的医生",
     "newOrderBtn": "新建检验单",
@@ -4025,21 +4025,21 @@
     "emptyFacilityOrders": "暂无收到的检验订单",
     "emptyClientOrders": "暂无检验单",
     "emptyDirectory": "未找到符合条件的认证实验室",
-    "noLabAssigned": "暂未指定实验室 — 患者可自行选择本国认证实验室",
+    "noLabAssigned": "暂未指定实验室 — 客户可自行选择本国认证实验室",
     "orderedBy": "开单医生",
     "labNotesLabel": "实验室备注",
     "clinicalNotesLabel": "临床说明",
     "clinicalNotesPlaceholder": "例如：需空腹 8 小时",
-    "selectPatient": "患者",
+    "selectPatient": "客户",
     "selectLab": "合作 / 认证实验室",
-    "letPatientChoose": "由患者在所在国自行选择",
+    "letPatientChoose": "由客户在所在国自行选择",
     "chooseOption": "请选择...",
     "priorityLabel": "优先级",
     "testsLabel": "检验项目",
     "testsPlaceholder": "使用逗号或换行分隔各项目",
     "submitOrder": "发送检验单",
     "orderCreated": "检验单已创建并发送通知",
-    "validationOrder": "请选择患者并输入至少一项检验项目",
+    "validationOrder": "请选择客户并输入至少一项检验项目",
     "actionFailed": "操作失败",
     "viewResult": "查看结果",
     "markReviewed": "标记已阅",
@@ -4086,7 +4086,7 @@
     "subtitle": "您的整个就医过程汇于一页：预约、化验单、结果、处方、手术与出行决定。",
     "open": "📁 统一病例路径",
     "appointment": "预约",
-    "patient": "患者",
+    "patient": "客户",
     "doctor": "医生",
     "facility": "机构",
     "date": "日期",
@@ -4124,7 +4124,7 @@
   },
   "publicProfileLink": {
     "title": "我的预约页面链接",
-    "desc": "这是您的公开预约页面链接。通过 WhatsApp、Telegram 或其他方式分享给您的患者，他们即可打开您的页面直接预约，也可用于您的广告。",
+    "desc": "这是您的公开预约页面链接。通过 WhatsApp、Telegram 或其他方式分享给您的客户，他们即可打开您的页面直接预约，也可用于您的广告。",
     "copy": "复制我的页面链接",
     "copied": "已复制",
     "copyManual": "自动复制失败，请选中链接手动复制。",
@@ -4180,7 +4180,7 @@
   "doctorBookings": {
     "title": "预约",
     "subtitle": "所有预约您的人都在一处",
-    "searchPlaceholder": "搜索患者姓名或预约原因...",
+    "searchPlaceholder": "搜索客户姓名或预约原因...",
     "sortSoonest": "最近优先",
     "sortLatest": "最新优先",
     "tabs": {
@@ -4192,12 +4192,12 @@
     "chatBtn": "聊天",
     "cancelBtn": "取消预约",
     "cancelTitle": "取消此预约？",
-    "cancelPaidHint": "此预约已付款：将通过待处理退款队列全额退回患者 Pi 钱包，不扣平台费，并通知患者。",
-    "cancelReasonPlaceholder": "取消原因（发送给患者）",
+    "cancelPaidHint": "此预约已付款：将通过待处理退款队列全额退回客户 Pi 钱包，不扣平台费，并通知客户。",
+    "cancelReasonPlaceholder": "取消原因（发送给客户）",
     "cancelConfirm": "确认取消",
     "cancelDone": "预约已取消，退款已开始",
     "emptySearch": "没有匹配的预约",
-    "patientFallback": "患者"
+    "patientFallback": "客户"
   },
   "myAds": {
     "title": "我的广告与退款状态",

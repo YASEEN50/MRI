@@ -24,7 +24,7 @@ async function clientLabel(clientId: string): Promise<string> {
     where: { id: clientId },
     select: { email: true, piUsername: true },
   })
-  return user?.piUsername ?? user?.email ?? 'مريض'
+  return user?.piUsername ?? user?.email ?? 'عميل'
 }
 
 export async function serializeReferral(ref: NonNullable<ReferralWithRelations>) {

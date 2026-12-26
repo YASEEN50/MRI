@@ -56,7 +56,7 @@ export async function POST(
     const isAdmin = role === Role.ADMIN || role === Role.OWNER
 
     if (!isAssignedLab && !isPatient && !isAdmin) {
-      return forbidden('Only the assigned lab or patient can upload results')
+      return forbidden('Only the assigned lab or client can upload results')
     }
 
     if (isAssignedLab || isAdmin) {
@@ -157,7 +157,7 @@ export async function POST(
       {
         userId: order.doctor.userId,
         title: 'وصول نتيجة فحص من المختبر',
-        body: `تم رفع نتيجة الطلب ${order.orderCode} للمريض ${order.client.firstName} ${order.client.lastName}`,
+        body: `تم رفع نتيجة الطلب ${order.orderCode} للعميل ${order.client.firstName} ${order.client.lastName}`,
         type: 'LAB_RESULT_UPLOADED',
         data: { orderId: order.id, orderCode: order.orderCode, recordId: record.id },
       },

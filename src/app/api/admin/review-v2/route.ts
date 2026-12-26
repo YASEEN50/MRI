@@ -147,7 +147,7 @@ export async function POST(req: NextRequest) {
         userId: session.doctor.userId,
         title:  isApprove ? '🎉 تم التحقق من حسابك بنجاح' : '❌ تم رفض طلب التحقق',
         body:   isApprove
-          ? 'تهانينا! تم التحقق من هويتك ومؤهلاتك الطبية. يمكنك الآن استقبال المرضى.'
+          ? 'تهانينا! تم التحقق من هويتك ومؤهلاتك الطبية. يمكنك الآن استقبال العملاء.'
           : `تم رفض طلب التحقق. ${notes ? 'السبب: ' + notes : ''} يمكنك التواصل مع الدعم لمزيد من المعلومات.`,
         type:   isApprove ? 'DOCTOR_VERIFIED' : 'DOCTOR_REJECTED',
         data:   { sessionId, decision, notes },

@@ -81,7 +81,7 @@ export async function GET(
     const isDoctor = !!myDoctor && appointment.doctorId === myDoctor.id
     const clientName = appointment.client.clientProfile
       ? `${appointment.client.clientProfile.firstName} ${appointment.client.clientProfile.lastName}`
-      : appointment.client.piUsername ?? appointment.client.email ?? 'مريض'
+      : appointment.client.piUsername ?? appointment.client.email ?? 'عميل'
     const doctorName = appointment.doctor
       ? `د. ${appointment.doctor.firstName} ${appointment.doctor.lastName}`
       : 'طبيب'

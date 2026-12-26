@@ -42,7 +42,7 @@ export async function GET(_req: NextRequest) {
         const profile = a.client.clientProfile
         const name = profile
           ? `${profile.firstName} ${profile.lastName}`
-          : a.client.piUsername ?? a.client.email ?? 'مريض'
+          : a.client.piUsername ?? a.client.email ?? 'عميل'
         return { clientId: a.clientId, name }
       }),
     )

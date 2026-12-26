@@ -47,7 +47,7 @@ export async function closeChatRoom(
     const closedByDoctor = !!doctorProfile && room.doctorId === doctorProfile.id
     const body = closedByDoctor
       ? 'أنهى الطبيب جلسة المحادثة'
-      : 'أنهى المريض جلسة المحادثة'
+      : 'أنهى العميل جلسة المحادثة'
 
     await prisma.notification.create({
       data: {

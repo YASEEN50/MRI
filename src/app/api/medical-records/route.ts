@@ -219,7 +219,7 @@ export async function POST(req: NextRequest) {
       clientId = parsed.clientId
       const hasRelationship = await assertDoctorPatientRelationship(doctor.id, clientId)
       if (!hasRelationship) {
-        return fail('لا يوجد موعد مؤكد مع هذا المريض', { code: 'BAD_REQUEST', status: 400 })
+        return fail('لا يوجد موعد مؤكد مع هذا العميل', { code: 'BAD_REQUEST', status: 400 })
       }
       if (parsed.appointmentId) {
         const validAppt = await validateAppointmentForMedicalRecord({
@@ -228,7 +228,7 @@ export async function POST(req: NextRequest) {
           clientProfileId: clientId,
         })
         if (!validAppt) {
-          return fail('الموعد المحدد غير صالح لهذا المريض', { code: 'BAD_REQUEST', status: 400 })
+          return fail('الموعد المحدد غير صالح لهذا العميل', { code: 'BAD_REQUEST', status: 400 })
         }
       }
     } else if (canActAsPatient(role) && (asPatient || !parsed.clientId)) {
@@ -239,11 +239,11 @@ export async function POST(req: NextRequest) {
       if (!doctor) return fail('ملف الطبيب غير موجود', { code: 'NOT_FOUND', status: 404 })
       doctorId = doctor.id
       clientId = parsed.clientId ?? null
-      if (!clientId) return fail('يجب تحديد المريض', { code: 'BAD_REQUEST', status: 400 })
+      if (!clientId) return fail('يجب تحديد العميل', { code: 'BAD_REQUEST', status: 400 })
 
       const hasRelationship = await assertDoctorPatientRelationship(doctor.id, clientId)
       if (!hasRelationship) {
-        return fail('لا يوجد موعد مؤكد مع هذا المريض', { code: 'BAD_REQUEST', status: 400 })
+        return fail('لا يوجد موعد مؤكد مع هذا العميل', { code: 'BAD_REQUEST', status: 400 })
       }
 
       if (parsed.appointmentId) {
@@ -253,7 +253,7 @@ export async function POST(req: NextRequest) {
           clientProfileId: clientId,
         })
         if (!validAppt) {
-          return fail('الموعد المحدد غير صالح لهذا المريض', { code: 'BAD_REQUEST', status: 400 })
+          return fail('الموعد المحدد غير صالح لهذا العميل', { code: 'BAD_REQUEST', status: 400 })
         }
       }
     }

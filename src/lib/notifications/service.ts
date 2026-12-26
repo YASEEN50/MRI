@@ -115,7 +115,7 @@ export async function notifyDoctorAndFacilitiesApproved(doctorId: string) {
   await createInApp(
     doctor.user.id,
     'تم التحقق من حسابك',
-    'تهانينا! تمت الموافقة على طلبك. يمكنك الآن استقبال المرضى.',
+    'تهانينا! تمت الموافقة على طلبك. يمكنك الآن استقبال العملاء.',
     'DOCTOR_APPROVED',
     { doctorId },
   )

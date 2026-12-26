@@ -28,8 +28,8 @@ export async function notifyReferralCreated(referralId: string) {
   const fromName = `د. ${ref.fromDoctor.firstName} ${ref.fromDoctor.lastName}`
   await createNotification(
     recipientUserId,
-    '📋 إحالة مريض جديدة',
-    `${fromName} أحال إليك مريضاً. السبب: ${ref.reason}`,
+    '📋 إحالة عميل جديدة',
+    `${fromName} أحال إليك عميلاً. السبب: ${ref.reason}`,
     'REFERRAL_RECEIVED',
     { referralId, fromDoctorId: ref.fromDoctorId },
   )
@@ -51,7 +51,7 @@ export async function notifyReferralAccepted(referralId: string) {
   await createNotification(
     ref.fromDoctor.userId,
     '✅ تم قبول الإحالة',
-    `${toName} قبل إحالة المريض.`,
+    `${toName} قبل إحالة العميل.`,
     'REFERRAL_ACCEPTED',
     { referralId },
   )
@@ -98,7 +98,7 @@ export async function notifyReferralCancelled(referralId: string, cancelledByUse
   await createNotification(
     notifyUserId,
     '❌ إلغاء إحالة',
-    'تم إلغاء إحالة مريض.',
+    'تم إلغاء إحالة عميل.',
     'REFERRAL_CANCELLED',
     { referralId },
   )
@@ -136,10 +136,10 @@ export async function notifyReferralConsentDecided(referralId: string, approved:
   if (!ref?.fromDoctor?.userId) return
   await createNotification(
     ref.fromDoctor.userId,
-    approved ? '✅ وافق المريض على الإحالة' : '❌ رفض المريض الإحالة',
+    approved ? '✅ وافق العميل على الإحالة' : '❌ رفض العميل الإحالة',
     approved
-      ? 'وافق المريض على الإحالة، وتم تفعيلها وإبلاغ الجهة المُحال إليها.'
-      : 'رفض المريض الإحالة، وتم إلغاؤها.',
+      ? 'وافق العميل على الإحالة، وتم تفعيلها وإبلاغ الجهة المُحال إليها.'
+      : 'رفض العميل الإحالة، وتم إلغاؤها.',
     approved ? 'REFERRAL_CONSENT_APPROVED' : 'REFERRAL_CONSENT_REJECTED',
     { referralId },
   )
@@ -160,13 +160,13 @@ export async function notifyReferralReceiverConsentRequested(referralId: string)
   const fromName = `د. ${ref.fromDoctor.firstName} ${ref.fromDoctor.lastName}`
   const terms = ref.isPaidReferral
     ? ref.settlementAmount
-      ? `إحالة مدفوعة ضمن ما دفعه المريض أصلاً، دون مبلغ إضافي منه. مبلغ التسوية المقترح لك باتفاقكما: ${Number(ref.settlementAmount)} π يُسوّى من رصيد الطبيب المحيل عند تفعيل الإحالة بعد موافقتك وموافقة المريض. قبولك يعني الموافقة على هذا المبلغ.`
-      : 'إحالة مدفوعة ضمن ما دفعه المريض أصلاً، دون مبلغ إضافي منه.'
-    : `تحويل غير مدفوع: يدفع المريض رسومك (${ref.patientFeeAmount ?? '—'} π) بنفسه بعد موافقته على السعر.`
+      ? `إحالة مدفوعة ضمن ما دفعه العميل أصلاً، دون مبلغ إضافي منه. مبلغ التسوية المقترح لك باتفاقكما: ${Number(ref.settlementAmount)} π يُسوّى من رصيد الطبيب المحيل عند تفعيل الإحالة بعد موافقتك وموافقة العميل. قبولك يعني الموافقة على هذا المبلغ.`
+      : 'إحالة مدفوعة ضمن ما دفعه العميل أصلاً، دون مبلغ إضافي منه.'
+    : `تحويل غير مدفوع: يدفع العميل رسومك (${ref.patientFeeAmount ?? '—'} π) بنفسه بعد موافقته على السعر.`
   await createNotification(
     recipientUserId,
     '📋 طلب قبول إحالة',
-    `${fromName} يقترح إحالة مريض إليك. ${terms} السبب: ${ref.reason}`,
+    `${fromName} يقترح إحالة عميل إليك. ${terms} السبب: ${ref.reason}`,
     'REFERRAL_RECEIVER_CONSENT_REQUESTED',
     { referralId },
   )
@@ -191,7 +191,7 @@ export async function notifyReferralActivated(referralId: string) {
     await createNotification(
       userId,
       '✅ تم تفعيل الإحالة',
-      `وافق المريض و${toName} على الإحالة، وتم تفعيلها.`,
+      `وافق العميل و${toName} على الإحالة، وتم تفعيلها.`,
       'REFERRAL_ACTIVATED',
       { referralId },
     )

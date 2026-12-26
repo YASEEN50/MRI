@@ -216,7 +216,7 @@
       "filterSurgery": "OP & Reise",
       "scheduleSurgeryBtn": "OP planen",
       "scheduleModalTitle": "Operationstermin planen",
-      "patientLabel": "Patient",
+      "patientLabel": "Kunde",
       "procedureLabel": "Name des Eingriffs",
       "procedurePlaceholder": "z. B. Knieersatz, Herzkatheteruntersuchung...",
       "destinationLabel": "Zielort",
@@ -237,17 +237,17 @@
       "confirmTravelBtn": "Reiseplan bestätigen",
       "awaitingClearanceHint": "Bitte warten Sie, bis Ihr Arzt oder Krankenhaus Ihre präoperativen Untersuchungen freigibt, bevor Sie die Reise buchen.",
       "inPersonOnlyHint": "Operationstermine finden nur persönlich im Krankenhaus statt.",
-      "clearToTravelCheckbox": "Patienten sofort zur Reise freigeben (alle präoperativen Untersuchungen abgeschlossen)",
+      "clearToTravelCheckbox": "Kunden sofort zur Reise freigeben (alle präoperativen Untersuchungen abgeschlossen)",
       "requiredFieldsError": "Bitte geben Sie Name des Eingriffs, Datum und Uhrzeit ein",
       "confirmScheduleBtn": "Operation bestätigen",
       "saveBtn": "Speichern",
       "cancelBtn": "Abbrechen",
       "saveError": "Operations- und Reisedetails konnten nicht gespeichert werden",
-      "scheduledToast": "Operation geplant und Patient benachrichtigt"
+      "scheduledToast": "Operation geplant und Kunde benachrichtigt"
     },
     "timezone": {
       "providerTime": "Klinikzeit ({country}): {time} ({offset})",
-      "patientTime": "Patientenzeit ({country}): {time} ({offset})",
+      "patientTime": "Kundenzeit ({country}): {time} ({offset})",
       "bookingZoneDiff": "Termine in {zone} ({offset}) — Ihre Zeitzone: {localOffset} ({diff})",
       "bookingZoneSame": "Termine in {zone} ({offset})"
     }
@@ -279,7 +279,7 @@
     "paid": "Bezahlt",
     "deposit_paid": "Anzahlung bezahlt",
     "unpaid": "Unbezahlt",
-    "patient_label": "Patient",
+    "patient_label": "Kunde",
     "doctor_label": "Arzt",
     "upcoming_section": "Anstehende Termine",
     "completed_section": "Abgeschlossene Termine",
@@ -308,7 +308,7 @@
       "verification": "🔐 Verifizierung",
       "referrals": "📋 Überweisungen",
       "premio": "💎 Premio",
-      "medical_records": "📋 Patientenakte",
+      "medical_records": "📋 Kundenakte",
       "book_new": "+ Neuer Termin",
       "find_doctor": "Arzt finden",
       "reviews": "⭐ Bewertungen",
@@ -317,14 +317,14 @@
     "client": {
       "title": "Meine Termine",
       "pending_review_banner": "⭐ Bei {count} Termin{plural} steht Ihre Bewertung noch aus",
-      "pending_review_hint": "Helfen Sie anderen Patienten, indem Sie Ihre Erfahrung teilen",
-      "previewTitle": "Inhaber-Vorschaumodus — Demo-Patientenkonto",
-      "previewDesc": "Demo-Patientenkonto nur für den Inhaber zum Testen von Buchungen, Zahlungen, Laboren und OP-Reisen.",
+      "pending_review_hint": "Helfen Sie anderen Kunden, indem Sie Ihre Erfahrung teilen",
+      "previewTitle": "Inhaber-Vorschaumodus — Demo-Kundenkonto",
+      "previewDesc": "Demo-Kundenkonto nur für den Inhaber zum Testen von Buchungen, Zahlungen, Laboren und OP-Reisen.",
       "previewExitBtn": "Zurück zum Inhaber"
     },
     "doctor": {
       "schedule_title": "Terminplan",
-      "verification_review": "Verifizierung wird geprüft — Sie können keine Patienten empfangen, bis Sie genehmigt sind",
+      "verification_review": "Verifizierung wird geprüft — Sie können keine Kunden empfangen, bis Sie genehmigt sind",
       "verification_unverified": "Ihr Konto ist nicht verifiziert — klicken Sie hier, um die medizinische Identitätsverifizierung abzuschließen",
       "verification_cta": "Klicken, um zu verifizieren →",
       "availability_title": "Verfügbarkeit",
@@ -355,19 +355,19 @@
       "stats_reviews_sub": "{count} Bewertungen",
       "stats_publications_sub": "aktive Publikationen",
       "stats_pi_commission": "nach 5% Provision",
-      "empty_chat_hint": "Noch keine Patientengespräche.",
-      "patient_fallback": "Patient"
+      "empty_chat_hint": "Noch keine Kundengespräche.",
+      "patient_fallback": "Kunde"
     },
     "referrals": {
-      "title": "Patientenüberweisungen",
-      "subtitle": "Überweisen Sie Patienten an Fachkollegen und verdienen Sie Pi bei Abschluss",
+      "title": "Kundenüberweisungen",
+      "subtitle": "Überweisen Sie Kunden an Fachkollegen und verdienen Sie Pi bei Abschluss",
       "reward_hint": "Abschlussprämie: {amount} π an den überweisenden Arzt",
       "tab_all": "Alle",
       "tab_sent": "Gesendet",
       "tab_received": "Erhalten",
       "new_referral": "+ Neue Überweisung",
       "empty": "Noch keine Überweisungen",
-      "patient": "Patient",
+      "patient": "Kunde",
       "from": "Von",
       "to": "An",
       "reason": "Überweisungsgrund",
@@ -376,8 +376,8 @@
       "accept": "Annehmen",
       "complete": "Abschließen + Prämie",
       "cancel": "Abbrechen",
-      "create_title": "Patienten überweisen",
-      "select_patient": "Patienten auswählen",
+      "create_title": "Kunden überweisen",
+      "select_patient": "Kunden auswählen",
       "select_doctor": "Empfangenden Arzt auswählen",
       "search_doctor": "Nach Name oder Fachgebiet suchen...",
       "submit": "Überweisung senden",
@@ -392,15 +392,15 @@
       "target_doctor": "An Arzt",
       "target_facility": "An Krankenhaus / Labor",
       "select_facility": "Einrichtung wählen",
-      "awaiting_patient_consent": "Wartet auf Zustimmung des Patienten",
+      "awaiting_patient_consent": "Wartet auf Zustimmung des Kunden",
       "paid_referral": "Bezahlte Überweisung (durch ursprüngliche Zahlung gedeckt)",
-      "unpaid_transfer": "Unbezahlte Überweisung (Patient zahlt Ihre Gebühr)",
+      "unpaid_transfer": "Unbezahlte Überweisung (Kunde zahlt Ihre Gebühr)",
       "referral_type": "Überweisungsart",
       "awaiting_receiver_consent": "Wartet auf Ihre Zustimmung",
-      "awaiting_patient_consent_badge": "Wartet auf Zustimmung des Patienten",
+      "awaiting_patient_consent_badge": "Wartet auf Zustimmung des Kunden",
       "reject": "Ablehnen",
       "settlement_amount": "Abrechnungsbetrag für den neuen Arzt (π)",
-      "settlement_amount_hint": "Nach Ihrer Vereinbarung: Der neue Arzt sieht ihn vor seiner Zustimmung, und er wird bei Aktivierung nach seiner und der Zustimmung des Patienten von Ihrem Guthaben abgerechnet. Der Patient zahlt nichts extra.",
+      "settlement_amount_hint": "Nach Ihrer Vereinbarung: Der neue Arzt sieht ihn vor seiner Zustimmung, und er wird bei Aktivierung nach seiner und der Zustimmung des Kunden von Ihrem Guthaben abgerechnet. Der Kunde zahlt nichts extra.",
       "settlement_agreed": "Vereinbarte Abrechnung {amount} π",
       "settlement_settled": "Abgerechnet"
     },
@@ -471,7 +471,7 @@
       "appointments_empty": "Noch keine Termine",
       "appointments_filter_all": "Alle",
       "appointments_all_doctors": "Alle Ärzte",
-      "appointments_client": "Patient",
+      "appointments_client": "Kunde",
       "appointments_confirm": "Bestätigen",
       "appointments_complete": "Abschließen",
       "appointments_no_show": "Nicht erschienen",
@@ -541,7 +541,7 @@
       "settings_license": "Lizenznummer",
       "settings_license_expiry": "Lizenzablaufdatum",
       "reviews_title": "Bewertungen",
-      "reviews_subtitle": "Patientenbewertungen Ihrer Einrichtung",
+      "reviews_subtitle": "Kundenbewertungen Ihrer Einrichtung",
       "reviews_count_label": "Bewertungen gesamt",
       "reviews_empty": "Noch keine Bewertungen",
       "labs_title": "Laboraufträge",
@@ -570,7 +570,7 @@
       "documents": "📄 Dokumente",
       "manage_doctors_desc": "Angeschlossene Ärzte ansehen und verwalten",
       "appointments_link": "Termine",
-      "appointments_desc": "Patiententermine verwalten",
+      "appointments_desc": "Kundentermine verwalten",
       "facility_profile": "Einrichtungsprofil",
       "facility_profile_desc": "Einrichtungsinformationen bearbeiten",
       "table_name": "Name",
@@ -595,7 +595,7 @@
       "back_to_list": "Zurück",
       "end_conversation": "Chat beenden",
       "end_confirm": "Dieses Gespräch beenden? Sie können keine neuen Nachrichten senden.",
-      "end_confirm_doctor": "Die Sitzung beenden und den Chat mit diesem Patienten schließen?",
+      "end_confirm_doctor": "Die Sitzung beenden und den Chat mit diesem Kunden schließen?",
       "ending": "Wird beendet...",
       "conversation_ended": "Gespräch beendet",
       "back_to_chat": "Zurück zum Chat",
@@ -609,8 +609,8 @@
       "read_only_banner": "Gespräch beendet — nur Lesen"
     },
     "medical_records": {
-      "title": "Patientenakten",
-      "count": "{count} Einträge in der Patientenakte",
+      "title": "Kundenakten",
+      "count": "{count} Einträge in der Kundenakte",
       "add": "+ Eintrag hinzufügen",
       "all": "Alle",
       "empty": "Keine Einträge vorhanden",
@@ -620,7 +620,7 @@
       "stop_sharing": "Teilen beenden",
       "share_with_doctor": "Mit Arzt teilen",
       "delete": "Löschen",
-      "add_title": "Eintrag zur Patientenakte hinzufügen",
+      "add_title": "Eintrag zur Kundenakte hinzufügen",
       "type_label": "Art des Eintrags",
       "title_label": "Titel *",
       "title_placeholder": "Rezept von Dr. Ahmed - März 2025",
@@ -796,7 +796,7 @@
       },
       "DOCTOR_APPROVED": {
         "title": "Konto verifiziert",
-        "body": "Glückwunsch! Dein Antrag wurde genehmigt, du kannst Patienten annehmen."
+        "body": "Glückwunsch! Dein Antrag wurde genehmigt, du kannst Kunden annehmen."
       },
       "DOCTOR_REJECTED": {
         "title": "Verifizierung abgelehnt",
@@ -1060,7 +1060,7 @@
     "treasury_pending_payouts": "Offene Auszahlungen",
     "treasury_refunds_pending": "ausstehende Erstattungen",
     "stat_users": "Nutzer",
-    "stat_patients": "Patienten",
+    "stat_patients": "Kunden",
     "stat_doctors": "Ärzte",
     "stat_facilities": "Einrichtungen",
     "stat_appointments": "Termine",
@@ -1069,7 +1069,7 @@
     "stat_pending": "ausstehend",
     "stat_completed_pct": "abgeschlossen",
     "stat_successful": "erfolgreiche Besuche",
-    "stat_rating": "Patientenbewertungen",
+    "stat_rating": "Kundenbewertungen",
     "rate_completion": "Terminabschlussquote",
     "rate_doctors": "Geprüfte Ärzte",
     "rate_activity": "Plattformaktivität",
@@ -1091,7 +1091,7 @@
     "qa_accounts_desc": "Sperren / Verifizierung widerrufen",
     "qa_withdrawals": "Arztauszahlungen",
     "qa_withdrawals_desc": "π-Auszahlungen senden",
-    "qa_refunds": "Patientenerstattungen",
+    "qa_refunds": "Kundenerstattungen",
     "qa_refunds_desc": "A2U-Erstattungen für Beratungen",
     "qa_moderation": "Moderation",
     "qa_moderation_desc": "Missbrauchsmeldungen",
@@ -1108,18 +1108,18 @@
     "qa_publications_desc": "Medizinische Artikel",
     "qa_support": "Support-Tickets",
     "qa_support_desc": "Nutzerunterstützung",
-    "qa_my_care": "Als Patient nutzen",
+    "qa_my_care": "Als Kunde nutzen",
     "qa_my_care_desc": "Buchen & Sofortberatung",
     "suspicious_docs": "Verdächtige Dokumente",
     "fraud_events": "Betrugsereignisse",
     "admin_hub": "Admin-Bereich",
-    "qa_users": "Mitglieder & Patienten",
+    "qa_users": "Mitglieder & Kunden",
     "qa_users_desc": "Vollständiges Nutzerverzeichnis",
     "usersDir": {
-      "title": "Mitglieder- & Patientenverzeichnis",
-      "subtitle": "Alle Patienten, Ärzte, Einrichtungen und Admins im Überblick",
+      "title": "Mitglieder- & Kundenverzeichnis",
+      "subtitle": "Alle Kunden, Ärzte, Einrichtungen und Admins im Überblick",
       "tab_all": "Alle",
-      "tab_clients": "Patienten",
+      "tab_clients": "Kunden",
       "tab_doctors": "Ärzte",
       "tab_facilities": "Einrichtungen",
       "tab_admins": "Admins",
@@ -1128,7 +1128,7 @@
       "search_btn": "Suchen",
       "clear_btn": "Zurücksetzen",
       "matching_count": "{count} Mitglieder",
-      "role_client": "Patient",
+      "role_client": "Kunde",
       "role_doctor": "Arzt",
       "role_facility": "Einrichtung",
       "role_admin": "Admin",
@@ -1166,7 +1166,7 @@
     "fraud_intelligence": "Betrugsanalyse",
     "finance_error": "Die Finanzübersicht konnte derzeit nicht geladen werden.",
     "refresh": "Aktualisieren",
-    "preview_client": "Patienten-Vorschau"
+    "preview_client": "Kunden-Vorschau"
   },
   "adminPanel": {
     "hub": {
@@ -1202,7 +1202,7 @@
       "action_moderation": "Inhaltsmoderation",
       "action_support_tickets": "Support-Tickets",
       "action_withdrawals": "Arztauszahlungen",
-      "action_patient_refunds": "Patientenerstattungen",
+      "action_patient_refunds": "Kundenerstattungen",
       "action_verification_stats": "Prüfungsstatistiken",
       "action_fraud_events": "Betrugsmeldungen",
       "action_suspicious_docs": "Verdächtige Dokumente",
@@ -1457,7 +1457,7 @@
     "registerFailed": "Kontoerstellung fehlgeschlagen",
     "roles": {
       "CLIENT": {
-        "label": "Patient / Kunde",
+        "label": "Kunde / Kunde",
         "description": "Termine und Beratungen buchen"
       },
       "DOCTOR": {
@@ -1501,7 +1501,7 @@
       "facilityNotice": "Sie müssen die Genehmigung Ihrer Einrichtung hochladen. Unser Team prüft Ihren Antrag.",
       "roles": {
         "CLIENT": {
-          "label": "Patient",
+          "label": "Kunde",
           "description": "Ich suche medizinische Versorgung und Termine"
         },
         "DOCTOR": {
@@ -1524,19 +1524,19 @@
     "connectionError": "Verbindungsfehler",
     "roles": {
       "CLIENT": {
-        "label": "Patient",
+        "label": "Kunde",
         "subtitle": "Medizinische Versorgung finden",
         "description": "Termine buchen, Gesundheitsakte verfolgen und mit Ärzten kommunizieren."
       },
       "DOCTOR": {
         "label": "Arzt",
         "subtitle": "Medizinische Leistungen anbieten",
-        "description": "Termine verwalten, Patienten betreuen und die eigene Praxis ausbauen."
+        "description": "Termine verwalten, Kunden betreuen und die eigene Praxis ausbauen."
       },
       "FACILITY": {
         "label": "Einrichtung",
         "subtitle": "Medizinisches Zentrum oder Institut",
-        "description": "Ärzteteam verwalten, Patienten empfangen und Angebote ausbauen."
+        "description": "Ärzteteam verwalten, Kunden empfangen und Angebote ausbauen."
       }
     }
   },
@@ -1717,7 +1717,7 @@
     "rateBtn": "⭐ Bewerten",
     "cancelBtn": "Stornieren",
     "cancelConfirm": "Möchten Sie diesen Termin stornieren?",
-    "cancelReason": "Vom Patienten storniert"
+    "cancelReason": "Vom Kunden storniert"
   },
   "ratingPage": {
     "subtitle": "Teilen Sie Ihre Erfahrung, um anderen zu helfen",
@@ -1790,12 +1790,12 @@
     "reasonNotAccepted": "Anfrage wurde noch nicht angenommen",
     "reasonDisabled": "Videoanrufe sind derzeit deaktiviert",
     "reasonUnavailable": "Anruf nicht verfügbar",
-    "patientLabel": "🩺 Patient:",
-    "defaultPatientName": "Patient",
+    "patientLabel": "🩺 Kunde:",
+    "defaultPatientName": "Kunde",
     "defaultUserName": "Nutzer",
-    "patientRecordsBtn": "📂 Patientenakte & Befunde",
+    "patientRecordsBtn": "📂 Kundenakte & Befunde",
     "issueRxBtn": "💊 Rezept / Bericht ausstellen",
-    "rxSavedToast": "✅ Bericht und Rezept gespeichert, Patient benachrichtigt",
+    "rxSavedToast": "✅ Bericht und Rezept gespeichert, Kunde benachrichtigt",
     "embed": {
       "initError": "Eingebetteter Anruf konnte nicht geladen werden.",
       "joinHeading": "Videoanruf beitreten",
@@ -1846,7 +1846,7 @@
       "humanReviewDesc": "Unser Fachteam prüft jedes Dokument auf Echtheit",
       "expectedTimeTitle": "Voraussichtliche Dauer: 1–3 Werktage",
       "expectedTimeDesc": "Sie erhalten nach Entscheidung eine Benachrichtigung",
-      "patientAccessTitle": "Konto vorerst als Patient nutzen",
+      "patientAccessTitle": "Konto vorerst als Kunde nutzen",
       "patientAccessDesc": "Während der Prüfung können Sie Ärzte durchsuchen und Termine buchen.",
       "bookDoctorBtn": "👨‍⚕️ Arzttermin buchen",
       "myAppointmentsBtn": "📅 Meine Termine",
@@ -2127,10 +2127,10 @@
     "credentialVerified": "✓ Verifiziert",
     "publicationsTitle": "Medizinische Publikationen",
     "viewAll": "Alle ansehen",
-    "patientReviewsTitle": "Patientenbewertungen",
+    "patientReviewsTitle": "Kundenbewertungen",
     "allReviewsLink": "Alle Bewertungen ({count})",
     "patientInitial": "P",
-    "anonymousPatient": "Patient",
+    "anonymousPatient": "Kunde",
     "bookAppointmentTitle": "Termin buchen",
     "contactTitle": "Kontaktinformationen",
     "licenseLabel": "Lizenz: {license}",
@@ -2157,7 +2157,7 @@
     "trustLicense": "Berufslizenz auf der Plattform registriert",
     "trustFileConsent": "Ihre einheitliche Krankenakte wird nur mit Ihrer Zustimmung eingesehen",
     "bookWithPi": "Mit Pi buchen",
-    "ownerPreviewNotice": "Inhaber-Vorschau — ohne aktives Premio-Abo für Patienten nicht sichtbar."
+    "ownerPreviewNotice": "Inhaber-Vorschau — ohne aktives Premio-Abo für Kunden nicht sichtbar."
   },
   "facilityDetail": {
     "verifiedBadge": "Verifiziert ✓",
@@ -2173,9 +2173,9 @@
     "floorLabel": "Etage {floor}",
     "medicalStaffTitle": "Ärzteteam ({count} Ärzte)",
     "yearsExp": "{count} Jahre Erfahrung",
-    "patientReviewsTitle": "Patientenbewertungen",
+    "patientReviewsTitle": "Kundenbewertungen",
     "patientInitial": "P",
-    "anonymousPatient": "Patient",
+    "anonymousPatient": "Kunde",
     "bookAppointmentTitle": "Termin buchen",
     "facilityInfoTitle": "Einrichtungsinformationen",
     "licenseLabel": "Lizenznummer: {license}",
@@ -2231,7 +2231,7 @@
     "recentAppointments": "Aktuelle Termine",
     "fullScheduleLink": "Vollständiger Plan",
     "noAppointments": "Noch keine Termine.",
-    "patientFallback": "Patient",
+    "patientFallback": "Kunde",
     "joinVideo": "Video beitreten",
     "manageOrRx": "Verwalten / Rezept",
     "previewTitle": "👑 Eigentümer-Arztvorschau aktiv",
@@ -2249,14 +2249,14 @@
     "sections": {
       "schedule": {
         "title": "Terminplan & Rezepte",
-        "desc": "Termine, Patientenakten & Rezepte verwalten"
+        "desc": "Termine, Kundenakten & Rezepte verwalten"
       },
       "instantConsult": {
         "title": "Sofortberatung",
         "desc": "Dringende Live-Videosprechstunden annehmen"
       },
       "chat": {
-        "title": "Patienten-Chat",
+        "title": "Kunden-Chat",
         "desc": "Nachrichten verfolgen & Rezepte ausstellen"
       },
       "settings": {
@@ -2289,7 +2289,7 @@
       },
       "referrals": {
         "title": "Überweisungen",
-        "desc": "Patienten an Fachärzte überweisen"
+        "desc": "Kunden an Fachärzte überweisen"
       },
       "premio": {
         "title": "Premio-Plan",
@@ -2325,16 +2325,16 @@
   },
   "doctorInstantConsult": {
     "pageTitle": "⚡ Sofortberatung",
-    "pageSubtitle": "Dringende nicht-notfallmäßige Patientenanfragen erhalten",
+    "pageSubtitle": "Dringende nicht-notfallmäßige Kundenanfragen erhalten",
     "feeRequiredWarning": "⚠️ Gebühr (π) festlegen und speichern, bevor Sie online gehen",
-    "onlineSuccess": "Sie sind jetzt online — für Patienten sichtbar ✅",
+    "onlineSuccess": "Sie sind jetzt online — für Kunden sichtbar ✅",
     "offlineSuccess": "Verfügbarkeit deaktiviert",
     "savedSuccess": "Gespeichert ✅",
     "acceptError": "Anfrage konnte nicht angenommen werden",
     "acceptSuccess": "✅ Anfrage angenommen",
     "rejectError": "Anfrage konnte nicht abgelehnt werden",
     "broadcastDismissed": "Broadcast ignoriert — keine Erstattung bis Ablauf oder Ablehnung",
-    "rejectedRefunded": "Anfrage abgelehnt — Betrag an Patienten erstattet",
+    "rejectedRefunded": "Anfrage abgelehnt — Betrag an Kunden erstattet",
     "availableNowTitle": "Jetzt für Sofortberatung verfügbar",
     "availableNowHint": "Aktiviert sichtbar unter /consult-now (kein Premio nötig)",
     "statusOnline": "🟢 Verfügbar",
@@ -2351,39 +2351,39 @@
     "ignoreBtn": "Ignorieren",
     "rejectBtn": "Ablehnen",
     "continueChat": "Chat fortsetzen",
-    "patientRecordsBtn": "📂 Patientenakte & Befunde",
+    "patientRecordsBtn": "📂 Kundenakte & Befunde",
     "issueRxBtn": "💊 Bericht / Rezept erstellen",
     "rxSavedToast": "✅ Bericht und Rezept gesendet"
   },
   "doctorScheduleExtra": {
     "earningsAfterFee": "Ihre Einnahmen (nach 5 % Gebühr)",
-    "patientRecordsBtn": "📂 Patientenakte & Befunde",
+    "patientRecordsBtn": "📂 Kundenakte & Befunde",
     "editRxBtn": "💊 Rezept / Bericht bearbeiten",
     "issueRxBtn": "💊 Bericht / Rezept erstellen",
-    "rxSavedToast": "✅ Bericht & Rezept gespeichert, Patient benachrichtigt",
+    "rxSavedToast": "✅ Bericht & Rezept gespeichert, Kunde benachrichtigt",
     "withdrawEarnings": "💸 Einnahmen auszahlen",
-    "refundBtn": "Patienten erstatten",
-    "refundTitle": "Betrag an Patienten erstatten",
+    "refundBtn": "Kunden erstatten",
+    "refundTitle": "Betrag an Kunden erstatten",
     "refundAmount": "Betrag (π) — leer für volle Erstattung des Rests",
-    "refundReason": "Grund (für den Patienten sichtbar)",
+    "refundReason": "Grund (für den Kunden sichtbar)",
     "refundSubmit": "Erstattung ausführen",
-    "refundDone": "Betrag an Patienten erstattet",
-    "refundHint": "Ihr Anteil wird von Ihrem Guthaben abgezogen, nachdem die Plattformgebühr anteilig zurückgegeben wurde, und der Patient wird mit dem Grund benachrichtigt.",
+    "refundDone": "Betrag an Kunden erstattet",
+    "refundHint": "Ihr Anteil wird von Ihrem Guthaben abgezogen, nachdem die Plattformgebühr anteilig zurückgegeben wurde, und der Kunde wird mit dem Grund benachrichtigt.",
     "rxPageBack": "↩ Zurück",
     "rxPageBackSchedule": "Buchungen",
     "rxPageOpenCase": "📁 Fallakte"
   },
   "medicalModals": {
     "records": {
-      "title": "📂 Patientenakte & Befunde",
+      "title": "📂 Kundenakte & Befunde",
       "subtitleFallback": "Mit Ihnen geteilte Gesundheitsdaten und Dokumente",
       "closeAria": "Schließen",
-      "loadError": "Patientenakte konnte nicht geladen werden",
+      "loadError": "Kundenakte konnte nicht geladen werden",
       "connectionError": "Server nicht erreichbar",
       "ageYears": "{age} Jahre",
       "male": "Männlich",
       "female": "Weiblich",
-      "patientDataFallback": "Registrierte Patientendaten",
+      "patientDataFallback": "Registrierte Kundendaten",
       "bloodType": "🩸 Blutgruppe: {type}",
       "allergiesLabel": "⚠️ Allergien:",
       "chronicLabel": "🩺 Chronische Krankheiten:",
@@ -2391,7 +2391,7 @@
       "tabRx": "Rezepte & Berichte",
       "tabLabs": "Labor & Anhänge",
       "empty": "Keine geteilten Einträge in diesem Bereich",
-      "uploadedByPatient": "Vom Patienten hochgeladen",
+      "uploadedByPatient": "Vom Kunden hochgeladen",
       "byYou": "Von Ihnen",
       "diagnosisLabel": "Diagnose: {diagnosis}",
       "medicationsLabel": "💊 Medikamente ({count}):",
@@ -2410,8 +2410,8 @@
     "rxForm": {
       "titleEdit": "Bericht & Rezept bearbeiten",
       "titleCreate": "Arztbericht & Rezept ausstellen",
-      "patientLabel": "Patient: {name}",
-      "subtitleDefault": "Für Patienten als offizielles Rezept für die Apotheke sichtbar",
+      "patientLabel": "Kunde: {name}",
+      "subtitleDefault": "Für Kunden als offizielles Rezept für die Apotheke sichtbar",
       "closeAria": "Schließen",
       "diagnosisRequired": "Bitte geben Sie die Diagnose ein",
       "saveError": "Rezept konnte nicht gespeichert werden",
@@ -2433,7 +2433,7 @@
       "followUpLabel": "Kontrollhinweis (optional)",
       "followUpPlaceholder": "z. B. Kontrolle in 2 Wochen mit Labor",
       "savingBtn": "Wird gespeichert...",
-      "submitEditBtn": "Speichern & Patient informieren",
+      "submitEditBtn": "Speichern & Kunde informieren",
       "submitCreateBtn": "Bericht & Rezept ausstellen",
       "cancelBtn": "Abbrechen",
       "defaults": {
@@ -2455,8 +2455,8 @@
       "doctorFallback": "Verifizierter Arzt",
       "specialtyLabel": "Fachgebiet: {value}",
       "licenseLabel": "Lizenz-Nr.: {value}",
-      "patientSection": "Patientendaten",
-      "patientFallback": "Patient",
+      "patientSection": "Kundendaten",
+      "patientFallback": "Kunde",
       "bloodTypeLabel": "Blutgruppe: {value}",
       "allergyWarning": "⚠️ Allergien: {value}",
       "diagnosisLabel": "Diagnose",
@@ -2483,12 +2483,12 @@
     "commissionSuffix": "wird automatisch von jeder Zahlung abgezogen — die übrigen 95 % werden Ihrem Guthaben gutgeschrieben.",
     "withdrawLink": "Guthaben auszahlen → Pi-Wallet",
     "feeTitle": "Beratungsgebühr (π Pi)",
-    "feeDesc": "Betrag, den Patienten bei der Buchung sehen — nur in Pi",
+    "feeDesc": "Betrag, den Kunden bei der Buchung sehen — nur in Pi",
     "feePlaceholder": "Beispiel: 10",
     "policies": {
       "PAY_BEFORE_BOOKING": {
         "label": "Vollständige Vorauszahlung",
-        "description": "Patient zahlt den vollen Betrag bei der Buchung in Pi"
+        "description": "Kunde zahlt den vollen Betrag bei der Buchung in Pi"
       },
       "DEPOSIT_AND_PAY_LATER": {
         "label": "Anzahlung + Restzahlung",
@@ -2496,12 +2496,12 @@
       },
       "PAY_ON_SERVICE": {
         "label": "Zahlung nach dem Termin",
-        "description": "Patient zahlt nach dem Termin in Pi (Standard)"
+        "description": "Kunde zahlt nach dem Termin in Pi (Standard)"
       }
     },
     "depositTitle": "Höhe der Anzahlung",
     "depositAmountLabel": "Betrag bei Buchung ({pct}%)",
-    "payOnServiceNote": "🤝 Der Patient zahlt die Gebühr ({fee} π) nach dem Besuch — keine Vorauszahlungsfrist nötig",
+    "payOnServiceNote": "🤝 Der Kunde zahlt die Gebühr ({fee} π) nach dem Besuch — keine Vorauszahlungsfrist nötig",
     "deadlineTitle": "Zahlungsfrist vor dem Termin",
     "hoursUnit": "Stunden",
     "pendingRuleNote": "ℹ️ Die Zahlungsrichtlinie kann nicht geändert werden, solange offene Termine vorliegen",
@@ -2705,7 +2705,7 @@
   },
   "footer": {
     "tagline": "Vertrauenswürdige Medizinplattform",
-    "description": "Integrierte Medizinplattform, die Patienten mit verifizierten Ärzten und Einrichtungen verbindet — Termine, Beratungen und geprüfte Inhalte.",
+    "description": "Integrierte Medizinplattform, die Kunden mit verifizierten Ärzten und Einrichtungen verbindet — Termine, Beratungen und geprüfte Inhalte.",
     "quickLinksTitle": "Schnellzugriff",
     "supportTitle": "Support",
     "aboutTitle": "Über MRI",
@@ -2805,7 +2805,7 @@
       "title": "Über uns",
       "subtitle": "Vertrauenswürdige Medizinplattform",
       "visionTitle": "Unsere Vision",
-      "visionText": "Wir verbinden Patienten mit geprüften Ärzten und Gesundheitseinrichtungen über eine sichere Plattform mit strenger Identitäts- und Qualifikationsprüfung.",
+      "visionText": "Wir verbinden Kunden mit geprüften Ärzten und Gesundheitseinrichtungen über eine sichere Plattform mit strenger Identitäts- und Qualifikationsprüfung.",
       "offerTitle": "Unser Angebot",
       "offer1": "Terminbuchung bei verifizierten Ärzten",
       "offer2": "Suche nach zugelassenen Einrichtungen",
@@ -2888,10 +2888,10 @@
     "requestPaidAd": "Bezahlte Anzeige buchen",
     "ownerPanelBack": "Eigentümer-Panel",
     "ratingOutOf": "{value} von {max}",
-    "chatPatientRecords": "📂 Patientenakte",
+    "chatPatientRecords": "📂 Kundenakte",
     "chatRxReport": "💊 Rezept / Bericht",
     "chatCancel": "Abbrechen",
-    "chatRxSaved": "✅ Bericht und Rezept erstellt, Patient benachrichtigt",
+    "chatRxSaved": "✅ Bericht und Rezept erstellt, Kunde benachrichtigt",
     "adCloseLabel": "Anzeige schließen",
     "adVisitCta": "Mehr erfahren",
     "adPreviewMedia": "Anzeigenbild ansehen"
@@ -3006,7 +3006,7 @@
     "connectionError": "Verbindungsfehler",
     "roleDoctor": "👨‍⚕️ Arzt",
     "roleFacility": "🏥 Einrichtung",
-    "roleClient": "👤 Patient",
+    "roleClient": "👤 Kunde",
     "searchTitle": "🔍 Nutzer suchen",
     "emailPlaceholder": "E-Mail-Adresse eingeben...",
     "searchBtn": "Suchen",
@@ -3035,7 +3035,7 @@
     "premioSubscriptions": "Premio-Abonnements ({count} aktiv)",
     "paidAds": "Bezahlte Anzeigen ({count} aktiv)",
     "withdrawalsLink": "💸 Arztauszahlungen ({count})",
-    "refundsLink": "↩️ Patientenerstattungen ({count})",
+    "refundsLink": "↩️ Kundenerstattungen ({count})",
     "settingsLink": "⚙️ Gebühr & Auszahlungslimit anpassen",
     "recentTransactions": "Letzte 25 Finanztransaktionen",
     "refreshBtn": "🔄 Aktualisieren",
@@ -3055,7 +3055,7 @@
       "premioPurchase": "Premio-Abonnement",
       "paidAd": "Bezahlte Anzeige",
       "doctorWithdrawal": "Arztauszahlung",
-      "refund": "Patientenerstattung",
+      "refund": "Kundenerstattung",
       "referralReward": "Empfehlungsprämie"
     }
   },
@@ -3066,7 +3066,7 @@
     "roles": {
       "DOCTOR": "👨‍⚕️ Arzt",
       "FACILITY": "🏥 Einrichtung",
-      "CLIENT": "👤 Patient",
+      "CLIENT": "👤 Kunde",
       "ADMIN": "🛡️ Admin"
     },
     "approvals": {
@@ -3113,7 +3113,7 @@
     "roles": {
       "DOCTOR": "👨‍⚕️ Arzt",
       "FACILITY": "🏥 Einrichtung",
-      "CLIENT": "👤 Patient",
+      "CLIENT": "👤 Kunde",
       "ADMIN": "🛡️ Admin"
     },
     "searchEmail": "📧 E-Mail",
@@ -3367,7 +3367,7 @@
     "loadError": "Statistiken konnten nicht geladen werden",
     "totalUsers": "Nutzer gesamt",
     "totalDoctors": "Ärzte",
-    "totalClients": "Patienten",
+    "totalClients": "Kunden",
     "totalFacilities": "Einrichtungen",
     "pendingDoctors": "Wartende Ärzte",
     "pendingFacilities": "Wartende Einrichtungen",
@@ -3398,8 +3398,8 @@
     }
   },
   "adminPatientRefunds": {
-    "title": "↩️ Patientenerstattungen (A2U)",
-    "subtitle": "Erstattete π aus der App-Wallet an die Patienten-Wallet senden",
+    "title": "↩️ Kundenerstattungen (A2U)",
+    "subtitle": "Erstattete π aus der App-Wallet an die Kunden-Wallet senden",
     "whenTitle": "Wann erscheinen Erstattungen hier?",
     "whenBody": "Bei Ablehnung wird der aus der Pi-Wallet gezahlte Teil automatisch zurückerstattet. Hier Gezeigtes ist vorübergehend ausstehend und wird beim Öffnen dieser Seite oder per Automatik-Button abgeschlossen — ohne Genehmigung und ohne manuelle txid.",
     "enterTxid": "❌ txid aus der Blockchain eingeben",
@@ -3407,7 +3407,7 @@
     "confirmedMsg": "✅ Erstattung bestätigt",
     "waitingCount": "{count} Rückerstattung(en) warten auf automatischen Abschluss",
     "empty": "Keine offenen Erstattungen",
-    "patientFallback": "Patient",
+    "patientFallback": "Kunde",
     "amountToWallet": "{amount} π → Wallet",
     "creditRefundNote": "+ {amount} π automatisch dem Plattformguthaben gutgeschrieben",
     "txidPlaceholder": "Blockchain-txid",
@@ -3968,7 +3968,7 @@
     "clickToSelect": "Zum Auswählen tippen",
     "submitForReviewBtn": "Zur Prüfung senden {arrow}",
     "approvedTitle": "Verifizierter Arzt",
-    "approvedDesc": "Ihre medizinische Identität wurde erfolgreich bestätigt. Sie können nun uneingeschränkt Patienten empfangen.",
+    "approvedDesc": "Ihre medizinische Identität wurde erfolgreich bestätigt. Sie können nun uneingeschränkt Kunden empfangen.",
     "inReviewTitle": "Ihr Antrag wird geprüft",
     "inReviewDesc": "Ihr Antrag ist beim Prüfteam eingegangen. Dies dauert in der Regel 1–3 Werktage.",
     "rejectedTitle": "Antrag abgelehnt",
@@ -4004,9 +4004,9 @@
   },
   "labOrders": {
     "doctorTitle": "Laboraufträge & Partnerlabore",
-    "doctorSubtitle": "Leiten Sie Patienten an geprüfte Labore in ihrem Land weiter und erhalten Sie Ergebnisse direkt",
+    "doctorSubtitle": "Leiten Sie Kunden an geprüfte Labore in ihrem Land weiter und erhalten Sie Ergebnisse direkt",
     "facilityTitle": "Eingehende Laboraufträge",
-    "facilitySubtitle": "Aufträge annehmen und Ergebnisse direkt für Patient und Arzt hochladen",
+    "facilitySubtitle": "Aufträge annehmen und Ergebnisse direkt für Kunde und Arzt hochladen",
     "clientTitle": "Medizinische Laboraufträge",
     "clientSubtitle": "Lassen Sie Tests in einem geprüften Labor vor Ort durchführen und teilen Sie Ergebnisse automatisch",
     "newOrderBtn": "Neuer Laborauftrag",
@@ -4025,21 +4025,21 @@
     "emptyFacilityOrders": "Keine eingehenden Laboraufträge",
     "emptyClientOrders": "Noch keine Laboraufträge vorhanden",
     "emptyDirectory": "Keine passenden geprüften Labore gefunden",
-    "noLabAssigned": "Noch kein Labor zugewiesen — Patient kann ein Labor vor Ort wählen",
+    "noLabAssigned": "Noch kein Labor zugewiesen — Kunde kann ein Labor vor Ort wählen",
     "orderedBy": "Angefordert von",
     "labNotesLabel": "Laborhinweise",
     "clinicalNotesLabel": "Klinische Hinweise",
     "clinicalNotesPlaceholder": "z. B. 8 Stunden nüchtern erforderlich",
-    "selectPatient": "Patient",
+    "selectPatient": "Kunde",
     "selectLab": "Partner- / geprüftes Labor",
-    "letPatientChoose": "Patient wählt ein Labor in seinem Land",
+    "letPatientChoose": "Kunde wählt ein Labor in seinem Land",
     "chooseOption": "Auswählen...",
     "priorityLabel": "Priorität",
     "testsLabel": "Angeforderte Tests",
     "testsPlaceholder": "Tests durch Komma oder Zeilenumbruch trennen",
     "submitOrder": "Auftrag senden",
     "orderCreated": "Laborauftrag erstellt und Benachrichtigungen gesendet",
-    "validationOrder": "Bitte einen Patienten wählen und mindestens einen Test angeben",
+    "validationOrder": "Bitte einen Kunden wählen und mindestens einen Test angeben",
     "actionFailed": "Vorgang fehlgeschlagen",
     "viewResult": "Ergebnis ansehen",
     "markReviewed": "Als geprüft markieren",
@@ -4086,7 +4086,7 @@
     "subtitle": "Ihr gesamter Behandlungsweg auf einer Seite: Termin, Laboraufträge, Ergebnisse, Rezept, Operation und Reise.",
     "open": "📁 Einheitlicher Fallverlauf",
     "appointment": "Termin",
-    "patient": "Patient",
+    "patient": "Kunde",
     "doctor": "Arzt",
     "facility": "Einrichtung",
     "date": "Datum",
@@ -4124,7 +4124,7 @@
   },
   "publicProfileLink": {
     "title": "Link zu meiner Buchungsseite",
-    "desc": "Dies ist der Link zu Ihrer öffentlichen Buchungsseite. Teilen Sie ihn mit Ihren Patienten per WhatsApp, Telegram oder anderswo, damit sie Ihre Seite öffnen und direkt buchen, und nutzen Sie ihn auch in Ihrer Anzeige.",
+    "desc": "Dies ist der Link zu Ihrer öffentlichen Buchungsseite. Teilen Sie ihn mit Ihren Kunden per WhatsApp, Telegram oder anderswo, damit sie Ihre Seite öffnen und direkt buchen, und nutzen Sie ihn auch in Ihrer Anzeige.",
     "copy": "Link zu meiner Seite kopieren",
     "copied": "Kopiert",
     "copyManual": "Automatisches Kopieren fehlgeschlagen. Markieren Sie den Link und kopieren Sie ihn manuell.",
@@ -4180,7 +4180,7 @@
   "doctorBookings": {
     "title": "Buchungen",
     "subtitle": "Alle, die bei Ihnen gebucht haben",
-    "searchPlaceholder": "Patient oder Grund suchen...",
+    "searchPlaceholder": "Kunde oder Grund suchen...",
     "sortSoonest": "Nächste zuerst",
     "sortLatest": "Neueste zuerst",
     "tabs": {
@@ -4192,12 +4192,12 @@
     "chatBtn": "Chat",
     "cancelBtn": "Buchung stornieren",
     "cancelTitle": "Diese Buchung stornieren?",
-    "cancelPaidHint": "Bezahlte Buchung: volle Rückerstattung an die Pi-Wallet des Patienten über die Erstattungswarteschlange, ohne Gebühr, mit Benachrichtigung.",
-    "cancelReasonPlaceholder": "Stornierungsgrund (an Patient)",
+    "cancelPaidHint": "Bezahlte Buchung: volle Rückerstattung an die Pi-Wallet des Kunden über die Erstattungswarteschlange, ohne Gebühr, mit Benachrichtigung.",
+    "cancelReasonPlaceholder": "Stornierungsgrund (an Kunde)",
     "cancelConfirm": "Stornierung bestätigen",
     "cancelDone": "Buchung storniert, Rückerstattung gestartet",
     "emptySearch": "Keine passenden Buchungen",
-    "patientFallback": "Patient"
+    "patientFallback": "Kunde"
   },
   "myAds": {
     "title": "Meine Anzeigen & Erstattung",

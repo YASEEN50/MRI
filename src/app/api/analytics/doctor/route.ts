@@ -119,7 +119,7 @@ export async function GET() {
         id:          a.id,
         status:      a.status,
         scheduledAt: a.scheduledAt,
-        clientName:  a.client?.email ?? 'مريض',
+        clientName:  a.client?.email ?? 'عميل',
       })),
       earnings: {
         piBalance: Number(doctor.piBalance),
