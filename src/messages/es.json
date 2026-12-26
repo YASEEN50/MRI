@@ -2217,6 +2217,7 @@
     }
   },
   "doctorHub": {
+    "newPost": "Nueva publicación",
     "titleWithName": "Centro médico — {name}",
     "titleDefault": "Centro médico 🩺",
     "subtitleDefault": "Acceso rápido a citas, video, recetas y clínica",

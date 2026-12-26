@@ -62,7 +62,7 @@ export function buildMobileNavItems(role?: string | null): MobileNavItem[] {
   switch (role) {
     case 'DOCTOR':
       return [
-        { key: 'home', href: '/', labelKey: 'home', icon: 'home' },
+        { key: 'board', href: '/dashboard/doctor', labelKey: 'overview', icon: 'grid' },
         { key: 'schedule', href: '/dashboard/doctor/schedule', labelKey: 'appointments', icon: 'calendar' },
         { key: 'instant', href: '/dashboard/doctor/instant-consult', labelKey: 'instant', icon: 'consult' },
         { key: 'account', href: '/profile', labelKey: 'account', icon: 'user' },

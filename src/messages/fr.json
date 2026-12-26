@@ -2217,6 +2217,7 @@
     }
   },
   "doctorHub": {
+    "newPost": "Nouvelle publication",
     "titleWithName": "Centre médecin — {name}",
     "titleDefault": "Centre médecin 🩺",
     "subtitleDefault": "Accès rapide aux rendez-vous, vidéo, ordonnances et cabinet",

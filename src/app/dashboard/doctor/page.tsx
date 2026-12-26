@@ -332,6 +332,19 @@ export default function UnifiedDoctorDashboard() {
           </Link>
         </div>
 
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl p-4 bg-orange-500/10 border border-orange-500/25 mb-8">
+          <div>
+            <p className="text-white text-sm font-semibold">{t('sections.publications.title')}</p>
+            <p className="text-slate-400 text-xs mt-1">{t('sections.publications.desc')}</p>
+          </div>
+          <Link
+            href="/dashboard/doctor/publications"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-semibold"
+          >
+            <DashboardIcon name="edit" className="w-4 h-4" /> {t('newPost')}
+          </Link>
+        </div>
+
         <div className="rounded-2xl p-5 bg-white/[0.03] border border-white/[0.08] mb-8">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-white font-semibold text-base">

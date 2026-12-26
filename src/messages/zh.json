@@ -2217,6 +2217,7 @@
     }
   },
   "doctorHub": {
+    "newPost": "发布新内容",
     "titleWithName": "医生工作台 — {name}",
     "titleDefault": "医生工作台 🩺",
     "subtitleDefault": "快速管理预约、视频问诊、处方与诊所设置",

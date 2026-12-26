@@ -2217,6 +2217,7 @@
     }
   },
   "doctorHub": {
+    "newPost": "New post",
     "titleWithName": "Doctor Command Hub — {name}",
     "titleDefault": "Doctor Command Hub 🩺",
     "subtitleDefault": "Quick access to appointments, video rooms, Rx & clinic settings",

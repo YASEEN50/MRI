@@ -2217,6 +2217,7 @@
     }
   },
   "doctorHub": {
+    "newPost": "Neuer Beitrag",
     "titleWithName": "Arzt-Zentrale — {name}",
     "titleDefault": "Arzt-Zentrale 🩺",
     "subtitleDefault": "Schnellzugriff auf Termine, Video, Rezepte & Praxis",

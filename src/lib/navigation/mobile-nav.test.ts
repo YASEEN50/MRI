@@ -24,7 +24,7 @@ describe('navigation/mobile-nav', () => {
     for (const role of ['CLIENT', 'DOCTOR', 'FACILITY', 'ADMIN', 'OWNER']) {
       const items = buildMobileNavItems(role)
       expect(items).toHaveLength(4)
-      expect(items[0]?.href).toBe('/')
+      expect(items[0]?.href).toBe(role === 'DOCTOR' ? '/dashboard/doctor' : '/')
       expect(items[3]?.href).toBe('/profile')
       expect(items.some((i) => i.href === '/notifications')).toBe(false)
     }
@@ -36,6 +36,12 @@ describe('navigation/mobile-nav', () => {
     ])
     expect(buildMobileNavItems('DOCTOR')[2]?.href).toBe('/dashboard/doctor/instant-consult')
     expect(buildMobileNavItems('OWNER')[1]?.href).toBe('/owner')
+  })
+
+  it('highlights the doctor board only outside its more specific tabs', () => {
+    const doctor = buildMobileNavItems('DOCTOR')
+    expect(activeMobileNavKey('/dashboard/doctor', doctor)).toBe('board')
+    expect(activeMobileNavKey('/dashboard/doctor/schedule', doctor)).toBe('schedule')
   })
 
   it('highlights only the longest matching href', () => {

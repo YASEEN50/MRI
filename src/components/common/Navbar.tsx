@@ -64,6 +64,7 @@ function getRoleNavLinks(
       { href: '/dashboard/doctor/schedule',        label: t('nav.bookings') },
       { href: '/dashboard/doctor/instant-consult', label: t('nav.instant') },
       { href: '/dashboard/doctor/chat',            label: t('nav.chat') },
+      { href: '/publications',                     label: t('nav.publications') },
       { href: '/dashboard/doctor/settings',        label: t('nav.settings') },
     ]
   }

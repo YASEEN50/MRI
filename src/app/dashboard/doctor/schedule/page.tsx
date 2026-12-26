@@ -26,7 +26,6 @@ export default function DoctorSchedulePage() {
   const t = useTranslations()
   const td = useTranslations('dashboard')
   const tdoc = useTranslations('dashboard.doctor')
-  const tn = useTranslations('dashboard.nav')
   const tx = useTranslations('doctorScheduleExtra')
   const ts = useTranslations('appointment.surgery')
   const tCase = useTranslations('caseFile')
@@ -89,7 +88,6 @@ export default function DoctorSchedulePage() {
 
   const profileApproved = session?.user?.approvalStatus === 'APPROVED'
   const [verifState, setVerifState] = useState<string | null>(null)
-  const [piBalance, setPiBalance] = useState<number | null>(null)
 
   useEffect(() => {
     if (profileApproved) {
@@ -102,14 +100,6 @@ export default function DoctorSchedulePage() {
       .catch(() => {})
   }, [profileApproved])
 
-  useEffect(() => {
-    fetch('/api/doctor/withdrawals')
-      .then(r => r.json())
-      .then(d => {
-        if (d.data?.balance != null) setPiBalance(Number(d.data.balance))
-      })
-      .catch(() => {})
-  }, [])
 
   // Deep link from dashboard/case/prescription back button:
   // /dashboard/doctor/schedule?appointmentId=<id> lands on that exact booking.
@@ -196,68 +186,6 @@ export default function DoctorSchedulePage() {
           </div>
         </div>
 
-        {piBalance != null && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-purple-500/10 border border-purple-500/25">
-            <div>
-              <p className="text-slate-400 text-xs">{tx('earningsAfterFee')}</p>
-              <p className="text-2xl font-bold text-purple-300" dir="ltr">{piBalance.toFixed(4)} π</p>
-            </div>
-            <Link
-              href="/dashboard/doctor/withdrawals"
-              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium"
-            >
-              <span className="inline-flex items-center gap-1.5"><DashboardIcon name="banknote" className="w-4 h-4" /> {tn('withdrawals')}</span>
-            </Link>
-          </div>
-        )}
-
-        <div className="flex gap-3 mb-6 flex-wrap">
-          <Link href="/dashboard/doctor/availability"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('availability')}
-          </Link>
-          <Link href="/dashboard/doctor/payment-settings"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('payment_settings')}
-          </Link>
-          <Link href="/dashboard/doctor/withdrawals"
-            className="px-4 py-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 rounded-xl text-sm transition-all">
-            {tn('withdrawals')}
-          </Link>
-          <Link href="/dashboard/doctor/transactions"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('transactions')}
-          </Link>
-          <Link href="/dashboard/doctor/instant-consult"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('instant_consult')}
-          </Link>
-          <Link href="/dashboard/doctor/analytics"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('analytics')}
-          </Link>
-          <Link href="/dashboard/doctor/publications"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('publications')}
-          </Link>
-          <Link href="/dashboard/doctor/chat"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('chat')}
-          </Link>
-          <Link href="/dashboard/doctor/referrals"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('referrals')}
-          </Link>
-          <Link href="/dashboard/doctor/premio"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('premio')}
-          </Link>
-          <Link href="/profile"
-            className="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 rounded-xl text-sm transition-all">
-            {tn('verification')}
-          </Link>
-        </div>
-
         <div className="flex flex-wrap gap-2 mb-6">
           <button
             type="button"
@@ -342,7 +270,7 @@ export default function DoctorSchedulePage() {
                       {apt.reason && <p className="text-slate-500 text-xs mt-1">{td('reason_label')}: {apt.reason}</p>}
                       {apt.fee && (
                         <p className="text-emerald-400 text-xs mt-1 inline-flex items-center gap-1">
-                          <span>{td('fee_label')}: {apt.fee} {t('common.sar')}</span>
+                          <span>{td('fee_label')}: {apt.fee} π</span>
                           <DashboardIcon name={apt.isPaid ? 'check' : 'clock'} className="w-3.5 h-3.5" />
                         </p>
                       )}

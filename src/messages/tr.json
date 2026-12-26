@@ -2217,6 +2217,7 @@
     }
   },
   "doctorHub": {
+    "newPost": "Yeni gönderi",
     "titleWithName": "Doktor Merkezi — {name}",
     "titleDefault": "Doktor Merkezi 🩺",
     "subtitleDefault": "Randevulara, videoya, reçetelere ve klinik ayarlarına hızlı erişim",
