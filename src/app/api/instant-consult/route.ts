@@ -2,9 +2,9 @@ import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { Role, InstantConsultStatus } from '@prisma/client'
 import { requireAuth, requirePatientAuth } from '@/infrastructure/auth/providers/role-guard'
-import { ok, created, fromAppError, serverError, fromZodError, badRequest, conflict, notFound } from '@/lib/api-response'
+import { ok, created, fromAppError, serverError, fromZodError, badRequest, conflict, notFound, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
-import { canActAsPatient, ensureClientProfile, getClientProfileId } from '@/lib/client/patient-access'
+import { canActAsPatient, ensureClientProfile, getClientProfileId, hasCompleteClientProfile, CLIENT_PROFILE_REQUIRED_CODE } from '@/lib/client/patient-access'
 import {
   doctorHasActiveInstantSession,
   expireStaleInstantConsults,
@@ -170,6 +170,18 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     const parsed = CreateSchema.safeParse(body)
     if (!parsed.success) return fromZodError(parsed.error)
+
+    // One-tap signup: client details are asked here, at booking, only.
+    if (
+      auth.context.role !== Role.OWNER &&
+      auth.context.role !== Role.ADMIN &&
+      !(await hasCompleteClientProfile(auth.context.userId))
+    ) {
+      return fail('أكمل بياناتك أولاً لإتمام الحجز', {
+        code: CLIENT_PROFILE_REQUIRED_CODE,
+        status: 422,
+      })
+    }
 
     const profile = await ensureClientProfile(auth.context.userId)
 

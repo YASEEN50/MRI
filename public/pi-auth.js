@@ -221,12 +221,7 @@ window.PiAuth = (function () {
   function resolvePostLoginPath(session) {
     if (!session || !session.user) return '/login'
     var u = session.user
-    if (u.isProfileComplete === false) {
-      if (u.role === 'CLIENT') return '/onboarding/client'
-      if (u.role === 'DOCTOR') return '/onboarding/doctor'
-      if (u.role === 'FACILITY') return '/onboarding/facility'
-      return '/select-role'
-    }
+    if (!u.role) return '/select-role'
     if (u.role === 'OWNER') return '/owner'
     return '/'
   }

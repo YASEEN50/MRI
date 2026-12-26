@@ -62,3 +62,18 @@ export async function requireClientProfileId(userId: string): Promise<string> {
   const profile = await ensureClientProfile(userId)
   return profile.id
 }
+
+/**
+ * Client details are collected at booking time only (one-tap signup).
+ * A real profile needs the onboarding-required fields; the minimal
+ * auto-created profile (name only) does not count.
+ */
+export async function hasCompleteClientProfile(userId: string): Promise<boolean> {
+  const profile = await prisma.clientProfile.findUnique({
+    where: { userId },
+    select: { firstName: true, phone: true, gender: true },
+  })
+  return !!(profile?.firstName && profile.phone && profile.gender)
+}
+
+export const CLIENT_PROFILE_REQUIRED_CODE = 'CLIENT_PROFILE_REQUIRED'

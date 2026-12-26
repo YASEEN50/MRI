@@ -21,7 +21,6 @@ const ApprovalStatus = {
 } as const
 
 const ONBOARDING_PATHS = ['/select-role', '/onboarding']
-const PROFILE_EXEMPT_PATHS = ['/select-role', '/onboarding', '/owner', '/admin', '/notifications', '/dashboard/support']
 
 const PI_FRAME_CSP =
   "frame-ancestors 'self' https://minepi.com https://*.minepi.com https://sandbox.minepi.com https://*.pi.network https://pinet.com https://*.pinet.com"
@@ -97,19 +96,9 @@ function authorizeProtectedRoute(req: NextRequest, token: JWT | null): NextRespo
     }
   }
 
-  const isExempt = PROFILE_EXEMPT_PATHS.some(p => pathname.startsWith(p))
-  if (!isProfileComplete && !isExempt) {
-    if (role === Role.DOCTOR) {
-      return NextResponse.redirect(new URL('/onboarding/doctor', req.url))
-    }
-    if (role === Role.FACILITY) {
-      return NextResponse.redirect(new URL('/onboarding/facility', req.url))
-    }
-    if (role === Role.CLIENT) {
-      return NextResponse.redirect(new URL('/onboarding/client', req.url))
-    }
-    return NextResponse.redirect(new URL('/select-role', req.url))
-  }
+  // One-tap signup: no forced profile completion after account creation.
+  // Client details are collected at booking; doctor/facility approval
+  // gates below still guard their dashboards.
 
   const isOnboarding = ONBOARDING_PATHS.some(p => pathname.startsWith(p))
   if (isProfileComplete && isOnboarding) {
@@ -165,20 +154,6 @@ export default async function middleware(req: NextRequest, _event: NextFetchEven
         return applyPiWebViewHeaders(NextResponse.rewrite(new URL('/pi.html', req.url)))
       }
 
-      const isProfileComplete = token.isProfileComplete as boolean | undefined
-      if (isProfileComplete === false) {
-        const role = token.role as string
-        if (role === Role.DOCTOR) {
-          return NextResponse.redirect(new URL('/onboarding/doctor', req.url))
-        }
-        if (role === Role.FACILITY) {
-          return NextResponse.redirect(new URL('/onboarding/facility', req.url))
-        }
-        if (role === Role.CLIENT) {
-          return NextResponse.redirect(new URL('/onboarding/client', req.url))
-        }
-        return NextResponse.redirect(new URL('/select-role', req.url))
-      }
     }
 
     let res: NextResponse

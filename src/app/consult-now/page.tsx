@@ -211,6 +211,10 @@ export default function ConsultNowPage() {
       })
       const data = await res.json()
       if (!res.ok || !data.success || data.data?.error) {
+        if (data.error?.code === 'CLIENT_PROFILE_REQUIRED') {
+          router.push('/onboarding/client?next=/consult-now')
+          return
+        }
         setError(data.error?.message ?? data.data?.message ?? t('errors.createRequestFailed'))
         return
       }
@@ -257,6 +261,10 @@ export default function ConsultNowPage() {
       })
       const data = await res.json()
       if (!res.ok || !data.success || data.data?.error) {
+        if (data.error?.code === 'CLIENT_PROFILE_REQUIRED') {
+          router.push('/onboarding/client?next=/consult-now')
+          return
+        }
         setError(data.error?.message ?? data.data?.message ?? t('errors.createRequestFailed'))
         setPhase('browse')
         setPayingDoctorId(null)

@@ -202,6 +202,11 @@ export default function AppointmentForm({
       const data = await res.json()
 
       if (data.success === false || data.data?.error || !res.ok) {
+        if (data.error?.code === 'CLIENT_PROFILE_REQUIRED') {
+          // One-tap signup: collect client details now, at booking only.
+          router.push(`/onboarding/client?next=${encodeURIComponent(window.location.pathname)}`)
+          return
+        }
         if (data.error?.code === 'SLOT_TAKEN') {
           // Someone else won this slot; no payment was attempted. Refresh
           // the available times so the patient can pick another one.
@@ -282,6 +287,10 @@ export default function AppointmentForm({
       })
       const data = await res.json()
       if (!res.ok || data.success === false || !data.data?.id) {
+        if (data.error?.code === 'CLIENT_PROFILE_REQUIRED') {
+          router.push(`/onboarding/client?next=${encodeURIComponent(window.location.pathname)}`)
+          return
+        }
         setError(data.error?.message ?? tf('bookingError'))
         return
       }

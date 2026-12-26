@@ -32,16 +32,18 @@
       <h2 id="joinTitle">انضم إلى المنصة</h2>
       <p id="hint" class="pi-auth-hint">اختر نوع حسابك ثم وافق على المصادقة في Pi</p>
 
-      <label id="roleLabel" class="pi-auth-label" for="role">نوع الحساب</label>
-      <select id="role" class="pi-auth-select">
-        <option id="optClient" value="CLIENT">مريض / عميل</option>
-        <option id="optDoctor" value="DOCTOR">طبيب</option>
-        <option id="optFacility" value="FACILITY">منشأة طبية</option>
-      </select>
-
-      <button id="registerBtn" type="button" class="pi-auth-btn pi-auth-btn-pi" style="margin-top:16px">
-        <span>π</span> <span id="registerBtnText">إنشاء حساب بـ Pi</span>
-      </button>
+      <!-- One tap per account type: each button creates that account. -->
+      <div style="display:grid;gap:12px;margin-top:16px">
+        <button type="button" class="pi-auth-btn pi-auth-btn-pi" data-role="CLIENT">
+          <span>π</span> <span id="optClient">مريض / عميل</span>
+        </button>
+        <button type="button" class="pi-auth-btn pi-auth-btn-pi" data-role="DOCTOR">
+          <span>π</span> <span id="optDoctor">طبيب</span>
+        </button>
+        <button type="button" class="pi-auth-btn pi-auth-btn-pi" data-role="FACILITY">
+          <span>π</span> <span id="optFacility">منشأة طبية</span>
+        </button>
+      </div>
 
       <div class="pi-auth-trust">
         <span id="trustPiOnly">🔒 Pi فقط</span>
@@ -326,9 +328,8 @@
     langBar.appendChild(wrap)
   }
 
-    var btn = document.getElementById('registerBtn')
+    var btns = document.querySelectorAll('[data-role]')
     var errEl = document.getElementById('err')
-    var roleEl = document.getElementById('role')
 
     function setText(id, text) {
       var el = document.getElementById(id)
@@ -342,11 +343,9 @@
       setText('brandSub', activeLoc.sub)
       setText('joinTitle', activeLoc.join)
       setText('hint', activeLoc.hint)
-      setText('roleLabel', activeLoc.roleLabel)
       setText('optClient', activeLoc.client)
       setText('optDoctor', activeLoc.doctor)
       setText('optFacility', activeLoc.facility)
-      setText('registerBtnText', activeLoc.create)
       setText('trustPiOnly', activeLoc.piOnly)
       setText('trustVerified', activeLoc.verified)
       setText('hasAccountText', activeLoc.hasAccount)
@@ -361,14 +360,17 @@
     }
     applyLocale(activeLoc.code, true)
 
-    btn.addEventListener('click', function () {
-      errEl.textContent = ''
-      btn.disabled = true
-      btn.innerHTML = '<span class="pi-auth-spinner"></span> ' + activeLoc.creating
-      window.PiAuth.signUp(roleEl.value).catch(function (e) {
-        errEl.textContent = e.message || activeLoc.failed
-        btn.disabled = false
-        btn.innerHTML = '<span>π</span> <span id="registerBtnText">' + activeLoc.create + '</span>'
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        errEl.textContent = ''
+        var label = btn.innerHTML
+        btns.forEach(function (b) { b.disabled = true })
+        btn.innerHTML = '<span class="pi-auth-spinner"></span> ' + activeLoc.creating
+        window.PiAuth.signUp(btn.getAttribute('data-role')).catch(function (e) {
+          errEl.textContent = e.message || activeLoc.failed
+          btns.forEach(function (b) { b.disabled = false })
+          btn.innerHTML = label
+        })
       })
     })
   })()

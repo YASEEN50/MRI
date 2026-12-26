@@ -46,26 +46,26 @@ export default function SelectRolePage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
 
-  async function handleContinue() {
-    if (!selected) return
+  // One tap per account type: tapping a card creates the account and
+  // goes straight home. No forced profile completion afterwards.
+  async function handleSelect(roleId: string) {
+    if (isLoading) return
+    setSelected(roleId)
     setIsLoading(true)
     setError('')
     try {
       const res = await fetch('/api/auth/select-role', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ role: selected }),
+        body: JSON.stringify({ role: roleId }),
       })
       const data = await res.json()
       if (!res.ok || data.data?.error) {
         setError(data.error?.message || data.data?.message || t('genericError'))
         return
       }
-      await update({ role: selected, isProfileComplete: false })
-
-      if (selected === 'CLIENT') router.push('/onboarding/client')
-      else if (selected === 'DOCTOR') router.push('/onboarding/doctor')
-      else if (selected === 'FACILITY') router.push('/onboarding/facility')
+      await update({ role: roleId, isProfileComplete: false })
+      router.push('/')
     } catch {
       setError(t('connectionError'))
     } finally {
@@ -101,7 +101,8 @@ export default function SelectRolePage() {
               <button
                 key={role.id}
                 type="button"
-                onClick={() => setSelected(role.id)}
+                onClick={() => handleSelect(role.id)}
+                disabled={isLoading}
                 className={`
                   w-full text-start p-5 rounded-2xl border transition-all duration-200
                   bg-gradient-to-l ${role.color}
@@ -143,24 +144,6 @@ export default function SelectRolePage() {
           </div>
         )}
 
-        <button
-          type="button"
-          onClick={handleContinue}
-          disabled={!selected || isLoading}
-          className="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-3.5 rounded-xl transition-all duration-200 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30"
-        >
-          {isLoading ? (
-            <span className="flex items-center justify-center gap-2">
-              <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-              </svg>
-              {t('continuing')}
-            </span>
-          ) : (
-            dir === 'rtl' ? `${t('continueBtn')} ←` : `${t('continueBtn')} →`
-          )}
-        </button>
       </div>
     </div>
   )

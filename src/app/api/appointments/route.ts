@@ -6,7 +6,7 @@ import { requireAuth, requirePatientAuth } from '@/infrastructure/auth/providers
 import { ok, created, fromAppError, serverError, fail } from '@/lib/api-response'
 import { prisma } from '@/lib/prisma'
 import { z } from 'zod'
-import { canActAsPatient } from '@/lib/client/patient-access'
+import { canActAsPatient, hasCompleteClientProfile, CLIENT_PROFILE_REQUIRED_CODE } from '@/lib/client/patient-access'
 import { createRemindersForAppointment } from '@/lib/cron/reminders.service'
 import { doctorHasActivePremioByProfileId } from '@/lib/premio/active-premio'
 import { appointmentVideoFields } from '@/lib/appointments/online-video'
@@ -239,6 +239,18 @@ export async function POST(req: NextRequest) {
   try {
     const auth = await requirePatientAuth()
     if (!auth.success) return fromAppError(auth.error)
+
+    // One-tap signup: client details are asked here, at booking, only.
+    if (
+      auth.context.role !== Role.OWNER &&
+      auth.context.role !== Role.ADMIN &&
+      !(await hasCompleteClientProfile(auth.context.userId))
+    ) {
+      return fail('أكمل بياناتك أولاً لإتمام الحجز', {
+        code: CLIENT_PROFILE_REQUIRED_CODE,
+        status: 422,
+      })
+    }
 
     const body   = await req.json()
     const parsed = CreateSchema.safeParse(body)
