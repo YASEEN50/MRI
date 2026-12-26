@@ -9,7 +9,7 @@ export interface IncompletePaymentActor {
   role: Role
 }
 
-/** Session, Pi access token, or payment.user_uid (from Pi SDK callback). */
+/** Session or verified Pi access token only. Never trust payment.user_uid from the request body. */
 export async function resolveIncompletePaymentActor(
   payment: PiPaymentDto,
   sessionAuth: AuthSuccess | null,
@@ -30,14 +30,6 @@ export async function resolveIncompletePaymentActor(
     }
   }
 
-  const uid = payment.user_uid?.trim()
-  if (uid) {
-    const user = await prisma.user.findFirst({
-      where: { piUid: uid, deletedAt: null },
-      select: { id: true, role: true },
-    })
-    if (user) return { userId: user.id, role: user.role }
-  }
-
+  void payment
   return null
 }

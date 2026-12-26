@@ -991,6 +991,7 @@ model Transaction {
   receiverWallet  String?           // محفظة المستلم
 
   txHash          String?           // Hash في Pi Blockchain
+  piPaymentId     String?           @unique // معرف دفعة Pi — فريد لمنع إعادة الاستخدام
   notes           String?
 
   createdAt       DateTime          @default(now())

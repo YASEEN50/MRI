@@ -138,7 +138,7 @@ export async function payForAppointment(
   return payWithPi({
     amount: quote.amount,
     memo: 'دفع موعد طبي',
-    metadata: { purpose: 'APPOINTMENT', appointmentId: input.appointmentId },
+    metadata: { purpose: 'APPOINTMENT', appointmentId: input.appointmentId, paymentType: quote.paymentType },
     approvePayload: {
       purpose: 'APPOINTMENT',
       amount: quote.amount,

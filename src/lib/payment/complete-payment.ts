@@ -33,6 +33,15 @@ export async function findTransactionByPiPaymentId(
   paymentId: string,
   statuses?: Array<'PENDING' | 'COMPLETED' | 'FAILED' | 'REFUNDED'>,
 ) {
+  const byColumn = await prisma.transaction.findFirst({
+    where: {
+      userId,
+      piPaymentId: paymentId,
+      ...(statuses ? { status: { in: statuses } } : {}),
+    },
+    orderBy: { createdAt: 'desc' },
+  })
+  if (byColumn) return byColumn
   const candidates = await prisma.transaction.findMany({
     where: {
       userId,
@@ -64,7 +73,7 @@ export async function finalizeCompletedPiPayment(params: {
 
   const claimed = await prisma.transaction.updateMany({
     where: { id: transaction.id, status: 'PENDING' },
-    data: { status: 'COMPLETED', txHash },
+    data: { status: 'COMPLETED', txHash, piPaymentId },
   })
   if (claimed.count === 0) {
     return {

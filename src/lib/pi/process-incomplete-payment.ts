@@ -4,7 +4,8 @@ import { piPaymentService } from '@/infrastructure/pi-network/pi-payment.service
 import { splitDoctorPaymentWithConfig, splitPremioPayment } from '@/lib/payment/platform-fee'
 import { finalizeCompletedPiPayment, findTransactionByPiPaymentId } from '@/lib/payment/complete-payment'
 import { getAdSettings } from '@/lib/ads/settings'
-import { adPlanPrice } from '@/lib/ads/pricing'
+import { computeAdQuote } from '@/lib/ads/pricing'
+import { assertPiAmount } from '@/lib/pi/verify-u2a-payment'
 import type { PiPaymentDto } from '@/lib/pi/pi-payment-dto'
 import { canActAsPatient } from '@/lib/client/patient-access'
 
@@ -33,6 +34,7 @@ export async function processIncompletePiPayment(
   const purpose = payment.metadata.purpose as string | undefined
 
   let transaction = await findTransactionByPiPaymentId(userId, paymentId)
+  if (transaction) assertPiAmount(payment, Number(transaction.amountTotal))
 
   if (!payment.status.developer_approved) {
     if (!transaction) {
@@ -104,6 +106,7 @@ async function createPendingTransaction(userId: string, role: Role, payment: PiP
         amountTotal: amount,
         platformFee,
         receiverAmount,
+        piPaymentId: paymentId,
         notes: txNotes({ piPaymentId: paymentId, purpose: 'PREMIO', planType }),
       },
     })
@@ -152,6 +155,7 @@ async function createPendingTransaction(userId: string, role: Role, payment: PiP
         amountTotal: amount,
         platformFee,
         receiverAmount,
+        piPaymentId: paymentId,
         notes: txNotes({
           piPaymentId: paymentId,
           purpose: 'APPOINTMENT',
@@ -174,7 +178,7 @@ async function createPendingTransaction(userId: string, role: Role, payment: PiP
     if (!ad) throw new Error('طلب الإعلان غير موجود')
 
     const settings = await getAdSettings()
-    const expected = adPlanPrice(settings, adPlan)
+    const expected = computeAdQuote(settings, ad.placement, adPlan, ad.boostTier).pricePi
     if (Math.abs(expected - amount) > 0.0001) {
       throw new Error('مبلغ الدفع لا يطابق سعر الإعلان')
     }
@@ -188,6 +192,7 @@ async function createPendingTransaction(userId: string, role: Role, payment: PiP
         amountTotal: amount,
         platformFee,
         receiverAmount,
+        piPaymentId: paymentId,
         notes: txNotes({ piPaymentId: paymentId, purpose: 'PAID_AD', adId, adPlan }),
       },
     })
@@ -228,6 +233,7 @@ async function createPendingTransaction(userId: string, role: Role, payment: PiP
         amountTotal: amount,
         platformFee,
         receiverAmount,
+        piPaymentId: paymentId,
         notes: txNotes({
           piPaymentId: paymentId,
           purpose: 'INSTANT_CONSULT',

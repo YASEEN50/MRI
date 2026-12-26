@@ -13,6 +13,7 @@ import { getPiNetworkApiKey, PI_PAYMENTS_NOT_CONFIGURED_MSG } from '@/lib/pi/pi-
 import { getAdSettings } from '@/lib/ads/settings'
 import { computeAdQuote } from '@/lib/ads/pricing'
 
+import { fetchPiPayment, assertPiPaymentOwner, assertPiAmount, assertPiMetadata, PiPaymentVerificationError } from '@/lib/pi/verify-u2a-payment'
 import { z } from 'zod'
 
 const ApproveSchema = z.object({
@@ -49,6 +50,12 @@ export async function POST(req: NextRequest) {
 
     const { paymentId, purpose, amount, planType, appointmentId, instantConsultId, adId, adPlan, paymentType } = parsed.data
 
+    // Amount and metadata come from Pi's server, not the browser.
+    const piPayment = await fetchPiPayment(paymentId)
+    await assertPiPaymentOwner(piPayment, auth.context.userId)
+    assertPiAmount(piPayment, amount)
+    assertPiMetadata(piPayment, { purpose, planType, appointmentId, instantConsultId, adId, adPlan, paymentType })
+
     const existing = await findTransactionByPiPaymentId(
       auth.context.userId,
       paymentId,
@@ -58,6 +65,7 @@ export async function POST(req: NextRequest) {
       return ok({ message: 'تمت معالجة هذا الدفع مسبقاً' })
     }
     if (existing?.status === 'PENDING') {
+      assertPiAmount(piPayment, Number(existing.amountTotal))
       await piPaymentService.approvePayment(paymentId)
       return ok({ message: 'تمت الموافقة على الدفع' })
     }
@@ -216,6 +224,7 @@ export async function POST(req: NextRequest) {
         amountTotal:    amount,
         platformFee,
         receiverAmount,
+        piPaymentId:    paymentId,
         notes:          txNotes(meta),
       },
     })
@@ -223,6 +232,9 @@ export async function POST(req: NextRequest) {
     return ok({ message: 'تمت الموافقة على الدفع' })
   } catch (err) {
     console.error('[POST /api/payment/pi/approve]', err)
+    if (err instanceof PiPaymentVerificationError) {
+      return fail(err.message, { code: 'BAD_REQUEST', status: 400 })
+    }
     return serverError()
   }
 }
