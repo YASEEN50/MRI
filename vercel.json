@@ -6,6 +6,10 @@
   "regions": ["iad1"],
   "crons": [
     {
+      "path": "/api/cron/withdrawals",
+      "schedule": "0 6 * * *"
+    },
+    {
       "path": "/api/cron/reminders",
       "schedule": "0 8 * * *"
     },

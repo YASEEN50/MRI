@@ -6,6 +6,9 @@ import {
   listAdminWithdrawals,
   processWithdrawalByAdmin,
 } from '@/lib/payment/doctor-withdrawal'
+import { processDueWithdrawals } from '@/lib/payment/auto-withdrawal'
+
+export const maxDuration = 60
 
 const ReviewSchema = z.object({
   id: z.string().uuid(),
@@ -19,6 +22,9 @@ export async function GET() {
     const auth = await requireAdminPermission(ADMIN_PERMISSION_KEYS.canManageWithdrawals)
     if (!auth.success) return fromAppError(auth.error)
 
+    // Opening the panel finishes every open automatic withdrawal first,
+    // including ones started by hand under the old manual-txid flow.
+    await processDueWithdrawals().catch(() => {})
     const rows = await listAdminWithdrawals()
     return ok(rows)
   } catch (err) {

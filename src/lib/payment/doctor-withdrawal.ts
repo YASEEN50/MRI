@@ -272,6 +272,12 @@ export async function processWithdrawalByAdmin(
   })
   if (!wr) return { ok: false, message: 'طلب السحب غير موجود' }
 
+  // The automatic engine owns this request once it has leased it; manual
+  // intervention could pay it twice or refund a payout already sent.
+  if (wr.attempts > 0 && (wr.status === WithdrawalStatus.PENDING || wr.status === WithdrawalStatus.PROCESSING)) {
+    return { ok: false, message: 'هذا السحب يُنفَّذ آلياً ولا يمكن تعديله يدوياً' }
+  }
+
   if (action === 'reject') {
     if (
       wr.status !== WithdrawalStatus.PENDING &&
@@ -286,6 +292,7 @@ export async function processWithdrawalByAdmin(
         where: {
           id: withdrawalId,
           status: { in: [WithdrawalStatus.PENDING, WithdrawalStatus.PROCESSING] },
+          attempts: 0,
         },
         data: {
           status: WithdrawalStatus.REJECTED,
@@ -326,7 +333,7 @@ export async function processWithdrawalByAdmin(
 
   if (action === 'start') {
     const claimed = await prisma.withdrawalRequest.updateMany({
-      where: { id: withdrawalId, status: WithdrawalStatus.PENDING },
+      where: { id: withdrawalId, status: WithdrawalStatus.PENDING, attempts: 0 },
       data: {
         status: WithdrawalStatus.PROCESSING,
         reviewedBy: adminUserId,

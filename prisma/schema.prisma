@@ -1021,6 +1021,13 @@ model WithdrawalRequest {
   toAddress       String?
   txHash          String?
   transactionId   String?          @unique
+  // Automatic payout engine: the signed transaction is persisted before
+  // it is sent, so a crash can never produce a second payment.
+  signedXdr       String?
+  signedTxHash    String?
+  lockedUntil     DateTime?
+  nextRetryAt     DateTime?
+  attempts        Int              @default(0)
   rejectionReason String?
   reviewedBy      String?
   reviewedAt      DateTime?

@@ -165,6 +165,12 @@ export async function submitAndCompleteA2U(
     return { ok: false, message: cancelledPaymentMessage(), cancelledSuperseded: true }
   }
 
+  // Withdrawal payments belong to the automatic withdrawal engine;
+  // submitting one here as well could pay it twice.
+  if (dto?.metadata?.withdrawalId) {
+    return { ok: false, message: 'توجد دفعة سحب جارية لهذا الحساب؛ أعد المحاولة بعد اكتمالها' }
+  }
+
   return serialized(async () => {
     try {
       const pi = getPiClient()
@@ -238,6 +244,8 @@ export async function sendA2UPayout(input: {
       // supersedesPaymentId), completing it IS this payout: never create
       // another one after it, or the refund would be paid twice.
       const ongoingDto = await fetchPayment(ongoingId)
+      // Unknown ownership: never submit it blindly.
+      if (!ongoingDto) return { ok: false, message: 'تعذر فحص دفعة A2U الجارية، أعد المحاولة لاحقاً' }
       const supersedes = input.metadata?.supersedesPaymentId
       const ongoingSupersedes = ongoingDto?.metadata?.supersedesPaymentId
       const ongoing = await submitAndCompleteA2U(ongoingId, {
