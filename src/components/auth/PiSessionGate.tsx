@@ -28,8 +28,9 @@ async function fetchSessionUser(): Promise<boolean> {
 }
 
 /**
- * Pi Browser embeds the app in a cross-site iframe — session cookies may be
- * blocked until requestStorageAccess() runs. Bootstrap before pages redirect to /login.
+ * Pi Browser embeds the app in a cross-site iframe. Session reads here must
+ * never prompt for cookie access (iOS repeats the prompt); partitioned
+ * cookies carry the session, and only an explicit sign-in click may prompt.
  */
 export function PiSessionGate({ children }: { children: React.ReactNode }) {
   const { status, update } = useSession()

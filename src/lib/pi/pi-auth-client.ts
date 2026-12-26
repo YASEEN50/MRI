@@ -4,6 +4,7 @@ import { resolvePostLoginPath } from '@/lib/pi/pi-post-login-path'
 import { resolvePiSandbox } from '@/lib/pi/sandbox-detect'
 import { PI_AUTH_SCOPES } from '@/lib/pi/pi-scopes'
 import { resolveIncompletePiPayment, flushPendingIncompletePayments } from '@/lib/pi/resolve-incomplete-payment'
+import { createStorageAccessRequester } from '@/lib/pi/storage-access'
 
 export const PI_SKIP_AUTO_LOGIN_KEY = 'pi_skip_auto_login'
 export const PI_EXPLICIT_LOGOUT_KEY = 'pi_explicit_logout'
@@ -102,21 +103,21 @@ export function shouldSkipPiAutoLogin(): boolean {
   } catch { return false }
 }
 
-async function requestCookieAccess(): Promise<void> {
+const requestStorageAccessOnce = createStorageAccessRequester()
+
+/**
+ * Cookie access in the Pi iframe. Automatic callers (session reads,
+ * retries, logout) must not prompt: only an explicit sign-in click may
+ * pass explicit=true, and even then it prompts at most once per page
+ * load and only when hasStorageAccess() is false.
+ */
+async function requestCookieAccess(explicit = false): Promise<void> {
   if (typeof document === 'undefined') return
-  if (document.requestStorageAccess) {
-    try {
-      await Promise.race([
-        document.requestStorageAccess(),
-        new Promise<void>((resolve) => setTimeout(resolve, 800)),
-      ])
-    } catch { /* ignore */ }
-  }
+  await requestStorageAccessOnce(document, explicit)
 }
 
-/** Request third-party cookie access in Pi iframe (exported for session bootstrap). */
-export async function requestPiCookieAccess(): Promise<void> {
-  await requestCookieAccess()
+export async function requestPiCookieAccess(explicit = false): Promise<void> {
+  await requestCookieAccess(explicit)
 }
 
 const PI_SESSION_LOOP_KEY = 'pi_session_redirect_count'
@@ -289,6 +290,8 @@ export async function signInWithPiNetwork(
   error?: string
   redirectPath?: string
 }> {
+  // Explicit sign-in click: the one place a cookie prompt may appear.
+  await requestCookieAccess(true)
   const ready = await isPiBrowserReady()
   if (!ready) {
     return { ok: false, error: 'Pi Browser غير متوفر. افتح التطبيق داخل Pi Browser' }
@@ -296,9 +299,7 @@ export async function signInWithPiNetwork(
 
   try {
     clearExplicitLogout()
-    await requestCookieAccess()
     const authResult = await authenticateWithPi()
-    await requestCookieAccess()
     const sessionResult = await exchangePiTokenForSession(authResult.accessToken, options)
     if (sessionResult.ok) {
       await flushPendingIncompletePayments(authResult.accessToken)

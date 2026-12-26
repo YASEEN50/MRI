@@ -56,11 +56,22 @@
 
   <script>
   (function () {
-    function requestCookieAccess() {
-      if (document.requestStorageAccess) {
-        return document.requestStorageAccess().catch(function () {})
-      }
-      return Promise.resolve()
+    var storageAccessRequest = null
+    // Only an explicit sign-in click may prompt (see pi-auth.js); page load,
+    // session reads and navigation never do.
+    function requestCookieAccess(explicit) {
+      if (!explicit || !document.requestStorageAccess) return Promise.resolve()
+      if (storageAccessRequest) return storageAccessRequest
+      storageAccessRequest = Promise.resolve()
+        .then(function () {
+          return document.hasStorageAccess ? document.hasStorageAccess() : false
+        })
+        .then(function (has) {
+          if (has) return
+          return document.requestStorageAccess().catch(function () {})
+        })
+        .catch(function () {})
+      return storageAccessRequest
     }
 
     function resolvePostLoginPath(session) {
@@ -76,9 +87,7 @@
 
     document.querySelector('a[href="/dashboard"]').addEventListener('click', function (e) {
       e.preventDefault()
-      var access = document.requestStorageAccess
-        ? document.requestStorageAccess().catch(function () {})
-        : Promise.resolve()
+      var access = requestCookieAccess()
       access.then(function () {
         return fetch('/api/auth/session', { credentials: 'include', cache: 'no-store' })
       })

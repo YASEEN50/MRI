@@ -164,14 +164,26 @@ window.PiAuth = (function () {
       .catch(function () { return client })
   }
 
-  function requestCookieAccess() {
-    if (document.requestStorageAccess) {
-      return Promise.race([
-        document.requestStorageAccess().catch(function () {}),
-        new Promise(function (resolve) { setTimeout(resolve, 800) })
-      ])
-    }
-    return Promise.resolve()
+  var storageAccessRequest = null
+  // iOS prompts on every ungranted requestStorageAccess() call, so only an
+  // explicit sign-in click may prompt, at most once, and only when
+  // hasStorageAccess() is false. Automatic reads/retries/logout never prompt.
+  function requestCookieAccess(explicit) {
+    if (!explicit || !document.requestStorageAccess) return Promise.resolve()
+    if (storageAccessRequest) return storageAccessRequest
+    storageAccessRequest = Promise.resolve()
+      .then(function () {
+        return document.hasStorageAccess ? document.hasStorageAccess() : false
+      })
+      .then(function (has) {
+        if (has) return
+        return Promise.race([
+          document.requestStorageAccess().catch(function () {}),
+          new Promise(function (resolve) { setTimeout(resolve, 800) })
+        ])
+      })
+      .catch(function () {})
+    return storageAccessRequest
   }
 
   function initPi(forcedSandbox) {
@@ -309,7 +321,7 @@ window.PiAuth = (function () {
 
   function signUp(role) {
     clearSkipAuto()
-    return requestCookieAccess()
+    return requestCookieAccess(true)
       .then(authenticatePi)
       .then(function (auth) {
         if (!auth || !auth.accessToken) throw new Error('لم يتم استلام رمز Pi')
@@ -319,7 +331,7 @@ window.PiAuth = (function () {
 
   function signIn() {
     clearSkipAuto()
-    return requestCookieAccess()
+    return requestCookieAccess(true)
       .then(authenticatePi)
       .then(function (auth) {
         if (!auth || !auth.accessToken) throw new Error('لم يتم استلام رمز Pi')
