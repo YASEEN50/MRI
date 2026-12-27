@@ -1,6 +1,9 @@
 // src/app/api/health/route.ts
 // Health check endpoint — للتحقق من حالة النظام
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
+import { Role } from '@prisma/client'
+import { requireAuth } from '@/infrastructure/auth/providers/role-guard'
+import { safeSecretEquals } from '@/lib/security/timing-safe'
 import { getMissingR2EnvVars, getStorageProvider } from '@/infrastructure/storage/storage.factory'
 import { prisma } from '@/lib/prisma'
 import { getPiApiKeySource, getPiNetworkApiKey, isPiSandboxMode } from '@/lib/pi/pi-api-key'
@@ -13,13 +16,34 @@ import { deriveAppWalletAddress } from '@/lib/pi/app-wallet-address'
 
 export const runtime = 'nodejs'
 
-export async function GET() {
+/** Configuration details are for the owner (or a cron-secret holder) only. */
+async function canSeeDetails(req: NextRequest): Promise<boolean> {
+  const secret = process.env.CRON_SECRET
+  if (secret && safeSecretEquals(req.headers.get('authorization'), `Bearer ${secret}`)) {
+    return true
+  }
+  try {
+    return (await requireAuth({ roles: [Role.OWNER] })).success
+  } catch {
+    return false
+  }
+}
+
+export async function GET(req: NextRequest) {
   const start = Date.now()
 
   try {
     // اختبار اتصال قاعدة البيانات
     await prisma.$queryRaw`SELECT 1`
     const dbLatency = Date.now() - start
+
+    if (!(await canSeeDetails(req))) {
+      return NextResponse.json({
+        status: 'ok',
+        timestamp: new Date().toISOString(),
+        services: { database: { status: 'ok' } },
+      })
+    }
 
     // Public address only — never any part of the seed. The owner tries
     // candidate seeds one by one in Vercel alone, redeploys, then compares
@@ -62,10 +86,10 @@ export async function GET() {
       },
     })
   } catch (err) {
+    console.error('[GET /api/health]', err)
     return NextResponse.json({
       status:    'error',
       timestamp: new Date().toISOString(),
-      error:     err instanceof Error ? err.message : 'Unknown error',
     }, { status: 503 })
   }
 }

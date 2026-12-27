@@ -4,6 +4,8 @@
 import {
   DeleteObjectCommand,
   GetObjectCommand,
+  HeadObjectCommand,
+  ListObjectsV2Command,
   PutObjectCommand,
   type PutObjectCommandInput,
 } from '@aws-sdk/client-s3'
@@ -11,6 +13,7 @@ import { S3Client } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 import { Readable } from 'stream'
 import { StorageError } from '@/core/errors'
+import { isSensitiveKey } from '@/lib/storage/sensitive-keys'
 
 export const DEFAULT_R2_ENDPOINT =
   'https://111b05170d4f3edce3a50012d9a04ac2.r2.cloudflarestorage.com'
@@ -41,6 +44,24 @@ export function getR2BucketName(): string {
     throw new Error('Missing R2 environment variable: R2_BUCKET_NAME')
   }
   return bucket
+}
+
+export function getR2PrivateBucketName(): string | null {
+  return process.env.R2_PRIVATE_BUCKET_NAME?.trim() || null
+}
+
+/** Buckets that may hold a key, preferred first. Sensitive files uploaded
+ * before the migration are still in the public bucket. */
+function bucketsFor(key: string): string[] {
+  const privateBucket = isSensitiveKey(key) ? getR2PrivateBucketName() : null
+  return privateBucket ? [privateBucket, getR2BucketName()] : [getR2BucketName()]
+}
+
+/** Sensitive files are only ever linked through the authenticated route. */
+function urlFor(key: string): string {
+  return isSensitiveKey(key)
+    ? `/api/files/${key.split('/').map(encodeURIComponent).join('/')}`
+    : `${getR2PublicUrl()}/${key}`
 }
 
 export function getMissingR2ClientEnvVars(): string[] {
@@ -108,7 +129,7 @@ export async function uploadFile(
   input: UploadFileInput,
 ): Promise<{ url: string; key: string }> {
   const key = input.key.replace(/^\/+/, '')
-  const bucket = getR2BucketName()
+  const bucket = bucketsFor(key)[0]!
   const client = getR2Client()
 
   const commandInput: PutObjectCommandInput = {
@@ -122,7 +143,7 @@ export async function uploadFile(
     await client.send(new PutObjectCommand(commandInput))
     return {
       key,
-      url: `${getR2PublicUrl()}/${key}`,
+      url: urlFor(key),
     }
   } catch (err) {
     console.error('[R2Client] uploadFile error:', err)
@@ -141,37 +162,68 @@ async function streamToBuffer(body: Readable): Promise<Buffer> {
 /** Delete object from R2 (best-effort). */
 export async function deleteFile(key: string): Promise<void> {
   const client = getR2Client()
-  try {
-    await client.send(
-      new DeleteObjectCommand({
-        Bucket: getR2BucketName(),
-        Key: key.replace(/^\/+/, ''),
-      }),
-    )
-  } catch (err) {
-    console.error('[R2Client] deleteFile error:', err)
+  const objectKey = key.replace(/^\/+/, '')
+  for (const bucket of bucketsFor(objectKey)) {
+    try {
+      await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: objectKey }))
+    } catch (err) {
+      console.error('[R2Client] deleteFile error:', err)
+    }
   }
 }
 
 /** Download object bytes from R2 (workers / OCR). */
 export async function downloadFile(key: string): Promise<Buffer> {
   const client = getR2Client()
-  try {
-    const res = await client.send(
-      new GetObjectCommand({
-        Bucket: getR2BucketName(),
-        Key: key.replace(/^\/+/, ''),
-      }),
-    )
-    if (!res.Body) {
-      throw new StorageError('الملف غير موجود في R2')
+  const objectKey = key.replace(/^\/+/, '')
+  let failure: unknown
+  for (const bucket of bucketsFor(objectKey)) {
+    try {
+      const res = await client.send(
+        new GetObjectCommand({ Bucket: bucket, Key: objectKey }),
+      )
+      if (res.Body) return await streamToBuffer(res.Body as Readable)
+    } catch (err) {
+      failure = err
     }
-    return streamToBuffer(res.Body as Readable)
-  } catch (err) {
-    if (err instanceof StorageError) throw err
-    console.error('[R2Client] downloadFile error:', err)
-    throw new StorageError('فشل قراءة الملف من R2')
   }
+  console.error('[R2Client] downloadFile error:', failure)
+  throw new StorageError('فشل قراءة الملف من R2')
+}
+
+/** Short-lived signed link to an object in the private bucket, or null when
+ * the object is not there (not configured, or not migrated yet). */
+export async function getPrivateDownloadUrl(
+  key: string,
+  expiresInSeconds = 60,
+): Promise<string | null> {
+  const bucket = getR2PrivateBucketName()
+  const objectKey = key.replace(/^\/+/, '')
+  if (!bucket || !isSensitiveKey(objectKey)) return null
+  const client = getR2Client()
+  try {
+    await client.send(new HeadObjectCommand({ Bucket: bucket, Key: objectKey }))
+  } catch {
+    return null
+  }
+  return getSignedUrl(
+    client,
+    new GetObjectCommand({ Bucket: bucket, Key: objectKey }),
+    { expiresIn: Math.min(expiresInSeconds, 300) },
+  )
+}
+
+/** Keys starting with a prefix, from the private bucket first. */
+export async function findKeys(prefix: string): Promise<string[]> {
+  const client = getR2Client()
+  for (const bucket of bucketsFor(prefix)) {
+    const res = await client.send(
+      new ListObjectsV2Command({ Bucket: bucket, Prefix: prefix }),
+    )
+    const keys = (res.Contents ?? []).flatMap((o) => (o.Key ? [o.Key] : []))
+    if (keys.length) return keys
+  }
+  return []
 }
 
 /** Generate a short-lived presigned PUT URL for direct browser uploads to R2. */
@@ -181,7 +233,7 @@ export async function getPresignedUploadUrl(input: {
   expiresInSeconds?: number
 }): Promise<{ uploadUrl: string; publicUrl: string; key: string }> {
   const key = input.key.replace(/^\/+/, '')
-  const bucket = getR2BucketName()
+  const bucket = bucketsFor(key)[0]!
   const client = getR2Client()
   const command = new PutObjectCommand({
     Bucket: bucket,
@@ -194,6 +246,6 @@ export async function getPresignedUploadUrl(input: {
   return {
     key,
     uploadUrl,
-    publicUrl: `${getR2PublicUrl()}/${key}`,
+    publicUrl: urlFor(key),
   }
 }

@@ -72,11 +72,9 @@ export async function GET(
       averageRating: Number(doctor.averageRating),
       totalReviews: doctor.totalReviews,
       licenseNumber: doctor.licenseNumber,
-      licenseImageUrl: doctor.licenseImageUrl,
       approvalStatus: doctor.approvalStatus,
       bio: doctor.bio,
       languages: doctor.languages,
-      phone: (doctor as any).phone,
       gender: doctor.gender,
       availabilities: doctor.availability?.map((a) => ({
         day:         a.dayOfWeek,
@@ -90,7 +88,6 @@ export async function GET(
         institution: c.institution,
         country: c.country,
         year: c.year,
-        documentUrl: c.documentUrl,
         isVerified: c.isVerified,
       })),
     })

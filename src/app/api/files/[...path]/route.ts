@@ -9,6 +9,8 @@ import { prisma } from '@/lib/prisma'
 import { isServeableStorageKey } from '@/lib/storage/local-file-url'
 import { readBufferByKey } from '@/lib/storage/production-storage'
 import { canAccessChatFile } from '@/lib/chat/access'
+import { getPrivateDownloadUrl } from '@/lib/storage/r2-client'
+import { getStorageProvider } from '@/infrastructure/storage/storage.factory'
 
 const MIME: Record<string, string> = {
   '.jpg':  'image/jpeg',
@@ -83,6 +85,17 @@ export async function GET(
       where: { storageKey },
       select: { mimeType: true, storageBucket: true },
     })
+
+    // Permissions passed: hand out a 60 second link to the private bucket.
+    if (getStorageProvider() === 'r2') {
+      const signed = await getPrivateDownloadUrl(storageKey, 60)
+      if (signed) {
+        return NextResponse.redirect(signed, {
+          status: 302,
+          headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' },
+        })
+      }
+    }
 
     const ext = storageKey.slice(storageKey.lastIndexOf('.')).toLowerCase()
     const buffer = await readBufferByKey(storageKey, docMeta?.storageBucket)

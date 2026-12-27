@@ -2,7 +2,8 @@
 
 import { mkdir, writeFile, readFile, unlink } from 'fs/promises'
 import { join } from 'path'
-import { getFileStorage } from '@/infrastructure/storage/storage.factory'
+import { saveBufferByKey } from '@/lib/storage/production-storage'
+import { downloadFile, deleteFile, findKeys } from '@/lib/storage/r2-client'
 import type { AllowedMimeType } from '@/core/interfaces/services/file-storage.interface'
 
 const LOCAL_DIR = join(process.cwd(), '.local-storage', 'medical-records')
@@ -30,12 +31,8 @@ export async function saveMedicalRecordFile(
   const provider = process.env.STORAGE_PROVIDER ?? 'local'
 
   if (provider === 'r2') {
-    const storage = getFileStorage()
-    await storage.upload(buffer, {
-      folder: 'medical-records',
-      mimeType: mime,
-      filename: recordId,
-    })
+    // Exact key: the read side looks up this same name.
+    await saveBufferByKey(buffer, storageKey(recordId, mime), mime)
     return
   }
 
@@ -52,13 +49,14 @@ export async function readMedicalRecordFile(
   const contentType = mime ?? 'application/octet-stream'
 
   if (provider === 'r2') {
-    const storage = getFileStorage()
     const key = storageKey(recordId, contentType)
-    const url = await storage.getSignedUrl(key, 300)
-    const res = await fetch(url)
-    if (!res.ok) return null
-    const buffer = Buffer.from(await res.arrayBuffer())
-    return { buffer, contentType: res.headers.get('content-type') ?? contentType }
+    try {
+      return { buffer: await downloadFile(key), contentType }
+    } catch {
+      // Records saved earlier carry a random suffix after the record id.
+      const legacy = (await findKeys(`medical-records/${recordId}-`))[0]
+      return legacy ? { buffer: await downloadFile(legacy), contentType } : null
+    }
   }
 
   for (const ext of ['.pdf', '.jpg', '.png']) {
@@ -77,9 +75,11 @@ export async function readMedicalRecordFile(
 export async function deleteMedicalRecordFile(recordId: string, mime?: string | null): Promise<void> {
   const provider = process.env.STORAGE_PROVIDER ?? 'local'
 
-  if (provider === 'r2' && mime) {
-    const storage = getFileStorage()
-    await storage.delete(storageKey(recordId, mime))
+  if (provider === 'r2') {
+    if (mime) await deleteFile(storageKey(recordId, mime))
+    for (const legacy of await findKeys(`medical-records/${recordId}-`)) {
+      await deleteFile(legacy)
+    }
     return
   }
 

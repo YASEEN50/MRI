@@ -10,7 +10,8 @@ import {
   UploadedFile,
 } from '@/core/interfaces/services/file-storage.interface'
 import { StorageError } from '@/core/errors'
-import { uploadFile, deleteFile } from '@/lib/storage/r2-client'
+import { uploadFile, deleteFile, getPrivateDownloadUrl } from '@/lib/storage/r2-client'
+import { isSensitiveKey } from '@/lib/storage/sensitive-keys'
 
 const MAX_DEFAULT_SIZE = 10 * 1024 * 1024 // 10MB
 
@@ -65,7 +66,12 @@ export class R2FileStorage implements IFileStorage {
     await deleteFile(key)
   }
 
-  async getSignedUrl(key: string): Promise<string> {
+  async getSignedUrl(key: string, expiresInSeconds?: number): Promise<string> {
+    if (isSensitiveKey(key)) {
+      const signed = await getPrivateDownloadUrl(key, expiresInSeconds)
+      if (!signed) throw new StorageError('الملف غير موجود في التخزين الخاص')
+      return signed
+    }
     const { getR2PublicUrl } = await import('@/lib/storage/r2-client')
     return `${getR2PublicUrl()}/${key.replace(/^\/+/, '')}`
   }
