@@ -24,7 +24,7 @@ describe('upstash rate limit', () => {
     limit.mockRejectedValue(new Error('network down'))
     const { rateLimitAuth } = await import('./upstash-rate-limit')
 
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 20; i++) {
       expect((await rateLimitAuth('1.2.3.4', 'outage')).success).toBe(true)
     }
     expect((await rateLimitAuth('1.2.3.4', 'outage')).success).toBe(false)

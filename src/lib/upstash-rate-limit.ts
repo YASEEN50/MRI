@@ -98,11 +98,11 @@ export async function rateLimitPayment(ip: string): Promise<RateLimitCheckResult
   return memoryFallback(`payment:${ip}`, 20, 60_000)
 }
 
-/** POST auth endpoints — 5 attempts per 15 minutes (per IP + endpoint) */
+/** POST auth endpoints — 20 attempts per 15 minutes (per IP + endpoint) */
 export async function rateLimitAuth(ip: string, endpoint: string): Promise<RateLimitCheckResult> {
-  const upstash = await checkUpstash(`auth:${endpoint}`, ip, 5, '15 m')
+  const upstash = await checkUpstash(`auth:${endpoint}`, ip, 20, '15 m')
   if (upstash) return upstash
-  return memoryFallback(`auth:${ip}:${endpoint}`, 5, 15 * 60 * 1000)
+  return memoryFallback(`auth:${ip}:${endpoint}`, 20, 15 * 60 * 1000)
 }
 
 /** GET /api/doctors — 100 طلب/دقيقة (حسب IP) */
