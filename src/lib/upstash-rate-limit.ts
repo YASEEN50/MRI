@@ -47,12 +47,18 @@ async function checkUpstash(
   requests: number,
   window: `${number} ${'ms' | 's' | 'm' | 'h' | 'd'}`,
 ): Promise<RateLimitCheckResult | null> {
-  const limiter = getLimiter(name, requests, window)
-  if (!limiter) return null
+  try {
+    const limiter = getLimiter(name, requests, window)
+    if (!limiter) return null
 
-  const { success, remaining, reset } = await limiter.limit(identifier)
-  const resetIn = Math.max(0, Math.ceil((reset - Date.now()) / 1000))
-  return { success, remaining, resetIn }
+    const { success, remaining, reset } = await limiter.limit(identifier)
+    const resetIn = Math.max(0, Math.ceil((reset - Date.now()) / 1000))
+    return { success, remaining, resetIn }
+  } catch (err) {
+    // تعطل Upstash لا يجب أن يوقف تسجيل الدخول أو الدفع — نستخدم حد الذاكرة
+    console.error(`[rate-limit] Upstash unavailable (${name})`, err instanceof Error ? err.message : err)
+    return null
+  }
 }
 
 function memoryFallback(
