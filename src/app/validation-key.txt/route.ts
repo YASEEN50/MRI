@@ -1,11 +1,13 @@
-import { getPiValidationKey } from '@/lib/pi/validation-key'
+import { getPiValidationKeyForHost } from '@/lib/pi/validation-key'
 
 // Pi Developer Portal fetches this URL to verify domain ownership.
-// The key differs per deployment (Testnet / Mainnet) via PI_VALIDATION_KEY.
+// The Testnet alias domain serves the Testnet key; the main domain serves
+// the Mainnet key from PI_VALIDATION_KEY.
 export const dynamic = 'force-dynamic'
 
-export function GET() {
-  return new Response(getPiValidationKey(), {
+export function GET(request: Request) {
+  const host = request.headers.get('host') ?? new URL(request.url).host
+  return new Response(getPiValidationKeyForHost(host), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'no-store',
