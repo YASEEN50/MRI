@@ -184,7 +184,11 @@ export async function authenticateWithPi(): Promise<PiAuthResult> {
       'PI_AUTH_TIMEOUT',
     )
   } catch (err) {
-    if (err instanceof Error && err.message === 'PI_AUTH_TIMEOUT' && initSandbox === false) {
+    // The sandbox:true retry is only for the desktop sandbox
+    // environment; inside Pi Browser (*.pinet.com) it would stick for
+    // the rest of the session and break payments, so never retry there.
+    const inPiBrowser = /\.pinet\.com$/i.test(window.location.hostname)
+    if (err instanceof Error && err.message === 'PI_AUTH_TIMEOUT' && initSandbox === false && !inPiBrowser) {
       initSandbox = null
       await initPiSdk(true)
       return window.Pi!.authenticate([...PI_AUTH_SCOPES], resolveIncompletePiPayment)

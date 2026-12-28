@@ -233,5 +233,18 @@ export function piPaymentErrorMessage(err: unknown): string {
     }
     return err.message
   }
+  // Pi SDK onError may pass a plain object instead of an Error; surface
+  // its message/code verbatim rather than a generic fallback.
+  if (err && typeof err === 'object') {
+    const record = err as Record<string, unknown>
+    const parts = [record.code, record.message]
+      .filter((part): part is string => typeof part === 'string' && part.length > 0)
+    if (parts.length > 0) return parts.join(': ')
+    try {
+      const serialized = JSON.stringify(err)
+      if (serialized && serialized !== '{}') return serialized
+    } catch { /* fall through to generic message */ }
+  }
+  if (typeof err === 'string' && err.length > 0) return err
   return 'حدث خطأ أثناء الدفع'
 }

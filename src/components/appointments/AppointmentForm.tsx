@@ -237,10 +237,12 @@ export default function AppointmentForm({
             isPaid: false,
           })
         } catch (payErr) {
+          // Stay on the booking page and keep the full payment error
+          // visible; an auto-redirect hid the Pi SDK/server message
+          // before it could be read or reported.
           setError(
             tf('paymentCreatedRedirect', { error: piPaymentErrorMessage(payErr) }),
           )
-          setTimeout(() => router.push('/dashboard/client/appointments'), 2500)
           return
         } finally {
           setPaymentPending(false)
@@ -342,7 +344,7 @@ export default function AppointmentForm({
   return (
     <div className="space-y-4">
       {error && (
-        <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 text-red-400 text-sm">
+        <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 text-red-400 text-sm break-words whitespace-pre-wrap" role="alert">
           {error}
         </div>
       )}

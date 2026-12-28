@@ -21,6 +21,13 @@ export function detectPiSandboxClient(): boolean {
 }
 
 export async function resolvePiSandbox(): Promise<boolean> {
+  // Inside Pi Browser (*.pinet.com) the app network comes from its
+  // Develop registration; sandbox:true is only for the desktop
+  // sandbox.minepi.com environment and breaks payments here, so a
+  // server-side PI_SANDBOX=true must never override this.
+  try {
+    if (/\.pinet\.com$/i.test(window.location.hostname)) return false
+  } catch { /* ignore */ }
   const client = detectPiSandboxClient()
   try {
     const res = await fetch('/api/pi-config', { cache: 'no-store' })
