@@ -2166,3 +2166,20 @@ model PublicationLike {
   @@index([userId, createdAt(sort: Desc)])
   @@map("publication_likes")
 }
+
+/// Temporary Testnet A2U checklist probe: one row per Pi uid that received
+/// (or attempted) the fixed 0.01 Test-Pi payment from the paired Testnet
+/// app. Unique piUid enforces once-per-person; delete with the probe route
+/// once the Developer Portal five-wallet condition is satisfied.
+model A2UTestClaim {
+  id          String   @id @default(uuid())
+  piUid       String   @unique
+  status      String   @default("PENDING")
+  piPaymentId String?
+  txid        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([status])
+  @@map("a2u_test_claims")
+}

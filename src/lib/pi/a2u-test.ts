@@ -1,0 +1,50 @@
+// Temporary Testnet A2U checklist probe.
+//
+// Sends one fixed 0.01 Test-Pi payment from the paired Testnet app to the
+// signed-in Pioneer, so the Developer Portal five-wallet condition can be
+// satisfied on the correct app registration. Hard limits by design:
+// - off unless PI_ENABLE_A2U_TEST=true (default closed)
+// - only on the Testnet hosts below, never on the Mainnet host
+// - once per Pi uid (unique DB row), five successful payments total
+// - fixed amount, recipient is the verified access-token owner only
+// - never cancels or completes any other pending payment
+// Delete this module, its route, page and table once the five are done.
+
+export const A2U_TEST_AMOUNT = 0.01
+export const A2U_TEST_MAX_SUCCESSES = 5
+export const A2U_TEST_HOSTS = ['mri-testnet.vercel.app', 'mri7661.pinet.com'] as const
+
+export function isA2UTestEnabled(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  return env.PI_ENABLE_A2U_TEST === 'true'
+}
+
+export function isAllowedA2UTestHost(host: string | null | undefined): boolean {
+  if (!host) return false
+  const normalized = host.trim().toLowerCase().split(':')[0]
+  return (A2U_TEST_HOSTS as readonly string[]).includes(normalized)
+}
+
+export type A2UTestClaimStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED'
+
+export type A2UTestDecision =
+  | { action: 'allow' }
+  | { action: 'already-succeeded' }
+  | { action: 'in-progress' }
+  | { action: 'limit-reached' }
+
+/**
+ * Decide whether this uid may attempt a payment now.
+ * activeCount = rows in PENDING or SUCCEEDED (reserved + done slots).
+ * A FAILED row may retry, but only while a slot is still free.
+ */
+export function decideA2UTestClaim(
+  existingStatus: A2UTestClaimStatus | null,
+  activeCount: number,
+): A2UTestDecision {
+  if (existingStatus === 'SUCCEEDED') return { action: 'already-succeeded' }
+  if (existingStatus === 'PENDING') return { action: 'in-progress' }
+  if (activeCount >= A2U_TEST_MAX_SUCCESSES) return { action: 'limit-reached' }
+  return { action: 'allow' }
+}

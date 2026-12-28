@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>اختبار A2U — MRI</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body style="font-family:sans-serif;padding:24px;text-align:center">
+  <p>دفعة تجريبية واحدة 0.01 Test-Pi من تطبيق MRI التجريبي إلى محفظتك.</p>
+  <button id="go" style="font-size:18px;padding:12px 24px">استلم 0.01 Test-Pi</button>
+  <pre id="out" style="white-space:pre-wrap;direction:ltr"></pre>
+  <script>
+    Pi.init({ version: "2.0" });
+    const go = document.getElementById("go");
+    const out = document.getElementById("out");
+    go.onclick = async () => {
+      go.disabled = true;
+      out.textContent = "...";
+      try {
+        const auth = await Pi.authenticate(
+          ["username", "payments", "wallet_address"],
+          () => {}
+        );
+        const r = await fetch("/api/pi/a2u-test", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accessToken: auth.accessToken })
+        });
+        const data = await r.json().catch(() => ({}));
+        out.textContent = data.ok
+          ? "OK txid: " + data.txid
+          : (data.error || ("خطأ " + r.status));
+      } catch (e) {
+        out.textContent = String((e && e.message) || e);
+      }
+      go.disabled = false;
+    };
+  </script>
+</body>
+</html>
