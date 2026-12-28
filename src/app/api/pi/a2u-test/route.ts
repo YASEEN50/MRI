@@ -11,6 +11,7 @@ import {
   decideA2UTestClaim,
   isA2UTestEnabled,
   isAllowedA2UTestHost,
+  isMissingWalletScopeError,
   type A2UTestClaimStatus,
 } from '@/lib/pi/a2u-test'
 
@@ -53,9 +54,9 @@ export async function POST(req: NextRequest) {
   // Recipient is the verified token owner only; uid is never client-sent.
   const me = await verifyPiAccessToken(accessToken)
   if (!me) return fail(401, 'سجّل الدخول عبر Pi أولًا.')
-  if (!me.walletAddress) {
-    return fail(403, 'فعّل صلاحية عنوان المحفظة ثم حاول مجددًا.')
-  }
+  // No walletAddress gate here: /v2/me does not reliably return it even
+  // when granted. Pi checks the wallet_address grant itself when the A2U
+  // payment is created by uid and refuses with missing_scope otherwise.
 
   const apiKey = getPiNetworkApiKey()
   const seed = getPiWalletPrivateSeed()
@@ -140,6 +141,12 @@ export async function POST(req: NextRequest) {
       await prisma.a2UTestClaim
         .update({ where: { id: claimId }, data: { status: 'FAILED' } })
         .catch(() => undefined)
+    }
+    if (!piPaymentId && isMissingWalletScopeError(err)) {
+      return fail(
+        403,
+        'لم تمنح التطبيق صلاحية عنوان المحفظة بعد. أعد فتح الصفحة ووافق على الصلاحية عند طلبها.',
+      )
     }
     return fail(500, GENERIC_ERROR)
   }

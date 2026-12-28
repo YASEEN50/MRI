@@ -48,3 +48,19 @@ export function decideA2UTestClaim(
   if (activeCount >= A2U_TEST_MAX_SUCCESSES) return { action: 'limit-reached' }
   return { action: 'allow' }
 }
+
+/**
+ * Pi itself checks the recipient's wallet_address grant when the A2U
+ * payment is created by uid; /v2/me does not reliably echo the address,
+ * so it must not gate the attempt. This only recognises Pi's refusal so
+ * the user gets an actionable message instead of a generic failure.
+ */
+export function isMissingWalletScopeError(err: unknown): boolean {
+  const text =
+    err instanceof Error
+      ? err.message
+      : typeof err === 'string'
+        ? err
+        : JSON.stringify(err ?? '')
+  return /missing_scope|wallet_address/i.test(text)
+}

@@ -3,6 +3,7 @@ import {
   decideA2UTestClaim,
   isA2UTestEnabled,
   isAllowedA2UTestHost,
+  isMissingWalletScopeError,
 } from './a2u-test'
 
 describe('isA2UTestEnabled', () => {
@@ -54,5 +55,17 @@ describe('decideA2UTestClaim', () => {
   it('enforces the five-payment cap', () => {
     expect(decideA2UTestClaim(null, 5)).toEqual({ action: 'limit-reached' })
     expect(decideA2UTestClaim(null, 6)).toEqual({ action: 'limit-reached' })
+  })
+})
+
+describe('isMissingWalletScopeError', () => {
+  it('recognises Pi missing_scope refusals', () => {
+    expect(isMissingWalletScopeError(new Error('401 missing_scope'))).toBe(true)
+    expect(isMissingWalletScopeError('wallet_address scope required')).toBe(true)
+  })
+
+  it('does not match unrelated failures', () => {
+    expect(isMissingWalletScopeError(new Error('network timeout'))).toBe(false)
+    expect(isMissingWalletScopeError(null)).toBe(false)
   })
 })
