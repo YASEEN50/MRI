@@ -5,13 +5,15 @@
 // satisfied on the correct app registration. Hard limits by design:
 // - off unless PI_ENABLE_A2U_TEST=true (default closed)
 // - only on the Testnet hosts below, never on the Mainnet host
-// - once per Pi uid (unique DB row), five successful payments total
+// - once per Pi uid (unique DB row), six successful payments total
+//   (the owner's own proof press consumed one slot, and the owner's
+//   wallet may not count toward the Portal's five)
 // - fixed amount, recipient is the verified access-token owner only
 // - never cancels or completes any other pending payment
 // Delete this module, its route, page and table once the five are done.
 
 export const A2U_TEST_AMOUNT = 0.01
-export const A2U_TEST_MAX_SUCCESSES = 5
+export const A2U_TEST_MAX_SUCCESSES = 6
 export const A2U_TEST_HOSTS = ['mri-testnet.vercel.app', 'mri7661.pinet.com'] as const
 
 export function isA2UTestEnabled(

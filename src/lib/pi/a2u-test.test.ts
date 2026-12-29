@@ -37,7 +37,7 @@ describe('isAllowedA2UTestHost', () => {
 describe('decideA2UTestClaim', () => {
   it('allows a first attempt while slots remain', () => {
     expect(decideA2UTestClaim(null, 0)).toEqual({ action: 'allow' })
-    expect(decideA2UTestClaim(null, 4)).toEqual({ action: 'allow' })
+    expect(decideA2UTestClaim(null, 5)).toEqual({ action: 'allow' })
   })
 
   it('blocks a repeat uid after success or while in progress', () => {
@@ -48,13 +48,13 @@ describe('decideA2UTestClaim', () => {
   })
 
   it('allows retry after failure only while a slot is free', () => {
-    expect(decideA2UTestClaim('FAILED', 4)).toEqual({ action: 'allow' })
-    expect(decideA2UTestClaim('FAILED', 5)).toEqual({ action: 'limit-reached' })
+    expect(decideA2UTestClaim('FAILED', 5)).toEqual({ action: 'allow' })
+    expect(decideA2UTestClaim('FAILED', 6)).toEqual({ action: 'limit-reached' })
   })
 
-  it('enforces the five-payment cap', () => {
-    expect(decideA2UTestClaim(null, 5)).toEqual({ action: 'limit-reached' })
+  it('enforces the six-payment cap', () => {
     expect(decideA2UTestClaim(null, 6)).toEqual({ action: 'limit-reached' })
+    expect(decideA2UTestClaim(null, 7)).toEqual({ action: 'limit-reached' })
   })
 })
 
